@@ -98,7 +98,10 @@ export function catchUpDate(behindTotal, weeksPerRun, runsPerDay = 1, now = Date
 //   defend    something you passed that is fading from memory (memory.js): retrieval keeps the room from being overrun again
 //   examDays  {course: days to its exam}: the course whose exam comes first is favoured (weeks behind count more the sooner the exam)
 //   read      guided reading of the script section of the week (before its lessons); reread: the optional second pass
-export function buildRun({ weeks, isPassed, known, taught, due = [], minutes = 45, encOf, isLocked = () => false, dueSoon = null, skim = null, defend = [], examDays = null, reread = [], day = Math.floor(Date.now() / 86400000) }) {
+export function buildRun({ weeks, isPassed, known, taught, due = [], minutes = 45, encOf, isLocked = () => false, dueSoon = null, skim = null, defend = [], examDays = null, reread = [], day = Math.floor(Date.now() / 86400000), focus = [] }) {
+  // focus: today's chosen courses in order ("Today's focus"). They go first in that order and take the catch-up, exam and extra
+  // parts of the run; the other courses only keep their deadlines (one question of a sheet due within 3 days). Empty: automatic.
+  const fo = (focus || []).filter((c) => weeks[c]), inFocus = (cid) => !fo.length || fo.includes(cid);
   // A run is a slice of everything that is left, in proportion: catch-up (script readings, theory, sheet questions of the weeks
   // not done yet), old-exam problems (w.exam), the other cards of the game (w.extra) and reviews each get the share of the run's
   // minutes that they have of the remaining work. Whole cards are added until a share is used (a card goes in if at least half of
@@ -109,7 +112,8 @@ export function buildRun({ weeks, isPassed, known, taught, due = [], minutes = 4
   const add = (id, kind, why, course) => { if (!id || seen.has(id) || !encOf(id)) return false; seen.add(id); stops.push({ id, kind, why, course, min: est(id) }); used += est(id); return true; };
   // priority = (weeks behind + 0.5) x urgency, urgency = (first exam + 7 days) / (this exam + 7 days): 1 for the first exam, less for later ones
   const firstDays = examDays ? Math.min(...Object.values(examDays)) : 0, urgency = (cid) => (examDays && Number.isFinite(examDays[cid]) ? (firstDays + 7) / (examDays[cid] + 7) : 1);
-  const order = Object.keys(weeks).map((cid) => { const p = position(weeks[cid], isPassed, known?.[cid], taught, skim?.[cid]); return { cid, p, prio: (p.behind + 0.5) * urgency(cid) }; }).sort((a, b) => b.prio - a.prio);
+  const order = Object.keys(weeks).map((cid) => { const p = position(weeks[cid], isPassed, known?.[cid], taught, skim?.[cid]); return { cid, p, prio: (p.behind + 0.5) * urgency(cid) }; }).sort((a, b) => b.prio - a.prio)
+    .sort((a, b) => (fo.includes(a.cid) ? fo.indexOf(a.cid) : 99) - (fo.includes(b.cid) ? fo.indexOf(b.cid) : 99));
   const open = (cid, bucket) => { const w = order.find((o) => o.cid === cid).p.next; if (w && bucket === 'practice' && skim?.[cid]?.has(w.n)) return []; return w ? w[bucket].filter((id) => !isPassed(id) && !isLocked(id) && !seen.has(id)) : []; };
   const label = (cid) => { const o = order.find((x) => x.cid === cid); return (o.p.next ? `week ${o.p.next.n}` : 'all weeks done') + (examDays && Number.isFinite(examDays[cid]) ? `, exam in ${examDays[cid]} days` : ''); };
   // ---- the shares: minutes of work left per kind
@@ -127,13 +131,13 @@ export function buildRun({ weeks, isPassed, known, taught, due = [], minutes = 4
   // ---- catch-up: second pass, sheets due soon, then the next reading, theory and sheet question of the courses by priority
   let cu = 0; const cAdd = (id, kind, why, course) => { const ok = add(id, kind, why, course); if (ok) cu += est(id); return ok; };
   const fits = (id) => cu === 0 || cu + est(id) / 2 <= share.catch;
-  for (const r of reread.slice(0, 2)) if (fits(r.id)) cAdd(r.id, 'reread', `Second pass through the script, ${r.label}`, r.course);
+  for (const r of reread.filter((x) => inFocus(x.course)).slice(0, 2)) if (fits(r.id)) cAdd(r.id, 'reread', `Second pass through the script, ${r.label}`, r.course);
   // a sheet due within three days jumps the queue: one question per course (the self-made astro plan: as many as its pace needs)
-  for (const ds of dueSoon ? [].concat(dueSoon) : []) for (const id of ds.ids.filter((x) => !isPassed(x)).slice(0, ds.take || 1)) cAdd(id, 'sheet', ds.take ? 'Your Choudhuri plan: due in the next days' : 'Due this week: the sheet you have to hand in', ds.course);
+  for (const ds of dueSoon ? [].concat(dueSoon) : []) for (const id of ds.ids.filter((x) => !isPassed(x)).slice(0, inFocus(ds.course) ? (ds.take || 1) : 1)) cAdd(id, 'sheet', ds.take ? 'Your Choudhuri plan: due in the next days' : 'Due this week: the sheet you have to hand in', ds.course);
   for (let round = 0; round < 8; round++) {
     let any = false;
     for (const { cid, p } of order) {
-      if (!p.next) continue;
+      if (!p.next || !inFocus(cid)) continue;
       const rd = (p.next.reading || []).find((id) => !isPassed(id) && !isLocked(id) && !seen.has(id));
       if (rd) { if (!fits(rd)) continue; any = cAdd(rd, 'read', `Catch-up, ${label(cid)}: read this part of the script first`, cid) || any; } // the reading first; if it does not fit, the theory waits
       const th = open(cid, 'theory')[0], pr = open(cid, 'practice')[0];
@@ -144,7 +148,7 @@ export function buildRun({ weeks, isPassed, known, taught, due = [], minutes = 4
   }
   // ---- mixed in: old-exam problems and the other cards, from the weeks you are working on now (current week first, then the
   // ones before), so exam practice starts long before a course is caught up
-  const pool = (bucket) => { const out = []; for (const { cid, p } of order) { const upto = p.next ? p.next.n : weeks[cid].length; const ws = weeks[cid].filter((w) => w.n <= upto).sort((a, b) => b.n - a.n);
+  const pool = (bucket) => { const out = []; for (const { cid, p } of order) { if (!inFocus(cid)) continue; const upto = p.next ? p.next.n : weeks[cid].length; const ws = weeks[cid].filter((w) => w.n <= upto).sort((a, b) => b.n - a.n);
     for (const w of ws) for (const id of w[bucket] || []) if (!isPassed(id) && !isLocked(id) && !seen.has(id)) out.push({ id, cid, n: w.n }); } return out; };
   const exams = pool('exam'), extras = pool('extra');
   for (const x of exams.slice(0, est(exams[0]?.id) <= minutes ? quota(share.exam, EST_MIN.boss) : 0)) add( // (a card longer than the whole run waits for a longer run)

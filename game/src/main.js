@@ -196,6 +196,12 @@ async function boot() {
   $('btn-gear').onclick = () => (overlay === 'settings' ? closeOverlay() : openOverlay('settings'));
   $('btn-run').onclick = () => { if (campaign) campaign.startRun(); }; $('btn-campaign').onclick = () => openOverlay('campaign');
   $('st-run').onclick = (ev) => { ev.stopPropagation(); requestStart(() => { player.enabled = true; if (campaign) campaign.startRun(); }); };
+  // keys on the start screen: Enter (or Space) = the main button (today's run, or setting the campaign up), C = straight into the campaign
+  document.addEventListener('keydown', (e) => {
+    if (startEntered || startEl.style.display === 'none' || document.getElementById('theme-pick') || e.repeat || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.code === 'Enter' || e.code === 'NumpadEnter' || e.code === 'Space') { e.preventDefault(); e.stopPropagation(); ($('st-run').style.display !== 'none' ? $('st-run') : $('st-go')).click(); }
+    else if (e.code === 'KeyC') { e.preventDefault(); e.stopPropagation(); requestStart(() => { player.enabled = true; openOverlay('campaign'); }); }
+  }, true);
   // the keyboard-and-mouse layout on a device that has a touch screen: always offer the way back
   if (!touch && !lite && (matchMedia('(pointer: coarse)').matches || (navigator.maxTouchPoints > 0 && innerWidth < 1000))) {
     const bt = $('back-to-touch'); bt.style.display = ''; bt.onclick = () => { setControlsChoice('touch'); reloadWithout('touch', 'controls'); };

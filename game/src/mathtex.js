@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import katex from '../vendor/katex/katex.mjs';
 import { themeColor, themeMid } from './theme.js';
+const LIGHT_INK = typeof document !== 'undefined' && document.documentElement.dataset.theme === 'light';
 
 // Pretty LaTeX in the 3D world. A label is a list of lines; text between $...$ is typeset by KaTeX.
 // The HTML is rasterised through an SVG <foreignObject> (fonts embedded as data URIs) onto a canvas texture.
@@ -59,7 +60,7 @@ export function mathTexture(lines, opts = {}) {
   cache.set(key, tex);
   const body = lines.map((l, i) => {
     const t = typeof l === 'string' ? l : l.text, color = i === 0 ? o.accent : (typeof l === 'object' && l.color ? themeColor(l.color) : o.fg);
-    return `<div style="color:${color};font:${i === 0 ? 'bold ' + o.size : o.small}px/1.25 system-ui,'DejaVu Sans',sans-serif;margin:0 0 ${i === 0 ? 8 : 4}px;text-align:${o.align}">${lineHtml(t)}</div>`;
+    return `<div style="color:${color};font:${i === 0 ? 'bold ' + o.size : o.small}px/1.25 system-ui,'DejaVu Sans',sans-serif;margin:0 0 ${i === 0 ? 8 : 4}px;text-align:${o.align}${LIGHT_INK ? `;-webkit-text-stroke:${i === 0 ? 0.4 : 0.7}px ${color}` : ''}">${lineHtml(t)}</div>`; // light mode: dark thin glyphs fade to grey when the texture is shrunk, a hairline stroke keeps them dark
   }).join('');
   tex.userData.ready = loadFonts().then(({ layout, rules }) => {
     const html = `<div xmlns="http://www.w3.org/1999/xhtml" style="width:${o.w}px;height:${o.h}px;box-sizing:border-box;padding:22px 26px;transform:scale(${R});transform-origin:0 0;overflow:hidden">${body}</div>`;

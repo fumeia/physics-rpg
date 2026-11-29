@@ -183,6 +183,14 @@ async function boot() {
   wirePlaybackBar();
   window.addEventListener('keydown', onKey);
   canvas.addEventListener('click', () => { if (!blocking() && !player.locked && player.enabled) player.lock(); });
+  // zoom on a PC (phones pinch or use their + / - buttons): the mouse wheel over the 3D view, the keys + / - (0 resets), and the
+  // small + / - buttons in the corner. The same zoom as on the phone, remembered across visits.
+  const zoomBy = (f) => world.setZoom(world.zoom * f);
+  canvas.addEventListener('wheel', (e) => { if (blocking()) return; e.preventDefault(); zoomBy(Math.exp(-Math.max(-120, Math.min(120, e.deltaY)) * 0.0018)); }, { passive: false });
+  addEventListener('keydown', (e) => { if (e.ctrlKey || e.metaKey || e.altKey || /input|textarea|select/i.test(e.target?.tagName || '') || document.getElementById('brk-view')?.classList.contains('on')) return;
+    if (e.code === 'Equal' || e.code === 'NumpadAdd') { zoomBy(1.2); e.preventDefault(); } else if (e.code === 'Minus' || e.code === 'NumpadSubtract') { zoomBy(1 / 1.2); e.preventDefault(); } else if (e.code === 'Digit0' || e.code === 'Numpad0') { if (!current && !overlay) world.setZoom(1); } });
+  { const z = document.createElement('div'); z.id = 'd-zoom'; z.innerHTML = '<button class="chip btn" title="Zoom in (mouse wheel, +)">+</button><button class="chip btn" title="Zoom out (mouse wheel, -)">&minus;</button>'; document.getElementById('hud').append(z);
+    const [zi, zo] = z.querySelectorAll('button'); zi.onclick = () => zoomBy(1.25); zo.onclick = () => zoomBy(1 / 1.25); }
   document.addEventListener('pointerlockchange', () => $('hint').classList.toggle('dim', player.locked));
   if (params.has('debug')) document.body.classList.add('debug');
   const last = store.last, start = last && findRoom(last.course, last.room) ? last : { course: 'qm', room: params.has('test') ? 'tunneling-bridge' : 'wave-mechanics-basics' }; // tests rely on the bridge

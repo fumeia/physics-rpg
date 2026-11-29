@@ -681,3 +681,7 @@ html[data-theme=light] .dexp { background: #fff7e8; border-left-color: #e0a84a; 
 html[data-theme=light] code { background: #eef2f7; }
 /* portrait phone: the top bar is wide, so the room box sits under it instead of beneath it */
 @media (max-width: 520px) { body.touch #hud .tl { top: calc(max(8px, env(safe-area-inset-top)) + 64px); max-width: 72vw; } }
+/* desktop zoom buttons (phones have their own, #t-zoom) */
+#d-zoom { position: absolute; right: 14px; bottom: 16px; display: flex; flex-direction: column; gap: 6px; pointer-events: auto; }
+#d-zoom .chip { width: 34px; height: 34px; padding: 0; font-size: 18px; line-height: 1; display: flex; align-items: center; justify-content: center; }
+body.touch #d-zoom, body.lite #d-zoom { display: none; }

@@ -15,7 +15,7 @@ const integ = (f, a, b, N = 200000) => { let s = 0; const h = (b - a) / N; for (
 // figures
 for (const sh of sheets) for (const q of sh.questions) for (const t of [q.enc.goal, ...q.enc.steps.map((s) => s.reveal)])
   for (const m of t.matchAll(/<img[^>]+src="([^"]+)"[^>]*alt="([^"]*)"/g)) { ok(`${q.enc.id}: figure ${m[1]} exists`, existsSync(new URL('../' + m[1], import.meta.url))); ok(`${q.enc.id}: figure has alt text`, m[2].length > 20); }
-ok('27 questions in 9 sheets', sheets.length === 9 && sheets.reduce((a, s) => a + s.questions.length, 0) === 27);
+ok('29 questions in 10 sheets', sheets.length === 10 && sheets.reduce((a, s) => a + s.questions.length, 0) === 29);
 
 // sheet 1 Q1: allowed rotations
 { const allowed = []; for (let nn = 1; nn <= 12; nn++) { const m = 1 - 2 * Math.cos(2 * Math.PI / nn); if (Math.abs(m - Math.round(m)) < 1e-9) allowed.push(nn); } ok('s1q1 n = 1,2,3,4,6', allowed.join() === '1,2,3,4,6', allowed.join()); }

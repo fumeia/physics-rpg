@@ -75,7 +75,7 @@ const lj = await box('#joy'); ck('stick still on screen in landscape', lj && lj.
 await p.click('#cx-close'); await sleep(300); ck('closing formulas keeps the exercise', !(await box('#cx')) && !!(await box('#side')));
 await p.click('#close'); await sleep(300);
 await p.touchscreen.tap(...(await (async () => { const c = await box('#btn-menu'); return [c.x + c.w / 2, c.y + c.h / 2]; })())); await sleep(400);
-ck('menu opens', await p.evaluate(() => getComputedStyle(document.getElementById('overlay')).display !== 'none' && document.getElementById('ov-body').innerText.includes('Daily missions')));
+ck('menu opens', await p.evaluate(() => getComputedStyle(document.getElementById('overlay')).display !== 'none' && !!document.querySelector('#ov-body .menu') && document.querySelectorAll('#ov-body .bigbtn').length >= 4));
 await p.screenshot({ path: `${shots}/touch-5-menu.png` });
 ck('no page errors', errs.length === 0); if (errs.length) console.log(errs.slice(0, 5));
 await b.close(); srv.kill(); console.log(fails ? `${fails} FAILED` : 'ALL PASSED'); process.exit(fails ? 1 : 0);

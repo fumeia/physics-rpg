@@ -14,6 +14,7 @@ for (const course of ['qm', 'solid-state', 'astrophysics']) {
   for (const f of idx.extras || []) { const x = JSON.parse(readFileSync(C(`${course}/${f}`))); for (const it of x.items || []) ids.add(it.enc.id); }
   for (const f of ['labs.json', `labs-${course}.json`]) if (existsSync(C(f))) for (const l of JSON.parse(readFileSync(C(f))).labs) ids.add(l.enc.id);
   const { sheets } = JSON.parse(readFileSync(C(`${course}/sheets.json`)));
+  for (const sh of sheets) for (const q of sh.questions) if (q.enc) ids.add(q.enc.id); // a question may link to another sheet question (the game resolves those too)
   const seen = new Set();
   const byId = new Map(); for (const f of idx.extras || []) { const x = JSON.parse(readFileSync(C(`${course}/${f}`))); for (const it of x.items || []) byId.set(it.enc.id, it.enc); }
   for (const sh of sheets) for (const q of sh.questions) {

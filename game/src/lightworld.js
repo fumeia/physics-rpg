@@ -27,6 +27,8 @@ function ink(c) { // marks on paper: keep the hue, a saturated mid-dark tone; wh
 function restyle(m) {
   if (!m || done.has(m)) return; done.add(m);
   if (m.isShaderMaterial || m.isRawShaderMaterial) return;
+  if (m.userData?.keep) return; // e.g. a black hole stays black
+  if (m.map && !(m.isSpriteMaterial && m.blending === THREE.AdditiveBlending)) return; // textured panels (signs, consoles, labels): their canvas is already drawn in the light palette, a tint would only grey it
   const glowing = m.blending === THREE.AdditiveBlending;
   if (glowing) { m.blending = THREE.NormalBlending; m.needsUpdate = true; }
   if (m.isSpriteMaterial) { // soft glow blobs: a tinted ink haze; text sprites (no additive blending) stay as they are

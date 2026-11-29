@@ -202,6 +202,33 @@ const PIECES = {
     };
   },
 
+  // Schwarzschild: horizon at r_s, photon sphere at 1.5 r_s, a light ray bent by 4GM/(c^2 b), and an orbit whose perihelion advances
+  // each turn (r = p / (1 + e cos((1-δ)φ))). Both effects are hugely exaggerated so they can be seen; the sign gives the real formulas.
+  'astro-relativity-annex'(g) {
+    const C = new THREE.Vector3(0, 2.6, -3.8), rs = 0.5;
+    const hole = new THREE.Mesh(new THREE.SphereGeometry(rs, 32, 16), new THREE.MeshBasicMaterial({ color: 0x000000 })); hole.material.userData.keep = true; hole.position.copy(C); g.add(hole);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(1.5 * rs, 0.025, 8, 80), glow(0xffb347, 1.4)); ring.position.copy(C); ring.rotation.x = Math.PI / 2; g.add(ring);
+    // light ray: straight far away, turning by the deflection angle near the hole (shown x12)
+    const b = 1.4, defl = Math.min(0.9, 12 * 2 * rs / b), ray = [];
+    for (let i = 0; i <= 120; i++) { const x = -6 + (12 * i) / 120, turn = defl * (0.5 + Math.atan(x / b) / Math.PI); ray.push(new THREE.Vector3(x, 0, b - Math.tan(turn) * Math.max(0, x) * 0.15 - turn * 0.6).add(C)); } // in the orbital plane, passing in front of the hole
+    g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(ray), new THREE.LineBasicMaterial({ color: 0xfff3a0 })));
+    // precessing orbit: trail of the planet, the ellipse turns by 2πδ per orbit
+    const e = 0.55, pp = 1.5, delta = 0.08, N = 600, trail = new Float32Array(N * 3);
+    const tg = new THREE.BufferGeometry(); tg.setAttribute('position', new THREE.BufferAttribute(trail, 3));
+    const orbit = new THREE.Line(tg, new THREE.LineBasicMaterial({ color: 0x6cb6ff, transparent: true, opacity: 0.8 })); g.add(orbit);
+    const planet = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 8), glow(0x9fe8ff, 1.5)); g.add(planet);
+    sign(g, ['SCHWARZSCHILD', '$r_s=\\frac{2GM}{c^2}$, photon sphere $\\frac32r_s$', 'light bending $\\delta\\phi=\\frac{4GM}{c^2b}$', 'perihelion $\\Delta\\phi=\\frac{6\\pi GM}{c^2a(1-e^2)}$ per orbit', '(effects exaggerated)'], new THREE.Vector3(0, 6.2, -5.5), [8, 2.3]);
+    let phi = 0, k = 0;
+    return (t, dt = 0.016) => {
+      ring.rotation.z = t * 0.4;
+      const r = pp / (1 + e * Math.cos((1 - delta) * phi)); phi += (dt || 0.016) * 2.2 * Math.pow(pp / r, 2) * 0.35; // Kepler: faster near the hole
+      const pos = new THREE.Vector3(r * Math.cos(phi), 0, r * Math.sin(phi)).applyAxisAngle(new THREE.Vector3(1, 0, 0), 0.25).add(C);
+      planet.position.copy(pos); trail.copyWithin(0, 3); trail.set([pos.x, pos.y, pos.z], (N - 1) * 3);
+      if (k < N) { for (let i = 0; i < N - 1 - k; i++) trail.set([pos.x, pos.y, pos.z], i * 3); k++; }
+      tg.attributes.position.needsUpdate = true;
+    };
+  },
+
   // CMB sky: inside a sphere with δT/T ~ 1e-5 anisotropies, shown with a strongly stretched colour scale.
   'astro-early-universe'(g) {
     const W = 256, H = 128;

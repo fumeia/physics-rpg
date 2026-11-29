@@ -133,7 +133,9 @@ export function buildRun({ weeks, isPassed, known, taught, due = [], minutes = 4
   const fits = (id) => cu === 0 || cu + est(id) / 2 <= share.catch;
   for (const r of reread.filter((x) => inFocus(x.course)).slice(0, 2)) if (fits(r.id)) cAdd(r.id, 'reread', `Second pass through the script, ${r.label}`, r.course);
   // a sheet due within three days jumps the queue: one question per course (the self-made astro plan: as many as its pace needs)
-  for (const ds of dueSoon ? [].concat(dueSoon) : []) for (const id of ds.ids.filter((x) => !isPassed(x)).slice(0, inFocus(ds.course) ? (ds.take || 1) : 1)) cAdd(id, 'sheet', ds.take ? 'Your Choudhuri plan: due in the next days' : 'Due this week: the sheet you have to hand in', ds.course);
+  let planMin = 0; /* a self-made plan (astro) keeps its pace, but with at most a third of the catch-up time (at least one card), so the
+  // course you are furthest behind in still gets its reading and theory */
+  for (const ds of dueSoon ? [].concat(dueSoon) : []) for (const id of ds.ids.filter((x) => !isPassed(x)).slice(0, inFocus(ds.course) ? (ds.take || 1) : 1)) { if (ds.take && planMin > 0 && planMin + est(id) > share.catch / 3 && !(fo.length && fo[0] === ds.course)) break; if (ds.take) planMin += est(id); cAdd(id, 'sheet', ds.take ? 'Your Choudhuri plan: due in the next days' : 'Due this week: the sheet you have to hand in', ds.course); }
   for (let round = 0; round < 8; round++) {
     let any = false;
     for (const { cid, p } of order) {

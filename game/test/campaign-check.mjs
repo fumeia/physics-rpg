@@ -36,7 +36,10 @@ ok('all known: not behind', position(ss, none, new Set(ss.map((w) => w.n)), 9).b
 // run
 const known = { 'solid-state': new Set([1, 2, 3]), qm: new Set([1, 2, 3, 4, 5, 6, 7]), astrophysics: new Set([1, 2, 3, 4, 5, 6, 7, 8, 9]) };
 const run = buildRun({ weeks, isPassed: none, known, taught: 9, due: ['qm-wm-c1', 'ss-lat-c1', 'astro-light-c1'].filter((x) => encOfMap.has(x)), minutes: 45, encOf, mixDay: 1 }); // a day without the mixed-in exam problem (those alternate on normal runs)
-ok('run has 3-7 stops', run.stops.length >= 3 && run.stops.length <= 7, run.stops.length); ok('run fits the time', run.minutes <= 65, run.minutes);
+ok('run has 3-7 stops', run.stops.length >= 3 && run.stops.length <= 7, run.stops.length);
+// long exam problems (30 min) rotate over the days: over a week the run fits its length on average, and no day is more than one exam problem over
+{ const d0 = Math.floor(Date.now() / 86400000), week = Array.from({ length: 7 }, (_, i) => buildRun({ weeks, isPassed: none, known, taught: 9, due: [], minutes: 45, encOf, day: d0 + i }).minutes);
+  ok('run fits the time (week average)', week.reduce((a, b) => a + b, 0) / 7 <= 65, week.join(',')); ok('no day more than one exam problem over', Math.max(...week) <= 45 + 30 + 15, week.join(',')); }
 ok('progress first: due respawns come after the catch-up, at the end', run.stops[0].kind !== 'warmup' && (!run.stops.some((x) => x.kind === 'warmup') || run.stops.findIndex((x) => x.kind === 'warmup') > run.stops.findIndex((x) => ['read', 'theory', 'sheet'].includes(x.kind))), run.stops.map((x) => x.kind).join());
 const firstNew = run.stops.find((s) => s.kind !== 'warmup' && s.kind !== 'defend'); ok('first new stop is solid state week 4 (furthest behind), its script reading first', firstNew.course === 'solid-state' && (w4.reading || []).concat(w4.theory, w4.practice).includes(firstNew.id) && (!w4.reading?.length || firstNew.kind === 'read'), JSON.stringify(firstNew));
 ok('reading cards never decide whether a week is done', !ss.some((w) => w.theory.concat(w.practice).some((id) => encOf(id)?.reading)));
@@ -51,10 +54,10 @@ const long = buildRun({ weeks, isPassed: none, known, taught: 9, due: [], minute
 { // every card of the game sits in exactly one week; old-exam problems are mixed into runs before a course is caught up
   for (const [cid, ws] of Object.entries(weeks)) { const all = ws.flatMap((w) => [...w.theory, ...w.practice, ...(w.reading || []), ...w.extra, ...w.exam]); ok(`${cid}: every card in one week`, new Set(all).size === all.length);
     const core = catalog.find((c) => c.id === cid).rooms.flatMap((r) => r.encounters).filter((e) => e.type !== 'sandbox' && !e.sim && !e.synthetic && !(e.book && !e.sheet)); ok(`${cid}: no card left without a week (${core.length - core.filter((e) => all.includes(e.id)).length} missing)`, core.every((e) => all.includes(e.id))); }
-  const lr2 = buildRun({ weeks, isPassed: none, known, taught: 9, minutes: 90, encOf });
-  ok('a long run mixes in an old-exam problem while the course is still behind', lr2.stops.some((s) => s.kind === 'exam'), lr2.stops.map((s) => s.kind).join());
-  const r45 = [0, 1].map((d) => buildRun({ weeks, isPassed: none, known, taught: 9, minutes: 45, encOf, mixDay: d }).stops.map((s) => s.kind));
-  ok('normal runs alternate: an old-exam problem every other day, another card in between', r45.some((k) => k.includes('exam')) && r45.some((k) => k.includes('extra')), JSON.stringify(r45));
+  const d0 = Math.floor(Date.now() / 86400000), lr2 = [0, 1, 2, 3].map((d) => buildRun({ weeks, isPassed: none, known, taught: 9, minutes: 90, encOf, day: d0 + d }).stops.map((s) => s.kind));
+  ok('long runs mix in old-exam problems while the course is still behind (within 4 days)', lr2.some((k) => k.includes('exam')), JSON.stringify(lr2));
+  const r45 = Array.from({ length: 14 }, (_, d) => buildRun({ weeks, isPassed: none, known, taught: 9, minutes: 45, encOf, day: d0 + d }).stops.map((s) => s.kind));
+  ok('45-min runs rotate: over two weeks some days bring an old-exam problem, others an extra card', r45.some((k) => k.includes('exam')) && r45.some((k) => k.includes('extra')), JSON.stringify(r45.map((k) => k.filter((x) => x === 'exam' || x === 'extra'))));
 }
 const allDone = buildRun({ weeks, isPassed: () => true, known, taught: 9, due: [], minutes: 45, encOf }); ok('everything passed: empty run', allDone.stops.length === 0);
 const soon = buildRun({ weeks, isPassed: none, known, taught: 9, due: [], minutes: 45, encOf, dueSoon: { course: 'qm', ids: ['qm-sheet-s9q1'] } }); ok('a sheet due soon comes first', soon.stops[0].id === 'qm-sheet-s9q1');

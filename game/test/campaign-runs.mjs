@@ -14,7 +14,7 @@ await p.click('#st-go').catch(() => {}); await p.waitForTimeout(600); await p.ev
 await p.keyboard.press('KeyC'); await p.waitForTimeout(300); await p.click('#cp-setup-ok'); await p.waitForTimeout(300);
 const ids = new Set(await p.evaluate(() => window.__game.catalog().flatMap((c) => c.rooms.flatMap((r) => r.encounters.map((e) => e.id)))));
 for (let round = 0; round < 12; round++) {
-  const stops = await p.evaluate(() => [...document.querySelectorAll('.cp-node')].map((x) => ({ id: x.dataset.stop, open: !/ done| failed/.test(x.className) })));
+  const stops = await p.evaluate(() => [...document.querySelectorAll('.cp-node')].map((x) => ({ id: x.dataset.stop, open: !/ done| failed/.test(x.className) && !/\bbonus\b/.test(x.className) })) /* bonus stops are optional (they need 'I did it'), a run is complete without them */.filter(Boolean));
   const nx = stops.find((s) => s.open); if (!nx) break;
   if (ids.has(nx.id)) { await p.click(`.cp-node[data-stop="${nx.id}"]`); await p.waitForTimeout(400); await p.evaluate((id) => window.__game.finish(id, true, 10), nx.id); }
   else { await p.click(`.cp-node[data-stop="${nx.id}"]`); await p.waitForTimeout(300); }

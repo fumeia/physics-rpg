@@ -22,7 +22,7 @@ const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
 const errors = [];
 page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
 page.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
-page.on('requestfailed', (r) => errors.push('requestfailed: ' + r.url()));
+page.on('requestfailed', (r) => { if (!/\/private\//.test(r.url())) errors.push('requestfailed: ' + r.url()); }); // the private chapter-7 pack is optional (not in git)
 let fails = 0, checks = 0;
 const ok = (name, cond, extra = '') => { checks++; if (!cond) { fails++; console.log(`FAIL ${name} ${extra}`); } };
 
@@ -38,7 +38,7 @@ for (const c of catalog) {
     await page.evaluate(([c, r]) => window.__game.loadRoom(c, r), [c.id, r.id]);
     ok(`${c.id}/${r.id} loaded`, (await page.evaluate(() => window.__game.currentRoom())) === `${c.id}/${r.id}`);
     const groups = await page.evaluate(() => window.__game.groups());
-    ok(`${r.id}: console groups`, groups.length >= 1 && groups.length <= 6, JSON.stringify(groups));
+    ok(`${r.id}: console groups (the hall fits up to 14 at 2.1 m)`, groups.length >= 1 && groups.length <= 10, JSON.stringify(groups));
     await page.waitForTimeout(250);
     if (shots < 6 || r.id === c.rooms[0].id) { await page.evaluate(() => window.__game.teleport(0, 8.0, 0, 0.0)); await page.waitForTimeout(250); await page.screenshot({ path: `/tmp/shots/rooms-${c.id}-${r.id}.png` }); shots++; }
     let n = 0;

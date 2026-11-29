@@ -449,7 +449,11 @@ function refresh() {
   $('btn-guide').textContent = `Guide: ${guideOn() ? 'on' : 'off'}`;
   { const s = missionStatus(), sk = streakNow(); $('btn-missions').textContent = `Missions ${s.done}/${s.total} · streak ${sk.count}`; $('btn-missions').classList.toggle('review', s.done < s.total); }
   for (const g of groups) g.terminal.guide = !!(gs && gs.slug === room.slug && gs.course === course.id && gs.enc && g.items.includes(gs.enc));
-  $('objective').textContent = dueTarget ? 'A respawn is due: step into the review portal (west end).'
+  // with a campaign the guide follows today's run (the fixed route would contradict it)
+  const runGuide = (() => { try { if (!campaign?.isSetup?.()) return null; const { r, st, complete } = campaign.runInfo(); if (complete) return 'Today\u2019s run is done. Anything more is a bonus: the campaign (C) offers another run.';
+    const i = r.stops.findIndex((x, k) => st[k] === 'open' && !(x.action && x.kind !== 'mock')); if (i < 0) return null; const e = encIndex.get(r.stops[i].id)?.enc;
+    return `Today\u2019s run, next stop: ${e ? String(e.title).replace(/<[^>]+>/g, '').replace(/\$/g, '') : r.stops[i].why || r.stops[i].kind} (press R).`; } catch { return null; } })();
+  $('objective').textContent = dueTarget ? 'A respawn is due: step into the review portal (west end).' : runGuide ? runGuide
     : gs ? (gs.slug === room.slug && gs.course === course.id && gs.enc ? `Guide: ${groupOf(gs.enc)?.label} console (pulsing) → ${gs.enc.title}` : `Guide: next room is "${gs.room.title}": ${gs.why}. Press N for the Nexus and follow the gold beam, or M.`)
     : next ? `Next: ${next.title}` : 'Room cleared. Walk to the east door (or press M) to travel to the next room.';
   const p = roomProgress(room); $('room-progress').textContent = `${p.done} / ${p.total}`;

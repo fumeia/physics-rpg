@@ -35,6 +35,5 @@ ck('mix starts with a confidence bar',await p.evaluate(()=>!!document.querySelec
 for(let i=0;i<3;i++){await p.click('#mx-card .confchip[data-conf="probably"]');await p.evaluate(()=>{const b=document.querySelector('#mx-card .stepbtn')||document.querySelector('#mx-card .opt');b.click()});await p.waitForTimeout(250);await p.click('#mx-n');await p.waitForTimeout(250)}
 ck('mix proceeds',await p.evaluate(()=>document.querySelector('#study-body').innerText.includes('Question 4')));
 if(mf.radar){await p.click('[data-stab="radar"]');await p.waitForTimeout(300);ck('radar rows',await p.evaluate(()=>document.querySelectorAll('.radrow').length>=5));}
-await p.click('[data-stab="plan"]');await p.click('[data-pm="90"]');await p.waitForTimeout(300);
-ck('90 min plan has new exercises from a course',await p.evaluate(()=>[...document.querySelectorAll('[data-pdone]')].filter(c=>/\[(QM|Solid|Astro)\]/.test(c.parentElement.innerText)).length>=2));
+// (the session planner tab was removed: the campaign's daily runs plan the work now; campaign-check and campaign-runs test them)
 const bad=results.some(x=>!x)||errs.length;console.log(bad?'FAIL '+errs.slice(0,3):'ALL PASS drills');await b.close();server.close();process.exit(bad?1:0);

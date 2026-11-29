@@ -13,7 +13,7 @@ canvas#view { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 10
 #hint.dim { opacity: .25; }
 .chip { border: 1px solid var(--line); border-radius: 14px; padding: 2px 10px; font-size: 12px; }
 .chip.review { border-color: var(--warn); color: var(--warn); }
-#side { position: fixed; top: 0; right: 0; bottom: 0; width: min(520px, 100vw); background: var(--panel); border-left: 1px solid var(--line); padding: 16px 18px 28px; overflow-y: auto; backdrop-filter: blur(6px); }
+#side { position: fixed; top: 0; right: 0; bottom: 0; width: min(520px, 100vw); background: var(--panel); border-left: 1px solid var(--line); padding: 52px 18px 28px; /* the top band holds pause, enlarge, Formulas and close */ overflow-y: auto; backdrop-filter: blur(6px); }
 #side.hidden { display: none; }
 #close { position: absolute; top: 6px; right: 10px; background: none; border: 0; color: var(--dim); font-size: 26px; cursor: pointer; }
 .dim { color: var(--dim); }
@@ -645,3 +645,6 @@ body.touch #side-pause { top: 8px; right: 206px; font-size: 16px; padding: 4px 1
 .ex-track::after { content: ''; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--dim); }
 .ex-q { border-left: 3px solid var(--accent); padding: 4px 10px; margin: 6px 0; } .ex-q .opt { min-width: 76px; }
 .ex-q .row .opt { width: auto; display: inline-block; flex: 0 0 auto; margin: 2px 6px 2px 0; padding: 6px 14px; }
+/* fight header: the "My summary" chip wraps under "Focus" instead of being cut off in a narrow panel */
+.bt-you .bt-name { flex-wrap: wrap; row-gap: 4px; } .bt-cards { white-space: nowrap; }
+.cp-go-top { margin: 0; padding: 8px 18px; font-size: 15px; align-self: center; }

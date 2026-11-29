@@ -49,7 +49,7 @@ for (const [name, st] of cases) {
   ck(`${name}: quick session`, same(py.quick, js.quick), `py ${py.quick} js ${js.quick}`);
   ck(`${name}: streak`, py.streak.count === js.streak.count && py.streak.alive === js.streak.alive && py.streak.saved === js.streak.saved, `py ${JSON.stringify(py.streak)} js ${JSON.stringify(js.streak)}`);
   ck(`${name}: due respawns`, same([...py.due].sort(), [...js.due].sort()), `py ${py.due} js ${js.due}`);
-  ck(`${name}: daily goal (minutes, exercises, reached)`, py.goal === js.goal.goal && py.minutesToday === js.goal.min && py.exercisesToday === js.goal.ex && py.goalExercises === js.goal.exGoal && py.goalReached === js.goal.done, `py ${py.goal} ${py.minutesToday} ${py.exercisesToday} ${py.goalExercises} ${py.goalReached} js ${JSON.stringify(js.goal)}`);
+  ck(`${name}: minutes and exercises today (the game has no daily goal any more; the run sets the amount)`, py.minutesToday === js.goal.min && py.exercisesToday === js.goal.ex, `py ${py.goal} ${py.minutesToday} ${py.exercisesToday} ${py.goalExercises} ${py.goalReached} js ${JSON.stringify(js.goal)}`);
   ck(`${name}: week numbers`, py.week.exercises === js.week.exercises && py.week.minutes === js.week.minutes && py.week.missions === js.week.missions, `py ${py.goal} ${JSON.stringify(py.week)} js ${js.goal} ${JSON.stringify(js.week)}`);
 }
 ck('no page errors', errs.length === 0); if (errs.length) console.log(errs.slice(0, 3));

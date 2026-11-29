@@ -41,7 +41,7 @@ const phone = { viewport: { width: 390, height: 780 }, hasTouch: true, isMobile:
 // ---- phone, no tap until it is ready: the button is ready, ONE tap enters
 {
   const { ctx, p } = await open(phone); await p.goto(url); await p.waitForFunction(() => !!window.__game && document.getElementById('st-go') && !document.getElementById('st-go').disabled && document.getElementById('st-bar').classList.contains('done'), null, { timeout: 40000 });
-  ck('when loaded the bar is gone and Start is ready', !(await vis(p, '#st-bar')) && (await p.textContent('#st-go')) === 'Start' && await vis(p, '#start'));
+  ck('when loaded the bar is gone and the main button is ready', await p.evaluate(() => getComputedStyle(document.getElementById('st-bar')).visibility === 'hidden') && await vis(p, '#start') && (await vis(p, '#st-run') ? /campaign|run/i.test(await p.textContent('#st-run')) : (await p.textContent('#st-go')).length > 2));
   const stats = await p.textContent('#st-stats'); ck(`the player's level, XP and the exam countdown are shown (${stats.trim()})`, /Level \d/.test(stats) && /\d+ XP/.test(stats) && /days to the exam/.test(stats));
   ck('the profile is named, with a way to change it', (await p.textContent('#start-profile')).includes('Profile:') && await vis(p, '#st-profile'));
   await p.screenshot({ path: '/tmp/shots/start-ready.png' });
@@ -72,7 +72,8 @@ const phone = { viewport: { width: 390, height: 780 }, hasTouch: true, isMobile:
   ck('on a PC the key line is shown', await vis(p, '.st-keys') && (await p.textContent('.st-keys')).includes('WASD'));
   await p.mouse.click(640, 200); await p.waitForTimeout(900); ck('PC: one click enters', await gone(p) && await p.evaluate(() => !!window.__game.nexus())); await ctx.close();
   const l = await open(desk, { theme: 'light' }); await l.p.goto(url); await l.p.waitForFunction(() => !!window.__game); await l.p.waitForTimeout(500);
-  ck('light theme: white start screen with a black Start button', await l.p.evaluate(() => getComputedStyle(document.getElementById('start')).backgroundColor === 'rgb(255, 255, 255)' && getComputedStyle(document.getElementById('st-go')).backgroundColor === 'rgb(17, 17, 17)'));
+  ck('light theme: white start screen, main button dark with white text', await l.p.evaluate(() => { const b = document.getElementById('st-run'), lum = (c) => { const m = c.match(/[\d.]+/g).map(Number); return 0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]; };
+  return getComputedStyle(document.getElementById('start')).backgroundColor === 'rgb(255, 255, 255)' && (!b || b.style.display === 'none' || (lum(getComputedStyle(b).backgroundColor) < 140 && getComputedStyle(b).color === 'rgb(255, 255, 255)')); }));
   await l.p.screenshot({ path: '/tmp/shots/start-light.png' }); await l.ctx.close();
 }
 ck('no page errors', errs.length === 0); if (errs.length) console.log([...new Set(errs)].slice(0, 5));

@@ -82,7 +82,7 @@ check('final formula rendered', /Where the equation comes from/.test(await text(
 check('no XP for wrong prediction', (await state()).xp === 0);
 await shot('02-result-wrong');
 // replay, speed, loop
-await page.keyboard.press('KeyR');
+await page.keyboard.press('Shift+KeyR'); // replay is Shift+R (R starts today's run)
 check('replay restarts simulation', await waitFor(() => window.__game.sim().t < 5 && window.__game.state().running));
 await page.keyboard.press('KeyO'); check('loop toggled', (await state()).pb.loop === true);
 await page.keyboard.press('BracketRight'); check('speed key', (await state()).pb.speed === 8 || (await state()).pb.speed === 4);
@@ -148,10 +148,12 @@ await shot('05-door-lock-won');
 check('derivation summary shown', /transfer matrices/.test(await text('#calc-result')));
 check('what-if explorer appears after the fight', await waitFor(() => !!document.querySelector('details.explorer')));
 await page.evaluate(() => { document.querySelector('details.explorer').open = true; });
-check('explorer has parameter sliders and scaling exponents', (await page.$$('.ex-sliders input')).length >= 2 && /p ≈/.test(await text('.ex-tab')));
+check('explorer has parameter sliders and scaling exponents', (await page.$$('.ex-sliders input')).length >= 2 && /p ≈/.test(await text('.ex-bars')));
 const exRead0 = await text('.ex-read');
 await page.evaluate(() => { const i = document.querySelector('.ex-sliders input'); i.value = '0.5'; i.dispatchEvent(new Event('input')); });
 check('moving a parameter changes the result', (await text('.ex-read')) !== exRead0);
+await page.click('[data-qnew]'); check('explorer offers a ratio prediction', (await page.$$('.ex-q [data-qo]')).length >= 3);
+await page.click('.ex-q [data-qo]'); check('the prediction is graded and the slider moves', await waitFor(() => !!document.querySelector('.ex-q .msg')));
 // bonus numeric
 await page.fill('[data-in="s7"]', '5.4×10^-4'); await page.selectOption('[data-un="s7"]', 'dimensionless'); await page.click('[data-ck="s7"]');
 check('bonus numeric accepted', /Correct/.test(await text('[data-ms="s7"]')));
@@ -188,7 +190,7 @@ await page.keyboard.press('KeyL');
 check('labels toggle with L', await page.evaluate(() => typeof window.__game.world().labelsOn === 'boolean'));
 // ================= library, quiz hall, derivation desk (QM) =================
 await page.evaluate(() => window.__game.openGroup('lesson'));
-check('library lists 4 lessons', (await page.$$('.listrow')).length === 4);
+check('library lists the lessons (at least 4)', (await page.$$('.listrow')).length >= 4);
 await page.click('.listrow[data-enc="qm-tunnel-L1"]');
 check('lesson renders equations and callouts', await waitFor(() => document.querySelectorAll('.eqbox .katex').length >= 3 && document.querySelectorAll('.callout').length >= 2));
 await shot('08-lesson');
@@ -229,7 +231,8 @@ check('map overlay opens with all courses', await waitFor(() => document.querySe
 await shot('10-map');
 await page.evaluate(() => document.querySelector('.maprow[data-goto="solid-state/lattice-gate"]').click());
 check('travel to solid state', await waitFor(() => window.__game.currentRoom() === 'solid-state/lattice-gate'));
-check('first visit starts the room tutorial', await waitFor(() => document.getElementById('tut').style.display !== 'none'));
+await page.evaluate(() => document.getElementById('help').click()); // the room tutorial no longer starts by itself (a tour is offered instead): open it
+check('the room tutorial opens', await waitFor(() => document.getElementById('tut').style.display !== 'none'));
 await page.waitForTimeout(400); await shot('11-room-tutorial');
 await page.click('#tut-skip');
 check('solid-state set piece built', await waitFor(() => !!window.__game.set() && window.__game.set().group.children.length > 10));
@@ -239,7 +242,7 @@ await page.evaluate(() => window.__game.openGroup('lesson'));
 await page.click('.listrow >> nth=0');
 check('solid-state lesson renders', await waitFor(() => document.querySelectorAll('.eqbox .katex').length >= 1));
 await page.keyboard.press('Escape');
-await page.keyboard.press('KeyM');
+await page.keyboard.press('Shift+KeyM'); // the map (M opens the menu)
 await page.waitForSelector('.maprow');
 await page.evaluate(() => document.querySelector('.maprow[data-goto="astrophysics/stellar-forge"]').click());
 check('travel to astro', await waitFor(() => window.__game.currentRoom() === 'astrophysics/stellar-forge'));

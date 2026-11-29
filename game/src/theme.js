@@ -14,7 +14,8 @@ try {
   if (changed) history.replaceState(null, '', location.pathname + (q.toString() ? `?${q}` : '') + location.hash);
 } catch { /* ignore */ }
 export const themeChoice = () => get('physics-rpg-theme', 'light'); // dark | light | auto
-export const isLight = () => document.documentElement.dataset.theme === 'light';
+const HAS_DOM = typeof document !== 'undefined'; // also loaded by Node checks that build 3D scenes without a page
+export const isLight = () => HAS_DOM && document.documentElement.dataset.theme === 'light';
 export function resolveTheme(choice = themeChoice()) { return choice === 'light' || (choice === 'auto' && matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark'; }
 export function applyTheme() {
   document.documentElement.dataset.theme = resolveTheme();
@@ -62,10 +63,11 @@ function installPlotRemap() {
   for (const prop of ['fillStyle', 'strokeStyle']) {
     const d = Object.getOwnPropertyDescriptor(proto, prop);
     if (prop === 'fillStyle') { Object.defineProperty(proto, '__fill', d); fillDesc = (ctx, v) => d.set.call(ctx, v); }
-    Object.defineProperty(proto, prop, { configurable: true, get() { return d.get.call(this); }, set(v) { d.set.call(this, typeof v === 'string' && this.canvas?.isConnected ? lighten(v) : v); } });
+    Object.defineProperty(proto, prop, { configurable: true, get() { return d.get.call(this); }, set(v) { d.set.call(this, typeof v === 'string' ? lighten(v) : v); } }); // every 2D canvas, also the textures of the 3D world (it has its own light palette now, no CSS inversion)
   }
 }
-applyTheme();
-if (isLight()) installPlotRemap();
+if (HAS_DOM) { applyTheme(); if (isLight()) installPlotRemap(); }
+// a colour as it is drawn in the current theme (for colours that do not go through a canvas fillStyle, e.g. text baked into an SVG image)
+export const themeColor = (c) => (isLight() && typeof c === 'string' ? lighten(c) : c);
 // the start-up chooser in index.html picked a theme: update the browser bar colour too
-window.addEventListener('theme-picked', () => applyTheme());
+if (HAS_DOM) window.addEventListener('theme-picked', () => applyTheme());

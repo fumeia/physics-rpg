@@ -72,7 +72,7 @@ export class World {
     this.hemi = LIGHTMODE ? new THREE.HemisphereLight(LIGHT.hemiSky, LIGHT.hemiGround, 3.0) : new THREE.HemisphereLight(0x8fb4ff, 0x141020, 0.9); this.scene.add(this.hemi);
     const sun = new THREE.DirectionalLight(0xffffff, 0.5); sun.position.set(-4, 10, 8); this.scene.add(sun);
     for (let x = -12; x <= 12; x += 6) {
-      const p = new THREE.PointLight(0x7fc4ff, 14, 14, 1.6); p.position.set(x, 4.6, 7); this.scene.add(p); this.hallLights.push(p);
+      const p = new THREE.PointLight(LIGHTMODE ? 0xffffff : 0x7fc4ff, LIGHTMODE ? 5 : 14, 14, 1.6); p.position.set(x, 4.6, 7); this.scene.add(p); this.hallLights.push(p);
     }
     this.barrierLight = new THREE.PointLight(0xffc24b, 10, 10, 1.8); this.barrierLight.position.set(0, 3, 0); this.scene.add(this.barrierLight);
   }
@@ -295,9 +295,9 @@ export class World {
     this.threat += (tgt - this.threat) * Math.min(1, dt * 1.6); const k = this.threat; this._threatApplied = k;
     if (this.hubMode) return;
     const pulse = 1 + 0.12 * k * Math.sin(this.t * 2.3);
-    for (const l of this.hallLights) { l.color.setRGB(0.5 + 0.5 * k, 0.77 - 0.47 * k, 1 - 0.72 * k); l.intensity = (14 - 6 * k) * pulse; }
+    for (const l of this.hallLights) { if (LIGHTMODE) { l.color.setRGB(1, 1 - 0.18 * k, 1 - 0.25 * k); l.intensity = (5 + 1.5 * k) * pulse; } else { l.color.setRGB(0.5 + 0.5 * k, 0.77 - 0.47 * k, 1 - 0.72 * k); l.intensity = (14 - 6 * k) * pulse; } }
     this.hemi.intensity = LIGHTMODE ? 3.0 - 0.9 * k : 0.9 - 0.4 * k; this.scene.fog.near = 14 - 6 * k; this.scene.fog.far = 48 - 20 * k;
-    if (LIGHTMODE) this.scene.fog.color.set(LIGHT.room).lerp(new THREE.Color(0xe8b8ae), k); else this.scene.fog.color.setRGB(0.027 + 0.13 * k, 0.039 - 0.015 * k, 0.07 - 0.04 * k); this.scene.background.copy(this.scene.fog.color);
+    if (LIGHTMODE) this.scene.fog.color.set(LIGHT.room).lerp(new THREE.Color(0xf3ddd6), k * 0.7); else this.scene.fog.color.setRGB(0.027 + 0.13 * k, 0.039 - 0.015 * k, 0.07 - 0.04 * k); this.scene.background.copy(this.scene.fog.color);
   }
   failEffect() { this.fx.shake = 1.1; this.fx.flash = 1; this.fx.flashColor.set(0xff3030); }
   successEffect() { this.fx.flash = 1; this.fx.flashColor.set(0x30ff90); }

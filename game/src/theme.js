@@ -40,8 +40,8 @@ function normalise(str) { // any CSS colour -> [r, g, b, a] (0..255, 0..1), read
   const m = v.match(/[\d.]+/g).map(Number); return [m[0], m[1], m[2], m[3] ?? 1];
 }
 const remapped = new Set(); // colours that are already the light version (as the canvas reports them): never flipped twice
-function lighten(str) {
-  if (remapped.has(str)) return str;
+function lighten(str, fresh = false) { // fresh: a colour given by code (never a value read back from a canvas), always converted
+  if (!fresh && remapped.has(str)) return str;
   if (cache.has(str)) return cache.get(str);
   let out = str;
   try {
@@ -68,6 +68,14 @@ function installPlotRemap() {
 }
 if (HAS_DOM) { applyTheme(); if (isLight()) installPlotRemap(); }
 // a colour as it is drawn in the current theme (for colours that do not go through a canvas fillStyle, e.g. text baked into an SVG image)
-export const themeColor = (c) => (isLight() && typeof c === 'string' ? lighten(c) : c);
+export const themeColor = (c) => (isLight() && typeof c === 'string' ? lighten(c, true) : c);
+// a frame or accent colour for light mode: the same hue as a clear mid tone (not the dark ink themeColor gives)
+export function themeMid(c) {
+  if (!isLight() || typeof c !== 'string') return c;
+  try { scratch = scratch || document.createElement('canvas').getContext('2d'); fillDesc(scratch, '#000000'); fillDesc(scratch, c); const v = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, '__fill').get.call(scratch);
+    const m = v[0] === '#' ? [1, 3, 5].map((i) => parseInt(v.slice(i, i + 2), 16) / 255) : v.match(/[\d.]+/g).slice(0, 3).map((x) => +x / 255);
+    const mx = Math.max(...m), mn = Math.min(...m), d = mx - mn; let h = 0; if (d) h = mx === m[0] ? ((m[1] - m[2]) / d + 6) % 6 : mx === m[1] ? (m[2] - m[0]) / d + 2 : (m[0] - m[1]) / d + 4;
+    return `hsl(${Math.round(h * 60)}, ${d ? 70 : 0}%, 46%)`; } catch { return c; }
+}
 // the start-up chooser in index.html picked a theme: update the browser bar colour too
 if (HAS_DOM) window.addEventListener('theme-picked', () => applyTheme());

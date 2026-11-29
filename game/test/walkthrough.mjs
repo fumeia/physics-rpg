@@ -8,7 +8,7 @@ async function walk(name, opts) {
   const ctx = await b.newContext(opts); const p = await ctx.newPage();
   p.on('pageerror', (e) => errs.push(`${name}: ${e.message}`)); p.on('console', (m) => { if (m.type() === 'error') errs.push(`${name} console: ${m.text().slice(0, 160)}`); });
   let n = 0; const shot = async (label) => { await p.waitForTimeout(500); await p.screenshot({ path: `${OUT}/${name}-${String(++n).padStart(2, '0')}-${label}.png` }); };
-  await p.goto(`http://127.0.0.1:${PORT}/index.html?test=1&hud=compact&theme=${theme}`); await p.evaluate(() => localStorage.clear()); await p.reload();
+  await p.goto(`http://127.0.0.1:${PORT}/index.html?test=1&hud=compact&theme=${theme}`); await p.evaluate((th) => { localStorage.clear(); localStorage.setItem('physics-rpg-theme', th); }, theme); await p.reload();
   await p.waitForFunction(() => !!window.__game, null, { timeout: 40000 }); await p.waitForTimeout(1500);
   await shot('start');
   await p.click('#st-go').catch(() => {}); await p.waitForTimeout(1200); await shot('first-view');

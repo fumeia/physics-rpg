@@ -219,9 +219,6 @@ html[data-theme=light] .tb.on { background: #dfe6ff; border-color: var(--accent)
 html[data-theme=light] .tb.act { background: #fff; border: 2px solid var(--accent); color: var(--ink); }
 html[data-theme=light] #joy { background: rgba(0,0,0,.05); border-color: #111; } html[data-theme=light] #joy-knob { background: rgba(0,0,0,.3); border-color: #111; }
 html[data-theme=light] body.touch #hud .tr .btn { background: #fff; border-color: #111; }
-/* hard cut: no rounded corners, no blur (the stick and the round buttons stay round) */
-html[data-theme=light] :is(.chip, button:not(.tb), .opt, .listrow, .maprow, .ov-card, #tut, #nx-card, #pbar, #side, #cx, input, select, details, .callout, .eqbox, .mcard, .ach, .expart, .examres, .lk-side, .labcv, .ex-cv, #toast, #prompt, #hud .tl, #hud .tr, .hint, .why, .after, #rotate-hint, .bar, .bar i, .tag, code, .labinfo, .lk-plain) { border-radius: 0 !important; }
-html[data-theme=light] * { backdrop-filter: none !important; text-shadow: none !important; }
 html[data-theme=light] .opt:hover, html[data-theme=light] .listrow:hover:not(:disabled), html[data-theme=light] .maprow:hover { background: #f1f3f8; }
 
 /* ---------------------------------------------------------------- rewards, daily goal, week view */
@@ -648,3 +645,39 @@ body.touch #side-pause { top: 8px; right: 206px; font-size: 16px; padding: 4px 1
 /* fight header: the "My summary" chip wraps under "Focus" instead of being cut off in a narrow panel */
 .bt-you .bt-name { flex-wrap: wrap; row-gap: 4px; } .bt-cards { white-space: nowrap; }
 .cp-go-top { margin: 0; padding: 8px 18px; font-size: 15px; align-self: center; }
+
+/* ================================================================ light mode, final layer: the twin of the dark theme
+   Same shapes as dark mode (rounded cards and chips, soft borders, blur behind overlays), a cool light-grey page with white cards
+   instead of beige paper, and one blue accent. Every black (#111) frame and every khaki tone of the earlier light layers is replaced here. */
+html[data-theme=light] { --bg: #eef2f7; --panel: #ffffff; --ink: #172033; --dim: #56617a; --accent: #1f66e0; --good: #12804d; --bad: #cc3a2f; --warn: #b26600; --line: #d9e0ea; }
+html[data-theme=light] body { background: var(--bg); }
+html[data-theme=light] #overlay { background: rgba(238,242,247,.80); backdrop-filter: blur(6px); }
+html[data-theme=light] .ov-card { border: 1px solid var(--line); box-shadow: 0 18px 50px rgba(23,32,51,.16); }
+html[data-theme=light] #hud .tl, html[data-theme=light] #hud .tr, html[data-theme=light] #hint, html[data-theme=light] #pbar, html[data-theme=light] #tut, html[data-theme=light] #nx-card,
+html[data-theme=light] #toast, html[data-theme=light] #prompt, html[data-theme=light] #rotate-hint { background: rgba(255,255,255,.88); border: 1px solid rgba(23,32,51,.08); box-shadow: 0 6px 22px rgba(23,32,51,.10); backdrop-filter: blur(8px); }
+html[data-theme=light] #side, html[data-theme=light] #cx { background: rgba(255,255,255,.97); border-color: var(--line); border-left-width: 1px; border-right-width: 1px; box-shadow: -10px 0 34px rgba(23,32,51,.10); }
+html[data-theme=light] .chip, html[data-theme=light] .chip.btn { background: #f5f7fb; color: var(--ink); border: 1px solid var(--line); }
+html[data-theme=light] .chip.btn:hover { background: #e9f0fc; border-color: #b9cdf0; }
+html[data-theme=light] .chip.btn.cur, html[data-theme=light] .chip.btn.on { background: #e3edff; border-color: var(--accent); color: #154aa8; }
+html[data-theme=light] .chip.btn.ok { background: #e4f5ec; border-color: #9ed3b6; color: #0e5c36; }
+html[data-theme=light] .chip.btn.review { background: #fff4e0; border-color: #efc27a; color: #8a4f00; }
+html[data-theme=light] input, html[data-theme=light] select, html[data-theme=light] textarea { background: #fff; border: 1px solid #cdd6e3; color: var(--ink); }
+html[data-theme=light] input:focus, html[data-theme=light] select:focus, html[data-theme=light] textarea:focus { border-color: var(--accent); outline: 2px solid rgba(31,102,224,.18); }
+html[data-theme=light] .opt, html[data-theme=light] .listrow, html[data-theme=light] .maprow, html[data-theme=light] .bigbtn, html[data-theme=light] .mcard, html[data-theme=light] .ach { background: #fff; border-color: var(--line); }
+html[data-theme=light] .opt:hover, html[data-theme=light] .listrow:hover:not(:disabled), html[data-theme=light] .maprow:hover, html[data-theme=light] .bigbtn:hover { background: #f3f7fe; border-color: #b9cdf0; }
+html[data-theme=light] .opt.right { background: #e4f5ec; border-color: var(--good); } html[data-theme=light] .opt.wrong { background: #fdeae8; border-color: var(--bad); }
+html[data-theme=light] .eqbox { background: #f7f9fc; border-color: var(--line); }
+html[data-theme=light] .labcv, html[data-theme=light] .ex-cv, html[data-theme=light] .sketchcv { background: #fff; border: 1px solid var(--line); }
+html[data-theme=light] .cp-run, html[data-theme=light] .cp-course, html[data-theme=light] .cp-week, html[data-theme=light] .cp-box { background: #fff; border-color: var(--line); }
+html[data-theme=light] .cp-node .cp-dot { background: #fff; border-color: #c3cddb; }
+html[data-theme=light] .cp-node.next .cp-dot { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(31,102,224,.14); }
+html[data-theme=light] .bar, html[data-theme=light] .cp-fbar, html[data-theme=light] .bt-hp, html[data-theme=light] .bt-fo, html[data-theme=light] .fg-bar { background: #e3e8f0; }
+html[data-theme=light] .st-c.l0 { background: #e3e8f0; }
+html[data-theme=light] .tb { background: rgba(255,255,255,.92); border-color: var(--line); } html[data-theme=light] .tb.on { background: #e3edff; border-color: var(--accent); }
+html[data-theme=light] #joy { border-color: rgba(23,32,51,.25); } html[data-theme=light] #joy-knob { border-color: rgba(23,32,51,.35); }
+html[data-theme=light] body.touch #hud .tr .btn { background: #fff; border-color: var(--line); }
+html[data-theme=light] .battle { background: #fff; border-color: var(--line); box-shadow: 0 4px 16px rgba(23,32,51,.06); }
+html[data-theme=light] .dexp { background: #fff7e8; border-left-color: #e0a84a; }
+html[data-theme=light] code { background: #eef2f7; }
+/* portrait phone: the top bar is wide, so the room box sits under it instead of beneath it */
+@media (max-width: 520px) { body.touch #hud .tl { top: calc(max(8px, env(safe-area-inset-top)) + 64px); max-width: 72vw; } }

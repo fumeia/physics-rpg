@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import katex from '../vendor/katex/katex.mjs';
-import { themeColor } from './theme.js';
+import { themeColor, themeMid } from './theme.js';
 
 // Pretty LaTeX in the 3D world. A label is a list of lines; text between $...$ is typeset by KaTeX.
 // The HTML is rasterised through an SVG <foreignObject> (fonts embedded as data URIs) onto a canvas texture.
@@ -49,7 +49,7 @@ function lineHtml(text) {
 export function mathTexture(lines, opts = {}) {
   if (typeof document === 'undefined') return new THREE.Texture(); // Node smoke tests have no DOM
   const o = { w: 512, h: 320, bg: '#0b1a2b', fg: '#9fd8ff', accent: '#ffd86b', border: '#9fd8ff', size: 40, small: 30, align: 'left', ...opts };
-  for (const k of ['bg', 'fg', 'accent', 'border']) o[k] = themeColor(o[k]); // light mode: a light card with dark ink (the text is baked into an SVG image)
+  for (const k of ['bg', 'fg', 'accent']) o[k] = themeColor(o[k]); o.border = themeMid(o.border); // light mode: a light card with dark ink (the text is baked into an SVG image)
   const key = JSON.stringify([lines, o]);
   if (cache.has(key)) return cache.get(key);
   const R = 2, canvas = document.createElement('canvas'); canvas.width = o.w * R; canvas.height = o.h * R;

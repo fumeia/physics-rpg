@@ -10,14 +10,14 @@ import * as THREE from 'three';
 
 export const LIGHT = {
   sky: 0xeef2f8, // nexus: pale morning sky
-  room: 0xf4f1ea, // rooms: warm paper
-  hemiSky: 0xffffff, hemiGround: 0xcfc8b8,
+  room: 0xeef2f7, // rooms: a clean light lab (the same light grey as the page)
+  hemiSky: 0xffffff, hemiGround: 0xc9d3e2,
 };
 const done = new WeakSet();
 const hsl = { h: 0, s: 0, l: 0 };
 
-function pale(c) { // surfaces: keep the hue, lift the lightness
-  c.getHSL(hsl); c.setHSL(hsl.h, Math.min(0.35, hsl.s * 0.7), 0.72 + 0.22 * hsl.l);
+function pale(c) { // surfaces: near-white with only a hint of the hue (a clean lab, not a lavender one)
+  c.getHSL(hsl); c.setHSL(hsl.h, Math.min(0.1, hsl.s * 0.3), 0.84 + 0.12 * hsl.l);
 }
 function ink(c) { // marks on paper: keep the hue, a saturated mid-dark tone; white/grey becomes slate
   c.getHSL(hsl);
@@ -47,8 +47,10 @@ function restyle(m) {
     return;
   }
   if (m.isMeshStandardMaterial || m.isMeshLambertMaterial || m.isMeshPhongMaterial) {
-    if (m.color) { m.color.getHSL(hsl); if (hsl.l < 0.45) pale(m.color); }
-    if (m.emissive && (m.emissiveIntensity ?? 1) > 0) { m.emissiveIntensity = (m.emissiveIntensity ?? 1) * 0.35; }
+    const e = m.emissive, glowsBright = e && (m.emissiveIntensity ?? 1) > 0 && Math.max(e.r, e.g, e.b) > 0.15;
+    if (glowsBright) { // accent pieces (rails, rings, glowing atoms): keep their colour as a clear mid tone, with a little glow
+      e.getHSL(hsl); m.color.setHSL(hsl.h, Math.max(0.55, hsl.s), 0.52); m.emissive.setHSL(hsl.h, Math.max(0.55, hsl.s), 0.3); m.emissiveIntensity = 0.45;
+    } else if (m.color) { m.color.getHSL(hsl); if (hsl.l < 0.45) pale(m.color); }
   }
 }
 

@@ -127,3 +127,18 @@ _hs26(9, [
     ('(ii) Pattern.', r'$I_B=|\psi_{1,0}|^2+|\psi_{2,0}|^2+2\,\mathrm{Re}\left\{\psi_{1,0}\psi_{2,0}^*\,e^{-\frac{ie}{\hbar c}\Phi_B}\right\}$: the fringes shift with the enclosed flux although $\vec B=0$ along both paths, periodic in $\Phi_B$ with period $\frac{2\pi\hbar c}e=\frac{hc}e$ (the flux quantum). The vector potential, through a gauge-invariant loop integral, is physical in quantum mechanics.')],
    [r'$\vec B=0$ in simply connected $G$: $\vec A=\nabla\Lambda$, gauge it away', r'$\psi_B=\psi_0e^{-\frac{ie}{\hbar c}\int\vec A\cdot d\vec s}$', r'phase difference $\frac e{\hbar c}\oint\vec A\cdot d\vec s=\frac{e\Phi_B}{\hbar c}$', r'$I_B=|\psi_{1,0}|^2+|\psi_{2,0}|^2+2\mathrm{Re}\{\psi_{1,0}\psi_{2,0}^*e^{-ie\Phi_B/\hbar c}\}$', r'period $hc/e$'], source=_S9(6)),
 ], [1, 5, 6, 2, 7, 8, 3, 4])
+
+# ---- figures of the HS26 sheets (cropped from the PDFs into game/content/qm/fig), shown under the statement
+_IMG = lambda f, alt: f'<img class="fig" src="content/qm/fig/{f}.png" alt="{alt}">'
+_FIGS = {
+ (1, 1): [('s1q1-compton', 'Compton scattering: an incoming photon (c p1, p1) hits an electron at rest (mc^2, 0); the photon leaves with (c p2, p2) at angle theta, the electron recoils with (c sqrt(m^2c^2+p^2), p)')],
+ (5, 1): [('s5q1-step', 'Potential step: V = V_L for x < 0, V_R for x > 0; the transfer matrix M maps (A_R, B_R) to (A_L, B_L)'),
+          ('s5q1-propagation', 'Constant potential between x1 and x2; the propagation matrix N maps (A_2, B_2) at x2 to (A_1, B_1) at x1'),
+          ('s5q1-general', 'Piecewise constant potential with steps V_n ... V_1 of widths l_n ... l_1; coefficients (A_L, B_L) on the left, (A_R, B_R) on the right'),
+          ('s5q1-square-well', 'Square well: V = -V for |x| < l/2, 0 elsewhere')],
+ (9, 8): [('s9q6-region', 'A coil with field B and, next to it, a simply connected field-free region G with a path from x0 to x'),
+          ('s9q6-double-slit', 'Double slit: source Q, two slits 1 and 2, a coil with flux B inside the middle wall, both paths meet at x on the screen')],
+}
+for (_n, _q), _fs in _FIGS.items():
+    _qq = next(q for s in _SHEETS if s['n'] == _n for q in s['questions'] if q['q'] == _q)
+    _qq['statement'] += '<div class="figrow">' + ''.join(_IMG(f, a) for f, a in _fs) + '</div>'

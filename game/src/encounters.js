@@ -519,7 +519,8 @@ function mountDerive(enc, el, env) {
   const host = el.querySelector('#dsteps'); let revealed = 0;
   enc.steps.forEach((s, n) => {
     const d = document.createElement('div'); d.className = 'step';
-    const hs = s.hints || [];
+    // hints: the step's own graded hints, else its explanation (the "why this way" of the step), one paragraph at a time
+    const hs = s.hints?.length ? s.hints : s.explain ? (String(s.explain).match(/<p>[\s\S]*?<\/p>/g) || [s.explain]).map((x) => x.replace(/^<p>|<\/p>$/g, '')).filter((x) => x.trim()).slice(0, 3) : enc.keyPoints?.[n] ? [`The key idea of this step: ${enc.keyPoints[n]}`] : [];
     d.innerHTML = M(`<div><b>${n + 1}.</b> ${s.prompt}</div><div class="hintbox" data-hb></div><div class="row">${hs.length ? `<button class="chip btn hintbtn" data-hint>Hint 1 of ${hs.length} (\u2212${STEP_HINT_COST} XP)</button>` : ''}<button class="go" data-rv>Reveal reference step</button></div><div class="after" style="display:none">${s.reveal}${s.explain ? `<details class="dexp"><summary>${ic('bulb')} Explain this step: why it is done this way</summary><div>${s.explain}</div></details>` : ''}</div>`);
     host.appendChild(d);
     // graded hints (nudge, method, key step): one at a time, each costs a little XP, none after the reference step is open

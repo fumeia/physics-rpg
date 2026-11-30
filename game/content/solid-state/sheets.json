@@ -553,7 +553,7 @@
       "sheet": true,
       "id": "ss-sheet-s4q2",
       "title": "Sheet 4 Q2: Einstein model for the heat capacity",
-      "xp": 39,
+      "xp": 47,
       "source": {
        "file": "Exercises/Weekly Problem Set 4.pdf",
        "where": "Weekly Problem Set 4, Exercise 2; official solution: Weekly Solution Set 4.pdf"
@@ -561,6 +561,11 @@
       "goal": "Einstein model: a single frequency $\\omega(k)=\\omega_E$ (like one optical branch). (a) Thermal energy of a crystal with $N$ primitive cells (use the Bose–Einstein occupation). (b) Specific heat. (c) Limits $T\\gg\\Theta_E$ and $T\\ll\\Theta_E$, $\\Theta_E=\\hbar\\omega_E/k$; interpret.",
       "given": [],
       "steps": [
+       {
+        "prompt": "Start from the script.",
+        "reveal": "The energy recipe is script eq. 2.75, $U=\\int d\\varepsilon\\,\\mathcal N(\\varepsilon)\\,\\varepsilon\\left(n(\\varepsilon)+\\tfrac12\\right)$ ($n$: Bose occupation, eq. 2.60; the $\\frac12$ is the zero-point energy of each mode). <b>Einstein approximation</b> (eq. 2.74): all $3N$ modes have the same energy $\\hbar\\omega_E$, so the density of states is a single spike, $\\mathcal N(\\varepsilon)=3N\\,\\delta(\\varepsilon-\\hbar\\omega_E)$. The official solution writes the same in frequency, $Z(\\omega)=3N\\delta(\\omega-\\omega_E)$, and $k$ for $k_B$. The integral then simply picks out $\\varepsilon=\\hbar\\omega_E$.",
+        "explain": "<p><b>Why start here:</b> every heat-capacity question in chapter 2 is the same recipe, energy = (modes at each energy) × (energy) × (occupation). Einstein, Debye, 2D or anisotropic only change the density of states. Recognising which one you need is the first point in the exam.</p>"
+       },
        {
         "prompt": "(a) Energy.",
         "reveal": "$U=\\sum_k\\hbar\\omega(k)\\left[n(k)+\\frac12\\right]=\\int d\\omega\\,Z(\\omega)\\,\\hbar\\omega\\left(\\frac12+\\frac{1}{e^{\\hbar\\omega/kT}-1}\\right)$ with $Z(\\omega)=3N\\delta(\\omega-\\omega_E)$: $U=3N\\hbar\\omega_E\\left(\\frac12+\\frac1{e^{\\hbar\\omega_E/kT}-1}\\right)$.",
@@ -652,7 +657,7 @@
       "sheet": true,
       "id": "ss-sheet-s5q1",
       "title": "Sheet 5 Q1: Density of states for the linear dispersion of the Debye model",
-      "xp": 47,
+      "xp": 55,
       "source": {
        "file": "Exercises/Weekly Problem Set 5.pdf",
        "where": "Weekly Problem Set 5, Exercise 1; official solution: Weekly Solution Set 5.pdf; script §2.4.2 (density of states, eqs. 2.65–2.71)"
@@ -660,6 +665,11 @@
       "goal": "(a) Write down the dispersion of the Debye model. (b) Periodic boundary conditions: distance between neighbouring $k$-points and the density of $k$-points in 1, 2, 3 dimensions (sizes $L$, $L^2$, $L^3$). (c) Number of states with $0<\\omega<\\omega_0$ as an integral over $k$-space in 1D, 2D, 3D, with $p_d$ polarisations. (d) Turn them into integrals over $\\omega$ and read off the density of states.",
       "given": [],
       "steps": [
+       {
+        "prompt": "What this exercise builds, in the script’s words.",
+        "reveal": "The script’s density of states (§2.4.2, eqs. 2.65–2.67): $V\\nu(\\varepsilon)\\,d\\varepsilon$ = number of modes with energy in $[\\varepsilon,\\varepsilon+d\\varepsilon]$. The sheet counts the same in frequency: $g(\\omega)\\,d\\omega$ = number of modes with $\\omega$ in $[\\omega,\\omega+d\\omega]$ (so $g(\\omega)=\\hbar V\\nu(\\hbar\\omega)$). $p_d$ = number of polarisations (phonon branches) in $d$ dimensions: one longitudinal and $d-1$ transverse, so $p_d=d$. The one rule behind everything: with periodic boundary conditions the allowed wave vectors form a grid with spacing $2\\pi/L$, so you count grid points in a thin shell of $k$-space.",
+        "explain": "<p><b>Why count grid points:</b> a finite crystal of length $L$ with periodic boundary conditions allows only waves with $e^{ikL}=1$, i.e. $k=2\\pi m/L$. Each allowed $k$ is one mode per branch, so “number of modes” = “volume of $k$-space × points per volume”. Turning the $k$-integral into an $\\omega$-integral gives the density of states.</p>"
+       },
        {
         "prompt": "(a) Dispersion.",
         "reveal": "$\\omega=v_s|\\mathbf k|$: the linear, low-$k$ part of the acoustic branches, used for all $k$.",
@@ -762,7 +772,7 @@
       "sheet": true,
       "id": "ss-sheet-s5q3",
       "title": "Sheet 5 Q3: Anisotropic sound velocities",
-      "xp": 39,
+      "xp": 47,
       "source": {
        "file": "Exercises/Weekly Problem Set 5.pdf",
        "where": "Weekly Problem Set 5, Exercise 3; official solution: Weekly Solution Set 5.pdf; script §2.4.2 (density of states, eqs. 2.65–2.71)"
@@ -770,6 +780,11 @@
       "goal": "A 3D solid with $v_x\\ne v_y\\ne v_z$: $\\omega=\\sqrt{v_x^2k_x^2+v_y^2k_y^2+v_z^2k_z^2}$. (a) Thermal energy as an integral over $k$-space. (b) Substitute to restore spherical symmetry; write the integral in spherical coordinates. (c) Heat capacity; extract its $T$ dependence at low $T$. Does the scaling differ from the isotropic case?",
       "given": [],
       "steps": [
+       {
+        "prompt": "Start from the script.",
+        "reveal": "Script eq. 2.62: $U=\\sum_{\\rm branches}\\frac{V}{(2\\pi)^3}\\int d^3q\\;\\hbar\\omega_{\\mathbf q}\\,n(\\hbar\\omega_{\\mathbf q})$ (plus the zero-point energy $E_0$). The official solution writes it as $p_3\\left(\\frac L{2\\pi}\\right)^3\\int d^3k\\ldots$: $p_3=3$ branches, $\\left(\\frac L{2\\pi}\\right)^3=\\frac{V}{(2\\pi)^3}$ = allowed $k$-points per unit $k$-volume, $\\beta=\\frac1{k_BT}$. New here: $\\omega$ depends on the direction, so the constant-$\\omega$ surfaces are ellipsoids, not spheres, and the sphere formula eq. 2.67 does not apply directly. Part (b) rescales the axes to turn the ellipsoid back into a sphere.",
+        "explain": "<p><b>Translating the notation</b> is half of this exercise: once you see that $p_3(L/2\\pi)^3\\int d^3k$ is the script’s $\\sum_{\\rm branches}\\frac V{(2\\pi)^3}\\int d^3q$, the rest is a change of variables.</p>"
+       },
        {
         "prompt": "(a) Energy.",
         "reveal": "$E=p_3\\left(\\frac L{2\\pi}\\right)^3\\int\\frac{\\hbar\\omega(\\mathbf k)}{e^{\\beta\\hbar\\omega(\\mathbf k)}-1}dk_xdk_ydk_z+E_0$ (the polarisation does not change the dispersion here).",
@@ -809,7 +824,7 @@
       "sheet": true,
       "id": "ss-sheet-s5q4",
       "title": "Sheet 5 Q4: Influence of temperature on diffraction: the Debye–Waller factor",
-      "xp": 31,
+      "xp": 39,
       "source": {
        "file": "Exercises/Weekly Problem Set 5.pdf",
        "where": "Weekly Problem Set 5, Exercise 4; official solution: Weekly Solution Set 5.pdf"
@@ -817,6 +832,11 @@
       "goal": "Thermal motion changes the diffraction pattern. Start from $S(\\vec G)=\\sum_i\\gamma_i\\,\\overline{e^{i\\vec G\\cdot(\\vec r_i+\\vec u)}}=\\left(\\sum_i\\gamma_ie^{i\\vec G\\cdot\\vec r_i}\\right)\\overline{e^{i\\vec G\\cdot\\vec u}}$ ($\\vec u(t)$: instantaneous displacement, bar: time average). (a) Derive $I=D(T)I_0$ with $D(T)=e^{-|\\vec G|^2\\overline{u^2}/3}$. Assume $\\vec G\\cdot\\vec u\\ll1$, expand to three terms, atoms oscillate independently. (b) Evaluate $D$ for the $\\vec G=\\frac{2\\pi}{a}(1,1,0)$ reflection of niobium (BCC) at the melting point, using Lindemann: the crystal melts when the RMS amplitude is about 20% of the nearest-neighbour distance.",
       "given": [],
       "steps": [
+       {
+        "prompt": "Start from the script.",
+        "reveal": "At a Bragg peak the intensity is $I\\propto|F(\\mathbf K)|^2$ with the structure factor $F(\\mathbf K)=\\sum_jf_j\\,e^{i\\mathbf K\\cdot\\mathbf r_j}$ (script eqs. 1.29, 1.33), $\\mathbf K=\\vec G$ a reciprocal lattice vector. The sheet writes $S(\\vec G)$ for $F$ and $\\gamma_j$ for the form factors $f_j$. New: the atoms vibrate, $\\mathbf r_j\\to\\mathbf r_j+\\vec u(t)$, and the detector sees the time average (the bar). Every atom does the same kind of random motion, so the factor $e^{i\\vec G\\cdot\\vec u}$ averages on its own: $S=\\left(\\sum_j\\gamma_je^{i\\vec G\\cdot\\mathbf r_j}\\right)\\overline{e^{i\\vec G\\cdot\\vec u}}$. The vibrations multiply every peak by an average phase factor that is smaller than 1, because the random phases partly cancel.",
+        "explain": "<p><b>Why the average factorises:</b> $e^{i\\vec G\\cdot(\\mathbf r_j+\\vec u)}=e^{i\\vec G\\cdot\\mathbf r_j}e^{i\\vec G\\cdot\\vec u}$, and only the second factor depends on time. If all atoms jiggle with the same statistics, its average is the same number for every $j$ and can be pulled out of the sum.</p>"
+       },
        {
         "prompt": "(a) Derivation.",
         "reveal": "$\\overline{e^{i\\vec G\\cdot\\vec u}}\\approx1+i\\,\\overline{\\vec G\\cdot\\vec u}-\\frac12\\overline{(\\vec G\\cdot\\vec u)^2}$. Random, independent motion: $\\overline{\\vec G\\cdot\\vec u}=0$ and $\\overline{(\\vec G\\cdot\\vec u)^2}=|\\vec G|^2\\,\\overline{u^2}\\,\\overline{\\cos^2\\Theta}$ with $\\overline{\\cos^2\\Theta}=\\frac1{4\\pi}\\int_0^{\\pi}d\\Theta\\int_0^{2\\pi}d\\Phi\\cos^2\\Theta\\sin\\Theta=\\frac13$. So $\\overline{e^{i\\vec G\\cdot\\vec u}}=1-\\frac16|\\vec G|^2\\overline{u^2}\\approx e^{-\\frac16|\\vec G|^2\\overline{u^2}}$ (first two terms of the exponential; real and $<1$). $I\\propto|S|^2$: $I=I_0e^{-\\frac13|\\vec G|^2\\overline{u^2}}$. The peaks stay sharp and at the same place; they lose intensity, more at large $|\\vec G|$ and high $T$.",

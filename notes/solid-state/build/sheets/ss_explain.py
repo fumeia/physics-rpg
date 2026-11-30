@@ -430,3 +430,9 @@ EXPLAIN[(9, 2)] = [
     $\mp1/(ne)$. With both, a small number of very mobile carriers can decide the sign, so the sign of $R_H$ alone does not tell you which
     carriers are in the majority.</p>""",
 ]
+
+# setup steps added in the Nov 2026 audit (one explanation each, in front of the existing ones)
+EXPLAIN[(4, 2)] = [r"""<p><b>Why start here:</b> every heat-capacity question in chapter 2 is the same recipe, energy = (modes at each energy) × (energy) × (occupation). Einstein, Debye, 2D or anisotropic only change the density of states. Recognising which one you need is the first point in the exam.</p>"""] + EXPLAIN[(4, 2)]
+EXPLAIN[(5, 1)] = [r"""<p><b>Why count grid points:</b> a finite crystal of length $L$ with periodic boundary conditions allows only waves with $e^{ikL}=1$, i.e. $k=2\pi m/L$. Each allowed $k$ is one mode per branch, so “number of modes” = “volume of $k$-space × points per volume”. Turning the $k$-integral into an $\omega$-integral gives the density of states.</p>"""] + EXPLAIN[(5, 1)]
+EXPLAIN[(5, 3)] = [r"""<p><b>Translating the notation</b> is half of this exercise: once you see that $p_3(L/2\pi)^3\int d^3k$ is the script’s $\sum_{\rm branches}\frac V{(2\pi)^3}\int d^3q$, the rest is a change of variables.</p>"""] + EXPLAIN[(5, 3)]
+EXPLAIN[(5, 4)] = [r"""<p><b>Why the average factorises:</b> $e^{i\vec G\cdot(\mathbf r_j+\vec u)}=e^{i\vec G\cdot\mathbf r_j}e^{i\vec G\cdot\vec u}$, and only the second factor depends on time. If all atoms jiggle with the same statistics, its average is the same number for every $j$ and can be pulled out of the sum.</p>"""] + EXPLAIN[(5, 4)]

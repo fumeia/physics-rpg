@@ -253,14 +253,20 @@ EXPLAIN[(5, 1)] = [
     $k=\omega/v_s$, $dk=d\omega/v_s$, and read off what multiplies $d\omega$. Ring/shell area grows like $k^{d-1}$, hence $g\propto\omega^{d-1}$.</p>""",
 ]
 EXPLAIN[(5, 2)] = [
-    r"""<p><b>Recipe for any thermal energy:</b> sum over modes of (energy of a quantum) × (mean occupation + ½). In 2D the modes in a ring
-    of radius $k$ number $p_2\frac{L^2}{(2\pi)^2}2\pi k\,dk$, each with energy $\hbar vk$.</p>
-    <p><b>Why substitute $x=\beta\hbar vk$:</b> it makes the integrand dimensionless and moves all the $T$ dependence into the prefactor
-    ($k=x/\beta\hbar v$, so $k^2dk\propto T^3$) and into the upper limit $x_D$.</p>""",
-    r"""<p><b>High $T$:</b> every mode is classical, $n\approx k_BT/\hbar\omega$, so each mode carries $k_BT$ whatever its frequency. Energy
-    = (number of modes)·$k_BT$ and $C$ = (number of modes)·$k_B$. In 2D there are 2 polarisations per atom, hence $2k_B$ per atom.</p>""",
-    r"""<p><b>Low $T$:</b> modes with $\hbar\omega\gg k_BT$ are empty, so it does not matter where the cutoff is: send $x_D\to\infty$ and the
-    integral becomes a pure number. Then $E-E_0\propto T^3$ (from the prefactor) and $C=dE/dT\propto T^2$. General rule: $C\propto T^d$.</p>""",
+    r"""<p><b>Why this recipe:</b> the solid’s vibrations are independent oscillators (the normal modes). Each mode of energy $\varepsilon$
+    holds on average $n(\varepsilon)$ phonons, so it contributes $\varepsilon\,n(\varepsilon)$. Summing over modes means: count how many modes
+    have each energy (the density of states) and integrate. Every Debye/Einstein problem has exactly this shape; only $\mathcal N(\varepsilon)$ changes.</p>""",
+    r"""<p><b>Where the formula comes from:</b> the allowed wave vectors form a grid with spacing $2\pi/L$ (periodic boundary conditions), so
+    one mode per $(2\pi/L)^2=(2\pi)^2/A$ of $q$-space. Modes with $|\mathbf q|$ between $q$ and $q+dq$ lie in a ring of area $2\pi q\,dq$:
+    number $=\frac{A}{(2\pi)^2}2\pi q\,dq$ per branch. Replace $q=\varepsilon/\hbar v$, $dq=d\varepsilon/\hbar v$. This is exercise 1 of the same sheet,
+    and the script’s eq. 2.67 with the sphere area $4\pi q^2$ replaced by the circle length $2\pi q$.</p>""",
+    r"""<p><b>Why substitute $x=\varepsilon/k_BT$:</b> it makes the integrand dimensionless; all the $T$ dependence moves into the prefactor
+    ($\varepsilon^2d\varepsilon=(k_BT)^3x^2dx$) and into the upper limit $T_D/T$. The script does the same in eq. 2.78.</p>""",
+    r"""<p><b>High $T$:</b> every mode is classical, $n\approx k_BT/\varepsilon$, so each mode carries $k_BT$ whatever its frequency
+    (equipartition). Energy = (number of modes)·$k_BT$, $C$ = (number of modes)·$k_B$. In 2D there are 2 polarisations per atom, hence $2k_B$ per atom.</p>""",
+    r"""<p><b>Low $T$:</b> modes with $\varepsilon\gg k_BT$ are empty, so it does not matter where the cutoff is: send $T_D/T\to\infty$ and the
+    integral becomes a pure number. What is left is the prefactor $\propto T^3$, so $C_V\propto T^2$. The power is the dimension, because
+    $\mathcal N(\varepsilon)\propto\varepsilon^{d-1}$ for linear dispersion.</p>""",
 ]
 EXPLAIN[(5, 3)] = [
     r"""<p>Same recipe as Q2 but the frequency depends on the direction, so we cannot use spherical shells directly: write the sum over all

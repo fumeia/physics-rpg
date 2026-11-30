@@ -655,7 +655,7 @@
       "xp": 47,
       "source": {
        "file": "Exercises/Weekly Problem Set 5.pdf",
-       "where": "Weekly Problem Set 5, Exercise 1; official solution: Weekly Solution Set 5.pdf"
+       "where": "Weekly Problem Set 5, Exercise 1; official solution: Weekly Solution Set 5.pdf; script §2.4.2 (density of states, eqs. 2.65–2.71)"
       },
       "goal": "(a) Write down the dispersion of the Debye model. (b) Periodic boundary conditions: distance between neighbouring $k$-points and the density of $k$-points in 1, 2, 3 dimensions (sizes $L$, $L^2$, $L^3$). (c) Number of states with $0<\\omega<\\omega_0$ as an integral over $k$-space in 1D, 2D, 3D, with $p_d$ polarisations. (d) Turn them into integrals over $\\omega$ and read off the density of states.",
       "given": [],
@@ -697,42 +697,54 @@
       "ss-pho-L2",
       "ss-pho-c2",
       "ss-pho-c3",
-      "ss-deg-D1"
+      "ss-deg-D1",
+      "ss-sheet-s5q1"
      ],
      "enc": {
       "type": "derive",
       "sheet": true,
       "id": "ss-sheet-s5q2",
       "title": "Sheet 5 Q2: Debye model in 2D",
-      "xp": 39,
+      "xp": 55,
       "source": {
        "file": "Exercises/Weekly Problem Set 5.pdf",
-       "where": "Weekly Problem Set 5, Exercise 2; official solution: Weekly Solution Set 5.pdf"
+       "where": "Weekly Problem Set 5, Exercise 2; official solution: Weekly Solution Set 5.pdf; script §2.4.2–2.4.3 (eqs. 2.60, 2.65–2.71, 2.75–2.79), written here in the script’s notation"
       },
-      "goal": "A solid so thin that phonons propagate only in two dimensions (isotropic Debye model). (a) Integral expression for the vibrational energy as a function of $T$. (b) Heat capacity in the high-$T$ limit. (c) At low $T$ show $C_V=KT^n$; find $n$ and $K$ (as an integral).",
+      "goal": "A solid so thin that phonons propagate only in two dimensions (isotropic Debye model, sound velocity $v$, area $A=L^2$). (a) Integral expression for the vibrational energy as a function of $T$. (b) Heat capacity in the high-$T$ limit. (c) At low $T$ show $C_V=KT^n$; find $n$ and $K$ (as an integral).",
       "given": [],
       "steps": [
        {
-        "prompt": "(a) Energy.",
-        "reveal": "$E=\\frac{p_2L^2}{(2\\pi)^2}\\int_0^{k_D}\\left(n_B+\\frac12\\right)\\hbar vk\\,2\\pi k\\,dk=\\frac{p_2L^2}{2\\pi}\\int_0^{k_D}\\frac{\\hbar vk^2}{e^{\\beta\\hbar vk}-1}dk+E_0$. With $x=\\beta\\hbar vk$: $E=\\frac{p_2L^2}{2\\pi v^2\\hbar^2\\beta^3}\\int_0^{x_D}\\frac{x^2}{e^x-1}dx+E_0$, $x_D=\\beta\\hbar\\omega_D$.",
-        "explain": "<p><b>Recipe for any thermal energy:</b> sum over modes of (energy of a quantum) × (mean occupation + ½). In 2D the modes in a ring\n    of radius $k$ number $p_2\\frac{L^2}{(2\\pi)^2}2\\pi k\\,dk$, each with energy $\\hbar vk$.</p>\n    <p><b>Why substitute $x=\\beta\\hbar vk$:</b> it makes the integrand dimensionless and moves all the $T$ dependence into the prefactor\n    ($k=x/\\beta\\hbar v$, so $k^2dk\\propto T^3$) and into the upper limit $x_D$.</p>"
+        "prompt": "Start from the script: the energy recipe.",
+        "reveal": "Script eq. 2.75: $U=\\int d\\varepsilon\\,\\mathcal N(\\varepsilon)\\,\\varepsilon\\,n(\\varepsilon)$ with the Bose occupation $n(\\varepsilon)=\\frac1{e^{\\varepsilon/k_BT}-1}$ (eq. 2.60), where $\\mathcal N(\\varepsilon)\\,d\\varepsilon$ = number of phonon modes with energy in $[\\varepsilon,\\varepsilon+d\\varepsilon]$ (in the script $V\\nu(\\varepsilon)$). So the whole exercise is: find the 2D density of states, put it in, and look at the two limits.",
+        "explain": "<p><b>Why this recipe:</b> the solid’s vibrations are independent oscillators (the normal modes). Each mode of energy $\\varepsilon$\n    holds on average $n(\\varepsilon)$ phonons, so it contributes $\\varepsilon\\,n(\\varepsilon)$. Summing over modes means: count how many modes\n    have each energy (the density of states) and integrate. Every Debye/Einstein problem has exactly this shape; only $\\mathcal N(\\varepsilon)$ changes.</p>"
+       },
+       {
+        "prompt": "Density of states in 2D.",
+        "reveal": "Same counting as the script (eqs. 2.65–2.67), with a circle instead of a sphere: in 2D each allowed $\\mathbf q$ takes the area $(2\\pi)^2/A$ of $q$-space, and the modes with $q$ in $[q,q+dq]$ fill a ring of area $2\\pi q\\,dq$. With $p_2$ branches (polarisations; $p_2=2$ in 2D) and the Debye dispersion $\\varepsilon=\\hbar vq$: $\\mathcal N(\\varepsilon)\\,d\\varepsilon=p_2\\frac{A}{(2\\pi)^2}2\\pi q\\,dq=\\frac{p_2A}{2\\pi\\hbar^2v^2}\\,\\varepsilon\\,d\\varepsilon$. Linear in $\\varepsilon$ (in 3D it is $\\propto\\varepsilon^2$, eq. 2.70), cut off at the Debye energy $\\hbar\\omega_D$ (eq. 2.71).",
+        "explain": "<p><b>Where the formula comes from:</b> the allowed wave vectors form a grid with spacing $2\\pi/L$ (periodic boundary conditions), so\n    one mode per $(2\\pi/L)^2=(2\\pi)^2/A$ of $q$-space. Modes with $|\\mathbf q|$ between $q$ and $q+dq$ lie in a ring of area $2\\pi q\\,dq$:\n    number $=\\frac{A}{(2\\pi)^2}2\\pi q\\,dq$ per branch. Replace $q=\\varepsilon/\\hbar v$, $dq=d\\varepsilon/\\hbar v$. This is exercise 1 of the same sheet,\n    and the script’s eq. 2.67 with the sphere area $4\\pi q^2$ replaced by the circle length $2\\pi q$.</p>"
+       },
+       {
+        "prompt": "(a) The energy as an integral.",
+        "reveal": "$U=\\frac{p_2A}{2\\pi\\hbar^2v^2}\\int_0^{\\hbar\\omega_D}\\frac{\\varepsilon^2\\,d\\varepsilon}{e^{\\varepsilon/k_BT}-1}+U_0$ ($U_0$: zero-point energy, independent of $T$). Substitute $x=\\varepsilon/k_BT$, like the script’s $y$ in eq. 2.78: $\\varepsilon^2d\\varepsilon=(k_BT)^3x^2dx$, so $U=\\frac{p_2A\\,(k_BT)^3}{2\\pi\\hbar^2v^2}\\int_0^{x_D}\\frac{x^2}{e^x-1}dx+U_0$ with $x_D=\\frac{\\hbar\\omega_D}{k_BT}=\\frac{T_D}{T}$. (This is the official solution’s $E$ with $\\beta=1/k_BT$, $L^2=A$.)",
+        "explain": "<p><b>Why substitute $x=\\varepsilon/k_BT$:</b> it makes the integrand dimensionless; all the $T$ dependence moves into the prefactor\n    ($\\varepsilon^2d\\varepsilon=(k_BT)^3x^2dx$) and into the upper limit $T_D/T$. The script does the same in eq. 2.78.</p>"
        },
        {
         "prompt": "(b) High $T$.",
-        "reveal": "$\\beta\\to0$: $n_B\\approx\\frac{k_BT}{\\hbar\\omega}$, so $E\\approx\\int_0^{\\omega_D}k_BT\\,g(\\omega)\\,d\\omega=N_{\\rm modes}k_BT$ and $C_V=N_{\\rm modes}k_B=p_2N_{\\rm atoms}k_B$: $2k_B$ per atom for $p_2=2$ (in 3D: $3k_B$, Dulong–Petit). The dimension enters only through the number of modes.",
-        "explain": "<p><b>High $T$:</b> every mode is classical, $n\\approx k_BT/\\hbar\\omega$, so each mode carries $k_BT$ whatever its frequency. Energy\n    = (number of modes)·$k_BT$ and $C$ = (number of modes)·$k_B$. In 2D there are 2 polarisations per atom, hence $2k_B$ per atom.</p>"
+        "reveal": "$T\\gg T_D$: every $\\varepsilon\\le\\hbar\\omega_D\\ll k_BT$, so $n(\\varepsilon)\\approx\\frac{k_BT}{\\varepsilon}$ and each mode carries $\\varepsilon\\,n\\approx k_BT$. Then $U\\approx k_BT\\int_0^{\\hbar\\omega_D}\\mathcal N(\\varepsilon)d\\varepsilon=N_{\\rm modes}k_BT$ and $C_V=N_{\\rm modes}k_B=p_2N_{\\rm atoms}k_B$: $2k_B$ per atom in 2D (in 3D $3k_B$, Dulong–Petit). Only the number of modes depends on the dimension.",
+        "explain": "<p><b>High $T$:</b> every mode is classical, $n\\approx k_BT/\\varepsilon$, so each mode carries $k_BT$ whatever its frequency\n    (equipartition). Energy = (number of modes)·$k_BT$, $C$ = (number of modes)·$k_B$. In 2D there are 2 polarisations per atom, hence $2k_B$ per atom.</p>"
        },
        {
         "prompt": "(c) Low $T$.",
-        "reveal": "High-energy modes are frozen, so $x_D\\to\\infty$: $E=\\frac{p_2L^2k_B^3T^3}{2\\pi v^2\\hbar^2}\\int_0^\\infty\\frac{x^2}{e^x-1}dx+E_0$, hence $C_V=KT^2$, $n=2$, $K=\\frac{3p_2L^2k_B^3}{2\\pi v^2\\hbar^2}\\int_0^\\infty\\frac{x^2}{e^x-1}dx$ ($=\\frac{3L^2k_B^3}{\\pi v^2\\hbar^2}\\cdot2\\zeta(3)$ for $p_2=2$; $\\int_0^\\infty\\frac{x^2}{e^x-1}dx=2\\zeta(3)\\approx2.404$). In $d$ dimensions $C_V\\propto T^d$.",
-        "explain": "<p><b>Low $T$:</b> modes with $\\hbar\\omega\\gg k_BT$ are empty, so it does not matter where the cutoff is: send $x_D\\to\\infty$ and the\n    integral becomes a pure number. Then $E-E_0\\propto T^3$ (from the prefactor) and $C=dE/dT\\propto T^2$. General rule: $C\\propto T^d$.</p>"
+        "reveal": "$T\\ll T_D$: $x_D=T_D/T\\to\\infty$ (the high modes are frozen, so the cutoff no longer matters), and the integral is a number, $\\int_0^\\infty\\frac{x^2}{e^x-1}dx=2\\zeta(3)\\approx2.404$. So $U-U_0\\propto T^3$ and $C_V=\\frac{dU}{dT}=KT^2$: $n=2$, $K=\\frac{3p_2Ak_B^3}{2\\pi\\hbar^2v^2}\\int_0^\\infty\\frac{x^2}{e^x-1}dx$ ($=\\frac{3Ak_B^3}{\\pi\\hbar^2v^2}\\cdot2\\zeta(3)$ for $p_2=2$). Compare the script’s 3D result $C_V\\propto T^3$ (eq. 2.79): in $d$ dimensions $\\mathcal N\\propto\\varepsilon^{d-1}$ and $C_V\\propto T^d$.",
+        "explain": "<p><b>Low $T$:</b> modes with $\\varepsilon\\gg k_BT$ are empty, so it does not matter where the cutoff is: send $T_D/T\\to\\infty$ and the\n    integral becomes a pure number. What is left is the prefactor $\\propto T^3$, so $C_V\\propto T^2$. The power is the dimension, because\n    $\\mathcal N(\\varepsilon)\\propto\\varepsilon^{d-1}$ for linear dispersion.</p>"
        }
       ],
       "keyPoints": [
-       "$E=\\frac{p_2L^2}{2\\pi v^2\\hbar^2\\beta^3}\\int_0^{x_D}\\frac{x^2}{e^x-1}dx$",
+       "$U=\\int d\\varepsilon\\,\\mathcal N(\\varepsilon)\\,\\varepsilon\\,n(\\varepsilon)$ (script 2.75)",
+       "2D DoS: ring $2\\pi q\\,dq$ in $q$-space, $\\mathcal N(\\varepsilon)=\\frac{p_2A}{2\\pi\\hbar^2v^2}\\varepsilon$",
+       "$x=\\varepsilon/k_BT$: $U\\propto T^3\\int_0^{T_D/T}\\frac{x^2}{e^x-1}dx$",
        "high $T$: $C_V=N_{\\rm modes}k_B$",
-       "low $T$: upper limit $\\to\\infty$",
-       "$C_V\\propto T^2$ in 2D"
+       "low $T$: $C_V=KT^2$, $n=2$"
       ]
      }
     },
@@ -753,7 +765,7 @@
       "xp": 39,
       "source": {
        "file": "Exercises/Weekly Problem Set 5.pdf",
-       "where": "Weekly Problem Set 5, Exercise 3; official solution: Weekly Solution Set 5.pdf"
+       "where": "Weekly Problem Set 5, Exercise 3; official solution: Weekly Solution Set 5.pdf; script §2.4.2 (density of states, eqs. 2.65–2.71)"
       },
       "goal": "A 3D solid with $v_x\\ne v_y\\ne v_z$: $\\omega=\\sqrt{v_x^2k_x^2+v_y^2k_y^2+v_z^2k_z^2}$. (a) Thermal energy as an integral over $k$-space. (b) Substitute to restore spherical symmetry; write the integral in spherical coordinates. (c) Heat capacity; extract its $T$ dependence at low $T$. Does the scaling differ from the isotropic case?",
       "given": [],

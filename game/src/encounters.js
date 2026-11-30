@@ -160,7 +160,8 @@ function mountCalc(enc, el, env) {
     const d = document.createElement('div'); d.className = 'step'; d.dataset.step = s.id;
     const head = `<div><b>${n + 1}.</b> ${s.prompt}${s.bonus ? ' <span class="src">(bonus)</span>' : ''}</div>`;
     const foot = `<div class="msg" data-ms="${s.id}"></div><div data-hh="${s.id}"></div><div data-after="${s.id}"></div>`;
-    const hintBtn = s.hint ? `<button class="link" data-hn="${s.id}">hint (−${HINT_COST} XP)</button>` : '';
+    const fifty = !s.hint && s.kind === 'choice' && s.options?.length > 2; // no written hint: a 50/50 that strikes out wrong options
+    const hintBtn = s.hint || fifty ? `<button class="link" data-hn="${s.id}">${fifty ? '50/50 hint' : 'hint'} (−${HINT_COST} XP)</button>` : '';
     const unitSel = s.units ? `<select data-un="${s.id}"><option value="">${s.kind === 'symbolic' ? 'dimension of the result?' : 'unit?'}</option>${s.units.map((u) => `<option>${u}</option>`).join('')}</select>` : '';
     const kind = s.kind || 'numeric';
     let body = '';
@@ -186,6 +187,12 @@ function mountCalc(enc, el, env) {
       if (!completed && required.every((r) => state[r.id].solved)) complete();
     };
     const hn = get('hn');
+    if (hn && fifty) hn.onclick = () => {
+      if (!state[s.id].hints) { store.addXp(-HINT_COST); env.onChange(); } state[s.id].hints++;
+      const wrong = [...d.querySelectorAll(`[data-ch="${s.id}"]`)].filter((b) => +b.dataset.k !== s.correct && !b.disabled);
+      wrong.sort(() => Math.random() - 0.5).slice(0, s.options.length - 2).forEach((b) => { b.disabled = true; b.classList.add('struck'); });
+      get('hh').innerHTML = M('<div class="hint">Struck out: options that are certainly wrong.</div>'); hn.remove();
+    };
     if (hn && s.hint) hn.onclick = () => {
       if (!state[s.id].hints) { store.addXp(-HINT_COST); env.onChange(); }
       state[s.id].hints++;
@@ -520,7 +527,7 @@ function mountDerive(enc, el, env) {
   enc.steps.forEach((s, n) => {
     const d = document.createElement('div'); d.className = 'step';
     // hints: the step's own graded hints, else its explanation (the "why this way" of the step), one paragraph at a time
-    const hs = s.hints?.length ? s.hints : s.explain ? (String(s.explain).match(/<p>[\s\S]*?<\/p>/g) || [s.explain]).map((x) => x.replace(/^<p>|<\/p>$/g, '')).filter((x) => x.trim()).slice(0, 3) : enc.keyPoints?.[n] ? [`The key idea of this step: ${enc.keyPoints[n]}`] : [];
+    const hs = s.hints?.length ? s.hints : s.explain ? (String(s.explain).match(/<p>[\s\S]*?<\/p>/g) || [s.explain]).map((x) => x.replace(/^<p>|<\/p>$/g, '')).filter((x) => x.trim()).slice(0, 3) : enc.keyPoints?.length ? [`The key idea of this step: ${enc.keyPoints[Math.min(n, enc.keyPoints.length - 1)]}`] : [];
     d.innerHTML = M(`<div><b>${n + 1}.</b> ${s.prompt}</div><div class="hintbox" data-hb></div><div class="row">${hs.length ? `<button class="chip btn hintbtn" data-hint>Hint 1 of ${hs.length} (\u2212${STEP_HINT_COST} XP)</button>` : ''}<button class="go" data-rv>Reveal reference step</button></div><div class="after" style="display:none">${s.reveal}${s.explain ? `<details class="dexp"><summary>${ic('bulb')} Explain this step: why it is done this way</summary><div>${s.explain}</div></details>` : ''}</div>`);
     host.appendChild(d);
     // graded hints (nudge, method, key step): one at a time, each costs a little XP, none after the reference step is open

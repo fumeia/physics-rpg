@@ -334,6 +334,25 @@ def campaign_message(P, slot, cs, base, cfg):
             title = pick(['No stop done yet today', 'The afternoon is still yours', 'One stop now, the rest follows'])
             lines.append(run_line + ' Open the game and do just the first stop.')
         lines.append(ghost); tags = ['runner']
+    elif slot == 'nudge':  # short extra reminders between the main ones (10:30, 15:00, 18:15): only while the run is unfinished
+        if done_run: return None, 'run done today'
+        left = run.get('stops', 0) - run.get('done', 0) if fresh and run.get('stops') else 0
+        done = run.get('done', 0) if fresh else 0
+        hour = dt.datetime.now().hour
+        if done and left:
+            title = pick([f'{done} done, {left} to go', 'Keep the momentum: next stop', f"{plural(left, 'stop')} between you and a finished run", 'Back to it: one more stop'])
+            lines.append(pick([f'You already did {plural(done, "stop")} today. The next one takes about {max(5, round(run.get("min", 20) / max(1, left)))} min.',
+                               'Momentum is easier to keep than to restart: do the next stop now.', 'A finished run is what counts. You are on the way.']))
+        else:
+            title = pick(['Your run is waiting', 'Five minutes: just open the first stop', 'Start small: one stop', 'Today counts too'] if hour < 17 else
+                         ['Still time for the short run', 'One stop before dinner', 'The evening is long enough for a run'])
+            lines.append(pick(['The first stop is the easiest. Everything after it is downhill.', 'Do not plan the whole run: open the game and do one stop.',
+                               'Small steps every day beat a big push before the exam.', 'Pick the Short run on the campaign screen if time is tight.']))
+        lines.append(ghost)
+        if bdays is not None and bdays <= 1:
+            b = boss_line()
+            if b: lines.append(b)
+        tags = ['bell']
     elif slot == 'late':  # last call: only when the run is not finished, and gentle
         if done_run: return None, 'run done today'
         left = run.get('stops', 0) - run.get('done', 0)
@@ -420,10 +439,15 @@ def message(P, slot, base, cfg=None):
 
 
 def auto_slot(now):
-    if now.hour < 11: return 'morning'
-    if now.hour < 15: return 'midday'
-    if now.hour < 18: return 'afternoon'
-    if now.hour < 21: return 'weekly' if now.weekday() == 6 else 'evening'
+    # the timer fires at 08:15, 10:30, 13:15, 15:00, 16:30, 18:15, 19:45 and 21:45 (deploy/notify-setup.sh)
+    m = now.hour * 60 + now.minute
+    if m < 600: return 'morning'
+    if m < 720: return 'nudge'
+    if m < 840: return 'midday'
+    if m < 960: return 'nudge'
+    if m < 1050: return 'afternoon'
+    if m < 1140: return 'nudge'
+    if m < 1290: return 'weekly' if now.weekday() == 6 else 'evening'
     return 'late'
 
 
@@ -448,7 +472,7 @@ def now_in(tzname, iso=None):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('--slot', default='auto', choices=['auto', 'morning', 'midday', 'afternoon', 'evening', 'late', 'weekly'])
+    ap.add_argument('--slot', default='auto', choices=['auto', 'morning', 'nudge', 'midday', 'afternoon', 'evening', 'late', 'weekly'])
     ap.add_argument('--dry-run', action='store_true'); ap.add_argument('--force', action='store_true', help='ignore the skip rules and the sent-today memory')
     ap.add_argument('--test', action='store_true'); ap.add_argument('--json', action='store_true')
     ap.add_argument('--profile-file'); ap.add_argument('--now', help='ISO time, for tests')

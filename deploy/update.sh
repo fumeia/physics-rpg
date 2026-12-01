@@ -28,13 +28,13 @@ if [ -f "$ENVF" ] && ! grep -qs "EnvironmentFile=-$ENVF" "$DROP" 2>/dev/null; th
   mkdir -p "$(dirname "$DROP")"; printf '[Service]\nEnvironmentFile=-%s\n' "$ENVF" >"$DROP"; systemctl daemon-reload
   echo "Connected the game server to your notification settings (\"remind me later\" now works)."
 fi
-# reminders: two more times a day (afternoon 16:30, last call 21:45) for setups made before they existed
+# reminders: eight times a day while the day's run is unfinished (setups made before get the new times)
 TIM=$ETC/systemd/system/physics-rpg-notify.timer
-if [ -f "$TIM" ] && ! grep -q '16:30:00' "$TIM"; then
-  TZL=$(grep -o '19:45:00 .*' "$TIM" | awk '{print $2}')
-  sed -i "s|^OnCalendar=\*-\*-\* 19:45:00.*|&\nOnCalendar=*-*-* 21:45:00 $TZL|; s|^OnCalendar=\*-\*-\* 13:15:00.*|&\nOnCalendar=*-*-* 16:30:00 $TZL|" "$TIM"
+if [ -f "$TIM" ] && ! grep -q '10:30:00' "$TIM"; then
+  TZL=$(grep -o '08:15:00 .*' "$TIM" | head -1 | awk '{print $2}')
+  { sed '/^OnCalendar=/d' "$TIM" | sed '/^\[Timer\]/q'; for t in 08:15 10:30 13:15 15:00 16:30 18:15 19:45 21:45; do echo "OnCalendar=*-*-* $t:00 $TZL"; done; sed -n '/^\[Timer\]/,$p' "$TIM" | sed '1d;/^OnCalendar=/d'; } >"$TIM.new" && mv "$TIM.new" "$TIM"
   systemctl daemon-reload; systemctl restart physics-rpg-notify.timer 2>/dev/null || true
-  echo "Reminders: added an afternoon (16:30) and a last-call (21:45) message; both stay silent once the day's run is done."
+  echo "Reminders: now up to 8 a day (08:15 10:30 13:15 15:00 16:30 18:15 19:45 21:45); they all stay silent once the day's run is done."
 fi
 systemctl restart physics-rpg
 cp "$APP/deploy/README.md" "${ROOTHOME:-/root}/PHYSICS-RPG-README.md" 2>/dev/null || true   # the guide to everything installed: less /root/PHYSICS-RPG-README.md

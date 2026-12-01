@@ -627,14 +627,21 @@ function queueText(qi) {
   if (queueLabel === 'Today\u2019s run' && campaign) { try { const { done, total, r } = campaign.runInfo(); return `Today\u2019s run${r.n > 1 ? ` #${r.n}` : ''}: ${done} of ${total} stops done (${r.minutes || r.est} min run)`; } catch { /* fall back */ } }
   return `${queueLabel} ${qi + 1} / ${pileQueue.length}`;
 }
+// inside today's run: the optional bonus stops, as a choice next to "Next" (they lead to the practice tab named on the chip)
+function runBonusHtml() {
+  if (queueLabel !== 'Today\u2019s run' || !campaign) return '';
+  let b = []; try { b = campaign.bonusOpen(); } catch { return ''; } if (!b.length) return '';
+  return `<span class="src rb-or">or a bonus:</span>${b.slice(0, 3).map((x) => `<button class="chip btn rb-chip" data-rbonus="${x.id}" title="${String(x.why || '').replace(/"/g, '&quot;')} (optional, about ${x.min} min)">${ic('sparkle')} ${x.label} ${x.min}\u2032</button>`).join('')}`;
+}
 function pileBar(enc) {
   const bar = document.createElement('div'); bar.className = 'pilebar';
   const render = () => {
     const on = inPile(enc.id), qi = pileQueue.indexOf(enc.id), p = pile()[enc.id];
-    bar.innerHTML = `<button class="chip btn pilebtn${on ? ' on' : ''}" title="Keep this exercise in your personal pile, to look at again whenever you want (V opens the pile)">${on ? `${ic('starFull')} In my pile` : `${ic('star')} Keep for later`}</button>${on ? `<input class="pilenote" maxlength="140" placeholder="why keep it? (optional note)" value="${(p.note || '').replace(/"/g, '&quot;')}">` : ''}${qi >= 0 ? `<span class="src">${queueText(qi)}</span> ${qi + 1 < pileQueue.length ? '<button class="go pilenext">Next →</button>' : '<span class="src">last one</span>'}` : ''}`;
+    bar.innerHTML = `<button class="chip btn pilebtn${on ? ' on' : ''}" title="Keep this exercise in your personal pile, to look at again whenever you want (V opens the pile)">${on ? `${ic('starFull')} In my pile` : `${ic('star')} Keep for later`}</button>${on ? `<input class="pilenote" maxlength="140" placeholder="why keep it? (optional note)" value="${(p.note || '').replace(/"/g, '&quot;')}">` : ''}${qi >= 0 ? `<span class="src">${queueText(qi)}</span> ${qi + 1 < pileQueue.length ? '<button class="go pilenext">Next →</button>' : '<span class="src">last one</span>'}${runBonusHtml()}` : ''}`;
     bar.querySelector('.pilebtn').onclick = () => { togglePile(enc.id); render(); };
     const note = bar.querySelector('.pilenote'); if (note) { note.onkeydown = (e) => e.stopPropagation(); note.onchange = () => { const q = { ...pile() }; if (q[enc.id]) { q[enc.id] = { ...q[enc.id], note: note.value }; store.setVal('pile', q); } }; }
     const nx = bar.querySelector('.pilenext'); if (nx) nx.onclick = () => openFromPile(pileQueue[qi + 1], true);
+    bar.querySelectorAll('[data-rbonus]').forEach((b) => (b.onclick = () => { closePanel(true); campaign?.doBonus(b.dataset.rbonus); }));
   };
   render(); return bar;
 }

@@ -296,7 +296,8 @@ def campaign_message(P, slot, cs, base, cfg):
         when = 'arrives today' if bdays == 0 else 'arrives tomorrow' if bdays == 1 else f'arrives in {bdays} days'
         arm = f" Read {plural(boss['armour'], 'theory card')} first to strip its armour." if boss.get('armour') else ''
         return f"Weekly boss: the Warden of {short_course(boss['course'])} sheet {boss['n']} {when}, {plural(boss['hp'], 'question')} open (+{boss.get('reward', 0)} XP in time).{arm}"
-    ghost = f"{short_course(worst[0])}: the ghost is {worst[1]:g} weeks ahead. Every run closes the gap." if worst and worst[1] > 0 else 'You are level with the ghost. A run today keeps it that way.'
+    pct = cs.get('pct') or {}
+    ghost = ('Progress: ' + ' \u00b7 '.join(f"{short_course(c)} {v}%" for c, v in pct.items()) + '. Every finished stop moves these.') if pct else 'Every finished stop moves your progress.'  # (kept the name: the progress line)
     fading = f"{plural(cs['fading'], 'thing')} you passed {'is' if cs['fading'] == 1 else 'are'} fading: the run defends one." if cs.get('fading') else None
     streak, days, chest = cs.get('runStreak', 0), cs.get('runDays', 0), cs.get('chestAt')
     chest_line = f"{plural(days, 'run day')} this week, chest at {chest}." if chest else f"{plural(days, 'run day')} this week: the gold chest is open."
@@ -310,7 +311,7 @@ def campaign_message(P, slot, cs, base, cfg):
         tags = ['crossed_swords']
     elif slot == 'midday':
         if done_run or P.minutes_today() >= 5 or P.finished_today() >= 1: return None, 'already studied today'
-        title = pick(['The run has not started yet', 'Twenty minutes: the short run', 'The ghost is studying right now'])
+        title = pick(['The run has not started yet', 'Twenty minutes: the short run', 'Start with the first stop: it is the easy one'])
         lines.append(run_line)
         for x in (boss_line(), ghost): 
             if x: lines.append(x)
@@ -323,10 +324,27 @@ def campaign_message(P, slot, cs, base, cfg):
         lines.append(chest_line); b = boss_line()
         if b: lines.append(b)
         prio = 4 if streak or (bdays is not None and bdays <= 1) else 3; tags = ['fire'] if streak else ['seedling']
+    elif slot == 'afternoon':  # the run was started but stalled, or never started: a short nudge with what is left
+        if done_run: return None, 'run done today'
+        left = run.get('stops', 0) - run.get('done', 0)
+        if fresh and run.get('started') and run.get('done', 0) > 0:
+            title = pick([f"{plural(left, 'stop')} left in today's run", 'Half-way there: finish the run', 'You started well: finish today\u2019s run'])
+            lines.append(f"{run.get('done', 0)} of {run.get('stops', 0)} stops done. {plural(left, 'stop')} left, about {max(5, run.get('min', 20))} min.")
+        else:
+            title = pick(['No stop done yet today', 'The afternoon is still yours', 'One stop now, the rest follows'])
+            lines.append(run_line + ' Open the game and do just the first stop.')
+        lines.append(ghost); tags = ['runner']
+    elif slot == 'late':  # last call: only when the run is not finished, and gentle
+        if done_run: return None, 'run done today'
+        left = run.get('stops', 0) - run.get('done', 0)
+        title = f'Last call: {plural(left, "stop")} left' if fresh and run.get('stops') else 'Last call for today'
+        lines.append('Do one more stop before bed: it keeps what you learned today from fading.' if left > 1 else 'One stop and today\u2019s run is done.')
+        if streak: lines.append(f'Your {streak}-day run streak is on the line.')
+        prio = 4 if streak else 3; tags = ['crescent_moon']
     elif slot == 'weekly':
         w = P.week(); g = cs.get('grades') or {}
         title = f"Week in review: {plural(days, 'run day')}, {w['exercises']} exercises"
-        lines.append(f"Ghost: {cs.get('total', 0):g} weeks behind in total" + (f" ({', '.join(f'{short_course(c)} {v:g}' for c, v in behind.items() if v > 0)})." if any(v > 0 for v in behind.values()) else '.'))
+        lines.append(ghost)
         if g: lines.append('Grade forecast (rough): ' + ', '.join(f"{short_course(c)} {v:g}" for c, v in g.items()) + '.')
         if fading: lines.append(fading)
         lines.append(f"{plan['days']} days to the exams. Start the week with a run.")
@@ -403,8 +421,10 @@ def message(P, slot, base, cfg=None):
 
 def auto_slot(now):
     if now.hour < 11: return 'morning'
-    if now.hour < 16: return 'midday'
-    return 'weekly' if now.weekday() == 6 else 'evening'
+    if now.hour < 15: return 'midday'
+    if now.hour < 18: return 'afternoon'
+    if now.hour < 21: return 'weekly' if now.weekday() == 6 else 'evening'
+    return 'late'
 
 
 # ------------------------------------------------------------------ sending
@@ -428,7 +448,7 @@ def now_in(tzname, iso=None):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('--slot', default='auto', choices=['auto', 'morning', 'midday', 'evening', 'weekly'])
+    ap.add_argument('--slot', default='auto', choices=['auto', 'morning', 'midday', 'afternoon', 'evening', 'late', 'weekly'])
     ap.add_argument('--dry-run', action='store_true'); ap.add_argument('--force', action='store_true', help='ignore the skip rules and the sent-today memory')
     ap.add_argument('--test', action='store_true'); ap.add_argument('--json', action='store_true')
     ap.add_argument('--profile-file'); ap.add_argument('--now', help='ISO time, for tests')

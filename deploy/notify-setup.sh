@@ -53,12 +53,14 @@ ReadWritePaths=$DATA
 UNIT
 cat >"$ETC/systemd/system/physics-rpg-notify.timer" <<TIMER
 [Unit]
-Description=Physics RPG study notifications (morning, midday, evening)
+Description=Physics RPG study notifications (morning, midday, afternoon, evening, late)
 
 [Timer]
 OnCalendar=*-*-* 08:15:00 $TZNAME
 OnCalendar=*-*-* 13:15:00 $TZNAME
+OnCalendar=*-*-* 16:30:00 $TZNAME
 OnCalendar=*-*-* 19:45:00 $TZNAME
+OnCalendar=*-*-* 21:45:00 $TZNAME
 RandomizedDelaySec=120
 Persistent=false
 

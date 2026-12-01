@@ -31,12 +31,12 @@ ck('top bar shows the run', /0\/\d/.test(await p.textContent('#btn-run')), await
   ck('a run stop opens inside the run queue, showing the whole run (all stops, its length)', /Today’s run: \d+ of \d+ stops done \(\d+ min run\)/.test(bar), bar.slice(0, 120));
   await p.evaluate(() => window.__game.close()); await p.keyboard.press('KeyC'); await p.waitForTimeout(300);
 }
-await p.click('[data-week="solid-state/5"]'); await p.waitForTimeout(150);
-ck('a week unfolds with its theory and its sheet', await p.evaluate(() => /Week 5/.test(document.querySelector('.cp-week')?.innerText || '') && document.querySelectorAll('.cp-week [data-wopen]').length >= 4));
+const wk = await p.evaluate(() => document.querySelector('.cp-tile.you[data-week^="solid-state/"]')?.dataset.week || 'solid-state/5'); await p.click(`[data-week="${wk}"]`); await p.waitForTimeout(150);
+ck('a week unfolds with its theory and its sheet', await p.evaluate((n) => new RegExp(`Week ${n}`).test(document.querySelector('.cp-week')?.innerText || '') && document.querySelectorAll('.cp-week [data-wopen]').length >= 4, wk.split('/')[1]));
 const before = await p.evaluate(() => document.getElementById('btn-campaign').textContent);
 await p.click('.cp-week [data-knownto]'); await p.waitForTimeout(250);
 const after = await p.evaluate(() => document.getElementById('btn-campaign').textContent);
-ck('marking weeks as done on paper lowers "weeks behind"', before !== after && parseFloat(after.match(/[\d.]+/)) < parseFloat(before.match(/[\d.]+/)), `${before} -> ${after}`);
+ck('marking weeks as done on paper raises the progress (% done)', before !== after && parseFloat(after.match(/[\d.]+/)) > parseFloat(before.match(/[\d.]+/)), `${before} -> ${after}`);
 await p.screenshot({ path: '/tmp/shots/campaign.png' });
 // a fork: take the risk, the stop is swapped for a harder one and can be swapped back
 const hasAlt = await p.evaluate(() => !!document.querySelector('[data-alt]'));

@@ -686,3 +686,5 @@ html[data-theme=light] code { background: #eef2f7; }
 #d-zoom .chip { width: 34px; height: 34px; padding: 0; font-size: 18px; line-height: 1; display: flex; align-items: center; justify-content: center; }
 body.touch #d-zoom, body.lite #d-zoom { display: none; }
 .opt.struck { opacity: .45; text-decoration: line-through; }
+/* narrow desktop window (e.g. half the screen next to a PDF reader): an open exercise fills the window */
+@media (max-width: 760px) { body:not(.touch) #side { width: 100vw; border-left: 0; } body:not(.touch) #hud .tl { top: 60px; max-width: 70vw; } }

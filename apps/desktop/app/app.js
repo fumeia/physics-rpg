@@ -141,9 +141,14 @@ function openGame() {
   win.loadURL(`rpg://game/index.html${q}`);
 }
 function createWindow() {
-  win = new BrowserWindow({ width: 1366, height: 860, minWidth: 900, minHeight: 600, backgroundColor: '#070a12', title: 'Physics RPG', icon: path.join(CTX.builtinDir, 'icon.png'), autoHideMenuBar: true,
+  // size and place: remembered from the last time (so it can sit next to a PDF reader, e.g. half the screen), small minimum
+  let bounds = {}; try { bounds = JSON.parse(fs.readFileSync(path.join(app.getPath('userData'), 'window.json'), 'utf8')) || {}; } catch { /* first start */ }
+  win = new BrowserWindow({ width: bounds.width || 1366, height: bounds.height || 860, ...(Number.isFinite(bounds.x) ? { x: bounds.x, y: bounds.y } : {}), minWidth: 480, minHeight: 420, backgroundColor: '#070a12', title: 'Physics RPG', icon: path.join(CTX.builtinDir, 'icon.png'), autoHideMenuBar: true,
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: false, spellcheck: false } });
   Menu.setApplicationMenu(null);
+  if (bounds.maximized) win.maximize();
+  const saveBounds = () => { try { fs.writeFileSync(path.join(app.getPath('userData'), 'window.json'), JSON.stringify({ ...(win.isMaximized() ? bounds : win.getNormalBounds()), maximized: win.isMaximized() })); } catch { /* ignore */ } };
+  let bt = 0; for (const ev of ['resize', 'move']) win.on(ev, () => { clearTimeout(bt); bt = setTimeout(saveBounds, 500); }); win.on('close', saveBounds);
   win.webContents.setUserAgent(win.webContents.getUserAgent() + ` PhysicsRPG-Electron/${VERSION}`);
   win.webContents.on('before-input-event', (ev, i) => {
     if (i.type !== 'keyDown') return; const k = i.key.toLowerCase();

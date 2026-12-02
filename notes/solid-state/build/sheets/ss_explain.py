@@ -436,3 +436,26 @@ EXPLAIN[(4, 2)] = [r"""<p><b>Why start here:</b> every heat-capacity question in
 EXPLAIN[(5, 1)] = [r"""<p><b>Why count grid points:</b> a finite crystal of length $L$ with periodic boundary conditions allows only waves with $e^{ikL}=1$, i.e. $k=2\pi m/L$. Each allowed $k$ is one mode per branch, so “number of modes” = “volume of $k$-space × points per volume”. Turning the $k$-integral into an $\omega$-integral gives the density of states.</p>"""] + EXPLAIN[(5, 1)]
 EXPLAIN[(5, 3)] = [r"""<p><b>Translating the notation</b> is half of this exercise: once you see that $p_3(L/2\pi)^3\int d^3k$ is the script’s $\sum_{\rm branches}\frac V{(2\pi)^3}\int d^3q$, the rest is a change of variables.</p>"""] + EXPLAIN[(5, 3)]
 EXPLAIN[(5, 4)] = [r"""<p><b>Why the average factorises:</b> $e^{i\vec G\cdot(\mathbf r_j+\vec u)}=e^{i\vec G\cdot\mathbf r_j}e^{i\vec G\cdot\vec u}$, and only the second factor depends on time. If all atoms jiggle with the same statistics, its average is the same number for every $j$ and can be pulled out of the sum.</p>"""] + EXPLAIN[(5, 4)]
+
+# Dec 2026: the explanations that worked in a tutoring session, added to the steps they belong to (each appended as extra paragraphs,
+# so they also become later hints)
+def _add(k, i, html): EXPLAIN[k][i] = EXPLAIN[k][i] + html
+_add((5, 1), 2, r"""<p><b>Why the density is 1/spacing:</b> density means points per unit length. Points a distance $\Delta$ apart each own one stretch of
+length $\Delta$, so one unit of length holds $1/\Delta$ of them (fence posts 2 m apart: half a post per metre). Here $\Delta k=2\pi/L$, so
+$L/2\pi$ per unit of $k$; in 2D each point owns a square $(2\pi/L)^2$, in 3D a cube $(2\pi/L)^3$. Check: $L=10a$ gives exactly 10 points in the zone
+$[-\pi/a,\pi/a]$, one per unit cell. (There is no fixed symbol for this density; avoid plain $\rho$, the script uses it for other things.)</p>""")
+_add((5, 1), 3, r"""<p><b>Where the shapes come from:</b> the condition $\omega<\omega_0$ means $|\mathbf k|<k_0=\omega_0/v_s$, i.e. all vectors shorter
+than $k_0$: an interval (1D), a disc (2D), a ball (3D). Write it as an integral by slicing it into <b>onion layers of equal $|\mathbf k|$</b>
+(equal $\omega$): the two points $\pm k$ with $2\,dk$ (1D), a ring $2\pi k\,dk$ (2D), a shell $4\pi k^2dk$ (3D). Picture: graph paper with one dot
+per $2\pi/L$, $p_d$ vibrations per dot, and you count the dots inside a circle of radius $\omega_0/v_s$.</p>""")
+_add((5, 2), 0, r"""<p><b>Analogy:</b> a class where you know how many students have each grade. The number of students is the sum of the counts; the sum
+of all grades is the sum of (count × grade). Same here: $N=\int g\,d\omega$, and $E=\int g(\omega)\,\hbar\omega\,(n_B+\frac12)\,d\omega$, each mode
+weighted by its energy. The upper limit is the Debye frequency $\omega_D$, where the model stops.</p>""")
+_add((5, 2), 2, r"""<p><b>Careful with $d\omega$:</b> $\omega=\frac{k_BT}{\hbar}x$ gives $d\omega=\frac{k_BT}{\hbar}dx$, so together with $\omega^2$ three powers
+of $k_BT$ come out in front. The upper limit is the same $x$ at $\omega_D$: $x_D=\frac{\hbar\omega_D}{k_BT}=\frac{T_D}{T}$, with $T_D:=\hbar\omega_D/k_B$
+just the Debye energy written as a temperature (a material constant). $x_D$ measures how cold you are compared with $T_D$, so it depends on
+$T$: that is why the integral is not a constant in general, and why the two limits differ.</p>""")
+_add((5, 2), 4, r"""<p><b>Why $\infty$ is allowed:</b> the integrand $x^2/(e^x-1)$ dies off exponentially: about 0.63 near $x=2$, 0.0045 at $x=10$,
+$10^{-6}$ at $x=20$. Almost the whole integral comes from $x\lesssim10$, so stopping at $x_D=1000$ or at $\infty$ makes no difference, and the
+integral becomes a pure number, $2\zeta(3)\approx2.404$. Physically: $x\gg1$ are modes with $\hbar\omega\gg k_BT$, too expensive to excite at
+this temperature (frozen). Only after this step may you treat the integral as a constant when you take $dE/dT$.</p>""")

@@ -9,6 +9,7 @@ import { buildTargets, mountExplorer } from './explorer.js';
 import { diagnose } from './diagnose.js';
 import { logMistake } from './mistakes.js';
 import { confBar, recordConf } from './confidence.js';
+import { guideFor, mountGuide } from './guide.js';
 
 export const STEP_HINT_COST = 2; // one graded hint on a sheet or book step
 export const HINT_COST = 5, FIRST_TRY_BONUS = 3, PREDICT_XP = 10, BONUS_STEP_XP = 5;
@@ -521,8 +522,8 @@ function mountDerive(enc, el, env) {
     <div class="callout exam"><div class="ctitle">Goal</div>${enc.goal}</div>
     ${enc.given?.length ? `<h3>Given</h3><ul>${enc.given.map((g) => `<li>${g}</li>`).join('')}</ul>` : ''}
     <p class="src">Do each step on paper first, then reveal the reference step and compare. Never seen it before? Walk through the reference solution first, then try it on paper.</p>
-    <div class="row"><button class="chip btn" id="dwalk">${ic('steps')} Walk me through it: open the next step</button></div>
-    <div id="dsteps"></div><div id="dkeys"></div><div id="result"></div>`);
+    <div class="row">${guideFor(enc.id) ? `<button class="chip btn gbtn" id="dguide">${ic('speech')} Guide me: small questions, one at a time</button>` : ''}<button class="chip btn" id="dwalk">${ic('steps')} Walk me through it: open the next step</button></div>
+    <div id="dguidebox"></div><div id="dsteps"></div><div id="dkeys"></div><div id="result"></div>`);
   const host = el.querySelector('#dsteps'); let revealed = 0;
   enc.steps.forEach((s, n) => {
     const d = document.createElement('div'); d.className = 'step';
@@ -542,6 +543,8 @@ function mountDerive(enc, el, env) {
       if (++revealed === enc.steps.length) keys();
     };
   });
+  // guide me: the Socratic path (guide.js), above the reference steps
+  const gb = el.querySelector('#dguide'); if (gb) gb.onclick = () => { gb.remove(); mountGuide(el.querySelector('#dguidebox'), enc, M); };
   // walk-through: open the reference steps one by one, in order (the same as pressing each step's reveal button)
   const walk = el.querySelector('#dwalk');
   if (walk) walk.onclick = () => { const nx = [...host.querySelectorAll('[data-rv]')].find((b) => b.style.display !== 'none'); if (!nx) { walk.remove(); return; } nx.click(); nx.closest('.step')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); if (![...host.querySelectorAll('[data-rv]')].some((b) => b.style.display !== 'none')) walk.remove(); };

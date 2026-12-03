@@ -142,9 +142,11 @@ export function buildRun({ weeks, isPassed, known, taught, due = [], minutes = 4
       if (!p.next || !inFocus(cid)) continue;
       const rd = (p.next.reading || []).find((id) => !isPassed(id) && !isLocked(id) && !seen.has(id));
       if (rd) { if (!fits(rd)) continue; any = cAdd(rd, 'read', `Catch-up, ${label(cid)}: read this part of the script first`, cid) || any; } // the reading first; if it does not fit, the theory waits
-      const th = open(cid, 'theory')[0], pr = open(cid, 'practice')[0];
+      // the next exercise: the earliest open sheet question of the weeks reached so far (questions left in a week that already counts as
+      // done come before the next week's sheet), skipping weeks marked as done on paper or as skim
+      const th = open(cid, 'theory')[0], left = weeks[cid].filter((w) => w.n < p.next.n && !known?.[cid]?.has(w.n) && !skim?.[cid]?.has(w.n)).flatMap((w) => w.practice).find((id) => !isPassed(id) && !isLocked(id) && !seen.has(id)), pr = left || open(cid, 'practice')[0];
       if (th && fits(th)) any = cAdd(th, 'theory', `Catch-up, ${label(cid)}: read this first`, cid) || any;
-      if (pr && fits(pr)) any = cAdd(pr, 'sheet', `Catch-up, ${label(cid)}: ${th ? 'then the exercise that uses it' : 'next open exercise'}`, cid) || any;
+      if (pr && fits(pr)) any = cAdd(pr, 'sheet', left ? `Still open from an earlier week of ${label(cid).split(',')[0].replace(/^week \d+/, 'the course')}: finish that sheet first` : `Catch-up, ${label(cid)}: ${th ? 'then the exercise that uses it' : 'next open exercise'}`, cid) || any;
     }
     if (!any || cu >= share.catch) break;
   }

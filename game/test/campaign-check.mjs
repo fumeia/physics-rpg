@@ -56,6 +56,13 @@ const long = buildRun({ weeks, isPassed: none, known, taught: 9, due: [], minute
     const core = catalog.find((c) => c.id === cid).rooms.flatMap((r) => r.encounters).filter((e) => e.type !== 'sandbox' && !e.sim && !e.synthetic && !(e.book && !e.sheet)); ok(`${cid}: no card left without a week (${core.length - core.filter((e) => all.includes(e.id)).length} missing)`, core.every((e) => all.includes(e.id))); }
   const d0 = Math.floor(Date.now() / 86400000), lr2 = [0, 1, 2, 3].map((d) => buildRun({ weeks, isPassed: none, known, taught: 9, minutes: 90, encOf, day: d0 + d }).stops.map((s) => s.kind));
   ok('long runs mix in old-exam problems while the course is still behind (within 4 days)', lr2.some((k) => k.includes('exam')), JSON.stringify(lr2));
+  { // a week that counts as done (theory + half its sheet) keeps its open sheet questions: they come before the next week's sheet
+  const ss = weeks['solid-state'], w = ss.find((x) => x.practice.length >= 3 && x.n >= 3), half = w.practice.slice(0, Math.ceil(w.practice.length / 2));
+  const passedSet = new Set([...ss.filter((x) => x.n < w.n).flatMap((x) => [...x.theory, ...x.practice, ...(x.reading || [])]), ...w.theory, ...(w.reading || []), ...half]);
+  const lr = buildRun({ weeks: { 'solid-state': ss }, isPassed: (id) => passedSet.has(id), known: {}, taught: 14, minutes: 90, encOf, focus: ['solid-state'] });
+  const left = w.practice.filter((id) => !passedSet.has(id)), firstSheet = lr.stops.find((x) => x.kind === 'sheet');
+  ok(`week ${w.n} done with half its sheet: its open questions come first`, firstSheet && left.includes(firstSheet.id), `${firstSheet?.id} not in ${left}`);
+}
   const r45 = Array.from({ length: 14 }, (_, d) => buildRun({ weeks, isPassed: none, known, taught: 9, minutes: 45, encOf, day: d0 + d }).stops.map((s) => s.kind));
   ok('45-min runs rotate: over two weeks some days bring an old-exam problem, others an extra card', r45.some((k) => k.includes('exam')) && r45.some((k) => k.includes('extra')), JSON.stringify(r45.map((k) => k.filter((x) => x === 'exam' || x === 'extra'))));
 }

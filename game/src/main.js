@@ -4,6 +4,7 @@ import { World, SCALE } from './world.js';
 import { Player } from './player.js';
 import { TunnelSim } from './sim.js';
 import { mount, finish as finishEncounter } from './encounters.js';
+import { addGuides } from './guide.js';
 import { initBreaks, checkBreak, onBreak, breakSecondsOn, breaksOn, offerBreak } from './breaks.js';
 import { store, setXpHook, localDate, weekKey } from './store.js';
 import { M, prettyText } from './math.js';
@@ -103,6 +104,7 @@ async function boot() {
   const syncP = initSync(), glossP = loadGlossary(); // the profile and the glossary load alongside the courses
   for (const u of ['content/manifest.json', 'content/radar.json', 'content/links.json', 'content/links-plain-1.json', 'content/links-plain-2.json', 'content/path.json', 'content/qm/forge.json', 'content/units-duel.json', 'content/qm/derivations.json', 'content/campaign.json']) soft(u);
   for (const c of COURSES) for (const f of ['hints', 'hints-2', 'blitz']) soft(`content/${c.dir}/${f}.json`);
+  for (const c of COURSES) soft(`content/${c.dir}/guides.json`).then((g) => addGuides(g)); // "Guide me" question paths (optional files)
   progress(3, 'Loading the courses...');
   const labsP = Promise.all(['labs', 'labs-qm', 'labs-solid-state', 'labs-astrophysics'].map((f) => soft(`content/${f}.json`)));
   const idxs = await Promise.all(COURSES.map((c) => fetchJson(`content/${c.dir}/index.json`))), roomTotal = idxs.reduce((n, i) => n + i.rooms.length, 0); let roomsGot = 0;

@@ -688,3 +688,8 @@ body.touch #d-zoom, body.lite #d-zoom { display: none; }
 .opt.struck { opacity: .45; text-decoration: line-through; }
 /* narrow desktop window (e.g. half the screen next to a PDF reader): an open exercise fills the window */
 @media (max-width: 760px) { body:not(.touch) #side { width: 100vw; border-left: 0; } body:not(.touch) #hud .tl { top: 60px; max-width: 70vw; } }
+/* Guide me (guide.js): one question at a time, answered ones stay above */
+.guide { border-left: 3px solid var(--accent); padding: 4px 0 4px 12px; margin: 8px 0 14px; }
+.guide-q { margin: 8px 0; } .guide-q.done { opacity: .85; } .guide-q .gq { margin-bottom: 4px; }
+.guide .ga { background: color-mix(in srgb, var(--good) 9%, transparent); border-radius: 6px; padding: 6px 10px; margin: 6px 0; }
+.guide .opts { display: flex; flex-direction: column; gap: 6px; margin: 6px 0; }

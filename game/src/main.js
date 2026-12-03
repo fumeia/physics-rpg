@@ -17,6 +17,7 @@ import { mistakes, updateMistake, weakSpots } from './mistakes.js';
 import { renderDrillTab, setDrillData, drillData } from './drills.js';
 import { initTouch } from './touch.js';
 import { createCampaign } from './campaignui.js';
+import { paceKind, baseMin, setPace } from './campaign.js';
 import * as battle from './battle.js';
 import { createQuality } from './quality.js';
 import { notePass, noteFail, meanRetention } from './memory.js';
@@ -557,13 +558,27 @@ function studyTagNow() {
 }
 let lastStudyAt = performance.now(), studyTag = null;
 function flushStudy() { if (studyAcc >= 1) store.addActive(Math.round(studyAcc), studyTag); studyAcc = 0; }
+// time on each card (active study seconds, the same measure as the study time): when a card is finished, its measured time over its
+// planned time updates your pace for that kind of card (flags.pace {kind: {f, n}}), which the runs use for their estimates
+const encSec = {}; let encSecId = null;
+function notePace(id) {
+  const ref = encIndex.get(id); if (!ref) return; const sec = (encSec[id] || 0) + ((store.val('encSec', {}) || {})[id] || 0); delete encSec[id];
+  { const all = { ...(store.val('encSec', {}) || {}) }; if (all[id]) { delete all[id]; store.setVal('encSec', all); } }
+  if (sec < 60) return; // opened and finished at once (done on paper before, or a misclick): says nothing about the pace
+  const kind = paceKind(ref.enc), ratio = Math.min(5, Math.max(0.3, sec / 60 / baseMin(ref.enc)));
+  const pace = { ...(store.val('pace', {}) || {}) }, p = pace[kind] || { f: 1, n: 0 };
+  const w = p.n < 2 ? 0.6 : 0.3; // the first cards move the estimate quickly, later ones smooth it
+  pace[kind] = { f: Math.round(((1 - w) * p.f + w * ratio) * 100) / 100, n: p.n + 1 }; store.setVal('pace', pace); setPace(pace);
+}
+window.addEventListener('encounter-done', (ev) => { if (ev.detail?.ok) notePace(ev.detail.id); });
 function tickStudy() { // real elapsed time, not the frame step: a slow frame rate must not shorten the count
   const now = performance.now(), dt = Math.min(2, (now - lastStudyAt) / 1000); lastStudyAt = now;
   if (!activelyStudying()) return;
   const tag = studyTagNow();
   if (studyTag && (tag.course !== studyTag.course || tag.kind !== studyTag.kind)) flushStudy(); // switched exercise kind: book the time so far
   studyTag = tag;
-  studyAcc += dt; if (studyAcc >= 15) { flushStudy(); checkGoal(); checkBreak(); }
+  studyAcc += dt; if (current?.enc?.id) encSec[current.enc.id] = (encSec[current.enc.id] || 0) + dt;
+  if (studyAcc >= 15) { flushStudy(); checkGoal(); checkBreak(); if (current?.enc?.id && encSec[current.enc.id] > 60) { const all = { ...(store.val('encSec', {}) || {}) }, id = current.enc.id; all[id] = (all[id] || 0) + encSec[id]; encSec[id] = 0; store.setVal('encSec', Object.fromEntries(Object.entries(all).slice(-200))); } }
 }
 function runAchievements() {
   const have = { ...(store.val('ach', {}) || {}) }, ctx = achContext({ catalog, isPassed: isPassedEnc, store, level: levelOf(store.xp).lv, streak: streakNow().count });

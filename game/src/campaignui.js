@@ -5,7 +5,7 @@ import { buildWeeks, weekStatus, position, lectureWeek, taughtWeeks, buildRun, c
 import { ic } from './icons.js';
 import { todayStr, daysToExam, examDateOf, examDateKnown } from './missions.js';
 import { fightsToday, enemyOf, spriteSvg, gradeBook } from './battle.js';
-import { EST_MIN } from './campaign.js';
+import { EST_MIN, estMin, setPace } from './campaign.js';
 import { meanRetention, fading, forecast } from './memory.js';
 
 const ACT_ICON = { hunt: ic('search'), explain: ic('speech'), blitz: ic('zap') };
@@ -69,7 +69,8 @@ export function createCampaign(ctx) {
   const doneWeeks = (cid) => W()[cid].filter((w) => weekStatus(w, cleared, known()[cid], skim()[cid]).done).length;
   const finishBy = () => store.val('finishBy', FINISH_DEFAULT) || FINISH_DEFAULT;
   const daysLeft = () => Math.max(1, Math.ceil((Date.parse(finishBy() + 'T23:59:00') - Date.now()) / 86400000));
-  const estOf = (id) => { const e = ctx.encIndex.get(id)?.enc; return e?.reading ? Math.min(40, e.minutes || 20) : EST_MIN[e?.type] || 10; };
+  setPace(store.val('pace', {})); // your measured pace per kind of card (main.js updates it after every finished card)
+  const estOf = (id) => estMin(ctx.encIndex.get(id)?.enc);
   function remaining() {
     const by = {}; let total = 0, examMin = 0, extraMin = 0; const kn = known(), sk = skim();
     for (const cid of courses()) {
@@ -252,7 +253,7 @@ export function createCampaign(ctx) {
   }
   // ---- groundwork: a card that needs earlier material first is parked; its groundwork takes its place in the run
   const parked = () => ({ ...(store.val('parked', {}) || {}) });
-  const preStop = (id, title) => { const e = ctx.encIndex.get(id)?.enc; return { id, kind: 'pre', min: e?.reading ? Math.min(40, e.minutes || 20) : EST_MIN[e?.type] || 10, why: `Groundwork for \u201c${title}\u201d: the earlier part it builds on` }; };
+  const preStop = (id, title) => { const e = ctx.encIndex.get(id)?.enc; return { id, kind: 'pre', min: estMin(e), why: `Groundwork for \u201c${title}\u201d: the earlier part it builds on` }; };
   function groundwork(id, pre, title, why) {
     const pk = parked(); pk[id] = { at: Date.now(), pre, title, why }; store.setVal('parked', pk);
     if (why === 'unclear') store.setVal('unclear', [...(store.val('unclear', []) || []).filter((x) => x.id !== id), { id, title, at: Date.now() }].slice(-60));
@@ -289,7 +290,7 @@ export function createCampaign(ctx) {
   // bonus: they are not counted in the run's minutes and stops, and a run is complete without them. A mock exam is a real stop.
   const isBonus = (s) => !!s.action && s.kind !== 'mock';
   const runInfo = () => { const r = run(), st = r.stops.map((s) => stopState(r, s)), core = r.stops.map((s, i) => [s, st[i]]).filter(([s]) => !isBonus(s));
-    return { r, st, done: core.filter(([, x]) => x !== 'open').length, total: core.length, complete: core.length > 0 && core.every(([, x]) => x !== 'open'),
+    return { r, st, done: core.filter(([, x]) => x !== 'open').length, total: core.length, complete: (core.length > 0 && core.every(([, x]) => x !== 'open')) || !!r.ticked,
       coreMin: core.reduce((a, [s2]) => a + s2.min, 0), openMin: core.filter(([, x]) => x === 'open').reduce((a, [s2]) => a + s2.min, 0), bonusMin: r.stops.filter(isBonus).reduce((a, s2) => a + s2.min, 0), bonusN: r.stops.filter(isBonus).length }; };
   function startRun(skipId) {
     if (!isSetup()) { ctx.openCampaign(); return; }
@@ -323,10 +324,30 @@ export function createCampaign(ctx) {
   function canUndo() { const pr = prevRuns(); if (!pr.length) return false; const { r, st } = runInfo(); return !r.summarized && st.every((x) => x === 'open'); }
   function undoNewRun() { if (!canUndo()) return false; const pr = prevRuns(), last = pr[pr.length - 1]; store.setVal('runsPrev', { date: todayStr(), runs: pr.slice(0, -1) }); store.setVal('run', last); return true; }
   // called after every finished exercise: when the last stop of the run is finished, log it and show the summary once
+  // A started run that no longer fits the day: shorten what is left to a time budget (the open stops in order that fit; the others
+  // are dropped and come back in tomorrow's run, they are not done), or stop here (budget 0). The run then counts as finished for
+  // today (streak, chest) as soon as every kept stop is done; at least one finished stop is needed.
+  function shortenRest(budget) {
+    const r = run(), st = r.stops.map((x) => stopState(r, x)); if (!r.startedAt || !st.some((x, i) => x !== 'open' && !isBonus(r.stops[i]))) return false;
+    let used = 0; const kept = [], dropped = [];
+    r.stops.forEach((x, i) => { if (st[i] !== 'open' || isBonus(x)) { kept.push(x); return; } const m = estOf(x.id) || x.min; if (budget > 0 && used + m / 2 <= budget) { kept.push({ ...x, min: m }); used += m; } else dropped.push(x.id); });
+    store.setVal('run', { ...r, stops: kept, dropped: [...(r.dropped || []), ...dropped], shortened: budget, est: kept.reduce((a, x) => a + x.min, 0) });
+    onProgress(); return true;
+  }
+  // 2 hours or more of study today: today's run can be ticked as done whatever its stops say. Finished cards stay done (they never
+  // repeat), open stops are not marked done: they come back in the next runs, and the finish plan recomputes from what is left.
+  const TICK_MIN = 120;
+  function tickRun() {
+    if (studiedToday() < TICK_MIN) return false;
+    const r = run(); if (!r.startedAt) { r.startedAt = Date.now(); r.xp0 = store.xp; r.behind0 = behindTotal(); }
+    const st = r.stops.map((x) => stopState(r, x)), dropped = r.stops.filter((x, i) => st[i] === 'open' && !isBonus(x)).map((x) => x.id);
+    store.setVal('run', { ...r, stops: r.stops.filter((x, i) => !(st[i] === 'open' && !isBonus(x))), dropped: [...(r.dropped || []), ...dropped], ticked: Date.now() });
+    onProgress(); return true;
+  }
   function onProgress() {
     settleDungeon(); syncReread();
     const r = store.val('run', null); if (!r || r.date !== todayStr() || !r.startedAt || r.summarized) return false;
-    const st = r.stops.map((s) => stopState(r, s)); if (!r.stops.some((s) => !isBonus(s)) || !st.every((x, i) => x !== 'open' || isBonus(r.stops[i]))) return false;
+    const st = r.stops.map((s) => stopState(r, s)); if (!r.ticked && (!r.stops.some((s) => !isBonus(s)) || !st.every((x, i) => x !== 'open' || isBonus(r.stops[i])))) return false;
     let bonus = 0; r.stops.forEach((s, i) => { if (s.risk && st[i] === 'done') bonus += s.bonus || 0; }); if (bonus) store.addXp(bonus); r.bonus = bonus;
     payBosses(); settleDungeon();
     // resonance: two stops of this run sit in rooms that a cross-course connection links
@@ -440,7 +461,8 @@ export function createCampaign(ctx) {
     const sum = complete && r.summarized ? `<p class="msg good">Run complete: ${st.filter((x) => x === 'done').length} of ${total} passed, ${r.xp1 - r.xp0 >= 0 ? '+' : '−'}${Math.abs(r.xp1 - r.xp0)} XP${r.bonus ? ` (risk bonus +${r.bonus})` : ''}${r.behind0 - r.behind1 > 0 ? `, ${(r.behind0 - r.behind1).toFixed(1)} weeks of catch-up done` : ''}. ${st.includes('failed') ? 'The missed ones come back as respawns.' : ''}</p>${r.resonance ? `<p class="msg good">Resonance (+15 XP): <b>${esc(r.resonance.title)}</b> \u2014 two stops of this run are the same physics in two courses. <button class="link" data-reso="${r.resonance.a}">show the connection</button></p>` : ''}` : '';
     return `<div class="cp-run"><div class="cp-runhead"><div><h3>Today’s run${r.n > 1 ? ` #${r.n}` : ''}</h3><span class="src">${total ? `${done} of ${total} stops · about ${ri.coreMin} min${done && ri.openMin ? `, about ${ri.openMin} min of planned work still open` : ''}${ri.bonusN ? ` (+ ${ri.bonusN} bonus stop${ri.bonusN === 1 ? '' : 's'}, ${ri.bonusMin} min, optional)` : ''} · run streak ${runStreak()} day${runStreak() === 1 ? '' : 's'}` : 'nothing open'}</span></div>${total && !complete ? `<button class="go cp-go cp-go-top" data-cpstart>${r.startedAt ? 'Continue' : 'Start the run'} ${ic('play')}</button>` : ''}
       <div class="row cp-focus"><span class="src">Today's focus:</span><button class="chip btn${focusToday().length ? '' : ' cur'}" data-focus="" title="Automatic: the course you are furthest behind in comes first">Auto</button>${courses().map((c) => { const i = focusToday().indexOf(c); return `<button class="chip btn${i >= 0 ? ' cur' : ''}" data-focus="${c}" title="Tap the courses in the order you want them today; tap again to remove">${i >= 0 ? `<b>${i + 1}</b> ` : ''}${ctx.courseName(c)}</button>`; }).join('')}${focusToday().length ? '<span class="src">other courses: only sheets due within 3 days</span>' : ''}</div>
-      <div class="row">${LENGTHS.map(([m, l]) => `<button class="chip btn${m === runMode() ? ' cur' : ''}" data-len="${m}" title="${{ auto: 'What is left of today’s target of the finish plan', short: 'Half of the daily target', normal: 'The daily target of the finish plan', long: 'One and a half times the daily target' }[m]}">${l} ${minutesOf(m)}′</button>`).join('')}</div></div>
+      ${r.startedAt && !complete && total ? (() => { const left = r.stops.reduce((a, x, i) => a + (st[i] === 'open' && !isBonus(x) ? estOf(x.id) || x.min : 0), 0), any = st.some((x, i) => x !== 'open' && !isBonus(r.stops[i])); return `<div class="row cp-left"><span><b>About ${left} min left</b> in this run (at your measured pace).</span>${any ? `<span class="src">Not enough time today?</span>${[15, 30, 45].filter((m) => m < left).map((m) => `<button class="chip btn" data-shorten="${m}" title="Keep only the next stops that fit in ${m} min; the others come back tomorrow">Shorten to ${m}\u2032</button>`).join('')}<button class="chip btn" data-shorten="0" title="Close today\u2019s run with what you did; the open stops come back tomorrow">Stop here for today</button>` : ''}</div>`; })() : `<div class="row">${LENGTHS.map(([m, l]) => `<button class="chip btn${m === runMode() ? ' cur' : ''}" data-len="${m}" title="${{ auto: 'What is left of today’s target of the finish plan', short: 'Half of the daily target', normal: 'The daily target of the finish plan', long: 'One and a half times the daily target' }[m]}">${l} ${minutesOf(m)}′</button>`).join('')}</div>`}</div>
+      ${!complete && studiedToday() >= TICK_MIN ? `<div class="row cp-tick"><button class="chip btn ok" data-tick>${ic('check')} Tick today\u2019s run: ${Math.floor(studiedToday() / 60)} h ${studiedToday() % 60} min studied today</button><span class="src">what you finished stays done; the open stops come back in the next runs</span></div>` : ''}
       ${weekHtmlRow()}
       ${earlierHtml()}
       ${parkedHtml()}
@@ -499,6 +521,8 @@ export function createCampaign(ctx) {
     const okb = host.querySelector('#cp-setup-ok'); if (okb) okb.onclick = () => { const k = {}; host.querySelectorAll('[data-setval]').forEach((el) => { k[el.dataset.setval] = Array.from({ length: +el.dataset.v }, (_, i) => i + 1); }); store.setVal('campaignKnown', k); store.setVal('campaignSetup', true); store.setVal('run', null); re(); };
     host.querySelectorAll('[data-cpstart]').forEach((b) => (b.onclick = () => host.querySelector('#cp-start')?.click()));
     host.querySelectorAll('[data-focus]').forEach((b) => (b.onclick = () => { const c = b.dataset.focus, cur = focusToday(); setFocus(!c ? [] : cur.includes(c) ? cur.filter((x) => x !== c) : [...cur, c]); re(); }));
+    host.querySelector('[data-tick]')?.addEventListener('click', () => { if (tickRun()) { ctx.toast(`Today\u2019s run is ticked: ${Math.floor(studiedToday() / 60)} h ${studiedToday() % 60} min of study. Well done. The open stops come back tomorrow.`); re(); } });
+    host.querySelectorAll('[data-shorten]').forEach((b) => (b.onclick = () => { if (shortenRest(+b.dataset.shorten)) { ctx.toast(+b.dataset.shorten ? `Shortened: the rest of today\u2019s run fits in ${b.dataset.shorten} min. The other stops come back tomorrow.` : 'Today\u2019s run is closed with what you did. Well done for today; the open stops come back tomorrow.'); re(); } }));
     host.querySelectorAll('[data-len]').forEach((b) => (b.onclick = () => { store.setVal('runMinutes', b.dataset.len); replan(runMinutes()); re(); }));
     const xm = host.querySelector('#cp-x-mock'); if (xm) xm.onclick = () => { const c = courses().map((cid) => ({ cid, d: examDateKnown(cid) ? Date.parse(examDateOf(cid)) : Infinity })).sort((a, b) => a.d - b.d)[0]?.cid; ctx.openExam(c); };
     const xx = host.querySelector('#cp-x-mix'); if (xx) xx.onclick = () => ctx.openTab('mix');

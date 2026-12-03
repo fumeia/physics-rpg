@@ -5,6 +5,13 @@
 // exercises and calculation fights where a course has no sheets). A week counts as done when it was marked "known" (done on
 // paper, outside the game) or when all its theory and at least half of its practice are passed.
 const DAY = 86400000;
+// Your own pace: a factor per kind of card (measured active time / planned time, main.js keeps it in flags.pace), so the runs plan
+// with the minutes you really need. estMin(e) is the planned length of one card everywhere (runs, finish plan, run lengths).
+let PACE = {};
+export const setPace = (p) => { PACE = p && typeof p === 'object' ? p : {}; };
+export const paceKind = (e) => (!e ? 'other' : e.reading ? 'read' : e.sheet || e.book ? 'sheet' : e.type === 'boss' ? 'exam' : e.type || 'other');
+export const baseMin = (e) => (e?.reading ? Math.min(40, e.minutes || 20) : EST_MIN[e?.type] || 10);
+export const estMin = (e) => Math.max(3, Math.round(baseMin(e) * Math.min(4, Math.max(0.6, PACE[paceKind(e)]?.f || 1))));
 export const EST_MIN = { lesson: 10, quiz: 8, derive: 15, calc: 15, lab: 12, 'predict-observe': 10, boss: 30, sandbox: 5 };
 const THEORY = new Set(['lesson', 'quiz']);
 
@@ -108,7 +115,7 @@ export function buildRun({ weeks, isPassed, known, taught, due = [], minutes = 4
   // it fits); nothing is cut afterwards, so a run can be a few minutes off its nominal length. Kinds with long cards that get only a
   // small share (an exam problem of 30 min in a share of 12) rotate over the days, so over a week each kind gets its proportion.
   const stops = [], seen = new Set(); let used = 0;
-  const est = (id) => { const e = encOf(id); return e?.reading ? Math.min(40, e.minutes || 20) : EST_MIN[e?.type] || 10; };
+  const est = (id) => estMin(encOf(id));
   const add = (id, kind, why, course) => { if (!id || seen.has(id) || !encOf(id)) return false; seen.add(id); stops.push({ id, kind, why, course, min: est(id) }); used += est(id); return true; };
   // priority = (weeks behind + 0.5) x urgency, urgency = (first exam + 7 days) / (this exam + 7 days): 1 for the first exam, less for later ones
   const firstDays = examDays ? Math.min(...Object.values(examDays)) : 0, urgency = (cid) => (examDays && Number.isFinite(examDays[cid]) ? (firstDays + 7) / (examDays[cid] + 7) : 1);

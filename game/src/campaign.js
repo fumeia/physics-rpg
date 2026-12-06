@@ -11,7 +11,16 @@ let PACE = {};
 export const setPace = (p) => { PACE = p && typeof p === 'object' ? p : {}; };
 export const paceKind = (e) => (!e ? 'other' : e.reading ? 'read' : e.sheet || e.book ? 'sheet' : e.type === 'boss' ? 'exam' : e.type || 'other');
 export const baseMin = (e) => (e?.reading ? Math.min(40, e.minutes || 20) : EST_MIN[e?.type] || 10);
-export const estMin = (e) => Math.max(3, Math.round(baseMin(e) * Math.min(4, Math.max(0.6, PACE[paceKind(e)]?.f || 1))));
+// guided readings come in parts of about 4-5 script pages (a long reading in one go drains the motivation): a run asks for one part
+export const readPagesOf = (e) => { const m = String(e?.pages || '').match(/^\s*(\d+)\s*[\u2013\-]\s*(\d+)\s*$/); return m && +m[2] >= +m[1] ? [+m[1], +m[2]] : null; };
+export const readPartCount = (e) => { if (!e?.reading) return 1; const pg = readPagesOf(e); if (!pg) return 1; const np = pg[1] - pg[0] + 1; return np <= 5 ? 1 : Math.min(4, Math.ceil(np / 5)); };
+let PARTS = {}; // { encId: parts done }
+export const setReadParts = (p) => { PARTS = p && typeof p === 'object' ? p : {}; };
+export const readPartsDone = (e) => Math.min(readPartCount(e) - 1, PARTS[e?.id] || 0);
+const fullMin = (e) => Math.max(3, Math.round(baseMin(e) * Math.min(4, Math.max(0.6, PACE[paceKind(e)]?.f || 1))));
+// planned minutes of what is left of a card (a reading: its parts not done yet); partMin: one part, what a run asks for
+export const estMin = (e) => { const k = readPartCount(e); return k > 1 ? Math.max(3, Math.round(fullMin(e) * (k - readPartsDone(e)) / k)) : fullMin(e); };
+export const partMin = (e) => { const k = readPartCount(e); return k > 1 ? Math.max(3, Math.round(fullMin(e) / k)) : fullMin(e); };
 // Core work: the script (guided readings) and the exercise sheets (astro: the Choudhuri book exercises). Runs count only these;
 // everything else (theory cards, room exercises, old-exam problems, reviews) is offered as optional bonus stops.
 // core = the script, the exercise sheets / book exercises and the old-exam problems (bosses); the rest of the game is a bonus
@@ -119,7 +128,7 @@ export function buildRun({ weeks, isPassed, known, taught, due = [], minutes = 4
   // it fits); nothing is cut afterwards, so a run can be a few minutes off its nominal length. Kinds with long cards that get only a
   // small share (an exam problem of 30 min in a share of 12) rotate over the days, so over a week each kind gets its proportion.
   const stops = [], seen = new Set(); let used = 0;
-  const est = (id) => estMin(encOf(id));
+  const est = (id) => partMin(encOf(id)); // a reading in parts: one part per run
   const add = (id, kind, why, course) => { if (!id || seen.has(id) || !encOf(id)) return false; seen.add(id); stops.push({ id, kind, why, course, min: est(id) }); used += est(id); return true; };
   // priority = (weeks behind + 0.5) x urgency, urgency = (first exam + 7 days) / (this exam + 7 days): 1 for the first exam, less for later ones
   const firstDays = examDays ? Math.min(...Object.values(examDays)) : 0, urgency = (cid) => (examDays && Number.isFinite(examDays[cid]) ? (firstDays + 7) / (examDays[cid] + 7) : 1);
@@ -128,7 +137,7 @@ export function buildRun({ weeks, isPassed, known, taught, due = [], minutes = 4
   const open = (cid, bucket) => { const w = order.find((o) => o.cid === cid).p.next; if (w && bucket === 'practice' && skim?.[cid]?.has(w.n)) return []; return w ? w[bucket].filter((id) => !isPassed(id) && !isLocked(id) && !seen.has(id)) : []; };
   const label = (cid) => { const o = order.find((x) => x.cid === cid); return (o.p.next ? `week ${o.p.next.n}` : 'all weeks done') + (examDays && Number.isFinite(examDays[cid]) ? `, exam in ${examDays[cid]} days` : ''); };
   // ---- the shares: minutes of work left per kind
-  const left = (ids) => ids.filter((id) => !isPassed(id) && !isLocked(id)).reduce((a, id) => a + est(id), 0);
+  const left = (ids) => ids.filter((id) => !isPassed(id) && !isLocked(id)).reduce((a, id) => a + estMin(encOf(id)), 0);
   let catchMin = 0, examMin = 0, extraMin = 0;
   for (const [cid, ws] of Object.entries(weeks)) for (const w of ws) {
     examMin += left(w.exam || []);
@@ -157,7 +166,7 @@ export function buildRun({ weeks, isPassed, known, taught, due = [], minutes = 4
     for (const { cid, p } of order) {
       if (!p.next || !inFocus(cid)) continue;
       const rd = (p.next.reading || []).find((id) => !isPassed(id) && !isLocked(id) && !seen.has(id));
-      if (rd) { if (!fits(rd)) continue; any = cAdd(rd, 'read', `Catch-up, ${label(cid)}: read this part of the script first`, cid) || any; } // the reading first; if it does not fit, the theory waits
+      if (rd) { if (!fits(rd)) continue; const k = readPartCount(encOf(rd)); any = cAdd(rd, 'read', `Catch-up, ${label(cid)}: ${k > 1 ? `part ${readPartsDone(encOf(rd)) + 1} of ${k} of this reading (about 5 pages)` : 'read this part of the script first'}`, cid) || any; } // the reading first; if it does not fit, the theory waits
       // the next exercise: the earliest open sheet question of the weeks reached so far (questions left in a week that already counts as
       // done come before the next week's sheet), skipping weeks marked as done on paper or as skim
       const th = open(cid, 'theory')[0], left = weeks[cid].filter((w) => w.n < p.next.n && !known?.[cid]?.has(w.n) && !skim?.[cid]?.has(w.n)).flatMap((w) => w.practice).find((id) => pk(id) && !isPassed(id) && !isLocked(id) && !seen.has(id)), pr = left || open(cid, 'practice').filter(pk)[0];

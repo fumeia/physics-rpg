@@ -10,6 +10,7 @@ import { diagnose } from './diagnose.js';
 import { logMistake } from './mistakes.js';
 import { confBar, recordConf } from './confidence.js';
 import { guideFor, mountGuide } from './guide.js';
+import { readPartCount, readPagesOf, setReadParts } from './campaign.js';
 
 export const STEP_HINT_COST = 2; // one graded hint on a sheet or book step
 export const HINT_COST = 5, FIRST_TRY_BONUS = 3, PREDICT_XP = 10, BONUS_STEP_XP = 5;
@@ -447,6 +448,7 @@ function blockHtml(b, ctx = '') {
 // ---------------------------------------------------------------- lesson (theory card with check questions)
 function mountLesson(enc, el, env) {
   env.previewBanner(enc);
+  if (enc.reading && readPartCount(enc) > 1 && !store.isPassed(enc.id)) return mountReadingParts(enc, el, env);
   const qs = enc.check || [];
   el.innerHTML = M(`<h2>${enc.title} <span class="src">(${enc.tier === 'intuition' ? 'intuition' : 'theory'}, about ${enc.minutes || 10} min)</span></h2>
     ${sourceHtml(enc.source)}
@@ -478,6 +480,75 @@ function mountLesson(enc, el, env) {
     host.after(w);
     w.querySelector('#read-done').onclick = () => { mistakes += qs.length - got.size; finishLesson(); w.remove(); };
   }
+}
+
+// ---------------------------------------------------------------- guided reading in parts
+// A long reading is split into parts of about 5 script pages; each part is a small round of its own: the questions to keep in mind,
+// the pages and what to look for, then (script closed) write the key idea down, compare it with the list, the check questions and
+// think questions of that part. A finished part counts as today's reading stop of the run; the next part comes in the next run.
+function splitTop(t) { // split "a, b and c" at commas outside $...$ and brackets
+  const out = []; let cur = '', dollar = false, depth = 0;
+  for (const ch of t) { if (ch === '$') dollar = !dollar; if (!dollar && '([{'.includes(ch)) depth++; if (!dollar && ')]}'.includes(ch)) depth = Math.max(0, depth - 1);
+    if ((ch === ',' || ch === ';') && !dollar && !depth) { if (cur.trim()) out.push(cur.trim()); cur = ''; } else cur += ch; }
+  if (cur.trim()) out.push(cur.trim()); return out.map((x) => x.replace(/^and\s+/, '').replace(/\.$/, ''));
+}
+const chunk = (arr, k, i) => arr.slice(Math.round(i * arr.length / k), Math.round((i + 1) * arr.length / k));
+function mountReadingParts(enc, el, env) {
+  const k = readPartCount(enc), [p0, p1] = readPagesOf(enc), np = p1 - p0 + 1;
+  const pages = Array.from({ length: k }, (_, i) => [p0 + Math.round(i * np / k), p0 + Math.round((i + 1) * np / k) - 1]);
+  const readB = enc.blocks.find((b) => b.kind === 'read'), beforeB = enc.blocks.find((b) => b.kind === 'before');
+  const lf = readB ? (readB.html.split(/Look for:/i)[1] || '') : '', look = splitTop(lf.replace(/<[^>]+>/g, ' ').trim());
+  const before = beforeB ? [...beforeB.html.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => m[1]) : [];
+  const thinks = enc.blocks.filter((b) => b.kind === 'think'), other = enc.blocks.filter((b) => !['read', 'before', 'think'].includes(b.kind));
+  const qs = enc.check || [], head = readB ? readB.html.split(/Look for:/i)[0] : '';
+  const parts = pages.map((pg, i) => ({ pg, look: chunk(look, k, i), before: chunk(before, k, i), think: chunk(thinks, k, i), checks: chunk(qs, k, i), other: i === k - 1 ? other : [] }));
+  const saved = () => ({ ...(store.val('readParts', {}) || {}) });
+  let done = Math.min(k - 1, saved()[enc.id] || 0), mistakes = 0;
+  el.innerHTML = M(`<h2>${enc.title} <span class="src">(script reading in ${k} parts of about ${Math.round(np / k)} pages)</span></h2>${sourceHtml(enc.source)}
+    <p class="src">${head} One part at a time: a part is a full session of its own, and finishing one counts as today's reading. The next part comes in your next run.</p>
+    <div class="rp-bar">${parts.map((_, i) => `<span class="rp-dot ${i < done ? 'done' : i === done ? 'cur' : ''}">${i + 1}</span>`).join('')}</div><div id="rp"></div><div id="result"></div>`);
+  const host = el.querySelector('#rp');
+  function show() {
+    const P = parts[done], last = done === k - 1;
+    el.querySelectorAll('.rp-dot').forEach((d, i) => { d.className = `rp-dot ${i < done ? 'done' : i === done ? 'cur' : ''}`; });
+    host.innerHTML = M(`<h3>Part ${done + 1} of ${k}: pp. ${P.pg[0]}–${P.pg[1]}</h3>
+      ${P.before.length ? `<div class="callout before"><div class="ctitle">Keep in mind while reading</div><ul>${P.before.map((x) => `<li>${x}</li>`).join('')}</ul></div>` : ''}
+      <div class="callout read"><div class="ctitle">Read pp. ${P.pg[0]}–${P.pg[1]} in the script</div>${P.look.length ? `Look for: ${P.look.join(', ')}.` : 'Read these pages with a pen: copy the boxed equations.'}</div>
+      <div class="step rp-recall"><p><b>Script closed:</b> write down the key idea or equation of these pages in your own words (2–3 lines, on paper or here).</p>
+        <textarea class="rp-note" rows="3" placeholder="e.g. the lattice is the set of translations, the basis is what sits at each point…">${(store.val('readNotes', {}) || {})[`${enc.id}#${done}`] || ''}</textarea>
+        <button class="chip btn" data-cmp>Compare with the list</button><div class="rp-cmp"></div></div>
+      <div id="rp-checks"></div><div class="rp-think"></div>${P.other.map((b) => blockHtml(b, enc.title)).join('')}
+      <div class="row" style="margin-top:10px"><button class="go" data-pdone>${last ? 'Finish the reading' : `Part ${done + 1} done`}</button><span class="src">Open checks you skip count as missed (the card comes back once for review).</span></div>`);
+    const ta = host.querySelector('.rp-note');
+    ta.oninput = () => { const n = { ...(store.val('readNotes', {}) || {}) }; n[`${enc.id}#${done}`] = ta.value.slice(0, 2000); store.setVal('readNotes', n); };
+    host.querySelector('[data-cmp]').onclick = (ev) => {
+      ev.target.remove();
+      host.querySelector('.rp-cmp').innerHTML = M(`${P.look.length ? `<p class="src">Tick what your note (or your head) already had; the rest is worth one more look at the pages:</p>${P.look.map((x) => `<label class="rp-tick"><input type="checkbox"> ${x}</label>`).join('')}` : '<p class="src">Compare with the boxed equations of these pages.</p>'}`);
+      host.querySelector('.rp-think').innerHTML = M(P.think.map((b) => blockHtml(b, enc.title)).join(''));
+    };
+    const ch = host.querySelector('#rp-checks'), got = new Set();
+    if (P.checks.length) ch.insertAdjacentHTML('beforeend', '<h4>Check yourself on this part</h4>');
+    P.checks.forEach((q, qi) => { const d = document.createElement('div'); d.className = 'step'; ch.appendChild(d); let first = true;
+      mcQuestion(q, d, (ok) => { if (!ok && first) mistakes++; first = false; if (ok) got.add(qi); }); });
+    host.querySelector('[data-pdone]').onclick = () => {
+      mistakes += P.checks.length - got.size;
+      if (last) return finishAll();
+      done++; const sv = saved(); sv[enc.id] = done; store.setVal('readParts', sv); setReadParts(sv);
+      store.logActivity({ id: enc.id, title: `${String(enc.title).slice(0, 100)} (part ${done} of ${k})`, type: 'lesson', ok: true, xp: 0, part: done });
+      if (mistakes) store.fail(enc.id); mistakes = 0;
+      env.flash(true); env.onChange();
+      host.innerHTML = M(`<p class="msg good">${ic('check')} <b>Part ${done} of ${k} done.</b> That is today's reading: a good place to stop. Part ${done + 1} (pp. ${parts[done].pg[0]}–${parts[done].pg[1]}) comes in your next run.</p>
+        <div class="row"><button class="chip btn" data-more>Go on with part ${done + 1} now</button></div>${nextBtn(env)}`);
+      host.querySelector('[data-more]').onclick = show; wireNext(env);
+    };
+  }
+  function finishAll() {
+    const sv = saved(); delete sv[enc.id]; store.setVal('readParts', sv); setReadParts(sv);
+    host.innerHTML = '';
+    el.querySelector('#result').innerHTML = M(`<p class="msg good"><b>Reading done: all ${k} parts.</b> +${enc.xp} XP${mistakes ? '. Some checks were missed, so it comes back once for review.' : '.'}</p>${nextBtn(env)}`);
+    wireNext(env); env.flash(true); finish(enc, true, enc.xp); if (mistakes) store.fail(enc.id); env.onChange();
+  }
+  show();
 }
 
 // ---------------------------------------------------------------- quiz (exam-style multiple choice, one question at a time)

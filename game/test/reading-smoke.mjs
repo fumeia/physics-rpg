@@ -20,8 +20,8 @@ await p.selectOption('[data-rrfrom="solid-state"]', '1'); await p.click('[data-r
 const stops2 = await p.evaluate(() => [...document.querySelectorAll('.cp-node')].map((x) => x.dataset.stop + ':' + x.className));
 ck('second pass puts week 1 reading into the run', stops2.some((s) => s.startsWith('ss-read-01:') && /reread/.test(s)), stops2.join(' | '));
 await p.click('.cp-node[data-stop="ss-read-01"]'); await p.waitForTimeout(800);
-const card = await p.evaluate(() => ({ h: document.querySelector('#panel h2')?.textContent, kinds: [...document.querySelectorAll('#panel .callout .ctitle')].map((x) => x.textContent), det: document.querySelectorAll('#panel details').length }));
-ck('reading card shows before / read / think blocks with hidden answers', card.kinds.some((k) => /Before you read/.test(k)) && card.kinds.some((k) => /Now read/.test(k)) && card.det >= 2, JSON.stringify(card));
+const card = await p.evaluate(() => ({ h: document.querySelector('#panel h2')?.textContent, kinds: [...document.querySelectorAll('#panel .callout .ctitle')].map((x) => x.textContent), det: document.querySelectorAll('#panel details').length, parts: document.querySelectorAll('#panel .rp-dot').length }));
+ck('reading card shows before / read / think blocks with hidden answers', card.kinds.some((k) => /Before you read|Keep in mind/.test(k)) && card.kinds.some((k) => /Now read|^Read pp/.test(k)) && (card.det >= 2 || card.parts > 1), JSON.stringify(card));
 await p.evaluate(() => window.__game.finish('ss-read-01', true, 15)); await p.evaluate(() => window.__game.close()); await p.keyboard.press('Escape'); await p.waitForTimeout(200);
 await p.keyboard.press('KeyC'); await p.waitForTimeout(400);
 const rr = await p.textContent('.cp-reread.cur').catch(() => '');

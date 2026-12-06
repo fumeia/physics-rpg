@@ -5,7 +5,7 @@ import { buildWeeks, weekStatus, position, lectureWeek, taughtWeeks, buildRun, c
 import { ic } from './icons.js';
 import { todayStr, daysToExam, examDateOf, examDateKnown } from './missions.js';
 import { fightsToday, enemyOf, spriteSvg, gradeBook } from './battle.js';
-import { EST_MIN, estMin, setPace, isCoreEnc } from './campaign.js';
+import { EST_MIN, estMin, setPace, isCoreEnc, setReadParts } from './campaign.js';
 import { meanRetention, fading, forecast } from './memory.js';
 
 const ACT_ICON = { hunt: ic('search'), explain: ic('speech'), blitz: ic('zap') };
@@ -70,7 +70,7 @@ export function createCampaign(ctx) {
   const doneWeeks = (cid) => W()[cid].filter((w) => weekStatus(w, cleared, known()[cid], skim()[cid]).done).length;
   const finishBy = () => store.val('finishBy', FINISH_DEFAULT) || FINISH_DEFAULT;
   const daysLeft = () => Math.max(1, Math.ceil((Date.parse(finishBy() + 'T23:59:00') - Date.now()) / 86400000));
-  setPace(store.val('pace', {})); // your measured pace per kind of card (main.js updates it after every finished card)
+  setPace(store.val('pace', {})); setReadParts(store.val('readParts', {})); // your measured pace per kind of card (main.js updates it after every finished card)
   const estOf = (id) => estMin(ctx.encIndex.get(id)?.enc);
   function remaining() {
     const by = {}; let total = 0, examMin = 0, extraMin = 0; const kn = known(), sk = skim();
@@ -250,7 +250,7 @@ export function createCampaign(ctx) {
     // no trimming: the run is composed from the shares of the work left (campaign.js buildRun), whole cards only
     const total = () => r.stops.reduce((a, s) => a + s.min, 0);
     r.minutes = total();
-    return { date: todayStr(), minutes, stops: r.stops, est: r.minutes, startedAt: 0, xp0: store.xp, behind0: behindTotal(), n: (() => { const pr = store.val('run', null); return pr?.date === todayStr() ? (pr.n || 1) + (pr.summarized ? 1 : 0) : 1; })() };
+    return { v: 2, date: todayStr(), minutes, stops: r.stops, est: r.minutes, startedAt: 0, xp0: store.xp, behind0: behindTotal(), n: (() => { const pr = store.val('run', null); return pr?.date === todayStr() ? (pr.n || 1) + (pr.summarized ? 1 : 0) : 1; })() };
   }
   // ---- groundwork: a card that needs earlier material first is parked; its groundwork takes its place in the run
   const parked = () => ({ ...(store.val('parked', {}) || {}) });
@@ -279,6 +279,8 @@ export function createCampaign(ctx) {
     let r = store.val('run', null); if (!r || r.date !== todayStr()) { r = freshRun(); r.n = 1; store.setVal('run', r); return r; }
     // a run not started yet whose new material is already dealt with (e.g. missed and now scheduled for review): plan it again
     if (!r.startedAt && !r.summarized && r.stops.some((s) => ['read', 'theory', 'sheet'].includes(s.kind) && cleared(s.id))) { r = { ...freshRun(r.minutes > 0 ? runMinutes() : undefined), n: r.n || 1 }; store.setVal('run', r); }
+    // a run planned before core mode (version 2: script, sheets, old exams; reading parts) with nothing done yet: plan it again
+    if (!r.summarized && (r.v || 1) < 2 && !r.stops.some((s) => stopState(r, s) === 'done')) { r = { ...freshRun(), n: r.n || 1 }; store.setVal('run', r); }
     return r;
   }
   function stopState(r, s) { // done / failed today since the run started, else open
@@ -589,7 +591,7 @@ export function createCampaign(ctx) {
     const per = Object.fromEntries(courses().map((c) => [c, pos(c).behind]));
     const pct = Object.fromEntries(courses().map((c) => [c, courseProgress(c).pct]));
     return { setup: true, date: todayStr(), behind: per, pct, pctAll: overallPct(), total: behindTotal(), fading: fadingOnly().length,
-      run: { stops: total, done, min: r.stops.filter((s, i) => st[i] === 'open').reduce((a, s) => a + s.min, 0), complete, started: !!r.startedAt, n: r.n || 1 },
+      run: { stops: total, done, min: r.stops.filter((s, i) => st[i] === 'open' && !isBonus(s)).reduce((a, s) => a + s.min, 0), complete, started: !!r.startedAt, n: r.n || 1 },
       today: (() => { const pr = prevRuns(); return { runsDone: pr.length + (complete ? 1 : 0), stopsDone: pr.reduce((a, x) => a + (x.final || []).filter((v) => v !== 'open').length, 0) + done }; })(),
       runDays: w.n, runStreak: runStreak(), chestAt: w.next ? w.next[0] : null,
       boss: b ? { course: b.cid, n: b.sh.n, due: todayStr(b.due), hp: b.hp, armour: b.armour, reward: b.reward } : null,

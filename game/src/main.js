@@ -1144,12 +1144,11 @@ function statsHtml() {
   const bars = w.days.map((d, i) => `<div class="sx-day"><span style="height:${Math.round(100 * w.minutes[i] / mx)}%"></span><b>${w.minutes[i] || ''}</b><em>${new Date(d + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'narrow' })}</em></div>`).join('');
   const grades = Object.fromEntries((campaign?.grades?.() || []).map((g) => [g.cid, g.grade]));
   const course = (c) => { const all = c.rooms.flatMap((r) => r.encounters.filter((e) => core(e))), pass = all.filter((e) => store.isPassed(e.id)).length, reads = c.rooms.flatMap((r) => r.encounters.filter((e) => e.reading)), rp = reads.filter((e) => store.isPassed(e.id)).length;
-    let behind = null; try { behind = campaign?.isSetup() ? campaign.position(c.id).behind : null; } catch { behind = null; }
     const pct = (a, b) => (b ? Math.round(100 * a / b) : 0), days2 = daysToExam(new Date(), c.id);
     return `<div class="st-course"><div class="st-ch"><b>${c.name}</b><span class="src">${days2 > 0 ? `exam in ${days2} days` : ''}${grades[c.id] ? ` · forecast ${grades[c.id]}` : ''}</span></div>
       <div class="st-line"><span>Exercises</span><span class="fg-bar"><i style="width:${pct(pass, all.length)}%"></i></span><b>${pass}/${all.length}</b></div>
       ${reads.length ? `<div class="st-line"><span>Script read</span><span class="fg-bar"><i style="width:${pct(rp, reads.length)}%"></i></span><b>${rp}/${reads.length}</b></div>` : ''}
-      ${behind !== null ? `<div class="st-line"><span>Lecture</span><span class="src">${behind > 0 ? `${behind} week${behind === 1 ? '' : 's'} behind` : 'level with the lectures'}</span></div>` : ''}</div>`; };
+</div>`; };
   const deriv = Object.values(store.val('derivs', {}) || {}).filter((x) => x.lv >= 4).length, cardsN = cards.deck(catalog, (id) => store.isPassed(id)).length;
   const tile = (big, small, cls = '') => `<div class="st-tile ${cls}"><b>${big}</b><span>${small}</span></div>`;
   return `<div class="st-tiles">${tile(`${ic('flame')} ${sn.count}`, `day streak${sn.saved ? ' (kept by the weekly freeze)' : sn.today ? ' · today counted' : sn.alive ? ' · study today to keep it' : ''}`, 'fire')}${tile(`Lv ${lv.lv}`, `${lv.rank} · ${store.xp} XP<span class="fg-bar"><i style="width:${Math.round(100 * lv.into / lv.need)}%"></i></span>`)}${tile(log.length, `runs finished · ${new Set(log.filter((x) => x.date > todayStr(new Date(Date.now() - 30 * 86400000))).map((x) => x.date)).size} run days in 30 days`)}${tile(`${w.total} min`, `this week, on ${w.studied} day${w.studied === 1 ? '' : 's'}`)}</div>
@@ -1531,7 +1530,7 @@ function needGroundwork(enc, why, inRun) {
   toast(`Parked \u201c${title}\u201d. Groundwork first: ${names}. It comes back once those are passed.`);
   closePanel(true);
   const first = pre.find((id) => !store.isPassed(id)) || pre[0];
-  if (inRun) { queueLabel = 'Today\u2019s run'; pileQueue = campaign.runInfo().r.stops.filter((x) => !x.action).map((x) => x.id); openById(first); }
+  if (inRun) { queueLabel = 'Today\u2019s run'; pileQueue = campaign.runInfo().r.stops.filter((x) => !x.action && !x.optional).map((x) => x.id); openById(first); }
   else { queueLabel = 'Groundwork'; pileQueue = pre; openById(first); }
   refresh();
 }

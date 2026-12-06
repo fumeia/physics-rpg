@@ -63,9 +63,12 @@ const long = buildRun({ weeks, isPassed: none, known, taught: 9, due: [], minute
   const left = w.practice.filter((id) => !passedSet.has(id)), firstSheet = lr.stops.find((x) => x.kind === 'sheet');
   ok(`week ${w.n} done with half its sheet: its open questions come first`, firstSheet && left.includes(firstSheet.id), `${firstSheet?.id} not in ${left}`);
 }
-  const r45 = Array.from({ length: 14 }, (_, d) => buildRun({ weeks, isPassed: none, known, taught: 9, minutes: 45, encOf, day: d0 + d }).stops.map((s) => s.kind));
-  ok('45-min runs rotate: over two weeks some days bring an old-exam problem, others an extra card', r45.some((k) => k.includes('exam')) && r45.some((k) => k.includes('extra')), JSON.stringify(r45.map((k) => k.filter((x) => x === 'exam' || x === 'extra'))));
+  const r45 = Array.from({ length: 14 }, (_, d) => buildRun({ weeks, isPassed: none, known, taught: 9, minutes: 45, encOf, day: d0 + d, core: false }).stops.map((s) => s.kind));
+  ok('full mode: 45-min runs rotate: over two weeks some days bring an old-exam problem, others an extra card', r45.some((k) => k.includes('exam')) && r45.some((k) => k.includes('extra')), JSON.stringify(r45.map((k) => k.filter((x) => x === 'exam' || x === 'extra'))));
 }
+{ // core mode: an old-exam problem of a week whose theory is done is a counted stop (not a bonus); extras are never counted
+  const cr = buildRun({ weeks, isPassed: none, known, taught: 9, minutes: 60, encOf }), counted = cr.stops.filter((x) => !x.optional);
+  ok('core run: counted old-exam problem from a finished week, nothing else outside the core', counted.some((x) => x.kind === 'exam') && counted.every((x) => ['read', 'sheet', 'exam', 'reread'].includes(x.kind)), counted.map((x) => x.kind + ':' + x.id).join(' ')); }
 const allDone = buildRun({ weeks, isPassed: () => true, known, taught: 9, due: [], minutes: 45, encOf }); ok('everything passed: empty run', allDone.stops.length === 0);
 const soon = buildRun({ weeks, isPassed: none, known, taught: 9, due: [], minutes: 45, encOf, dueSoon: { course: 'qm', ids: ['qm-sheet-s9q1'] } }); ok('a sheet due soon comes first', soon.stops[0].id === 'qm-sheet-s9q1');
 const near = buildRun({ weeks, isPassed: none, known: { 'solid-state': new Set([1, 2, 3, 4, 5, 6, 7]), qm: new Set([1, 2, 3, 4, 5, 6, 7]), astrophysics: new Set([1, 2, 3, 4, 5, 6, 7]) }, taught: 9, due: [], minutes: 45, encOf, examDays: { qm: 60, 'solid-state': 20, astrophysics: 60 } });

@@ -5,7 +5,7 @@ import { buildWeeks, weekStatus, position, lectureWeek, taughtWeeks, buildRun, c
 import { ic } from './icons.js';
 import { todayStr, daysToExam, examDateOf, examDateKnown } from './missions.js';
 import { fightsToday, enemyOf, spriteSvg, gradeBook } from './battle.js';
-import { EST_MIN, estMin, setPace } from './campaign.js';
+import { EST_MIN, estMin, setPace, isCoreEnc } from './campaign.js';
 import { meanRetention, fading, forecast } from './memory.js';
 
 const ACT_ICON = { hunt: ic('search'), explain: ic('speech'), blitz: ic('zap') };
@@ -53,7 +53,8 @@ export function createCampaign(ctx) {
   const behindTotal = () => +courses().reduce((s, c) => s + pos(c).behind, 0).toFixed(1);
   const isSetup = () => !!store.val('campaignSetup', false);
   const runMode = () => LEN_OF_MINUTES(store.val('runMinutes', 'auto')) || 'auto';
-  const minutesOf = (mode) => { const fp = finishPlan(), d = Math.max(15, fp.perDay); return Math.max(15, mode === 'auto' ? fp.todayLeft || 20 : Math.round(d * ({ short: 0.5, normal: 1, long: 1.5 }[mode] || 1))); };
+  const runCap = () => { const v = +store.val('runCap', 90); return Number.isFinite(v) && v >= 20 ? v : 90; }; // a daily run never asks for more than this (Normal); missed days do not pile up into the next run
+  const minutesOf = (mode) => { const fp = finishPlan(), d = Math.max(15, Math.min(runCap(), fp.perDay)); return Math.max(15, mode === 'auto' ? fp.todayLeft || 20 : Math.round(d * ({ short: 0.5, normal: 1, long: 1.5 }[mode] || 1))); };
   const runMinutes = () => minutesOf(runMode());
   // ---- finish plan: everything (the course weeks, sheets and the astro Choudhuri plan) done by a target date (default 15 Jan 2027).
   // Remaining work = the estimated minutes of every week item not yet passed or in the review schedule (weeks marked known are
@@ -74,7 +75,7 @@ export function createCampaign(ctx) {
   function remaining() {
     const by = {}; let total = 0, examMin = 0, extraMin = 0; const kn = known(), sk = skim();
     for (const cid of courses()) {
-      let min = 0, items = 0;
+      let min = 0, items = 0, coreMin = 0, coreItems = 0;
       for (const w of W()[cid]) {
         // a week marked as known still owes the questions of a self-made sheet plan (astro: Choudhuri), which came later
         const ids = (kn[cid]?.has(w.n) ? (ctx.sheetsByCourse[cid]?.plan && !sk[cid]?.has(w.n) ? w.practice.filter((id) => ctx.encIndex.get(id)?.enc.sheet) : [])
@@ -84,10 +85,11 @@ export function createCampaign(ctx) {
         const exam = (w.exam || []).filter((id) => !cleared(id) && !ctx.isLockedId(id));
         const extra = kn[cid]?.has(w.n) ? [] : (w.extra || []).filter((id) => !cleared(id) && !ctx.isLockedId(id) && (!sk[cid]?.has(w.n) || ['lesson', 'quiz'].includes(ctx.encIndex.get(id)?.enc.type)));
         items += ids.length + exam.length + extra.length; min += ids.reduce((a, id) => a + estOf(id), 0);
+        const cids = [...ids, ...exam].filter((id) => isCoreEnc(ctx.encIndex.get(id)?.enc)); coreMin += cids.reduce((a, id) => a + estOf(id), 0); coreItems += cids.length;
         examMin += exam.reduce((a, id) => a + estOf(id), 0); extraMin += extra.reduce((a, id) => a + estOf(id), 0);
         min += exam.reduce((a, id) => a + estOf(id), 0) + extra.reduce((a, id) => a + estOf(id), 0);
       }
-      by[cid] = { min, items }; total += min;
+      by[cid] = { min, items, coreMin, coreItems }; total += min;
     }
     const reviews = Object.keys(store.snapshot.reviews || {}).filter((id) => ctx.encIndex.has(id)).length;
     total += reviews * 6;
@@ -106,11 +108,11 @@ export function createCampaign(ctx) {
   const daysTo = (iso) => Math.max(1, Math.ceil((Date.parse(iso + 'T23:59:00') - Date.now()) / 86400000));
   function finishPlan() {
     const rem = remaining(), done = plannedDoneToday(), clock = studiedToday();
-    const per = courses().map((cid) => ({ cid, deadline: deadlineOf(cid), days: daysTo(deadlineOf(cid)), min: rem.by[cid].min }));
-    // reviews and mock exams (not per course) follow the nearest deadline
-    const first = Math.min(...per.map((x) => x.days)), extraMin = rem.total - per.reduce((a, x) => a + x.min, 0);
-    const perDay = Math.ceil(per.reduce((a, x) => a + x.min / x.days, 0) + extraMin / first);
-    return { rem, days: Math.max(...per.map((x) => x.days)), perDay, done, clock, todayLeft: Math.max(0, perDay - done), per };
+    // the daily need counts only the core (script readings + sheet / book exercises); everything else is optional on top
+    const per = courses().map((cid) => ({ cid, deadline: deadlineOf(cid), days: daysTo(deadlineOf(cid)), min: rem.by[cid].coreMin, all: rem.by[cid].min }));
+    const perDay = Math.ceil(per.reduce((a, x) => a + x.min / x.days, 0)), coreTotal = per.reduce((a, x) => a + x.min, 0);
+    const cap = runCap(), atCap = Math.ceil(coreTotal / Math.max(15, cap)); // at a capped daily run: when the core is done
+    return { rem, days: Math.max(...per.map((x) => x.days)), perDay, done, clock, todayLeft: Math.max(0, Math.min(cap, perDay) - done), per, coreTotal, cap, atCap, coreDate: new Date(Date.now() + atCap * 86400000) };
   }
   // triage: the weeks with the least exam weight, skimmed (theory only), until the daily load is bearable
   function triage(limitPerDay = 150) {
@@ -150,14 +152,13 @@ export function createCampaign(ctx) {
   }
   function finishHtml() {
     const fp = finishPlan(), tri = triage(), od = overdueQuestions(), short = (c) => cfg.courses[c]?.short || c;
-    const cls = fp.perDay <= 120 ? 'ok' : fp.perDay <= 240 ? 'heavy' : 'over';
-    const verdict = cls === 'ok' ? 'doable' : cls === 'heavy' ? 'heavy but possible' : 'not realistic as it stands';
-    const pct = Math.min(100, Math.round(100 * fp.done / Math.max(1, fp.perDay)));
+    const day = Math.min(fp.cap, fp.perDay), cls = fp.perDay <= fp.cap ? 'ok' : 'heavy', fmtD = (d) => d.toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+    const pct = Math.min(100, Math.round(100 * fp.done / Math.max(1, day))), optional = Math.max(0, fp.rem.total - fp.coreTotal);
     return `<div class="cp-finish ${cls}"><div class="cp-fhead"><h3>${ic('target')} Finish plan: ${courses().every((c) => examDateKnown(c)) ? `each course ${buffer()} days before its exam` : 'courses without an exam date by'} <input type="date" id="cp-finish-date" value="${finishBy()}"></h3><span class="src">${fp.days} day${fp.days === 1 ? '' : 's'} left</span></div>
-      <p><b>${hm(fp.rem.total)}</b> of work left (${courses().map((c) => `${short(c)} ${hm(fp.rem.by[c].min)}`).join(', ')}${fp.rem.reviews ? `, ${fp.rem.reviews} reviews` : ''}) \u2192 <b>${fp.perDay} min a day</b>: ${verdict}.</p>
+      <p><b>Core: the script, the exercise sheets and old exams (once you have the theory).</b> ${hm(fp.coreTotal)} left (${courses().map((c) => `${short(c)} ${hm(fp.rem.by[c].coreMin)}`).join(', ')}). ${fp.perDay <= fp.cap ? `That is <b>${fp.perDay} min a day</b> to be done by your dates.` : `Your daily run stays at <b>at most ${fp.cap} min</b>; at that pace the core is done by <b>${fmtD(fp.coreDate)}</b>${fp.coreDate.toISOString().slice(0, 10) > fp.per.reduce((a, x) => (x.deadline > a ? x.deadline : a), '') ? ' (after your target: the runs still pick what counts most in old exams first)' : ''}.`}</p>
       <p class="src">${fp.per.map((x) => `${short(x.cid)}: ${hm(x.min)} by ${new Date(x.deadline + 'T12:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}${examDateKnown(x.cid) ? '' : ' (no exam date yet: Settings \u2192 Profile)'} \u2192 ${Math.ceil(x.min / x.days)} min/day`).join(' \u00b7 ')}. Buffer before each exam: <input type="number" id="cp-buffer" min="0" max="60" value="${buffer()}" style="width:3.5em"> days.</p>
-      <p class="src">Included: sheets and theory, ${hm(fp.rem.examMin)} of old-exam problems (mixed into the runs on the weeks you are working on) and ${hm(fp.rem.extraMin)} of the other cards of the game (calculation fights, derivations, extra lessons), so nothing is left out${fp.rem.mockMin ? `, plus ${fp.rem.mockMin / MOCK_MIN} timed mock exam${fp.rem.mockMin / MOCK_MIN === 1 ? '' : 's'} (${hm(fp.rem.mockMin)}) in the last 14 days before the target` : ''}.</p>
-      <div class="cp-fbar"><i style="width:${pct}%"></i></div><p class="src">Today: cards worth ${fp.done} of ${fp.perDay} planned minutes done${fp.todayLeft ? `, ${fp.todayLeft} planned min to go` : `${ic('check')} on track for today`} (counted by the cards' planned minutes; your clock today: ${fp.clock} min). ${runMode() === 'auto' ? 'Run length is on Auto: each run is sized from what is left today.' : `Run length: ${runMode()} (${minutesOf(runMode())} min, from the daily target). <button class="link" id="cp-auto">Auto instead</button>`}</p>
+      <p class="src">Optional, second priority (offered as bonus stops, never required for a finished run): ${hm(optional)} of theory cards, calculation fights, derivations and reviews. Daily run at most <input type="number" id="cp-cap" min="20" max="240" step="10" value="${fp.cap}" style="width:4em"> min.</p>
+      <div class="cp-fbar"><i style="width:${pct}%"></i></div><p class="src">Today: cards worth ${fp.done} of ${day} planned minutes done${fp.todayLeft ? `, ${fp.todayLeft} planned min to go` : `${ic('check')} on track for today`} (counted by the cards' planned minutes; your clock today: ${fp.clock} min). ${runMode() === 'auto' ? 'Run length is on Auto: each run is sized from what is left today.' : `Run length: ${runMode()} (${minutesOf(runMode())} min, from the daily target). <button class="link" id="cp-auto">Auto instead</button>`}</p>
       ${od.length ? `<p class="src">Overdue sheet questions (${od.length}), oldest first:</p><div class="row wrap">${od.slice(0, 6).map((x) => `<button class="chip btn" data-wopen="${x.id}">${short(x.cid)} sheet ${x.sh} Q${x.q}</button>`).join('')}</div>` : ''}
       ${tri ? `<div class="cp-triage"><p><b>To make it fit</b> (\u2264 150 min a day), skim the weeks that count least in old exams: only their theory, no exercises. That brings it to <b>${tri.after} min a day</b>:</p><ul>${tri.pick.map((c) => `<li>${short(c.cid)} week ${c.n}: ${esc(c.title)} \u00b7 saves ${hm(c.save)} \u00b7 exam weight ${Math.round(100 * c.weight)}%</li>`).join('')}</ul><button class="chip btn" id="cp-triage">Skim these ${tri.pick.length} weeks</button> <span class="src">(undo any time in the week view)</span></div>` : ''}</div>`;
   }
@@ -288,7 +289,7 @@ export function createCampaign(ctx) {
   }
   // bonus stops: the short practice acts (blitz, Forge, derivation drill, explain-it, mistake hunt, summary, mixed practice). Bonus is
   // bonus: they are not counted in the run's minutes and stops, and a run is complete without them. A mock exam is a real stop.
-  const isBonus = (s) => !!s.action && s.kind !== 'mock';
+  const isBonus = (s) => (!!s.action && s.kind !== 'mock') || !!s.optional; // optional: core mode's theory / exam / review extras
   const runInfo = () => { const r = run(), st = r.stops.map((s) => stopState(r, s)), core = r.stops.map((s, i) => [s, st[i]]).filter(([s]) => !isBonus(s));
     return { r, st, done: core.filter(([, x]) => x !== 'open').length, total: core.length, complete: (core.length > 0 && core.every(([, x]) => x !== 'open')) || !!r.ticked,
       coreMin: core.reduce((a, [s2]) => a + s2.min, 0), openMin: core.filter(([, x]) => x === 'open').reduce((a, [s2]) => a + s2.min, 0), bonusMin: r.stops.filter(isBonus).reduce((a, s2) => a + s2.min, 0), bonusN: r.stops.filter(isBonus).length }; };
@@ -303,7 +304,7 @@ export function createCampaign(ctx) {
     const nextOpen = (from) => st.findIndex((x, k) => k >= from && x === 'open' && !isBonus(r.stops[k]));
     let i = nextOpen(0); if (i < 0) { ctx.openCampaign(); return; } if (skipId && r.stops[i]?.id === skipId) { const j = nextOpen(i + 1); if (j >= 0) i = j; }
     const nx = r.stops[i]; if (nx.action) { doAction(nx); return; }
-    ctx.openQueue(r.stops.filter((s) => !s.action).map((s) => s.id), `Today\u2019s run`, nx.id);
+    ctx.openQueue(r.stops.filter((s) => !s.action && !s.optional).map((s) => s.id), `Today\u2019s run`, nx.id);
   }
   function doAction(s) { const r = run(); if (!r.startedAt) { r.startedAt = Date.now(); r.xp0 = store.xp; r.behind0 = behindTotal(); } r.acted = { ...(r.acted || {}), [s.id]: Date.now() }; store.setVal('run', r);
     if (s.kind === 'summary' && s.arg?.course) store.setVal('summaryWeeks', { ...(store.val('summaryWeeks', {}) || {}), [s.arg.course]: s.arg.weeks });
@@ -429,13 +430,12 @@ export function createCampaign(ctx) {
   function overallPct() { let n = 0, d = 0; for (const c of courses()) { const p = courseProgress(c); n += p.n; d += p.d; } return n ? Math.round(100 * d / n) : 0; }
   // the bonus stops of today's run that are still open (offered next to "Next" inside a run), and opening one
   function bonusOpen() { if (!isSetup()) return []; const { r, st } = runInfo(); return r.stops.map((x, i) => [x, st[i]]).filter(([x, k]) => isBonus(x) && k !== 'done').map(([x]) => ({ id: x.id, label: KIND[x.kind] || x.kind, min: x.min, why: x.why })); }
-  function doBonus(id) { const x = run().stops.find((y) => y.id === id && y.action); if (x) doAction(x); }
+  function doBonus(id) { const x = run().stops.find((y) => y.id === id && (y.action || y.optional)); if (!x) return; if (x.action) doAction(x); else ctx.openQueue([x.id], 'Bonus', x.id); }
   function behindText() { if (!isSetup()) return 'set it up first'; return `${overallPct()}% done`; }
   function startLine() {
     if (!isSetup()) return 'First step: tell the game where you are in each course (one tap).';
     const { r, done, total, complete } = runInfo();
-    const worst = courses().map((c) => ({ c, p: pos(c) })).sort((a, b) => b.p.behind - a.p.behind)[0];
-    return `${complete ? 'Today’s run is done.' : total ? `Today’s run: ${total - done} stop${total - done === 1 ? '' : 's'} left, about ${Math.max(5, r.stops.filter((s, i) => stopState(r, s) === 'open').reduce((a, s) => a + s.min, 0))} min.` : 'Nothing due today.'} ${worst.p.behind > 0 ? `${ctx.courseName(worst.c)}: ${worst.p.behind} weeks behind.` : 'You are level with the lectures.'}`;
+    return `${complete ? 'Today’s run is done.' : total ? `Today’s run: ${total - done} stop${total - done === 1 ? '' : 's'} left, about ${Math.max(5, r.stops.filter((s, i) => stopState(r, s) === 'open').reduce((a, s) => a + s.min, 0))} min.` : 'Nothing due today.'} ${overallPct()}% of the campaign done.`;
   }
 
   // ---- rendering
@@ -522,6 +522,7 @@ export function createCampaign(ctx) {
     host.querySelectorAll('[data-cpstart]').forEach((b) => (b.onclick = () => host.querySelector('#cp-start')?.click()));
     host.querySelectorAll('[data-focus]').forEach((b) => (b.onclick = () => { const c = b.dataset.focus, cur = focusToday(); setFocus(!c ? [] : cur.includes(c) ? cur.filter((x) => x !== c) : [...cur, c]); re(); }));
     host.querySelector('[data-tick]')?.addEventListener('click', () => { if (tickRun()) { ctx.toast(`Today\u2019s run is ticked: ${Math.floor(studiedToday() / 60)} h ${studiedToday() % 60} min of study. Well done. The open stops come back tomorrow.`); re(); } });
+    const capIn = host.querySelector('#cp-cap'); if (capIn) capIn.onchange = () => { const v = Math.round(+capIn.value); if (v >= 20 && v <= 240) { store.setVal('runCap', v); replan(runMinutes()); re(); } };
     host.querySelectorAll('[data-shorten]').forEach((b) => (b.onclick = () => { if (shortenRest(+b.dataset.shorten)) { ctx.toast(+b.dataset.shorten ? `Shortened: the rest of today\u2019s run fits in ${b.dataset.shorten} min. The other stops come back tomorrow.` : 'Today\u2019s run is closed with what you did. Well done for today; the open stops come back tomorrow.'); re(); } }));
     host.querySelectorAll('[data-len]').forEach((b) => (b.onclick = () => { store.setVal('runMinutes', b.dataset.len); replan(runMinutes()); re(); }));
     const xm = host.querySelector('#cp-x-mock'); if (xm) xm.onclick = () => { const c = courses().map((cid) => ({ cid, d: examDateKnown(cid) ? Date.parse(examDateOf(cid)) : Infinity })).sort((a, b) => a.d - b.d)[0]?.cid; ctx.openExam(c); };

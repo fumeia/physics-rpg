@@ -1,0 +1,364 @@
+{
+ "qm-sheet-s1q1": {
+  "intro": "<b>Compton effect.</b> In this exercise we compare Thomson and Compton scattering, which describe the scattering of light off an\nelectron. In Thomson scattering, light is treated classically, i.e. as a field (part (i)). In experiments with high-frequency light, deviations\nfrom Thomson scattering are observed: this is the Compton effect. It can be explained if light is interpreted as a collection of quanta called\nphotons (part (ii)). Classical Thomson scattering is a certain limit of the quantum Compton effect (part (iii)).",
+  "parts": {
+   "i": "For Thomson scattering, we consider an electron interacting with a classical electromagnetic plane wave\n$$\\mathbf E(\\mathbf x,t)=\\boldsymbol\\varepsilon\\,E_0\\cos(\\mathbf k\\cdot\\mathbf x-\\omega t),\\qquad(1)$$\nwhere $\\boldsymbol\\varepsilon$ is the polarisation vector, perpendicular to $\\mathbf k$. In the non-relativistic setting, when the velocity of the\nelectron is small compared to $c$, the electron only feels the Lorentz force of the electric field; the magnetic field can be neglected. The\nequation of motion of the electron is then\n$$m\\ddot{\\mathbf x}=-e\\,\\mathbf E(\\mathbf x,t).\\qquad(2)$$\nThe electron is accelerated and thus emits an electromagnetic wave. Assume that the electron is initially at rest and solve the equations of\nmotion. What is the frequency of the emitted light?",
+   "ii": "In experiments, it was observed that the relation between the frequencies of the incoming and scattered light can deviate strongly\nfrom the one found for Thomson scattering. Compton explained this with the particle interpretation of light: the scattering is an elastic\ncollision between a photon and an electron (figure on the sheet: photon $(cp_1,\\mathbf p_1)$ hits the electron at rest $(mc^2,\\mathbf 0)$; out\ncome the photon $(cp_2,\\mathbf p_2)$ and the electron $(c\\sqrt{m^2c^2+p^2},\\mathbf p)$). The electron is initially at rest and interacts with a\nphoton of 4-momentum $(cp_1,\\mathbf p_1)$ and wavelength $\\lambda_1=h/p_1$. The particles scatter elastically and the photon is deflected by an\nangle $\\theta$. Using the conservation of 4-momentum, show that the outgoing photon has wavelength\n$$\\lambda_2=\\lambda_1+\\frac{h}{mc}\\,(1-\\cos\\theta).\\qquad(3)$$",
+   "iii": "In which limit does one recover Thomson scattering from Compton scattering? For which frequencies of light is the Compton effect observable?"
+  },
+  "source": "Exercise sheet 1, Question 1"
+ },
+ "qm-sheet-s1q2": {
+  "intro": "<b>Bohr atom.</b> Inspired by Rutherford's experiments (1911), which showed that the atom consists of a small, positively charged\ncore surrounded by negatively charged electrons, Niels Bohr in 1913 introduced his model of the atom, in which the electrons orbit the proton on\ncircular paths of radius $r$. The orbital angular momentum and the allowed radii are quantized according to\n$$mv_nr_n=n\\hbar,\\qquad(4)\\qquad\\qquad r_n=\\frac{n^2\\hbar^2}{me^2}.\\qquad(5)$$",
+  "parts": {
+   "i": "Use the de Broglie relation $\\lambda=h/p$, where $p=mv$ is the momentum of the electron, to show that $$\\frac{\\lambda}{r_n}=\\frac{2\\pi}{n},\\qquad(6)$$ i.e. that the waves of the electron &ldquo;fit around the orbit&rdquo;.",
+   "ii": "Show that the speed of an electron in a Bohr orbit is much less than the speed of light (so it is reasonable to neglect relativistic effects).",
+   "iii": "Show that the wavelength of light emitted by a Bohr atom (take for example the transition from the orbit $n=\\infty$ to the orbit $n=1$) is much greater than the size of the Bohr atom (take the radius of the first Bohr orbit, the &ldquo;Bohr radius&rdquo;)."
+  },
+  "source": "Exercise sheet 1, Question 2"
+ },
+ "qm-sheet-s1q3": {
+  "intro": "<b>Galileo invariance of the Schrödinger equation.</b> Suppose that $\\Psi(x,t)$ is a solution of the time-dependent Schrödinger\nequation for a free particle,\n$$i\\hbar\\,\\partial_t\\Psi(x,t)=-\\frac{\\hbar^2}{2m}\\partial_x^2\\Psi(x,t).\\qquad(7)$$\nShow that, for any constant $u$,\n$$\\Psi_u(x,t)=\\Psi(x-ut,t)\\,\\exp\\!\\left(\\frac{im}{\\hbar}ux-\\frac{im}{2\\hbar}u^2t\\right)\\qquad(8)$$\nis also a solution of the time-dependent Schrödinger equation.",
+  "parts": {},
+  "source": "Exercise sheet 1, Question 3"
+ },
+ "qm-sheet-s2q1": {
+  "intro": "<b>Ehrenfest's theorem.</b> Prove Ehrenfest's theorem\n$$m\\frac{d^2}{dt^2}\\langle x\\rangle=-\\langle V'(x)\\rangle$$\nfor motion in a potential $V$. Hint: bring $\\frac{d}{dt}\\langle x\\rangle$ into a form where it is proportional to $\\Psi\\overleftrightarrow{\\partial_x}\\Psi^*$.",
+  "parts": {},
+  "source": "Exercise sheet 2, Question 1"
+ },
+ "qm-sheet-s2q2": {
+  "intro": "<b>Reality of energy.</b> Show that the expectation value of the Hamilton operator of a non-relativistic particle is real,\n$$\\langle H\\rangle=\\langle H\\rangle^*.$$",
+  "parts": {},
+  "source": "Exercise sheet 2, Question 2"
+ },
+ "qm-sheet-s2q3": {
+  "intro": "<b>Probability current.</b> Using the superposition principle or otherwise, show that the wave function\n$$\\Psi_k(x,t)=\\left(Ae^{\\frac{ikx}{\\hbar}}+Be^{-\\frac{ikx}{\\hbar}}\\right)e^{-\\frac{iE_k}{\\hbar}t},$$\nwhere $A$, $B$ and $k$ are constants and $E_k=\\frac{k^2}{2m}$, is a solution of the time-dependent Schrödinger equation with $V(x)=0$. Show that\nthe probability current of $\\Psi_k(x,t)$ is\n$$j(x,t)=\\left(|A|^2-|B|^2\\right)\\frac km.$$",
+  "parts": {},
+  "source": "Exercise sheet 2, Question 3"
+ },
+ "qm-sheet-s3q1": {
+  "intro": "<b>Gaussian wave functions.</b> Consider the Gaussian wave function\n$$\\Psi(x)=A\\exp\\left(-\\lambda x^2/2\\right),\\qquad(1)$$\nwhere $\\lambda>0$.",
+  "parts": {
+   "i": "Find $A$ such that this wave function is normalised.",
+   "ii": "Sketch $\\Psi(x)$. How does the picture depend on $\\lambda$? Find the potential $V(x)$ such that the wave function (1) solves the stationary Schrödinger equation for a certain value of the energy, and derive the energy $E$ assuming $V(0)=0$. Where have you met that potential before?",
+   "iii": "Compute the variances of position and momentum measurements, $(\\Delta x)^2=\\langle x^2\\rangle-\\langle x\\rangle^2$ and $(\\Delta p)^2=\\langle p^2\\rangle-\\langle p\\rangle^2$. Calculate $\\Delta x\\cdot\\Delta p$. Hint: the momentum operator is $p=-i\\hbar\\frac{\\partial}{\\partial x}$.",
+   "iv": "Suppose you want to trap a particle in the potential $V(x)$ from (ii). How would you tune $\\lambda$ to have good control over the position of the particle? Explain why it is impossible to localise the particle perfectly ($\\Delta x=0$) by considering two of the key quantities from earlier parts of this problem."
+  },
+  "source": "Exercise sheet 3, Question 1"
+ },
+ "qm-sheet-s3q2": {
+  "intro": "<b>Particle in a one-dimensional box I.</b>",
+  "parts": {
+   "i": "Consider a particle of mass $m$ on the interval $[0,a]$ (one-dimensional box). Suppose that at time $t=0$ the system is described by the wave function $\\Psi(x,0)=\\frac1{\\sqrt a}$. What is the probability that the energy $E_n=\\frac{n^2\\pi^2\\hbar^2}{2ma^2}$ is measured? Hint: the eigenstates with energies $E_n$ are $$\\psi_n(x)=\\sqrt{\\frac2a}\\sin\\left(\\frac{n\\pi x}{a}\\right).\\qquad(2)$$",
+   "ii": "Deduce that $$\\sum_{m=1}^\\infty\\frac1{(2m-1)^2}=\\frac{\\pi^2}8,\\qquad(3)$$ and hence that the $\\zeta$-function $$\\zeta(s)=\\sum_{n=1}^\\infty n^{-s}\\qquad(4)$$ takes the value $\\zeta(2)=\\frac{\\pi^2}6$."
+  },
+  "source": "Exercise sheet 3, Question 2"
+ },
+ "qm-sheet-s3q3": {
+  "intro": "<b>Particle in a one-dimensional box II.</b> Show that for a particle confined to the one-dimensional box $[0,a]$ in its $n$-th\neigenstate\n$$\\langle x\\rangle=\\frac a2,\\qquad\\langle(x-\\langle x\\rangle)^2\\rangle=\\frac{a^2}{12}\\left(1-\\frac6{n^2\\pi^2}\\right),\\qquad(5)$$\nand show that as $n\\to\\infty$ the classical limit is approached. (In the classical limit, the particle bounces back and forth between the ends of\nthe box and is equally likely to be anywhere in it.)",
+  "parts": {},
+  "source": "Exercise sheet 3, Question 3"
+ },
+ "qm-sheet-s3q4": {
+  "intro": "<b>Particle in a one-dimensional box III.</b> A particle, moving freely between impenetrable barriers at $x=0$ and $x=a$, is in its\nlowest-energy stationary state when the barrier at $x=a$ is suddenly moved to $x=2a$. By expanding the original wave function in the\neigenfunctions for the motion within $[0,2a]$, find the wave function at a later time $t$, and show that it is a superposition of states of\nenergies\n$$E_n=\\frac{n^2\\pi^2\\hbar^2}{8ma^2}\\qquad(6)$$\nwith only the $n=2$ state and the $n=1,3,5,\\dots$ states contributing to the superposition. Show that the probability of finding the energy\nunchanged (compared to the original setup) is $1/2$. What would classical intuition say about how the energy changes (or not)?",
+  "parts": {},
+  "source": "Exercise sheet 3, Question 4"
+ },
+ "qm-sheet-s4q1": {
+  "intro": "<b>One-dimensional $\\delta$-function potential.</b> Consider a particle of mass $m$ in one dimension, shot from the left ($x<0$) at\nthe idealised potential $V(x)=V\\delta(x)$. For the solution of the Schrödinger equation\n$$-\\frac{\\hbar^2}{2m}\\psi''(x)+V\\delta(x)\\psi(x)=E\\psi(x)\\qquad(1)$$\nwe make the ansatz\n$$\\psi(x)=\\begin{cases}e^{ikx/\\hbar}+Re^{-ikx/\\hbar}, & x<0,\\\\ Te^{ikx/\\hbar}, & x>0,\\end{cases}\\qquad(2)$$\nwhere $E=k^2/2m$. Determine the continuity conditions for $\\psi$ and its first derivative at $x=0$ in order to calculate the reflection and\ntransmission coefficients $R$ and $T$. Verify the probability conservation\n$$|R|^2+|T|^2=1.\\qquad(3)$$\nHint: integrating eq. (1) once shows that the first derivative of $\\psi$ jumps at $x=0$.",
+  "parts": {},
+  "source": "Exercise sheet 4, Question 1"
+ },
+ "qm-sheet-s4q2": {
+  "intro": "<b>Infinite square well.</b> For the one-dimensional square well $V=-V_0$ for $|x|<a$ and $V=0$ otherwise, show that in the limit where\nthe depth $V_0\\to\\infty$ while the width $a\\to0$ with $V_0a$ constant, the ground-state energy $E_0$ stays finite (non-zero and negative).",
+  "parts": {},
+  "source": "Exercise sheet 4, Question 2"
+ },
+ "qm-sheet-s4q3": {
+  "intro": "<b>General potentials.</b>",
+  "parts": {
+   "i": "Let $V(x)$ be an arbitrary potential in one dimension with $V(x)\\to0$ as $x\\to\\pm\\infty$. Let $\\chi(x)$ be a stationary state for a particle scattering off this potential, with asymptotic behaviour $\\chi(x)=e^{ikx}+Ae^{-ikx}$ for $x\\ll0$ and $\\chi(x)=Be^{ikx}$ for $x\\gg0$. Show that the probability current is independent of $x$, and deduce that $|A|^2+|B|^2=1$. How should you interpret this?",
+   "ii": "Show that for any state $\\langle T\\rangle\\ge0$, where $T=p^2/2m$. By considering $\\langle T+V\\rangle$, deduce that for a potential well $V$ of any shape the lowest-energy state has an energy greater than the bottom of the well."
+  },
+  "source": "Exercise sheet 4, Question 3"
+ },
+ "qm-sheet-s4q4": {
+  "intro": "<b>The deuteron.</b> As a model for the deuteron (the deuterium nucleus), consider a particle in the three-dimensional square-well\npotential\n$$V(r)=\\begin{cases}-V, & r<a,\\\\ 0, & r>a.\\end{cases}\\qquad(4)$$\nHere $V>0$ is a constant. Find the spherically symmetric bound-state wave functions, i.e. those that do not depend on the angles $\\theta$ and\n$\\phi$, so that $\\Delta\\equiv\\frac1r\\frac{\\partial^2}{\\partial r^2}r$. Is there always a bound state? Hint: define $\\chi(r)\\equiv r\\psi(r)$, where\n$\\psi(r)$ is a spherically symmetric solution of the Schrödinger equation, and write down the differential equation $\\chi(r)$ satisfies.",
+  "parts": {},
+  "source": "Exercise sheet 4, Question 4"
+ },
+ "qm-sheet-s5q1": {
+  "intro": "<b>Transfer matrix method.</b> In this exercise, we study a method to solve systems with a piecewise constant potential.",
+  "parts": {
+   "i": "We first consider a step\n$$V(x)=\\begin{cases}V_L, & x<0,\\\\ V_R, & \\text{else}.\\end{cases}\\qquad(1)$$\nSolving the Schrödinger equation on both sides of $x=0$ separately gives\n$$\\psi_L(x)=A_Le^{ikx}+B_Le^{-ikx},\\quad k=\\frac{\\sqrt{2m(E-V_L)}}{\\hbar},\\qquad(2)$$\n$$\\psi_R(x)=A_Re^{iqx}+B_Re^{-iqx},\\quad q=\\frac{\\sqrt{2m(E-V_R)}}{\\hbar},\\qquad(3)$$\nwhere $k$ and $q$ can be real or imaginary, depending on the sign of $E-V_{L/R}$ (we assume $E\\neq V_L$ and $E\\neq V_R$). Assume the coefficients\n$A_R$, $B_R$ to the right of the step are known. As $\\psi$ and $\\psi'$ must be continuous at $x=0$, the coefficients to the left are related by\n$$\\begin{pmatrix}A_L\\\\B_L\\end{pmatrix}=M\\begin{pmatrix}A_R\\\\B_R\\end{pmatrix},\\qquad(4)$$\nwhere $M$ is called the transfer matrix. Determine $M$ in terms of $k$, $q$.",
+   "ii": "To describe several potential steps, we also need a &ldquo;propagation&rdquo; matrix, describing how the wave function changes over a\nregion of constant potential. We write the wave function with coordinates relative to the left ($x=x_1$) and right ($x=x_2$) edges of this region:\n$$\\psi(x)=A_1e^{ik(x-x_1)}+B_1e^{-ik(x-x_1)}\\qquad(5)$$\n$$\\psi(x)=A_2e^{ik(x-x_2)}+B_2e^{-ik(x-x_2)}.\\qquad(6)$$\nFind the propagation matrix $N$, defined by\n$$\\begin{pmatrix}A_1\\\\B_1\\end{pmatrix}=N\\begin{pmatrix}A_2\\\\B_2\\end{pmatrix}.\\qquad(7)$$",
+   "iii": "Now consider a general piecewise constant potential (figure on the sheet). Suppose you are given $(A_R,B_R)$, describing the wave function on the right. Find an expression for $(A_L,B_L)$, describing the wave function on the left, in terms of transfer and propagation matrices.",
+   "iv": "We now consider the square well familiar from the lecture,\n$$V(x)=\\begin{cases}-V, & |x|<\\ell/2,\\\\ 0, & \\text{else}.\\end{cases}$$\nUsing the result of the previous part, find $M_{full}$ relating the coefficients on the left and right of the potential,\n$$\\begin{pmatrix}A_L\\\\B_L\\end{pmatrix}=M_{full}\\begin{pmatrix}A_R\\\\B_R\\end{pmatrix}.\\qquad(8)$$\nUnder which conditions is the propagation matrix $N$ for this potential the identity? What situation does this correspond to physically?",
+   "v": "As a further application we consider the square potential barrier\n$$V(x)=\\begin{cases}V, & |x|<\\ell/2,\\\\ 0, & \\text{else},\\end{cases}\\qquad(9)$$\nand a particle with energy $0<E<V$. We are interested in the scattering situation with $B_R=0$ and $A_L=1$. Show that $|B_L|^2+|A_R|^2=1$ and\ncalculate $|A_R|^2$. How do you interpret these coefficients? What do you expect them to be in the classical case?"
+  },
+  "source": "Exercise sheet 5, Question 1"
+ },
+ "qm-sheet-s5q2": {
+  "intro": "<b>Rays in $\\mathbb C^2$.</b> Consider a quantum system with Hilbert space $\\mathcal H=\\mathbb C^2$ and let $\\{|1\\rangle,|2\\rangle\\}$ be an\northonormal basis of $\\mathcal H$.",
+  "parts": {
+   "i": "Suppose we are given two non-zero state vectors $|\\Psi\\rangle,|\\Psi'\\rangle\\in\\mathcal H$ with $|\\Psi'\\rangle=\\mu|\\Psi\\rangle$ for some non-zero $\\mu\\in\\mathbb C$. Is there any observable difference between these two state vectors? For instance, what is the probability of observing a certain eigenvalue of some observable, without assuming that state vectors have unit norm?",
+   "ii": "Show that almost any state of the system can be represented by a vector of the form $|1\\rangle+z|2\\rangle$ for some $z\\in\\mathbb C$. Which states cannot be represented in that form? How many of them are there? Do different values of $z$ correspond to different states?",
+   "iii": "Think of $z\\in\\mathbb C$ as a complex coordinate. What state should we assign to the limit $|z|\\to+\\infty$ of $|1\\rangle+z|2\\rangle$?",
+   "iv": "Using the previous step, can you recognize the space of distinct states of this system as (topologically) equivalent to some simple geometric object? Hint: think of the space of physically inequivalent states as an extended complex plane $\\mathbb C\\cup\\{\\text{point at infinity}\\}$, and imagine stretching and deforming the extended complex plane at will."
+  },
+  "source": "Exercise sheet 5, Question 2"
+ },
+ "qm-sheet-s5q3": {
+  "intro": "<b>Commutators.</b>",
+  "parts": {
+   "i": "Using the definition of the adjoint, show that $(iAB)^\\dagger=-iB^\\dagger A^\\dagger$. Hence or otherwise, show that $i[A,B]$ is self-adjoint if $A$ and $B$ are self-adjoint operators.",
+   "ii": "Using the commutation relation $[x,p]=i\\hbar$, show that $$e^{iap/\\hbar}\\,x\\,e^{-iap/\\hbar}=x+a.\\qquad(10)$$ Hint: since $e^{iap/\\hbar}e^{-iap/\\hbar}=I$ (why?), first show that $e^{iap/\\hbar}x=(x+a)e^{iap/\\hbar}$.",
+   "iii": "If $f(x)$ is any function that can be expanded in a power series, deduce that $$e^{iap/\\hbar}f(x)e^{-iap/\\hbar}=f(x+a).\\qquad(11)$$ With this, obtain Weyl's form of the commutation relations, $$e^{iap/\\hbar}e^{ibx/\\hbar}=e^{iba/\\hbar}e^{ibx/\\hbar}e^{iap/\\hbar}.\\qquad(12)$$"
+  },
+  "source": "Exercise sheet 5, Question 3"
+ },
+ "qm-sheet-s6q1": {
+  "intro": "<b>Dirac-delta well in momentum space.</b> Consider the potential $V(x)=-\\alpha\\delta(x)$ for some constant $\\alpha>0$. We study its\nbound states in the position and momentum representations. Both approaches must give the same results, since they are just a change of basis.",
+  "parts": {
+   "i": "For $E<0$, solve the time-independent Schrödinger equation separately in the regions $x<0$ and $x>0$, requiring the wave function to be normalisable. By imposing suitable continuity conditions at $x=0$, find the allowed values of $E$.",
+   "ii": "We now solve for the bound states with a different method. Consider the Fourier transform $$\\tilde f(p):=\\frac1{\\sqrt{2\\pi\\hbar}}\\int_{-\\infty}^\\infty f(x)e^{-ipx/\\hbar}dx.\\qquad(1)$$ Show that, as a consequence, the time-independent Schrödinger equation in momentum representation reads $$\\frac{p^2}{2m}\\tilde\\psi(p)+\\frac1{\\sqrt{2\\pi\\hbar}}\\int_{-\\infty}^\\infty\\tilde V(p-p')\\tilde\\psi(p')\\,dp'=E\\tilde\\psi(p).\\qquad(2)$$ Note how the product $V(x)\\psi(x)$ becomes a convolution of the Fourier transforms of $V$ and $\\psi$. State the interpretation of $\\tilde\\psi(p)$ in quantum mechanics.",
+   "iii": "For $V(x)=-\\alpha\\delta(x)$, calculate $\\tilde V(p)$. For that potential, solve the momentum-space equation (2) in terms of the free parameter $C\\equiv\\int_{-\\infty}^\\infty\\tilde\\psi(p)\\,dp$. How is $C$ related to the wave function in position space?",
+   "iv": "By integrating the solution found in (iii) from $p=-\\infty$ to $p=\\infty$, find the allowed values of $E$. Do they coincide with what you found in (i)?",
+   "v": "Show that the Fourier transform of the wave function found in (i) is a momentum-space wave function of the form found in (iii)-(iv).",
+   "vi": "Suppose we had instead considered a scattering state $E>0$. Would this cause any difficulties in the analysis of part (iv)? What if we still had $E<0$ but a Dirac-delta barrier instead ($V(x)=\\alpha'\\delta(x)$ with $\\alpha'>0$)?"
+  },
+  "source": "Exercise sheet 6, Question 1"
+ },
+ "qm-sheet-s6q2": {
+  "intro": "<b>Uncertainty relation in a box.</b> Recall from Question 3 of Exercise sheet III that for the $n$-th eigenstate of the particle in\nthe one-dimensional box we found\n$$\\langle x\\rangle=\\frac a2,\\qquad\\langle(x-\\langle x\\rangle)^2\\rangle=\\frac{a^2}{12}\\left(1-\\frac6{n^2\\pi^2}\\right).\\qquad(3)$$\nSimilarly, determine the expectation value and the variance of $p$ and confirm the Heisenberg uncertainty relation $\\Delta x\\cdot\\Delta p\\ge\\hbar/2$.",
+  "parts": {},
+  "source": "Exercise sheet 6, Question 2"
+ },
+ "qm-sheet-s6q3": {
+  "intro": "<b>Uncertainty relation and energy.</b> A particle of mass $m$ moves in one dimension in the potential $V(x)=\\frac12kx^2$ ($k>0$).\nExpress the expectation value of the energy $E$ in terms of $\\langle x\\rangle$, $\\langle p\\rangle$, $\\Delta x$ and $\\Delta p$. Then, using the\nuncertainty relation $\\Delta x\\cdot\\Delta p\\ge\\hbar/2$, show that\n$$\\langle E\\rangle\\ge\\frac\\hbar2\\sqrt{\\frac km}.\\qquad(4)$$\nSo for this potential there is a non-zero lower bound for the energy.",
+  "parts": {},
+  "source": "Exercise sheet 6, Question 3"
+ },
+ "qm-sheet-s7q1": {
+  "intro": "<b>2D harmonic oscillator.</b> Consider the Hamiltonian of a particle moving in a two-dimensional harmonic potential,\n$$H=\\frac{\\hbar\\omega}2\\left(-\\partial_x^2-\\partial_y^2+x^2+y^2\\right).\\qquad(1)$$",
+  "parts": {
+   "i": "Introduce ladder operators $a,a^\\dagger,b,b^\\dagger$ and show that the Hamiltonian can be written as $$H=\\hbar\\omega\\left(a^\\dagger a+b^\\dagger b+1\\right).\\qquad(2)$$ Write down the commutation relations the ladder operators $a,a^\\dagger,b,b^\\dagger$ satisfy.",
+   "ii": "Find the eigenstates of $H$ using the ladder operators. What is the wave function of the vacuum, $\\psi_0(x,y)=\\langle x,y|0\\rangle$?",
+   "iii": "Show that the Hamiltonian is invariant under the transformation of the ladder operators $$\\begin{pmatrix}a(\\varphi)\\\\b(\\varphi)\\end{pmatrix}=\\begin{pmatrix}\\cos\\varphi&-\\sin\\varphi\\\\\\sin\\varphi&\\cos\\varphi\\end{pmatrix}\\begin{pmatrix}a\\\\b\\end{pmatrix},\\qquad(3)$$ with the same matrix acting on $a^\\dagger,b^\\dagger$. What is the corresponding transformation of the coordinates $x,y$, and thus what is the interpretation of this symmetry?",
+   "iv": "Find the generator of this transformation, i.e. an operator $J$ with $$[J,a]=\\frac{d}{d\\varphi}\\Big|_{\\varphi=0}a(\\varphi),\\qquad[J,b]=\\frac{d}{d\\varphi}\\Big|_{\\varphi=0}b(\\varphi).\\qquad(4)$$ Hint: $J$ is built from bilinears of ladder operators.",
+   "v": "Show that $[H,J]=0$, so the two operators can be diagonalised simultaneously. Diagonalise $J$ on the space of states with energy $E\\le2\\hbar\\omega$."
+  },
+  "source": "Exercise sheet 7, Question 1"
+ },
+ "qm-sheet-s7q2": {
+  "intro": "<b>Coherent states.</b> Consider a harmonic oscillator with annihilation and creation operators $a,a^\\dagger$, $[a,a^\\dagger]=1$, and let\n$\\alpha\\in\\mathbb C$. A coherent state $|\\alpha\\rangle$ is a normalised eigenstate of the annihilation operator $a$ with eigenvalue $\\alpha$:\n$$a|\\alpha\\rangle=\\alpha|\\alpha\\rangle,\\qquad\\langle\\alpha|\\alpha\\rangle=1.\\qquad(5)$$",
+  "parts": {
+   "i": "Show that, up to a global phase, $$|\\alpha\\rangle=e^{-|\\alpha|^2/2}e^{\\alpha a^\\dagger}|0\\rangle,\\qquad(6)$$ where $|0\\rangle$ is the ground state of the harmonic oscillator.",
+   "ii": "Let the initial state of a harmonic oscillator be $|\\alpha\\rangle$. Show that the state at time $t$ is $$|\\alpha\\rangle(t)=e^{-i\\omega t/2}|\\alpha(t)\\rangle,\\qquad\\alpha(t)=\\alpha e^{-i\\omega t},\\qquad(7)$$ i.e. that $|\\alpha\\rangle(t)$ is again a coherent state.",
+   "iii": "Calculate $\\langle x\\rangle(t):=\\langle\\alpha(t)|x|\\alpha(t)\\rangle$ and $\\langle p\\rangle(t)$. Compare with the classical case.",
+   "iv": "Check that coherent states have minimal uncertainty, $$\\Delta x\\,\\Delta p=\\hbar/2.\\qquad(8)$$",
+   "v": "Show that the coherent states are complete, i.e. $$\\int\\frac{d\\alpha^*d\\alpha}{2\\pi i}|\\alpha\\rangle\\langle\\alpha|=\\sum_{n=0}^\\infty|n\\rangle\\langle n|=I,\\qquad(9)$$ where $d\\alpha^*d\\alpha=2i\\,d(\\mathrm{Re}\\,\\alpha)\\,d(\\mathrm{Im}\\,\\alpha)$.",
+   "vi": "Show that the position-space wave function $\\langle x|\\alpha\\rangle$ is a Gaussian (though in general not centred at $x=0$). Referring to earlier exercise sheets, could you have guessed that result for $\\alpha=0$?"
+  },
+  "source": "Exercise sheet 7, Question 2"
+ },
+ "qm-sheet-s7q3": {
+  "intro": "<b>Degeneracies.</b> Let $D_n^k$ be the number of ways of writing $n$ as the sum of $k$ non-negative integers $n_1,n_2,\\dots,n_k$. We define\na generating function\n$$F^k(s):=\\sum_{n=0}^\\infty D_n^k\\,s^n,\\qquad(10)$$\nwhere $s\\in\\mathbb C$ and $|s|<1$.",
+  "parts": {
+   "i": "Show that $$F^k(s)=\\sum_{n_1=0}^\\infty\\sum_{n_2=0}^\\infty\\cdots\\sum_{n_k=0}^\\infty s^{n_1+\\dots+n_k}.\\qquad(11)$$",
+   "ii": "Deduce that $F^k(s)=(1-s)^{-k}$, and hence or otherwise show that $$D_n^k=\\binom{n+k-1}{n}.\\qquad(12)$$",
+   "iii": "Deduce the formulae for the degeneracy of the energy eigenstates of isotropic harmonic oscillators in two and three dimensions."
+  },
+  "source": "Exercise sheet 7, Question 3"
+ },
+ "qm-sheet-s8q1": {
+  "intro": "<b>Angular momentum.</b> The angular momentum operator is defined by\n$$\\vec L=\\vec r\\wedge\\vec p,\\qquad(1)$$\na vector operator with components\n$$L_i=\\varepsilon_{ijk}r_jp_k\\qquad(2)$$\n(repeated indices are summed over).",
+  "parts": {
+   "i": "Using $[r_i,p_j]=i\\hbar\\delta_{ij}$, derive the commutation relations $$[L_i,L_j]=i\\hbar\\varepsilon_{ijk}L_k.\\qquad(3)$$ In addition, show that $$[L_3,\\vec L^2]=0.\\qquad(4)$$",
+   "ii": "Evaluate $[L_3,L_1L_2+L_2L_1]$ and deduce that in an eigenstate $|l,m\\rangle$ of both $\\vec L^2$ and $L_3$, with eigenvalues $\\hbar^2l(l+1)$ and $\\hbar m$, the expectation values of $L_1^2$ and $L_2^2$ are $$\\langle l,m|L_1^2|l,m\\rangle=\\langle l,m|L_2^2|l,m\\rangle=\\frac12\\hbar^2[l(l+1)-m^2].\\qquad(5)$$ Hint: if $|\\psi\\rangle$ is an eigenstate of the self-adjoint operator $A$, show that for any operator $B$ $$\\langle\\psi|[A,B]\\psi\\rangle=0.\\qquad(6)$$"
+  },
+  "source": "Exercise sheet 8, Question 1"
+ },
+ "qm-sheet-s8q2": {
+  "intro": "<b>SO(4).</b> Consider the Lie algebra of SO(4),\n$$\\mathfrak{so}(4)=\\{\\dot\\gamma(t)|_{t=0}:\\ \\gamma(t)\\text{ a differentiable path in }SO(4),\\ \\gamma(0)=\\mathrm{id}\\}.\\qquad(7)$$",
+  "parts": {
+   "i": "Describe $\\mathfrak{so}(4)$ as a space of matrices.",
+   "ii": "Find a basis $\\{A_1,A_2,A_3,B_1,B_2,B_3\\}$ of $\\mathfrak{so}(4)$ such that $$[A_i,A_j]=\\varepsilon_{ijk}A_k,\\qquad[B_i,B_j]=\\varepsilon_{ijk}A_k,\\qquad[A_i,B_j]=\\varepsilon_{ijk}B_k.\\qquad(8)$$",
+   "iii": "Show that $\\mathfrak{so}(4)$ is isomorphic, as a Lie algebra, to $\\mathfrak{su}(2)\\oplus\\mathfrak{su}(2)$. (Hint: find generators of $\\mathfrak{so}(4)$ that split into two commuting sets of $\\mathfrak{su}(2)$ generators.)"
+  },
+  "source": "Exercise sheet 8, Question 2"
+ },
+ "qm-sheet-s8q3": {
+  "intro": "<b>Representations of su(2) and the 2D oscillator.</b> Let $\\{a^\\dagger,a\\}$ and $\\{b^\\dagger,b\\}$ be two commuting pairs of creation and\nannihilation operators. Define\n$$J_3=\\frac12(a^\\dagger a-b^\\dagger b),\\qquad J_+=a^\\dagger b,\\qquad J_-=b^\\dagger a.\\qquad(9)$$",
+  "parts": {
+   "i": "Show that these operators satisfy the commutation relations of $\\mathfrak{su}(2)$, $$[J_3,J_\\pm]=\\pm J_\\pm,\\qquad[J_+,J_-]=2J_3.\\qquad(10)$$",
+   "ii": "Let $\\vec J^2:=J_3^2+\\frac12(J_+J_-+J_-J_+)$. Show that $\\vec J^2=\\frac N2\\left(\\frac N2+1\\right)$, where $N=N_a+N_b$.",
+   "iii": "On the number-state basis $|n_a,n_b\\rangle$, show that $$J_+|n_a,n_b\\rangle=\\sqrt{n_b(n_a+1)}\\,|n_a+1,n_b-1\\rangle,$$ $$J_-|n_a,n_b\\rangle=\\sqrt{n_a(n_b+1)}\\,|n_a-1,n_b+1\\rangle,\\qquad(11)$$ $$J_3|n_a,n_b\\rangle=\\tfrac12(n_a-n_b)|n_a,n_b\\rangle.$$",
+   "iv": "Show that if we instead label the basis states as $|j,m\\rangle_J$ with $j=(n_a+n_b)/2$ and $m=(n_a-n_b)/2$, the relations (11) take the standard form of $\\mathfrak{su}(2)$ representations. Also show that $$|j,m\\rangle_J=\\frac{(a^\\dagger)^{j+m}(b^\\dagger)^{j-m}}{\\sqrt{(j+m)!(j-m)!}}|0,0\\rangle.$$",
+   "v": "Show that the three operators (9) commute with $a^\\dagger a+b^\\dagger b$. Conclusion: the isotropic 2D harmonic oscillator has a hidden $\\mathfrak{su}(2)$ symmetry (which explains its energy degeneracies)."
+  },
+  "source": "Exercise sheet 8, Question 3"
+ },
+ "qm-sheet-s9q1": {
+  "intro": "<b>The sech² potential.</b> Consider the Hamiltonian\n$$H=-\\frac{\\hbar^2}{2m}\\frac{\\partial^2}{\\partial x^2}+V(x),\\qquad(1)$$\nwith the potential\n$$V(x)=-\\frac{\\hbar^2}{m}\\,\\mathrm{sech}^2(x)=-\\frac{\\hbar^2}{m}\\frac1{\\cosh^2(x)}.\\qquad(2)$$",
+  "parts": {
+   "i": "Sketch the potential and what you expect the ground-state wave function to look like.",
+   "ii": "Show that the Schrödinger equation can be recast as $$A^\\dagger A\\,\\psi=(\\epsilon+1)\\,\\psi,\\qquad(3)$$ where $\\epsilon=\\frac{2mE}{\\hbar^2}$ and $$A=\\frac{\\partial}{\\partial x}+\\tanh(x).\\qquad(4)$$",
+   "iii": "Show that the spectrum is bounded from below by $\\epsilon_0=-1$ and find the ground-state wave function $\\psi_0$. Hint: what can you say about $A\\psi_0$?"
+  },
+  "source": "Exercise sheet 9, Question 1"
+ },
+ "qm-sheet-s9q2": {
+  "intro": "<b>Discreteness of the spectrum.</b> In this exercise, you derive a bound on the partition function of a particle and use it to show\nthat the spectrum is discrete. Let\n$$H=-\\frac{\\hbar^2}{2m}\\nabla^2+V(q)\\qquad(5)$$\nbe the Hamiltonian of a particle in $d$ dimensions. The partition function is\n$$Z(\\beta)=\\mathrm{tr}\\left(e^{-\\beta H}\\right),\\qquad\\beta>0.\\qquad(6)$$",
+  "parts": {
+   "i": "Argue that $Z(\\beta)<\\infty$ implies that the spectrum of $H$ is discrete.",
+   "ii": "Use the Golden-Thompson inequality $$\\mathrm{tr}\\left(e^{A+B}\\right)\\le\\mathrm{tr}\\left(e^Ae^B\\right),\\qquad A,B\\text{ hermitian},\\qquad(7)$$ to show that $$Z(\\beta)\\le\\left(\\frac1{2\\pi\\hbar}\\right)^d\\int d^dq\\,d^dp\\;e^{-\\beta\\left(\\frac{p^2}{2m}+V(q)\\right)}=Z_{classical}(\\beta).\\qquad(8)$$ Hint: $\\nabla$ is diagonal in the momentum basis, $V$ is diagonal in the position basis.",
+   "iii": "Find a sufficient condition on $V$ for the spectrum of $H$ to be discrete. Show that the spectrum of $$H=-\\frac{\\hbar^2}{2m}\\nabla^2+\\nu\\|q\\|^\\alpha,\\qquad\\nu,\\alpha>0,\\qquad(9)$$ is discrete."
+  },
+  "source": "Exercise sheet 9, Question 2"
+ },
+ "qm-sheet-s9q3": {
+  "intro": "<b>Pauli matrices.</b> In this problem, we want to show that\n$$U(\\omega\\vec n)=\\exp\\left(-i\\frac\\omega2\\,\\vec n\\cdot\\vec\\sigma\\right),\\qquad(10)$$\nas an element of SU(2), corresponds to a finite rotation by the angle $\\omega$ about the axis given by the unit vector $\\vec n$. The Pauli matrices\n$\\vec\\sigma=(\\sigma_1,\\sigma_2,\\sigma_3)$ are\n$$\\sigma_1=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix},\\quad\\sigma_2=\\begin{pmatrix}0&-i\\\\i&0\\end{pmatrix},\\quad\\sigma_3=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}.\\qquad(11)$$",
+  "parts": {
+   "i": "Show that $$\\sigma_j\\sigma_k=\\delta_{jk}I+i\\varepsilon_{jkl}\\sigma_l.\\qquad(12)$$",
+   "ii": "Show that $$U(\\omega\\vec n)=\\cos(\\omega/2)\\,I-i\\sin(\\omega/2)\\,(\\vec n\\cdot\\vec\\sigma).\\qquad(13)$$",
+   "iii": "Show that (10) really describes the rotation by $\\omega$ about $\\vec n$. Hint: use the isomorphism $SU(2)/\\{\\pm I\\}\\simeq SO(3)$ and calculate $\\tilde x'=U\\tilde xU^\\dagger$."
+  },
+  "source": "Exercise sheet 9, Question 3"
+ },
+ "qm-sheet-s9q4": {
+  "intro": "<b>3D harmonic oscillator and su(3) representation theory.</b> In this exercise, you develop some $\\mathfrak{su}(3)$ representation theory and\napply it to the 3D harmonic oscillator with Hamiltonian\n$$H=\\hbar\\omega\\left(a_1^\\dagger a_1+a_2^\\dagger a_2+a_3^\\dagger a_3+\\frac32\\right).\\qquad(14)$$",
+  "parts": {
+   "i": "Show that $$J_{ij}=a_i^\\dagger a_j\\qquad(15)$$ is conserved, i.e. $[H,J_{ij}]=0$. Show furthermore that there is an algebra isomorphism (technically, of the complexification $\\mathfrak u(3)_\\mathbb C$, the complex $3\\times3$ matrices with the matrix commutator as bracket) $$\\varphi:\\ \\mathfrak u(3)=\\mathrm{span}\\{E_{ij}\\}_{ij}\\longrightarrow\\mathrm{span}\\{J_{ij}\\}_{ij};\\quad E_{ij}\\mapsto J_{ij},\\qquad(16)$$ where $E_{ij}$ is the $3\\times3$ matrix with zeros everywhere except a one in entry $(i,j)$, $(E_{ij})_{kl}=\\delta_{ik}\\delta_{jl}$ (17). Hint: a Lie algebra isomorphism means that $\\varphi$ is an isomorphism of vector spaces and $[\\varphi(x),\\varphi(y)]=\\varphi([x,y])$.",
+   "ii": "The $\\mathfrak u(3)$ algebra decomposes as $\\mathfrak u(3)\\cong\\mathfrak u(1)\\oplus\\mathfrak{su}(3)$, where $\\mathfrak u(1)$ is spanned by $I$ and the\n(complexified) $\\mathfrak{su}(3)=\\{A\\in\\mathrm{Mat}_{3\\times3}(\\mathbb C)\\,|\\,\\mathrm{tr}A=0\\}$ (18). To understand the representation theory, we focus on\n$\\mathfrak{su}(3)$, with the basis\n$$h_1=E_{11}-E_{22},\\ h_2=E_{22}-E_{33},\\quad e_1=E_{12},\\ e_2=E_{23},\\ e_3=E_{13},\\quad f_1=E_{21},\\ f_2=E_{32},\\ f_3=E_{31}.\\qquad(19)$$\n<ul><li>(a) Calculate the commutator of $h_i$ with the other elements, i.e. calculate $\\mathrm{ad}_{h_i}(\\cdot)$, where $\\mathrm{ad}_x(y)=[x,y]$ (20).</li>\n<li>(b) Define the Cartan subalgebra $\\mathfrak h=\\mathrm{span}\\{h_1,h_2\\}$. Show that, as a vector space, $\\mathfrak{su}(3)=\\mathfrak h\\oplus\\bigoplus_\\alpha\\mathfrak g_\\alpha$ (21), where $\\alpha\\in\\mathfrak h^*$ is called a root and each $\\mathfrak g_\\alpha$ is a simultaneous eigenspace of the adjoint action of $\\mathfrak h$: $x\\in\\mathfrak g_\\alpha\\Rightarrow\\mathrm{ad}_{h_i}(x)=\\alpha(h_i)\\,x$ (22). Show that the roots split into positive and negative roots, $\\Delta_+=\\{(2,-1),(1,1),(-1,2)\\}$, $\\Delta_-=\\{(-2,1),(-1,-1),(1,-2)\\}$ (23), where $\\alpha=(m,n)$ denotes $\\alpha(h_1)=m$, $\\alpha(h_2)=n$ (24).</li>\n<li>(c) Show that for each $\\alpha\\in\\Delta_+$ there is an $\\mathfrak{su}(2)$ subalgebra of $\\mathfrak{su}(3)$ spanned by $e_\\alpha\\in\\mathfrak g_\\alpha$, $h_\\alpha\\in\\mathfrak h$, $f_\\alpha\\in\\mathfrak g_{-\\alpha}$ (25).</li></ul>",
+   "iii": "We can now describe the irreducible representations of $\\mathfrak{su}(3)$. Consider a finite-dimensional irrep $\\rho:\\mathfrak{su}(3)\\to\\mathfrak{gl}(V)$ (26).\n<ul><li>(a) Show that there is a highest weight vector $v\\in V$: a common eigenvector of $h_1$ and $h_2$, $\\rho(h_i)v=\\lambda(h_i)v$, $\\lambda\\in\\mathfrak h^*$ (27), annihilated by all $e_\\alpha$ of positive roots, $\\rho(e_\\alpha)v=0$ for all $\\alpha\\in\\Delta_+$ (28). Show that $V$ is generated by the action of the $\\rho(f_\\alpha)$ on $v$.</li>\n<li>(b) Show that $\\lambda(h_\\alpha)\\in\\mathbb Z$ for all $\\alpha\\in\\Delta_+$ (29).</li>\n<li>(c) What is the highest weight vector of the adjoint representation from (ii)?</li></ul>",
+   "iv": "Back to the 3D harmonic oscillator: what are the degenerate eigenspaces of $H$? Show that each such eigenspace is an irrep of $\\mathfrak{su}(3)$ and find its highest weight."
+  },
+  "source": "Exercise sheet 9, Question 4"
+ },
+ "qm-sheet-s10q1": {
+  "intro": "<b>Harmonic oscillator in spherical coordinates.</b> Consider an isotropic harmonic oscillator in three dimensions with Hamiltonian\n$$H=\\frac1{2m}(p_x^2+p_y^2+p_z^2)+\\frac{m\\omega^2}2(x^2+y^2+z^2).\\qquad(1)$$\nThe goal is to derive the spectrum of this system with the same approach as for the hydrogen atom.",
+  "parts": {
+   "i": "Using what you know about the harmonic oscillator, what is the energy spectrum and what are the degeneracies? (The rest of the exercise recovers this result&hellip; the hard way.)",
+   "ii": "In polar coordinates, let $\\Psi(r,\\theta,\\phi)=\\frac{u(r)}rY_{\\ell m}(\\theta,\\phi)$ ($\\ell\\in\\{0,1,2,\\dots\\}$, $m\\in\\{-\\ell,\\dots,\\ell\\}$) be an eigenfunction of (1) with energy $E$, so that (as shown in class) the time-independent Schrödinger equation reads $$\\left[-\\frac{d^2}{dr^2}+\\frac{\\ell(\\ell+1)}{r^2}+\\mathcal V(r)\\right]u(r)=\\varepsilon\\,u(r),\\qquad(2)$$ where $\\mathcal V(r)=(m^2\\omega^2/\\hbar^2)\\,r^2$ and $\\varepsilon=2mE/\\hbar^2$. Show that for $\\Psi$ to be square-integrable one must have (up to normalization) $$u(r)\\sim r^{\\ell+1}\\ \\text{as}\\ r\\to0\\qquad\\text{and}\\qquad u(r)\\sim\\exp\\left[-\\frac{m\\omega}{2\\hbar}r^2\\right]\\ \\text{as}\\ r\\to+\\infty.\\qquad(3)$$ In what way is this radically different from the hydrogen atom, and why?",
+   "iii": "Write the ansatz $$u(r)=\\exp\\left[-\\frac{m\\omega}{2\\hbar}r^2\\right]\\times\\sum_{k=\\ell+1}^{+\\infty}c_kr^k\\qquad(4)$$ and use the Schrödinger equation to obtain the recursion relation $$c_{k+2}=\\frac{\\frac{m\\omega}\\hbar(2k+1)-\\varepsilon}{(k+2)(k+1)-\\ell(\\ell+1)}\\,c_k.\\qquad(5)$$ What is the value of the $c_k$ when $k-\\ell$ is even? How many of the $c_k$ are free?",
+   "iv": "Require the wave function to be square-integrable and find the allowed energies at fixed $\\ell$. Draw the resulting spectrum in the $(\\ell,E)$ plane.",
+   "v": "Show that the energy spectrum, including degeneracies, reproduces the result anticipated in (i)."
+  },
+  "source": "Exercise sheet 10, Question 1"
+ },
+ "qm-sheet-s10q2": {
+  "intro": "<b>Projective representations.</b> As seen in class, the group SO(3) has projective representations (with half-integer spin). Here\nwe study a simple analogue of that effect. Consider the finite group $G=\\mathbb Z_2\\times\\mathbb Z_2$ and call its two generators $g$ and $h$, so that\n$$g^2=\\mathrm{id}=h^2,\\qquad gh=hg.\\qquad(6)$$",
+  "parts": {
+   "i": "Consider the map $\\gamma$ from $\\mathbb Z_2\\times\\mathbb Z_2$ to the $2\\times2$ matrices $$\\gamma(\\mathrm{id})=\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix},\\ \\gamma(g)=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix},\\ \\gamma(h)=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix},\\ \\gamma(gh)=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}.\\qquad(7)$$ Show that this map is a projective representation of $G$ with cocycle phases $$c_2(a,b)=\\begin{cases}+1 & \\text{if }a=\\mathrm{id}\\text{ or }b=\\mathrm{id}\\text{ or }a=h\\text{ or }b=g,\\\\-1 & \\text{otherwise}.\\end{cases}\\qquad(8)$$",
+   "ii": "Show that no 1-cycle phases $c_1(a)$ remove the 2-cycle phase: for any 1-cycle $c_1(a)$ there is always at least one pair $(a,b)$ with $$\\hat c_2(a,b)\\equiv c_2(a,b)\\frac{c_1(a)c_1(b)}{c_1(ab)}\\neq+1.\\qquad(9)$$",
+   "iii": "Define the covering group $E=\\mathbb Z_2\\times G$ with multiplication $$(x,a)\\cdot(y,b)=(xy\\,c_2(a,b),\\,ab),\\qquad(10)$$ where $x,y\\in\\{\\pm1\\}=\\mathbb Z_2$ and $a,b\\in G$. Show that $E$ is really a group (in fact isomorphic to the dihedral group $D_4$) and that $\\gamma$ lifts to an honest, non-projective representation of $E$, defined for any $a\\in G$ by $$\\hat\\gamma(1,a)=\\gamma(a),\\qquad\\hat\\gamma(-1,a)=-\\gamma(a).\\qquad(11)$$",
+   "iv": "The construction of the covering group generalises to arbitrary projective representations. Let $G$ be any group and $\\rho$ any projective representation of $G$ with cocycle phases $c_2(g,h)$. Let $U$ be the subgroup of $U(1)$ generated by all cocycle phases $c_2(g,h)$, $g,h\\in G$. The covering group is the set $E=U\\times G$ with multiplication $$(u_1,g)(u_2,h)=(u_1u_2\\,c_2(g,h),\\,gh).\\qquad(12)$$ Show that this defines a group, and that $\\rho$ lifts to an honest, non-projective representation $\\hat\\rho$ of $E$ by $$\\hat\\rho(u,g)=u\\,\\rho(g).\\qquad(13)$$ This applies to SO(3), whose cocycle phases are only $\\pm1$: its covering group is a two-fold ($\\mathbb Z_2$) cover, as is indeed the case for SU(2)."
+  },
+  "source": "Exercise sheet 10, Question 2"
+ },
+ "qm-sheet-s11q1": {
+  "intro": "<b>More on the dynamical symmetry.</b> In this exercise, we study the $\\mathfrak{so}(4)$ symmetry of the Coulomb potential in more detail.\nThe additional conserved charge of the hydrogen atom $H=\\frac{p^2}{2m}-\\frac\\kappa r$ is the Pauli-Lenz vector\n$$\\mathbf J=\\frac1{2m}\\left(\\mathbf p\\wedge\\mathbf L-\\mathbf L\\wedge\\mathbf p\\right)-\\kappa\\frac{\\mathbf x}r,\\qquad(1)$$\nwhere $\\mathbf p$ is the momentum operator and $\\mathbf L$ the angular momentum operator. On a subspace of fixed negative energy, one can form an\n$\\mathfrak{su}(2)\\oplus\\mathfrak{su}(2)$ algebra by combining\n$$\\mathbf S=\\frac12\\left(\\mathbf L+a\\mathbf J\\right),\\qquad\\mathbf D=\\frac12\\left(\\mathbf L-a\\mathbf J\\right),\\qquad(2)$$\nwith $a$ some energy-dependent factor. We want to describe the representations of this algebra that appear for the hydrogen atom more concretely.",
+  "parts": {
+   "i": "We know that the eigenspace of energy $E_n$ is spanned by $|n,l,m\\rangle$, $l=0,\\dots,n-1$, $m=-l,\\dots,l$. In this space there must be a highest weight vector $|\\psi\\rangle$ annihilated by $S_+$ and $D_+$. Show that this vector must satisfy $$J_+|\\psi\\rangle=L_+|\\psi\\rangle=0,\\qquad(3)$$ and that therefore $|\\psi\\rangle$ must be a superposition of the $|n,l,l\\rangle$, $l=0,\\dots,n-1$.",
+   "ii": "Calculate the commutators $$[L_\\pm,J_+],\\qquad[L_3,J_+],\\qquad(4)$$ and use the result to show that $J_+|n,l,l\\rangle\\propto|n,l+1,l+1\\rangle$. Conclude that the highest weight vector is $|\\psi\\rangle=|n,n-1,n-1\\rangle$. Hint: use $[L_j,J_k]=i\\hbar\\,\\varepsilon_{jkl}J_l$ and the definition $V_\\pm=V_1\\pm iV_2$.",
+   "iii": "For the argument above we needed the bound $l\\le n-1$. We now show these properties by explicit calculation.\n<ul><li>(a) Use the method of Section 8.2.2 of the lecture notes to show that the wave function of $|n,n-1,n-1\\rangle$ is $$\\psi(r,\\theta,\\varphi)\\propto r^{n-1}\\sin^{n-1}\\theta\\;e^{i(n-1)\\varphi}\\exp\\left(-\\frac{m\\kappa}{\\hbar^2n}r\\right).\\qquad(5)$$</li>\n<li>(b) Show that $J_+$ can be written as $$J_+=\\frac im\\left(p_3L_+-\\hbar p_+-p_+L_3\\right)-\\kappa\\sin\\theta\\,e^{i\\varphi}.\\qquad(6)$$</li>\n<li>(c) Show that $J_+\\psi(r,\\theta,\\varphi)=0$ (7). Hint: the differential operator $p_+$ is $$p_+=-i\\hbar\\,e^{i\\varphi}\\left(\\sin\\theta\\frac{\\partial}{\\partial r}+\\frac{\\cos\\theta}r\\frac{\\partial}{\\partial\\theta}+\\frac i{r\\sin\\theta}\\frac{\\partial}{\\partial\\varphi}\\right),\\qquad(8)$$ which follows from the gradient in spherical coordinates.</li></ul>",
+   "iv": "(optional) Similarly, show that $J_3\\psi(r,\\theta,\\varphi)=0$ (9).",
+   "v": "Use the results of the previous parts to describe the energy eigenspace in terms of ladder operators acting on $|n,n-1,n-1\\rangle$. Count the degeneracy of this eigenspace once more."
+  },
+  "source": "Exercise sheet 11, Question 1"
+ },
+ "qm-sheet-s11q2": {
+  "intro": "<b>Spinors.</b>",
+  "parts": {
+   "i": "Let $\\vec e$ be a given unit vector in $\\mathbb R^3$. A spin-1/2 particle is in a state $|\\chi\\rangle$ with $$\\langle\\vec\\sigma\\rangle=\\vec e,\\qquad(10)$$ where $\\vec\\sigma$ are the Pauli matrices. Find the state $|\\chi\\rangle$.",
+   "ii": "What is the probability that a measurement of the observable $S_z$ (the $z$-component of spin) in this state gives $\\hbar/2$?"
+  },
+  "source": "Exercise sheet 11, Question 2"
+ },
+ "qm-sheet-s11q3": {
+  "intro": "<b>Addition of spins.</b> Consider two irreducible representations $D_j$ of $\\mathfrak{su}(2)$ with spins $j=1/2$ and $j=1$. Write their\ntensor product $D_{1/2}\\otimes D_1$ as a sum of irreducible representations.",
+  "parts": {},
+  "source": "Exercise sheet 11, Question 3"
+ },
+ "qm-sheet-s12q1": {
+  "intro": "<b>Stern-Gerlach experiment.</b> In the Stern-Gerlach experiment, (electrically neutral) particles are shot through an\ninhomogeneous magnetic field. A particle is deflected up- or downwards depending on its intrinsic angular momentum, its spin. Finally, the path\nthe particle has taken is measured by recording where it hits a screen. Sketch the expected measurement results of Stern-Gerlach experiments\ncarried out with molecules made of",
+  "parts": {
+   "i": "two spin-$\\frac12$ atoms.",
+   "ii": "three spin-$\\frac12$ atoms."
+  },
+  "source": "Exercise sheet 12, Question 1"
+ },
+ "qm-sheet-s12q2": {
+  "intro": "<b>Vectors and tensors.</b> In this exercise, we define what it means for an observable to &ldquo;transform as a vector&rdquo; and as a\n&ldquo;tensor&rdquo;, and work out some examples. &ldquo;Transforming as a vector&rdquo; usually refers to rotations. The vector representation of SO(3) is\nits defining action, i.e. $\\mathbb R^3$ with the rotations $R_j(\\varphi)$ about the axis $e_j$ acting as\n$$R_1=\\begin{pmatrix}1&0&0\\\\0&\\cos\\varphi&-\\sin\\varphi\\\\0&\\sin\\varphi&\\cos\\varphi\\end{pmatrix},\\ R_2=\\begin{pmatrix}\\cos\\varphi&0&\\sin\\varphi\\\\0&1&0\\\\-\\sin\\varphi&0&\\cos\\varphi\\end{pmatrix},\\ R_3=\\begin{pmatrix}\\cos\\varphi&-\\sin\\varphi&0\\\\\\sin\\varphi&\\cos\\varphi&0\\\\0&0&1\\end{pmatrix}.\\qquad(1)$$",
+  "parts": {
+   "i": "Show that the $\\mathfrak{so}(3)\\cong\\mathfrak{su}(2)$ representation corresponding to the vector representation of SO(3) is the spin-1 representation.\nHint: the generators of $\\mathfrak{so}(3)$ are $M_j=i\\frac{d}{d\\varphi}\\big|_{\\varphi=0}R_j(\\varphi)$; the ladder operators are $M_\\pm=M_1\\pm iM_2$.\n<p>A quantity is called a vector if it transforms in the spin-1 representation $D_1$ under rotations. In particular, rotations act on operators $O$\nvia the adjoint action of the angular momentum operator $\\mathbf L$, $$O\\mapsto\\hbar^{-1}[L_j,O].\\qquad(2)$$ Three operators $J_1,J_2,J_3$ transform\nas a vector if they sit in an irreducible $D_1$ subrepresentation of this $\\mathfrak{su}(2)$ representation. They can be combined into\n$\\mathbf J=(J_1,J_2,J_3)^T$ (3).</p>",
+   "ii": "Show again that both the position operators $x_1,x_2,x_3$ and the momentum operators $p_1,p_2,p_3$ transform as vectors. (Other examples are the angular momentum and the Pauli-Lenz vector.) How does $\\hbar^{-1}[L_j,\\cdot\\,]$ act on $\\mathbf x$, $\\mathbf p$?",
+   "iii": "For an arbitrary vector $J_1,J_2,J_3$, what are the highest and lowest weight states of the corresponding spin-1 representation? This is\ncalled the spherical basis of the vector. Express $\\mathbf J$ in these components.\n<p>There are generalisations: an operator is a scalar if it transforms in the $D_0$ representation, and a tensor if it transforms in $D_j$ for an\ninteger $j\\ge2$. Scalar and tensor operators can for example be obtained from tensor products of vectors, as we now see.</p>",
+   "iv": "For $D_1=\\mathrm{span}\\{e_{+1},e_0,e_{-1}\\}$ the spin-1 representation ($e_m$ the vector with $M_3$ eigenvalue $m$), define its symmetric tensor product $$S^2D_1=\\Big\\{\\sum_{i,j}c_{i,j}\\,e_i\\otimes e_j\\ \\Big|\\ c_{i,j}=c_{j,i}\\Big\\}.\\qquad(4)$$ Decompose $S^2D_1$ into irreducible $\\mathfrak{su}(2)$ representations and show that it contains a scalar and a tensor.",
+   "v": "Use the previous result to show that two vectors $\\mathbf J$ and $\\mathbf K$ can be combined symmetrically into a tensor $T$ and a scalar $S$, and find expressions for these operators in terms of the components $J_j$, $K_j$. Hint: the components of the rank-2 tensor in the spherical basis are $$T=T_{+2}\\tilde e_{-2}-T_{+1}\\tilde e_{-1}+T_0\\tilde e_0-T_{-1}\\tilde e_{+1}+T_{-2}\\tilde e_{+2},\\qquad(5)$$ where $\\tilde e_m$ is the state in $D_2$ with charge $m$. The components can also be arranged in a matrix $$T=\\begin{pmatrix}T_{11}&T_{12}&T_{13}\\\\T_{21}&T_{22}&T_{23}\\\\T_{31}&T_{32}&T_{33}\\end{pmatrix},\\qquad(6)$$ as for the vector in (iii). What are the $T_{ij}$?"
+  },
+  "source": "Exercise sheet 12, Question 2"
+ },
+ "qm-sheet-s12q3": {
+  "intro": "<b>Clebsch-Gordan coefficients.</b>",
+  "parts": {
+   "i": "Prove that the Clebsch-Gordan coefficients (in the notation $\\langle j_1j_2m_1m_2|j_1j_2jm\\rangle$) for the decomposition of the tensor product of spin $l$ and spin $1/2$ into spin $l+1/2$ are $$\\left\\langle l,\\tfrac12,m\\mp\\tfrac12,\\pm\\tfrac12\\,\\middle|\\,l,\\tfrac12,l+\\tfrac12,m\\right\\rangle=\\sqrt{\\frac{l\\pm m+\\frac12}{2l+1}}.\\qquad(7)$$ Hint: first focus on the $m_2=1/2$ coefficients. Using one of the recursion relations from the lecture, show that $$\\left\\langle l,\\tfrac12,m-\\tfrac32,\\tfrac12\\,\\middle|\\,l,\\tfrac12,l+\\tfrac12,m-1\\right\\rangle=\\sqrt{\\frac{l+m-\\frac12}{l+m+\\frac12}}\\left\\langle l,\\tfrac12,m-\\tfrac12,\\tfrac12\\,\\middle|\\,l,\\tfrac12,l+\\tfrac12,m\\right\\rangle.\\qquad(8)$$ Identify the state of highest spin, then use this relation to find all the $m_2=1/2$ coefficients. For the $m_2=-1/2$ coefficients, use the other recursion relation from the lecture.",
+   "ii": "An electron in the hydrogen atom is in an orbital angular momentum state with $l=1$. Find the eigenstates $|j,j_z\\rangle$ of the total (orbital plus spin) angular momentum in $D_{3/2}$ in terms of the states $|m,s\\rangle$, where $m$ and $s$ are the $z$-components of the orbital and spin angular momentum."
+  },
+  "source": "Exercise sheet 12, Question 3"
+ },
+ "qm-sheet-s13q1": {
+  "intro": "<b>Time-energy uncertainty.</b>",
+  "parts": {
+   "i": "Let $|\\psi(t)\\rangle$ be a solution of the Schrödinger equation (with a time-independent Hamiltonian $H$), and write the normalized initial state as $|\\psi(0)\\rangle:=|\\psi\\rangle$. Show that $$\\langle\\psi|\\psi(t)\\rangle=\\exp\\left(-\\frac{it}\\hbar\\langle H\\rangle-\\frac{t^2}{2\\hbar^2}(\\Delta H)^2\\right)\\left(1+O(|t|^3)\\right),\\qquad(1)$$ where $(\\Delta H)^2=\\langle H^2\\rangle-\\langle H\\rangle^2$ and $\\langle\\cdot\\rangle$ denotes expectation values in the state $|\\psi\\rangle$.",
+   "ii": "Show that the probability that the state $|\\psi\\rangle$ does not change within a time $t$ is $$P[\\text{no change}]=\\exp\\left(-(\\Delta H)^2t^2/\\hbar^2\\right)\\left(1+O(|t|^3)\\right).\\qquad(2)$$ This is a &lsquo;time-energy uncertainty relation&rsquo; in the sense that the typical time needed to jump from $|\\psi\\rangle$ to some other state is inversely proportional to $\\Delta H$.",
+   "iii": "What is $P[\\text{no change}]$ when $|\\psi\\rangle$ is an eigenstate of $H$? Is that consistent with eq. (2)?"
+  },
+  "source": "Exercise sheet 13, Question 1"
+ },
+ "qm-sheet-s13q2": {
+  "intro": "<b>Quantum Zeno effect.</b> Let $U_t=e^{-iHt/\\hbar}$ be the evolution operator of the Hamiltonian $H$, and let $P=|\\phi\\rangle\\langle\\phi|$ be\nthe projector onto some normalised state $|\\phi\\rangle$.",
+  "parts": {
+   "i": "Show that $$\\underbrace{PU_{t/n}PU_{t/n}\\cdots PU_{t/n}}_{n\\text{ times}}P=\\langle\\phi|U_{t/n}|\\phi\\rangle^n\\,P.\\qquad(3)$$",
+   "ii": "Using Question 1, show that $$\\langle\\phi|U_{t/n}|\\phi\\rangle^n=e^{-i\\langle H\\rangle t/\\hbar}\\left(1+O(t^2/n)\\right),\\qquad(4)$$ where $\\langle H\\rangle$ is the expectation value of $H$ in the state $|\\phi\\rangle$.",
+   "iii": "Deduce that, for fixed $t$, $$\\lim_{n\\to+\\infty}\\underbrace{PU_{t/n}PU_{t/n}\\cdots PU_{t/n}}_{n\\text{ times}}P=e^{-i\\langle H\\rangle t/\\hbar}P.\\qquad(5)$$ Note: this shows that the abrupt changes of states caused by measurements are radically different from the steady evolution described by the Schrödinger equation. Here (eq. (3)) we repeated the measurement $P=|\\phi\\rangle\\langle\\phi|$ over and over on an evolving system. This led to eq. (5): repeated measurements &lsquo;freeze&rsquo; quantum states, the system never moves away from $|\\phi\\rangle$."
+  },
+  "source": "Exercise sheet 13, Question 2"
+ },
+ "qm-sheet-s13q3": {
+  "intro": "<b>Hardy's paradox.</b> In this exercise, we study an entangled system whose measurement results cannot be described by classical\nrandom variables. Let $\\mathcal H_A$ and $\\mathcal H_B$ be 2-dimensional Hilbert spaces, each with an orthonormal basis $\\{|\\pm\\rangle\\}$. Alice and Bob\nperform measurements on a system in the state\n$$|\\psi\\rangle=\\frac1{\\sqrt3}\\Big(|+\\rangle\\otimes|+\\rangle+|-\\rangle\\otimes|+\\rangle+|-\\rangle\\otimes|-\\rangle\\Big)\\in\\mathcal H_A\\otimes\\mathcal H_B.\\qquad(6)$$\nAlice can measure two observables $A_0$, $A_1$, defined by\n$$A_0|\\pm\\rangle\\otimes|\\phi\\rangle=\\pm|\\pm\\rangle\\otimes|\\phi\\rangle,\\qquad A_1|\\pm\\hat n\\rangle\\otimes|\\phi\\rangle=\\pm|\\pm\\hat n\\rangle\\otimes|\\phi\\rangle,\\qquad\\forall|\\phi\\rangle\\in\\mathcal H_B,\\qquad(7)$$\nwhere $|\\pm\\hat n\\rangle:=\\frac1{\\sqrt2}\\left(|+\\rangle\\pm|-\\rangle\\right)$ (8). Denote the result of measuring $A_i$ by $a_i\\in\\{+1,-1\\}$. Then Bob measures\neither $B_0$ or $B_1$, where\n$$B_0|\\omega\\rangle\\otimes|\\pm\\rangle=\\pm|\\omega\\rangle\\otimes|\\pm\\rangle,\\qquad B_1|\\omega\\rangle\\otimes|\\pm\\hat m\\rangle=\\pm|\\omega\\rangle\\otimes|\\pm\\hat m\\rangle,\\qquad\\forall|\\omega\\rangle\\in\\mathcal H_A,\\qquad(9)$$\nwith $|+\\hat m\\rangle:=\\frac1{\\sqrt5}\\left(2|+\\rangle+|-\\rangle\\right)$, $|-\\hat m\\rangle:=\\frac1{\\sqrt5}\\left(|+\\rangle-2|-\\rangle\\right)$ (10). Denote the result of\nmeasuring $B_j$ by $b_j\\in\\{+1,-1\\}$.",
+  "parts": {
+   "i": "Show that $$|\\psi\\rangle\\propto|+\\hat n\\rangle\\otimes\\left(2|+\\rangle+|-\\rangle\\right)-|-\\hat n\\rangle\\otimes|-\\rangle.\\qquad(11)$$",
+   "ii": "Show that the measurement probabilities satisfy: when Alice measures $A_0$ and Bob $B_0$, $P[a_0>b_0]=0$ (12); when Alice measures $A_1$ and Bob $B_0$, $P[b_0>a_1]=0$ (13); when Alice measures $A_1$ and Bob $B_1$, $P[a_1>b_1]=0$ (14).",
+   "iii": "Argue that if $a_0,a_1,b_0,b_1$ were classical random variables, then (12)-(14) would imply $P[a_0>b_1]=0$ when Alice measures $A_0$ and Bob measures $B_1$.",
+   "iv": "Show that when Alice measures $A_0$ and Bob measures $B_1$ on the state $|\\psi\\rangle$, then $P[a_0>b_1]>0$, contrary to the classical reasoning! So we cannot think of the quantum measurement results $a_0,a_1,b_0,b_1$ as jointly distributed classical random variables; a key point is that e.g. $a_0$ and $a_1$ cannot be observed simultaneously, since their measurement operators do not commute."
+  },
+  "source": "Exercise sheet 13, Question 3"
+ },
+ "qm-sheet-s14q1": {
+  "intro": "<b>Anharmonic oscillator.</b> Consider the Hamiltonian of an anharmonic oscillator in one dimension,\n$$H=H_0+H_a,\\qquad H_0=-\\frac{\\hbar^2}{2m}\\Delta+\\frac12m\\omega^2x^2,\\qquad H_a=\\lambda\\left(\\frac x{x_0}\\right)^4,\\qquad(1)$$\nwhere $x_0=\\sqrt{\\frac\\hbar{m\\omega}}$. The aim is to determine the energy spectrum in second-order perturbation theory.",
+  "parts": {
+   "i": "Express $H$ in terms of the creation and annihilation operators of the harmonic oscillator.",
+   "ii": "Determine the matrix elements of $H_a$ in the eigenbasis $\\{|n\\rangle\\}$, $n=0,1,\\dots$, of the harmonic oscillator; deduce the first-order correction to the energy eigenvalues.",
+   "iii": "Calculate the eigenvalues of $H$ to second order in $\\lambda$.",
+   "iv": "The relative corrections diverge for large energies (large $n$), so for these eigenstates perturbation theory is not very useful. Why was this to be expected?"
+  },
+  "source": "Exercise sheet 14, Question 1"
+ },
+ "qm-sheet-s14q2": {
+  "intro": "<b>Stark effect.</b> A hydrogen atom is placed in an external electric field $\\vec E$. This adds to the electronic Hamiltonian the term\n$$\\Delta H=-e\\vec E\\cdot\\vec x,\\qquad(2)$$\nwhere $e<0$ is the charge of the electron. Use degenerate perturbation theory to determine the change in the energy spectrum and the eigenstates,\nto first order in the perturbation (2), for the states with $n=2$. Hint: the hydrogen eigenfunctions $\\Psi_{n,\\ell,m}(r,\\theta,\\phi)$ with $n=2$ are\n$$\\Psi_{2,0,0}=\\frac1{\\sqrt{8\\pi a_0^3}}\\left(1-\\frac r{2a_0}\\right)e^{-\\frac r{2a_0}},\\qquad\\Psi_{2,1,m}=\\frac1{(2a_0)^{3/2}}\\frac r{\\sqrt3a_0}e^{-r/2a_0}\\,Y_{1,m},$$\n$$Y_{1,0}=\\sqrt{\\frac3{4\\pi}}\\cos\\theta,\\qquad Y_{1,\\pm1}=\\mp\\sqrt{\\frac3{8\\pi}}e^{\\pm i\\phi}\\sin\\theta.$$",
+  "parts": {},
+  "source": "Exercise sheet 14, Question 2"
+ },
+ "qm-sheet-s14q3": {
+  "intro": "<b>Spin-orbit coupling and Zeeman effect.</b> Consider an electron in a hydrogen atom in a constant magnetic field $\\vec B$ along the $z$-axis.\nWithout the magnetic field and ignoring spin-orbit coupling, the eigenfunctions are labelled by $(n,\\ell,m,m_s)$, where $m_s=\\pm\\frac12$ is the spin\nquantum number. The additional effects give $H=H_0+\\Delta H$ with\n$$\\Delta H=H_{SO}+H_Z=\\frac1{2m_e^2c^2}\\frac1r\\frac{dV}{dr}\\,\\vec L\\cdot\\vec S+\\frac{\\mu_BB_z}\\hbar(L_z+2S_z),\\qquad(3)$$\nwhere $V(r)=-e^2/r$ and $\\mu_B=\\frac{\\hbar e}{2m_ec}$ is the Bohr magneton.",
+  "parts": {
+   "i": "If the second term dominates (Paschen-Back effect), determine the first-order perturbation of the energy spectrum, treating only the spin-orbit coupling as a perturbation. How big must $B_z$ be to justify this approximation? Hint: the following expectation value may be useful (eq. (9.7.29) in the script): $$\\left\\langle\\frac1{r^3}\\right\\rangle_{n\\ell}=\\frac1{a_0^3n^3\\,\\ell(\\ell+1/2)(\\ell+1)},\\qquad(4)$$ where $a_0:=\\hbar^2/(m_ee^2)$ is the Bohr radius.",
+   "ii": "Next, determine the energy spectrum in first-order perturbation theory, treating both terms (i.e. $\\Delta H$) as the perturbation. Hint: you need to diagonalise the $2n^2\\times2n^2$ matrix with $\\ell=0,1,\\dots,n-1$, $m=-\\ell,\\dots,\\ell$ and $m_s=\\pm\\frac12$. Since $[\\vec L^2,\\Delta H]=[L_z+S_z,\\Delta H]=0$, this matrix is block-diagonal with $2\\times2$ blocks.",
+   "iii": "For $B_z=0$, reproduce the spin-orbit result derived in the lectures. Show that the first-order correction in $B_z$ to this result is $$\\Delta E_{n\\ell jm_j}=g_{\\ell j}\\,\\mu_BB_z\\,m_j,\\qquad m_j=-j,\\dots,j,\\qquad(5)$$ where $j$ and $m_j$ refer to the diagonal representation of the rotation group for $\\vec J=\\vec L+\\vec S$, and $$g_{\\ell,\\ell+1/2}=\\frac{2+2\\ell}{1+2\\ell},\\qquad g_{\\ell,\\ell-1/2}=\\frac{2\\ell}{1+2\\ell}.\\qquad(6)$$"
+  },
+  "source": "Exercise sheet 14, Question 3"
+ }
+}

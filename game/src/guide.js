@@ -8,6 +8,10 @@ import { ic } from './icons.js';
 const GUIDES = {};
 export function addGuides(map) { if (map && typeof map === 'object') Object.assign(GUIDES, map); }
 export const guideFor = (id) => GUIDES[id] || null;
+// the full wording of a sheet question as on the sheet: content/<course>/sheettext.json { encId: { intro, parts: { a: html } } }
+const SHEETTEXT = {};
+export function addSheetText(map) { if (map && typeof map === 'object') Object.assign(SHEETTEXT, map); }
+export const sheetTextFor = (id) => SHEETTEXT[id] || null;
 
 // draws the guide into host; M renders the math; onDone() when the last question is answered
 export function mountGuide(host, enc, M, onDone) {

@@ -1,0 +1,196 @@
+{
+ "ss-sheet-s3q1": {
+  "intro": "<b>Analyzing a 3D powder diffraction spectrum.</b> Consider the powder diffraction pattern from an x-ray experiment on a 3D\nmaterial with a BCC crystal structure. Following from Sections 1.3.1 and 1.3.2 of the lecture script, we have $I(\\mathbf q)\\propto|F(\\mathbf q)|^2$\nwhere the unit cell structure factor can be written as\n$$F(\\mathbf q)=\\sum_j f_j(\\mathbf q)\\,e^{i\\mathbf q\\cdot\\mathbf r_j}.$$\nHere the sum is over all atoms in the unit cell and $f_j(\\mathbf q)=\\int d\\mathbf r\\,e^{i\\mathbf q\\cdot\\mathbf r}\\rho_j(\\mathbf r)$ is called the\natomic form factor for atom $j$ (it is the Fourier transform of the electron charge density of atom $j$).",
+  "parts": {
+   "a": "Using a conventional unit cell plus a basis to construct the BCC crystal structure, calculate the structure factor $F$ (assume all the atoms to be the same).",
+   "b": "Which diffraction peaks are missing because of the structure factor? Discuss why they are missing in relation to the crystal structure and the conventional unit cell.",
+   "c": "How does this structure factor change if the atom in the center of the conventional unit cell has a different form factor from the atoms at the corners?",
+   "d": "A student carried out an x-ray powder diffraction experiment on chromium (Cr), which is known to have a BCC structure. The measured spectrum is shown below (figure on the sheet). Furthermore, the student assigned Miller indices to the peaks. Were these indices assigned correctly? Fix any mistakes and explain your reasoning.",
+   "e": "Calculate the lattice constant $a$ of the conventional chromium BCC unit cell. Use that the x-ray diffraction experiment was carried out with Cu K-$\\alpha$ radiation (wavelength $\\lambda=1.5406$ Å)."
+  },
+  "source": "Weekly Problem Set 3, Exercise 1"
+ },
+ "ss-sheet-s3q2": {
+  "intro": "<b>Analyzing the Lennard-Jones potential.</b> A simple model approximating the interaction between a pair of noble gas atoms\nsuch as argon is the Lennard-Jones potential, in which the potential energy as a function of interatomic distance is\n$$U(r)=4\\epsilon\\left[\\left(\\frac{\\sigma}{r}\\right)^{12}-\\left(\\frac{\\sigma}{r}\\right)^{6}\\right],$$\nwhere $r$ is the distance between two atoms, $\\epsilon$ is the depth of the potential well, and $\\sigma$ is the distance at which the\ninter-particle potential is zero.",
+  "parts": {
+   "a": "Sketch $U(r)$ as a function of interatomic distance and mark the regions of repulsive and attractive forces acting between the atoms.",
+   "b": "Find the distance $r_0$ (bond length) at which the potential energy is minimal, and find the value of the potential energy at this distance (binding energy of the molecule).",
+   "c": "Expand $U(r)$ in a Taylor series around $r_0$ up to second order. By considering a second-order (harmonic) potential approximation around the minimum $r_0$, find an expression for the spring constant $\\kappa$ in terms of $\\epsilon$ and $\\sigma$."
+  },
+  "source": "Weekly Problem Set 3, Exercise 2"
+ },
+ "ss-sheet-s3q3": {
+  "intro": "<b>Molecular orbitals from the wave functions of the atomic orbitals.</b> To describe covalent bonds, we construct the molecular\norbitals from linear combinations of the atomic orbitals. In this exercise, we model the atomic orbital of each individual atom as the\nbound state of a delta-function potential. To construct the Hamiltonian, we explicitly calculate the onsite energy and the hopping from\nthese atomic orbitals. Diagonalizing this Hamiltonian yields the molecular orbitals.\n<p>Consider an electron moving in 1D between two negative delta-function potential wells. The full Hamiltonian of this one-dimensional\nsystem is\n$$\\hat H=\\frac{\\hat p^2}{2m}-V_0\\,\\delta(x_1-x)-V_0\\,\\delta(x_2-x),$$\nwhere $V_0>0$ is the potential strength, $\\hat p$ the momentum of the electron, and $x_1$ and $x_2$ are the positions of the potential wells.</p>\n<p>Let us find the molecular orbitals. As trial wave function for the molecular orbital, we consider a linear combination of the two\natomic orbitals $|1\\rangle$ and $|2\\rangle$:\n$$|\\Psi\\rangle=\\phi_1|1\\rangle+\\phi_2|2\\rangle.$$\nThe orbitals $|1\\rangle$ and $|2\\rangle$ are the wave functions of the electron when only a single delta peak is present:\n$\\hat H_1|1\\rangle=\\epsilon_0|1\\rangle$, $\\hat H_2|2\\rangle=\\epsilon_0|2\\rangle$, where $\\hat H_1=\\hat K+\\hat V_1=\\frac{\\hat p^2}{2m}-V_0\\delta(x_1-x)$ and\n$\\hat H_2=\\hat K+\\hat V_2=\\frac{\\hat p^2}{2m}-V_0\\delta(x_2-x)$.</p>\n<p>We start by calculating the wave function of an electron bound to a single delta-function potential well. To do so, you first need\nto set up the Schrödinger equation for a single electron bound to a delta-function potential well. You do not have to solve the\nSchrödinger equation twice: you can use the symmetry of the system to get the wave function of the electron bound to the second\ndelta peak.</p>",
+  "parts": {
+   "a": "Find the atomic-orbital wave functions $|1\\rangle$ and $|2\\rangle$: $\\psi_1(x)$ and $\\psi_2(x)$. Also find their energy $\\epsilon_0$. Remember that you need to normalize the wave functions.",
+   "b": "Calculate the onsite energy $E_0=\\langle1|\\hat H|1\\rangle=\\langle2|\\hat H|2\\rangle$ and the hopping energy $-t=\\langle2|\\hat H|1\\rangle=\\langle1|\\hat H|2\\rangle$. Use these to construct the Hamiltonian. To simplify the calculations, assume that the orbitals are orthogonal.",
+   "c": "Diagonalize the Hamiltonian to find the eigenenergies of the system. It was mentioned that $V_0>0$. Using this, determine which terms in the eigenenergies correspond to the bonding energy."
+  },
+  "source": "Weekly Problem Set 3, Exercise 3"
+ },
+ "ss-sheet-s4q1": {
+  "intro": "<b>A model for lattice vibrations: phonons and elasticity.</b> We investigate the dynamics of crystal planes consisting of atoms\nof mass $M$. The quantity $u_n(t)$ gives the displacement of the atoms in plane $n$ from their equilibrium position (i.e. perpendicular to\nplane $n$). Interactions are possible between planes which are arbitrarily far away. The force per atom $F_n$ in plane $n$ is\n$$F_n=\\sum_s C_s\\,(u_{n+s}-u_n)+C_s\\,(u_{n-s}-u_n),$$\nwhere $C_s$ is the force constant per atom for the interaction of a plane with its $s$-th neighbor. Derive the classical equations of\nmotion for the planes.",
+  "parts": {
+   "a": "Solve the equation of motion using the ansatz $u_n(t)=A\\exp[i(nka-\\omega t)]$, where $a$ is the equilibrium distance of the planes and $k$ is a wave vector. Derive the dispersion relation $\\omega(k)$.",
+   "b": "For simplicity, consider only interactions between nearest neighbors in this part, i.e. $C_s=0$ for $s>1$.<ul>\n<li>Sketch the dispersion relation. What is the meaning of the slope of the dispersion for $k\\to0$?</li>\n<li>What does the wave look like for $k\\to\\pm\\pi/a$? What is the slope of the dispersion there?</li>\n<li>What are the possible values of the wave vector $k$ if the crystal consists of $N$ crystal planes? Hint: use the periodic boundary condition $u_0(t)=u_N(t)$.</li>\n<li>Are there lattice vibrations with $k>\\pi/a$? Hint: show that each lattice oscillation with $k>\\pi/a$ can be traced back to an oscillation in the first Brillouin zone.</li>\n<li>How many phonon modes (possible $k$ values) are there for a crystal with $N$ crystal planes? Sketch the dispersion for $N=3$, $10$ and $30$.</li></ul>",
+   "c": "Suppose you have measured the dispersion $\\omega(k)$ in an experiment. How can you determine the coefficients $C_s$? Hint: interpret the general dispersion relation from (a) as a Fourier series (partial result: $\\omega^2(k)=\\sum_s\\frac{2C_s}{M}[1-\\cos(ska)]$). How can you determine the Fourier coefficients?",
+   "d": "Show that in the limit of large wavelengths the equations of motion of the discrete crystal planes turn into the wave equation of a continuous medium, $$\\frac1{c^2}\\frac{\\partial^2u(x,t)}{\\partial t^2}=\\frac{\\partial^2u(x,t)}{\\partial x^2}.$$ How is the speed of sound $c$ related to the spring constants $C_s$? How is the elastic modulus of the material related to $C_s$? Hint: under the condition $ka\\ll1/s$, expand the functions $u_{n+s}=u(x_n+sa)$ in a Taylor series up to 2nd order.",
+   "e": "GaAs (zincblende structure, i.e. FCC lattice with a diatomic basis) has a lattice constant $d=5.65$ Å and a sound velocity $c=4.73\\times10^5$ cm/s for longitudinal acoustic phonons in the (100) direction. Estimate the force constant $C_1$ of the &ldquo;elementary spring&rdquo; (ignoring interactions beyond the neighboring lattice planes)."
+  },
+  "source": "Weekly Problem Set 4, Exercise 1"
+ },
+ "ss-sheet-s4q2": {
+  "intro": "<b>Einstein model for the heat capacity.</b> In the Einstein model, only one frequency is allowed for the lattice oscillations.\nThis corresponds to a single optical branch ($\\omega(k)=\\omega_E=$ const.) of the phonon dispersion. Here the corresponding contribution to\nthe specific heat of a crystal lattice is to be calculated. Proceed as follows:",
+  "parts": {
+   "a": "Calculate the thermal energy of a crystal with $N$ primitive cells in this model. Hint: use the Bose-Einstein distribution function for the occupation number of each harmonic mode.",
+   "b": "Derive the specific heat capacity.",
+   "c": "What is the contribution to the heat capacity for high temperatures $T\\gg\\Theta_E$? And for low temperatures $T\\ll\\Theta_E$? Here $\\Theta_E=\\hbar\\omega_E/k$ is the so-called Einstein temperature. Interpret these results."
+  },
+  "source": "Weekly Problem Set 4, Exercise 2"
+ },
+ "ss-sheet-s4q3": {
+  "intro": "<b>Total heat capacity of a diatomic material.</b> One of the assumptions of the Einstein model is that every atom in a solid\noscillates with the same frequency $\\omega_0$. However, if the solid contains different types of atoms, it is unreasonable to assume that\nthe atoms oscillate with the same frequency. Here we consider a lithium crystal that consists of 7.5% $^6$Li atoms and 92.5% $^7$Li atoms.\nThese are both stable isotopes and the percentages correspond to their natural abundance. We will calculate the heat capacity of this\ncrystal by extending the Einstein model to take into account the different masses of these isotopes. We call the total number of atoms in\nthe crystal $N$.",
+  "parts": {
+   "a": "Assume that the harmonic force constant (spring constant) $k$ experienced by each atom is the same. In the harmonic approximation, what are the two eigenfrequencies of the two different isotopes in the lithium crystal?",
+   "b": "The lithium crystal is kept at temperature $T$. Write down the expectation value of the energy stored in the vibrations of the $^6$Li atoms. Do the same for the $^7$Li atoms. Write down the expectation value of the total energy stored in the vibrations of all the atoms in the lithium crystal.",
+   "c": "Compute the heat capacity of the lithium crystal as a function of $T$. Below what temperature are all the atoms mostly in their ground state?"
+  },
+  "source": "Weekly Problem Set 4, Exercise 3"
+ },
+ "ss-sheet-s5q1": {
+  "intro": "<b>Deriving the density of states for the linear dispersion relation of the Debye model.</b> In the lecture, we found that the\nlinear dispersion of the Debye model yields a density of states $g(\\omega)\\propto\\omega^2$ (in three dimensions). In this exercise, we\npractice this important derivation again and extend it to 1D and 2D.",
+  "parts": {
+   "a": "Write down the dispersion relation of the vibrational modes in the Debye model.",
+   "b": "Assume periodic boundary conditions. What is the distance between nearest-neighbour points in $k$-space? What is the density of $k$-points in 1, 2 and 3 dimensions? Assume the system size is $L$ in 1 dimension, $L\\times L$ in 2 dimensions and $L\\times L\\times L$ in 3 dimensions.",
+   "c": "Express the number of states between frequencies $0<\\omega<\\omega_0$ as an integral over $k$-space. Do so for 1D, 2D and 3D. Do not forget the possible polarizations: assume that in $d$ dimensions there are $p_d$ polarizations.",
+   "d": "Transform these integrals into integrals over frequency for 1D, 2D and 3D using the dispersion relation. Indicate the integral boundaries. Extract the density of states."
+  },
+  "source": "Weekly Problem Set 5, Exercise 1"
+ },
+ "ss-sheet-s5q2": {
+  "intro": "<b>Debye model in 2D.</b> Consider a solid material that is thin enough that phonons may only propagate in two dimensions. Here\nwe consider the isotropic Debye model in two dimensions.",
+  "parts": {
+   "a": "Formulate an integral expression for the energy stored in the vibrational modes of a two-dimensional Debye solid as a function of $T$.",
+   "b": "Calculate the heat capacity in the high-$T$ limit.",
+   "c": "At low $T$, show that $C_V=KT^n$. Find $n$. Express $K$ as an indefinite integral (similarly to what was done in the lecture)."
+  },
+  "source": "Weekly Problem Set 5, Exercise 2"
+ },
+ "ss-sheet-s5q3": {
+  "intro": "<b>Anisotropic sound velocities.</b> We consider a 3D solid in which the sound velocity is anisotropic, i.e. the sound velocity\ndepends on the direction in which the wave travels ($v_x\\neq v_y\\neq v_z$). As a result, the dispersion is\n$$\\omega=\\sqrt{v_x^2k_x^2+v_y^2k_y^2+v_z^2k_z^2}.$$",
+  "parts": {
+   "a": "Express the thermal energy stored in the vibrational modes of the system as an integral over $k$-space.",
+   "b": "Make a variable substitution to restore the spherical symmetry of the integrand. Express the integral in spherical coordinates.",
+   "c": "Formulate an integral expression for the heat capacity. Make a variable substitution to extract the temperature dependence of the heat capacity in the low-$T$ limit. Is the scaling with temperature different from the case of isotropic sound velocities?"
+  },
+  "source": "Weekly Problem Set 5, Exercise 3"
+ },
+ "ss-sheet-s5q4": {
+  "intro": "<b>Influence of temperature on diffraction: the Debye-Waller factor.</b> Besides the internal structure of the unit cell of\nthe lattice, the lattice vibrations at finite temperature also change the diffraction pattern in scattering experiments.",
+  "parts": {
+   "a": "The Debye-Waller factor describes the temperature dependence of the intensity of the radiation elastically scattered by a crystal\nlattice. To describe the intensity of the reflections as a function of temperature, one starts from the structure factor of the corresponding\ncrystal structure:\n$$S(\\vec G)=\\overline{\\sum_i\\gamma_i\\exp[i\\vec G\\cdot(\\vec r_i+\\vec u)]}=\\sum_i\\gamma_i\\exp[i\\vec G\\cdot\\vec r_i]\\;\\overline{\\exp(i\\vec G\\cdot\\vec u)}\\qquad(1)$$\nwhere $\\vec u(t)$ is the instantaneous displacement of a lattice atom from its equilibrium position due to thermal motion, and the bars\nindicate time averaging. Derive the Debye-Waller factor $D(T)=e^{-|\\vec G|^2\\overline{u^2}/3}$, which describes the temperature dependence\nof the scattered radiation, $I=D(T)\\,I_0$. The temperature dependence is in the mean square deflection $\\overline{u^2}$ of the atoms from\ntheir rest position due to thermal excitation. Hint: assume that $\\vec G\\cdot\\vec u$ is small compared to 1, so that $e^{i\\vec G\\cdot\\vec u}$\ncan be expanded in a Taylor series. Keep only the first three terms of the series and assume that the atoms oscillate completely\nindependently around their rest positions.",
+   "b": "Calculate the value of the Debye-Waller factor for the $\\vec G=\\frac{2\\pi}{a}(1,1,0)$ reflection when scattering on niobium (BCC structure) near the melting point ($T=T_S$). Hint: according to the &ldquo;Lindemann melting criterion&rdquo;, the crystal melts when the RMS amplitude of the thermal motion is about 20% of the distance to the nearest neighbors."
+  },
+  "source": "Weekly Problem Set 5, Exercise 4"
+ },
+ "ss-sheet-s6q1": {
+  "intro": "<b>Low-dimensional electron systems.</b> Electronic structures with restricted dimensions can be produced at interfaces between\ndifferent materials. Two-dimensional electron systems occur, for example, at the interface between silicon and silicon dioxide in so-called\nMOSFETs (Metal-Oxide-Semiconductor Field Effect Transistors), which play a major role in today's semiconductor electronics. Starting from\nsuch two-dimensional electron systems, one- and zero-dimensional structures can also be realized by lateral confinement of the electron\nmotion using lithographic methods (so-called quantum wires, or quantum dots or &lsquo;artificial atoms&rsquo;).",
+  "parts": {
+   "a": "Calculate the density of states for electrons in 2- and 1-dimensional electron systems. Assume that the dispersion relation is $$E(k)=\\frac{\\hbar^2k^2}{2m}$$ and pay attention to spin degeneracy. What is the density of states for electrons in a 0-dimensional system? Plot the densities of states as a function of energy.",
+   "b": "Give the Fermi wave vector $k_F$ for the 1D and 2D cases as a function of the electron density $n$. Note that in a 2D system the density of electrons is per unit area and in a 1D system per unit length."
+  },
+  "source": "Weekly Problem Set 6, Exercise 1"
+ },
+ "ss-sheet-s6q2": {
+  "intro": "<b>The electron dispersion, density of states and heat capacity of graphene.</b> One of the most famous recently discovered\nmaterials is graphene. It consists of carbon atoms arranged in a 2D honeycomb structure. Unlike in metals, electrons in graphene cannot be\ntreated as &lsquo;free&rsquo;. Instead, close to the Fermi level, the dispersion relation can be approximated by a linear relation:\n$\\epsilon(\\mathbf k)=\\pm c|\\mathbf k|$. The $\\pm$ means that there are two energy levels at a given $\\mathbf k$. The Fermi level is set at\n$\\epsilon_F=0$.",
+  "parts": {
+   "a": "Make a sketch of the dispersion relation. Include both positive and negative energies. What other well-known particles have a linear dispersion relation?",
+   "b": "Using the dispersion relation and assuming periodic boundary conditions, calculate the density of states $g(\\epsilon)$ of graphene. Do not forget spin degeneracy, and take into account that graphene has an additional two-fold &lsquo;valley degeneracy&rsquo; (hence a total fourfold degeneracy instead of two). Your result should be linear in $|\\epsilon|$.",
+   "c": "At finite temperatures, assume that electrons close to the Fermi level (i.e. not more than $k_BT$ below the Fermi level) get thermally excited, thereby increasing their energy by $k_BT$. Calculate the difference between the energy of the thermally excited state and that of the ground state, $\\Delta E(T)=E(T)-E_0$. To do so, first show that the number of electrons that get excited is (approximately) $$n_{ex}=\\tfrac12\\,g(-k_BT)\\,k_BT.$$",
+   "d": "Calculate the heat capacity $C_e$ as a function of the temperature $T$."
+  },
+  "source": "Weekly Problem Set 6, Exercise 2"
+ },
+ "ss-sheet-s6q3": {
+  "intro": "<b>Energy of free electrons.</b>",
+  "parts": {
+   "a": "For a simple square lattice in two dimensions, show that the kinetic energy of a free electron at a corner of the first Brillouin zone is twice as large as that of an electron at the midpoint of a side of the zone.",
+   "b": "For a simple cubic lattice in three dimensions, show that the kinetic energy of a free electron at a corner of the first Brillouin zone is three times as large as that of an electron at the center of one of the faces of the first Brillouin zone."
+  },
+  "source": "Weekly Problem Set 6, Exercise 3"
+ },
+ "ss-sheet-s7q1": {
+  "intro": "<b>Fermi surface in two dimensions.</b> Consider a rectangular lattice with lattice constants $a_1=2\\pi$ Å and $a_2=\\pi$ Å with\none atom per lattice site. Let each atom give off three valence electrons, which move in the crystal like free electrons. Draw the Fermi\nsurface in the reduced zone scheme.",
+  "parts": {},
+  "source": "Weekly Problem Set 7, Exercise 1"
+ },
+ "ss-sheet-s7q2": {
+  "intro": "<b>Energy of electrons and phonons in solids.</b> Sodium crystallizes in a body-centered cubic lattice with lattice constant\n$a=4.23$ Å and has one valence electron. (Figure 1 on the sheet: band structure of sodium, from W. Y. Ching and J. Callaway, Phys. Rev. B 11,\n1324 (1975).)",
+  "parts": {
+   "a": "Estimate the maximum wave vector and the maximum energy of a phonon in this crystal, assuming that the speed of sound is 1000 m/s.",
+   "b": "Also determine the maximum wave vector and the maximum energy of an electron.",
+   "c": "An electron can transition to a higher band when energy is supplied from outside. In the band structure of sodium shown above, consider a scattering process of an electron sitting at the minimum $\\Gamma_1$ with a phonon. Can the electron be excited into the minimum $F_3$ by this process? Justify your statement with the values of $k$ and $E$ calculated above. In what form could the energy be supplied instead?"
+  },
+  "source": "Weekly Problem Set 7, Exercise 2"
+ },
+ "ss-sheet-s7q3": {
+  "intro": "<b>Calculating the electronic band structure of a monatomic chain with both nearest- and next-nearest-neighbor hoppings.</b>\nIn the lecture, we focused on the most elementary 1D tight-binding chain, with a nearest-neighbor hopping $-t$ and an onsite energy $E_0$ for\nall atoms. Introducing more interactions between the atomic orbitals leads to different dispersion relations. In this question, we study the\neffect of including a next-nearest-neighbor interaction in the tight-binding analysis of the 1D monatomic chain.\n<p>We have a monatomic chain with onsite energy $E_0$ and nearest-neighbor hopping $-t=\\langle n|\\hat H|n+1\\rangle$. In addition, we include\na hopping $-t'$ between next-nearest neighbors: $$\\langle n|\\hat H|n+2\\rangle=-t'\\neq0.$$</p>",
+  "parts": {
+   "a": "Do you expect $t'<t$ or vice versa? Suppose we model the atoms by delta-function potential wells $\\hat V_n=V_0\\,\\delta(x-na)$ for integer $n$, such that the atomic orbitals decay exponentially over a characteristic distance $d$. In other words, the atomic orbitals are $\\Psi_n(x)\\propto e^{-|x-na|/d}$, where $a$ is the lattice constant. Estimate the ratio $t'/t$ and discuss your answer.",
+   "b": "Write down the equation of motion relating the probability amplitudes $\\phi_n$ of the linear combination of atomic orbitals, $|\\Psi\\rangle=\\sum_n\\phi_n|n\\rangle$, for this system.",
+   "c": "Use the ansatz $\\phi_n=\\exp(ikna)\\,\\phi_0$ to solve the equation of motion and find the dispersion relation $E(k)$.",
+   "d": "Calculate the effective mass $m^*(k)=\\hbar^2\\left[\\frac{\\partial^2E}{\\partial k^2}\\right]^{-1}$."
+  },
+  "source": "Weekly Problem Set 7, Exercise 3"
+ },
+ "ss-sheet-s8q1": {
+  "intro": "<b>Miller planes and reciprocal lattice vectors.</b> Consider a family of Miller planes $(hkl)$ in a crystal.",
+  "parts": {
+   "a": "Prove that the reciprocal lattice vector $\\mathbf G=h\\mathbf a^*+k\\mathbf b^*+l\\mathbf c^*$ is perpendicular to the Miller plane $(hkl)$.",
+   "b": "Show that the distance between two adjacent Miller planes $(hkl)$ is $d=2\\pi/|\\mathbf G_{min}|$, where $\\mathbf G_{min}$ is the shortest reciprocal lattice vector perpendicular to these Miller planes.",
+   "c": "In Problem Set 2, Exercise 1, you derived the reciprocal lattice vectors of the BCC lattice: $$\\mathbf a^*=\\frac{2\\pi}{a}(\\hat y+\\hat z),\\quad \\mathbf b^*=\\frac{2\\pi}{a}(\\hat x+\\hat z),\\quad \\mathbf c^*=\\frac{2\\pi}{a}(\\hat x+\\hat y),$$ where $a$ is the side length of the conventional (simple) cubic cell. Use these vectors to find the family of Miller planes with the highest density of lattice points $\\rho$. Hint: use that $\\rho=d/V$, where $V$ is the volume of the primitive unit cell and $d$ the distance between adjacent planes derived in the previous subquestion.",
+   "d": "Make a sketch of the BCC structure and identify a Miller plane with the highest density of lattice points."
+  },
+  "source": "Weekly Problem Set 8, Exercise 1"
+ },
+ "ss-sheet-s8q2": {
+  "intro": "<b>Bulk modulus of solid argon.</b> Consider freezing argon gas at low temperature. It freezes in an FCC lattice with lattice\nconstant $a=5.25$ Å (the edge length of the conventional cubic cell). The interatomic interactions in solid argon are modeled very well by the\nLennard-Jones potential:\n$$\\phi(r)=4U_0\\left[\\left(\\frac{\\sigma}{r}\\right)^{12}-\\left(\\frac{\\sigma}{r}\\right)^{6}\\right]\\qquad(1)$$",
+  "parts": {
+   "a": "Considering the unit cell, what is the interatomic spacing between argon atoms?",
+   "b": "Given the unit cell above, what is the parameter $\\sigma$ in the potential?",
+   "c": "Write down an expression for the total energy per atom, $u$. Hint: count the number of bonds per atom.",
+   "d": "The bulk modulus is $K=\\Omega_0\\left(\\frac{\\partial^2u}{\\partial\\Omega^2}\\right)$ evaluated at $\\Omega_0$, where $\\Omega$ is the volume per atom and $\\Omega_0$ the volume per atom at equilibrium. Find the bulk modulus of argon if $U_0/k_B=163$ K."
+  },
+  "source": "Weekly Problem Set 8, Exercise 2"
+ },
+ "ss-sheet-s8q3": {
+  "intro": "<b>Photons in a box.</b> Consider a metal box with sides of length $L$. Inside the box, photons are in thermal equilibrium at\ntemperature $T$. The dispersion relation of photons is given by Planck's relation as $E=\\hbar ck$, where $c$ is the speed of light.",
+  "parts": {
+   "a": "What is the density of states of the photons at a given energy $E$? Hint: there are two polarizations to account for when counting states.",
+   "b": "Using Bose-Einstein statistics, as appropriate for photons in a metal box, write down an expression for the total energy of all photons.",
+   "c": "What is the heat capacity of the photon gas?"
+  },
+  "source": "Weekly Problem Set 8, Exercise 3"
+ },
+ "ss-sheet-s9q1": {
+  "intro": "<b>The temperature dependence of resistance in the Drude model.</b> The Drude model is based on the kinetic theory of gases.\nIn this exercise, we try to explain the temperature dependence of the resistivity with this theory. It assumes that the characteristic\nscattering time $\\tau$ is set by the mean speed of the individual electrons (this speed is not the drift velocity $v$ of the electrons,\nwhich, as argued in the lecture, is zero without an electric field). Statistical physics tells us that the average kinetic energy of a\nparticle in a gas at temperature $T$ is $3k_BT/2$, giving a root-mean-square speed $v=\\sqrt{3k_BT/m}$. This speed depends on temperature.\n<p>We consider copper, which has a density of 8960 kg/m$^3$, an atomic weight of 63.55 g/mol, and a room-temperature resistivity\n$\\rho=1/\\sigma=1.68\\cdot10^{-8}$ Ωm. Each copper atom provides one free electron.</p>",
+  "parts": {
+   "a": "From these numbers, calculate the Drude scattering time $\\tau$ at room temperature.",
+   "b": "Assume that the electrons move with the rms speed $v=\\sqrt{3k_BT/m}$. Use this to estimate the electron mean free path $\\lambda$, the average distance an electron travels between scattering events, at room temperature.",
+   "c": "Now assume that the mean free path $\\lambda$ is independent of temperature. How would the electrical resistivity $\\rho$ depend on temperature under this assumption? Discuss how it scales with temperature.",
+   "d": "Compare this temperature dependence of $\\rho(T)$ with the case where electron scattering is caused by phonons."
+  },
+  "source": "Weekly Problem Set 9, Exercise 1"
+ },
+ "ss-sheet-s9q2": {
+  "intro": "<b>Positive and negative charge carriers.</b> Measurements of the Hall voltage tell whether conduction in a sample is carried\nby positive or negative charge carriers. In this question we analyze the Hall effect when there are both positive and negative charge\ncarriers in a sample (positive charge carriers come up later in the course, for semiconductors). The negative charge carriers have density\n$n_e$, scattering time $\\tau_e$ and charge $-e$. The positive charge carriers have density $n_h$, scattering time $\\tau_h$ and charge $e$.\nThe goal is to derive the Hall voltage and coefficient.\n<p>As before, we consider a 2D sample in the $xy$ plane. We push a current through the sample by connecting electrodes and applying an\nelectric field $E_x$ along $+x$. Furthermore, we apply a magnetic field $B_z$ along $+z$. The boundary conditions tell us that the net current\nin the $y$-direction must be zero. However, this does not mean that the charge carriers do not move in the $y$-direction!</p>",
+  "parts": {
+   "a": "Express the current density $\\mathbf J$ in terms of the drift velocities $\\mathbf v_e$ and $\\mathbf v_h$ of the charge carriers.",
+   "b": "Show that the drift velocities are $\\mathbf v_e=-\\mu_e(\\mathbf E+\\mathbf v_e\\times\\mathbf B)$ and $\\mathbf v_h=\\mu_h(\\mathbf E+\\mathbf v_h\\times\\mathbf B)$, and find the expressions for $\\mu_e$ and $\\mu_h$.",
+   "c": "Assume $E_x\\gg|v_{e,y}|B_z$ and $E_x\\gg|v_{h,y}|B_z$ to show that $J_x=eE_x(n_e\\mu_e+n_h\\mu_h)$. Discuss the two terms of this equation and why they add.",
+   "d": "Under the same assumption, show that $J_y=eE_y(n_e\\mu_e+n_h\\mu_h)+eB_zE_x(n_e\\mu_e^2-n_h\\mu_h^2)$. What should $J_y$ be equal to?",
+   "e": "Use the derived equations to show that the Hall electric field is $$E_y=J_xB_z\\,\\frac{n_h\\mu_h^2-n_e\\mu_e^2}{e(n_h\\mu_h+n_e\\mu_e)^2}.$$ Extract the Hall coefficient $R_H=E_y/(J_xB_z)$ and discuss what determines its sign."
+  },
+  "source": "Weekly Problem Set 9, Exercise 2"
+ }
+}

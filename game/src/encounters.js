@@ -9,7 +9,7 @@ import { buildTargets, mountExplorer } from './explorer.js';
 import { diagnose } from './diagnose.js';
 import { logMistake } from './mistakes.js';
 import { confBar, recordConf } from './confidence.js';
-import { guideFor, mountGuide } from './guide.js';
+import { guideFor, mountGuide, sheetTextFor } from './guide.js';
 import { readPartCount, readPagesOf, setReadParts } from './campaign.js';
 
 export const STEP_HINT_COST = 2; // one graded hint on a sheet or book step
@@ -587,10 +587,20 @@ function mountQuiz(enc, el, env) {
 }
 
 // ---------------------------------------------------------------- derive ("show that", written on paper, self-graded)
+// the problem as on the sheet (full wording) when there is one, the condensed goal folded under it; else the goal as before
+function sheetHtml(enc) {
+  const t = sheetTextFor(enc.id);
+  if (!t) return `<div class="callout exam"><div class="ctitle">Goal</div>${enc.goal}</div>`;
+  const ps = Object.entries(t.parts || {});
+  return `<div class="callout exam sheettext"><div class="ctitle">The problem, as on the sheet</div><div>${t.intro || ''}</div>${ps.length ? `<ol class="sheetparts">${ps.map(([k, v]) => `<li><b>${k})</b> ${v}</li>`).join('')}</ol>` : ''}</div>
+    <details class="src"><summary>In short</summary>${enc.goal}</details>`;
+}
+// a step "(b) ..." shows subquestion (b) of the sheet under it, so the step's short prompt never loses the context
+function sheetPart(enc, prompt) { const t = sheetTextFor(enc.id), m = String(prompt || '').match(/^\s*(?:<b>)?\(([a-h])\)/); return t && m ? t.parts?.[m[1]] || '' : ''; }
 function mountDerive(enc, el, env) {
   env.previewBanner(enc);
   el.innerHTML = M(`<h2>${enc.title} <span class="src">(${enc.sheet ? 'exercise sheet' : enc.book ? 'textbook exercise' : 'derivation practice'})</span></h2>${sourceHtml(enc.source)}
-    <div class="callout exam"><div class="ctitle">Goal</div>${enc.goal}</div>
+    ${sheetHtml(enc)}
     ${enc.given?.length ? `<h3>Given</h3><ul>${enc.given.map((g) => `<li>${g}</li>`).join('')}</ul>` : ''}
     <p class="src">Do each step on paper first, then reveal the reference step and compare. Never seen it before? Walk through the reference solution first, then try it on paper.</p>
     <div class="row">${guideFor(enc.id) ? `<button class="chip btn gbtn" id="dguide">${ic('speech')} Guide me: small questions, one at a time</button>` : ''}<button class="chip btn" id="dwalk">${ic('steps')} Walk me through it: open the next step</button></div>
@@ -600,7 +610,8 @@ function mountDerive(enc, el, env) {
     const d = document.createElement('div'); d.className = 'step';
     // hints: the step's own graded hints, else its explanation (the "why this way" of the step), one paragraph at a time
     const hs = s.hints?.length ? s.hints : s.explain ? (String(s.explain).match(/<p>[\s\S]*?<\/p>/g) || [s.explain]).map((x) => x.replace(/^<p>|<\/p>$/g, '')).filter((x) => x.trim()).slice(0, 3) : enc.keyPoints?.length ? [`The key idea of this step: ${enc.keyPoints[Math.min(n, enc.keyPoints.length - 1)]}`] : [];
-    d.innerHTML = M(`<div><b>${n + 1}.</b> ${s.prompt}</div><div class="hintbox" data-hb></div><div class="row">${hs.length ? `<button class="chip btn hintbtn" data-hint>Hint 1 of ${hs.length} (\u2212${STEP_HINT_COST} XP)</button>` : ''}<button class="go" data-rv>Reveal reference step</button></div><div class="after" style="display:none">${s.reveal}${s.explain ? `<details class="dexp"><summary>${ic('bulb')} Explain this step: why it is done this way</summary><div>${s.explain}</div></details>` : ''}</div>`);
+    const sp = sheetPart(enc, s.prompt);
+    d.innerHTML = M(`<div><b>${n + 1}.</b> ${s.prompt}</div>${sp ? `<div class="sheetpart">${sp}</div>` : ''}<div class="hintbox" data-hb></div><div class="row">${hs.length ? `<button class="chip btn hintbtn" data-hint>Hint 1 of ${hs.length} (\u2212${STEP_HINT_COST} XP)</button>` : ''}<button class="go" data-rv>Reveal reference step</button></div><div class="after" style="display:none">${s.reveal}${s.explain ? `<details class="dexp"><summary>${ic('bulb')} Explain this step: why it is done this way</summary><div>${s.explain}</div></details>` : ''}</div>`);
     host.appendChild(d);
     // graded hints (nudge, method, key step): one at a time, each costs a little XP, none after the reference step is open
     const hb = d.querySelector('[data-hint]'); let shown = 0;

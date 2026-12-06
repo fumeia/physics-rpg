@@ -700,3 +700,6 @@ body.touch #d-zoom, body.lite #d-zoom { display: none; }
 .rp-dot.done { background: var(--good, #16a34a); border-color: var(--good, #16a34a); color: #fff; }
 .rp-note { width: 100%; box-sizing: border-box; font: inherit; margin: 6px 0; padding: 8px; border-radius: 8px; border: 1px solid var(--line, #cbd5e1); background: transparent; color: inherit; resize: vertical; }
 .rp-tick { display: block; margin: 4px 0; }
+.sheettext .sheetparts { padding-left: 0; list-style: none; margin: 8px 0 0; }
+.sheettext .sheetparts li { margin: 6px 0; }
+.sheetpart { margin: 4px 0 6px; padding: 6px 10px; border-left: 3px solid var(--line, #cbd5e1); font-size: 0.93em; color: var(--muted, #475569); }

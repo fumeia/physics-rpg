@@ -5,6 +5,7 @@ import { Player } from './player.js';
 import { TunnelSim } from './sim.js';
 import { mount, finish as finishEncounter } from './encounters.js';
 import { addGuides, addSheetText } from './guide.js';
+import { updateNow } from './updater.js';
 import { initBreaks, checkBreak, onBreak, breakSecondsOn, breaksOn, offerBreak } from './breaks.js';
 import { store, setXpHook, localDate, weekKey } from './store.js';
 import { M, prettyText } from './math.js';
@@ -240,6 +241,7 @@ async function boot() {
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || params.has('sw') || /PhysicsRPG-Desktop/.test(navigator.userAgent))) navigator.serviceWorker.register('sw.js').catch(() => {}); // makes the page installable as an app
   if (campaign?.dungeonState() && !campaign.dungeonState().d.paid) document.body.classList.add('dungeon');
   if (campaign) { $('st-run').style.display = ''; $('st-run').textContent = campaign.isSetup() ? '\u25b6 Today\u2019s run' : '\u25b6 Set up my campaign'; document.querySelector('.st-card').classList.add('has-run'); $('st-go').textContent = 'Just walk around'; updateRunChips(); }
+  try { const un = sessionStorage.getItem('rpg-updated'); if (un !== null) { sessionStorage.removeItem('rpg-updated'); setTimeout(() => toast(`Updated. ${un}`, 9000), 1500); } } catch { /* private mode */ }
   startReady = true; progress(100, ''); $('st-bar').classList.add('done'); $('st-status').textContent = '';
   if (startWanted || window.__want) enterGame();
   // The frame loop must never stop: the next frame is scheduled first, an error in one frame is logged and skipped, and a watchdog restarts the loop if frames stop
@@ -926,6 +928,7 @@ function compactMenuHtml() {
 function settingsHtml() {
   const big = (m, title, sub) => `<button class="bigbtn" data-m="${m}"><b>${title}</b><span>${sub}</span></button>`;
   return `<div class="menu menu6">${big('profile', 'Profile and settings', `${store.profile} \u00b7 ${sync.available ? sync.status : 'browser only'} \u00b7 graphics, sound, achievements (P)`)}
+    ${big('update', 'Update now', 'get the newest version of the game from the server onto this device')}
     ${big('theme', `Theme: ${isLight() ? 'light' : 'dark'}`, isLight() ? 'switch to the dark theme' : 'switch to the white room (light theme)')}
     ${big('controls', `Controls: ${touch ? 'touch' : 'keyboard and mouse'}`, touch ? 'switch to the keyboard and mouse layout' : 'switch to the touch layout (stick, drag to look)')}
     ${big('hud', 'Top bar and menu: compact', 'show every button in the top bar and the long menu again')}
@@ -945,7 +948,7 @@ function menuHtml() {
     <button class="bigbtn" data-m="formulas"><b>Formulas</b><span>drawer for the current course</span></button>
     ${inNexus ? '' : '<button class="bigbtn" data-m="connections"><b>Connections of this room</b><span>how it links to topics in other rooms and courses</span></button>'}
     <button class="bigbtn" data-m="allconn"><b>All connections</b><span>every link between topics across the three courses</span></button>
-    <h4>Settings and help</h4><button class="bigbtn" data-m="hud"><b>Top bar: ${document.body.classList.contains('hudc') ? 'compact' : 'all buttons'}</b><span>${document.body.classList.contains('hudc') ? 'show every button in the top bar again' : 'show only the run, the campaign and the menu'}</span></button><button class="bigbtn" data-m="profile"><b>Profile</b><span>${store.profile} · ${sync.available ? sync.status : 'browser only'}</span></button>
+    <h4>Settings and help</h4><button class="bigbtn" data-m="hud"><b>Top bar: ${document.body.classList.contains('hudc') ? 'compact' : 'all buttons'}</b><span>${document.body.classList.contains('hudc') ? 'show every button in the top bar again' : 'show only the run, the campaign and the menu'}</span></button><button class="bigbtn" data-m="update"><b>Update now</b><span>get the newest version of the game from the server onto this device</span></button><button class="bigbtn" data-m="profile"><b>Profile</b><span>${store.profile} · ${sync.available ? sync.status : 'browser only'}</span></button>
     ${lite ? '' : '<button class="bigbtn" data-m="nexus"><b>Fly to the Nexus</b><span>the map of everything you study</span></button>'}
     <button class="bigbtn" data-m="help"><b>Controls and help</b><span>${touch ? 'stick, look, buttons, both panels' : 'keys and tips'}</span></button>
     ${lite ? '' : '<button class="bigbtn" data-m="tutorial"><b>Replay the tutorial</b><span>for the room you are in</span></button>'}
@@ -969,6 +972,7 @@ function wireMenu() {
     else if (k === 'sheets') { openOverlay('pile'); renderStudy('sheets'); }
     else if (k === 'help') openOverlay('help'); else if (k === 'tutorial') { closeOverlay(true); startTutorial(); }
     else if (k === 'settings') openOverlay('settings');
+    else if (k === 'update') { closeOverlay(true); try { await window.__game?.syncNow?.(); } catch { /* offline */ } updateNow((html, last) => toast(html, last ? 8000 : 600000)); }
     else if (k === 'run') { closeOverlay(true); campaign.startRun(); } else if (k === 'campaign') openOverlay('campaign');
     else if (k === 'hud') { const on = !document.body.classList.contains('hudc'); document.body.classList.toggle('hudc', on); store.setVal('settings', { ...(store.val('settings', {}) || {}), hud: on ? 'compact' : 'full' }); openOverlay('menu'); refresh(); }
     else if (k === 'theme') { setThemeChoice(isLight() ? 'dark' : 'light'); reloadWithout(); }

@@ -9,7 +9,7 @@ Everything below that needs `sudo` can be run as root without it. Run commands *
 
 | What | Where | Made by |
 |---|---|---|
-| The game's code (a clone of the GitHub repository, branch `claude/game-server-website-migration-ikz0nf`) | `/opt/physics-rpg` | `git clone` |
+| The game's code (a clone of the GitHub repository, branch `main`; setups cloned on `claude/game-server-website-migration-ikz0nf` are switched to `main` by `rpg-update`) | `/opt/physics-rpg` | `git clone` |
 | The game server (a small Python program that serves the pages and saves your progress) | service `physics-rpg`, file `/etc/systemd/system/physics-rpg.service`, listens on `127.0.0.1:8123` (not reachable from outside directly) | `deploy/setup.sh` |
 | **Your progress** (one file per profile, plus 5 rolling backups `*.bak1` to `*.bak5`) | `/var/lib/physics-rpg/profiles/` (your profile is `default.json`) | the game saves here |
 | Daily backup of the progress, kept 30 days | `/etc/cron.daily/physics-rpg-backup` writes `/var/backups/physics-rpg-DATE.tgz` | `deploy/setup.sh` |
@@ -29,6 +29,7 @@ The DNS entry (an `A` record `rpg` pointing to the server) is at Spaceship, not 
 | I want to... | Command (on the server) |
 |---|---|
 | Get the newest version of the game | `rpg-update` (then reload the page on the phone) |
+| Get the newest version without logging in to the server | In the game: Settings > **Update now** (the server pulls, restarts, and the device reloads fresh). The server also checks by itself every hour (`physics-rpg-pull.timer`). Both are installed by the first `rpg-update` after this feature; status in `/var/lib/physics-rpg/update-status.json` |
 | See if the game is running | `systemctl status physics-rpg` |
 | Read its log | `journalctl -u physics-rpg -n 50 --no-pager` |
 | Restart it | `systemctl restart physics-rpg` |

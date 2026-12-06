@@ -592,7 +592,7 @@ function sheetHtml(enc) {
   const t = sheetTextFor(enc.id);
   if (!t) return `<div class="callout exam"><div class="ctitle">Goal</div>${enc.goal}</div>`;
   const ps = Object.entries(t.parts || {});
-  return `<div class="callout exam sheettext"><div class="ctitle">The problem, as on the sheet</div><div>${t.intro || ''}</div>${ps.length ? `<ol class="sheetparts">${ps.map(([k, v]) => `<li><b>${/^[ivx]+$/.test(k) && k !== 'i' || (k === 'i' && 'ii' in (t.parts || {})) ? `(${k})` : `${k})`}</b> ${v}</li>`).join('')}</ol>` : ''}</div>
+  return `<div class="callout exam sheettext"><div class="ctitle">${enc.book ? 'The exercise, as in the book' : 'The problem, as on the sheet'}</div><div>${t.intro || ''}</div>${ps.length ? `<ol class="sheetparts">${ps.map(([k, v]) => `<li><b>${/^[ivx]+$/.test(k) && k !== 'i' || (k === 'i' && 'ii' in (t.parts || {})) ? `(${k})` : `${k})`}</b> ${v}</li>`).join('')}</ol>` : ''}</div>
     <details class="src"><summary>In short</summary>${enc.goal}</details>`;
 }
 // a step "(b) ..." shows subquestion (b) of the sheet under it, so the step's short prompt never loses the context

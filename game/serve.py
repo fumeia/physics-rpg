@@ -25,6 +25,26 @@ def _notify_cfg():  # set by deploy/notify-setup.sh (EnvironmentFile of the serv
     return {'topic': topic, 'url': os.environ.get('NTFY_URL') or 'https://ntfy.sh', 'token': os.environ.get('NTFY_TOKEN') or None, 'base': os.environ.get('GAME_URL', ''), 'tz': os.environ.get('NOTIFY_TZ') or 'Europe/Zurich'} if topic else None
 
 
+# ---- "Update now" (Settings in the game): the server process cannot pull itself (the checkout belongs to root), so it drops a request
+# file in the data folder; a root systemd path unit (installed by deploy/update.sh) sees it and runs the update, which writes its result back.
+DATA = os.environ.get('PHYSICS_RPG_DATA', os.path.dirname(os.path.abspath(PROFILES)))
+REQ, STATUS = os.path.join(DATA, 'update-request'), os.path.join(DATA, 'update-status.json')
+PULL_UNIT = '/etc/systemd/system/physics-rpg-pull.path'
+
+def _git(*args):
+    import subprocess
+    try: return subprocess.run(['git', '-c', 'safe.directory=*', '-C', os.path.dirname(ROOT), *args], capture_output=True, text=True, timeout=10).stdout.strip()
+    except Exception: return ''
+
+def _update_info():
+    st = {}
+    try:
+        with open(STATUS) as f: st = json.load(f)
+    except Exception: pass
+    head = _git('log', '-1', '--format=%h|%cI|%s').split('|', 2)
+    return {'commit': head[0] or None, 'date': head[1] if len(head) > 1 else None, 'subject': head[2] if len(head) > 2 else None,
+            'branch': _git('rev-parse', '--abbrev-ref', 'HEAD') or None, 'pullable': os.path.exists(PULL_UNIT), 'pending': os.path.exists(REQ), 'last': st}
+
 def _version():
     """Newest modification time of the game's files: a cheap fingerprint that changes with every update."""
     newest = 0
@@ -96,6 +116,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if self.path.startswith('/api/'):
             if not self._authorized(): return self._send(401, {'error': 'token required'})
             if self.path == '/api/ping': return self._send(200, {'ok': True, 'token': bool(TOKEN)})
+            if self.path == '/api/update': return self._send(200, _update_info())
             if self.path == '/api/notify-config': return self._send(200, {'configured': bool(_notify_cfg())})
             if self.path == '/api/profiles':
                 out = []
@@ -143,6 +164,14 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if self.path == '/api/remind':
             if not self._authorized(): return self._send(401, {'error': 'token required'})
             return self._remind()
+        if self.path == '/api/update':  # "Update now": ask the root updater (systemd path unit) to pull the newest version
+            if not self._authorized(): return self._send(401, {'error': 'token required'})
+            info = _update_info()
+            if not info['pullable']: return self._send(200, {**info, 'queued': False})
+            try:
+                with open(REQ, 'w') as fh: fh.write(str(time.time()))
+            except OSError as e: return self._send(500, {'error': f'could not ask for the update: {e}'})
+            return self._send(200, {**info, 'queued': True, 'pending': True})
         m = re.match(r'^/api/profile/([^/?]+)$', self.path)
         if not m or not NAME.match(m.group(1)): return self._send(400, {'error': 'bad profile name'})
         if not self._authorized(): return self._send(401, {'error': 'token required'})

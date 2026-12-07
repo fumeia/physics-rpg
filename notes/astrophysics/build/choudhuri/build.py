@@ -8,6 +8,7 @@ from calc import N
 import part1, part2, part3
 try: from explain import EXPLAIN  # plain-words explanation of each step: EXPLAIN['4.2'] = [html per step]
 except ImportError: EXPLAIN = {}
+from hints import HINTS  # graded hints per step: HINTS['4.2'] = [[nudge, method, key step] per step]
 
 PAGES = {1: '22', 2: '57-59', 3: '89-90', 4: '124-125', 5: '149-151', 6: '194-196', 7: '217-218', 8: '257-259',
          9: '296', 10: '324', 11: '353-355', 12: '384-385', 13: '416-417', 14: '440-441'}
@@ -55,6 +56,10 @@ for part in (part1, part2, part3):
             xs = EXPLAIN[e['num']]; assert len(xs) == len(enc['steps']), f"{e['num']}: {len(xs)} explanations for {len(enc['steps'])} steps"
             for st, x in zip(enc['steps'], xs):
                 if x: st['explain'] = x
+        if e['num'] in HINTS:
+            hs = HINTS[e['num']]; assert len(hs) == len(enc['steps']), f"{e['num']}: {len(hs)} hint sets for {len(enc['steps'])} steps"
+            for st, h in zip(enc['steps'], hs):
+                assert len(h) == 3, e['num']; st['hints'] = [fill(x) for x in h]
         items.append({'room': e['room'], 'enc': enc})
 
 nums = [i['enc']['id'] for i in items]

@@ -1,0 +1,848 @@
+{
+ "about": "Theory cards added by the coverage audit (Dec 2026). build.mjs splices each lesson into its room before/after the named encounter. Edit here, not in game/content.",
+ "rooms": {
+  "wave-mechanics-basics": [
+   {
+    "before": "qm-wm-L1",
+    "lesson": {
+     "type": "lesson",
+     "tier": "theory",
+     "minutes": 14,
+     "xp": 20,
+     "id": "qm-wm-L0",
+     "title": "Where ħ comes from: Planck's radiation law, Bohr's atom, Bohr–Sommerfeld quantisation",
+     "source": [
+      {
+       "file": "materials/quantum-mechanics/scripts/QM25.Kap1+2+3+4+5+6+7+8+9+10+11.pdf",
+       "where": "Ch. 1.1 (eqs. 1.1-1.12), 1.2 (1.13-1.17), 1.3 (1.18-1.21), pp. 5-11"
+      },
+      {
+       "file": "materials/quantum-mechanics/exercises/Exercises 1.pdf",
+       "where": "Q2 Bohr atom"
+      }
+     ],
+     "blocks": [
+      {
+       "kind": "text",
+       "html": "<b>Planck 1900 (script 1.1).</b> Light in a mirrored cavity is a set of field oscillators. Separating the wave equation gives standing waves with $k_i=\\frac{\\pi}{L}n_i$ (1.4), two polarisations per $\\vec k$ and $\\omega=c|\\vec k|$. Counting the points $\\vec n$ in one octant of a sphere of radius $\\omega L/\\pi c$ gives the <b>mode density</b>:"
+      },
+      {
+       "kind": "eq",
+       "tex": "N(\\omega)=2\\cdot\\frac18\\cdot\\frac{4\\pi}3\\Big(\\frac{\\omega L}{\\pi c}\\Big)^3\\ \\Rightarrow\\ \\frac{dN}{d\\omega}=V\\,\\frac{\\omega^2}{\\pi^2c^3}",
+       "label": "script 1.5: factor 2 = polarisations, 1/8 = only $n_i\\ge0$"
+      },
+      {
+       "kind": "text",
+       "html": "<b>Classical answer.</b> Boltzmann (1.6)-(1.7): $\\bar E=-\\partial_\\beta\\log Z$. For a classical oscillator $Z=\\int dp\\,dq\\,e^{-\\beta H}=2\\pi/(\\beta\\omega_0)$, so $\\bar E=kT$ for every frequency (equipartition). Every mode carries $kT$, so $u(\\omega,T)=\\frac{\\omega^2}{\\pi^2c^3}kT$ (Rayleigh-Jeans, 1.8) and $\\int_0^\\infty u\\,d\\omega=\\infty$: the <b>ultraviolet catastrophe</b> (1.9). Experiment instead shows Wien's $u\\propto\\omega^3e^{-\\hbar\\omega/kT}$ at large $\\omega$ (1.10)."
+      },
+      {
+       "kind": "text",
+       "html": "<b>Planck's fix.</b> The oscillator energy is <i>quantised</i>, $E_n=n\\hbar\\omega_0$ (1.12). The integral becomes a geometric sum, $Z=\\sum_ne^{-\\beta n\\hbar\\omega_0}=\\frac1{1-e^{-\\beta\\hbar\\omega_0}}$, and $\\bar E=-\\partial_\\beta\\log Z=\\frac{\\hbar\\omega_0}{e^{\\beta\\hbar\\omega_0}-1}$. High-frequency modes ($\\hbar\\omega\\gg kT$) are frozen out:"
+      },
+      {
+       "kind": "eq",
+       "tex": "u(\\omega,T)=\\frac{\\omega^2}{\\pi^2c^3}\\,\\frac{\\hbar\\omega}{e^{\\hbar\\omega/kT}-1}",
+       "label": "Planck's law, script 1.11"
+      },
+      {
+       "kind": "text",
+       "html": "<b>Bohr 1913 (script 1.2).</b> Hydrogen lines obey $\\omega_{nm}=R(\\frac1{m^2}-\\frac1{n^2})$ (1.13). Bohr postulates discrete energies with $\\hbar\\omega_{nm}=E_n-E_m$ and picks circular Kepler orbits ($mr\\omega^2=e^2/r^2$, Gaussian units) with the quantisation $L_n=\\hbar n$ (1.15):"
+      },
+      {
+       "kind": "eq",
+       "tex": "r_n=a_0n^2,\\quad a_0=\\frac{\\hbar^2}{me^2};\\qquad E_n=-\\frac{\\mathrm{Ry}}{n^2},\\quad \\mathrm{Ry}=\\frac{me^4}{2\\hbar^2}=13.6\\ \\mathrm{eV};\\qquad \\omega_n=\\frac{2\\mathrm{Ry}}{\\hbar n^3}",
+       "label": "script 1.16-1.17"
+      },
+      {
+       "kind": "text",
+       "html": "<b>Why $\\hbar$ and not some other constant?</b> The <b>correspondence principle</b>: for $n\\to\\infty$ the emitted frequency must equal the classical orbital frequency. Indeed $\\omega_{n,n-1}=\\frac{\\mathrm{Ry}}\\hbar\\big(\\frac1{(n-1)^2}-\\frac1{n^2}\\big)\\approx\\frac{2\\mathrm{Ry}}{\\hbar n^3}=\\omega_n$. Corrections: replace $m$ by the reduced mass and $e^2$ by $Ze^2$, i.e. $\\mathrm{Ry}\\to Z^2\\frac{M}{M+m}\\mathrm{Ry}$ (explains $R_{He^+}:R_H=4.0016$). Franck-Hertz (1914) confirmed discrete levels with electron collisions in Hg."
+      },
+      {
+       "kind": "text",
+       "html": "<b>Bohr-Sommerfeld 1915 (script 1.3).</b> The general rule: allowed closed orbits of a 1D system have quantised action"
+      },
+      {
+       "kind": "eq",
+       "tex": "\\oint p\\,dq=2\\pi n\\hbar=nh",
+       "label": "script 1.18"
+      },
+      {
+       "kind": "text",
+       "html": "Oscillator check: the orbit of energy $E$ is an ellipse in phase space with half-axes $\\sqrt{2mE}$ and $\\sqrt{2E/m}/\\omega_0$; its area is $\\oint p\\,dq=\\pi\\sqrt{2mE}\\sqrt{2E/m}/\\omega_0=2\\pi E/\\omega_0$, so $E_n=n\\hbar\\omega_0$ (1.19), Planck again. For separable systems one quantises each $\\oint p_kdq_k=2\\pi n_k\\hbar$ (1.21). The rule fails for non-separable systems and misses the zero-point energy: the true oscillator has $E_n=\\hbar\\omega_0(n+\\frac12)$ (chapter 6)."
+      },
+      {
+       "kind": "intuition",
+       "html": "All three are the same move: a classical continuum (energy of a resonator, radius of an orbit, area in phase space) is replaced by integer multiples of $\\hbar$. Planck's law interpolates: for $\\hbar\\omega\\ll kT$, $e^x-1\\approx x$ gives Rayleigh-Jeans; for $\\hbar\\omega\\gg kT$ it gives Wien."
+      },
+      {
+       "kind": "pitfall",
+       "html": "(1) The script uses <b>Gaussian units</b>: $e^2$ where SI has $e^2/4\\pi\\varepsilon_0$, so $a_0=\\hbar^2/me^2$. (2) $h=2\\pi\\hbar$: Bohr-Sommerfeld is $\\oint p\\,dq=nh$, not $n\\hbar$. (3) Bohr-Sommerfeld gives $n\\hbar\\omega$, the correct oscillator spectrum is $(n+\\frac12)\\hbar\\omega$."
+      },
+      {
+       "kind": "exam",
+       "html": "Exercise sheet 1 (Bohr atom) and typical intro questions: derive $r_n,E_n$ from $L=n\\hbar$; show the correspondence principle for $n\\to\\infty$; apply $\\oint p\\,dq=nh$ to the oscillator or to a particle in a box; show that Planck's law tends to Rayleigh-Jeans and Wien."
+      }
+     ],
+     "check": [
+      {
+       "q": "Rayleigh-Jeans diverges because",
+       "options": [
+        "each of the infinitely many high-frequency modes carries $kT$, and $dN/d\\omega\\propto\\omega^2$",
+        "the cavity walls absorb too much",
+        "photons have no mass",
+        "Boltzmann's factor is wrong"
+       ],
+       "correct": 0,
+       "explain": "Equipartition gives $\\bar E=kT$ for every mode; $\\int\\omega^2d\\omega$ diverges (script 1.8-1.9)."
+      },
+      {
+       "q": "Planck's mean oscillator energy for $\\hbar\\omega\\gg kT$ is approximately",
+       "options": [
+        "$kT$",
+        "$\\hbar\\omega e^{-\\hbar\\omega/kT}$",
+        "$\\hbar\\omega/2$",
+        "$0$ exactly"
+       ],
+       "correct": 1,
+       "explain": "$\\hbar\\omega/(e^{x}-1)\\approx\\hbar\\omega e^{-x}$ for $x=\\hbar\\omega/kT\\gg1$: Wien's tail."
+      },
+      {
+       "q": "Bohr-Sommerfeld for the oscillator gives $E_n=n\\hbar\\omega_0$. The exact QM result is",
+       "options": [
+        "the same",
+        "$\\hbar\\omega_0(n+\\frac12)$",
+        "$\\hbar\\omega_0 n^2$",
+        "$2n\\hbar\\omega_0$"
+       ],
+       "correct": 1,
+       "explain": "Script 1.3 end: the old rule misses the zero-point energy $\\hbar\\omega_0/2$."
+      }
+     ]
+    }
+   },
+   {
+    "after": "qm-wm-L2",
+    "lesson": {
+     "type": "lesson",
+     "tier": "theory",
+     "minutes": 14,
+     "xp": 20,
+     "id": "qm-wm-L5",
+     "title": "Stationary states: the time-independent Schrödinger equation and the time evolution of any state",
+     "source": [
+      {
+       "file": "materials/quantum-mechanics/scripts/QM25.Kap1+2+3+4+5+6+7+8+9+10+11.pdf",
+       "where": "Ch. 2.5 (eqs. 2.32-2.39), 2.6 (eqs. 2.46-2.47), 2.7 (eqs. 2.48-2.52); Ch. 11.3 eqs. 11.63-11.66"
+      },
+      {
+       "file": "materials/quantum-mechanics/exercises/Exercises 7.pdf",
+       "where": "Q3 (ii) coherent states: time evolution"
+      },
+      {
+       "file": "materials/quantum-mechanics/exercises/Exercises 3.pdf",
+       "where": "Q4 sudden wall: time evolution"
+      }
+     ],
+     "blocks": [
+      {
+       "kind": "text",
+       "html": "<b>Two Schrödinger equations, one physics.</b> The equation of motion is always the <i>time-dependent</i> one, $i\\hbar\\partial_t\\Psi(x,t)=H\\Psi(x,t)$. If $V$ does not depend on $t$ (script 2.5), the lecturer separates variables with the ansatz $\\Psi(x,t)=\\psi(x)\\chi(t)$ (2.32). Insert and divide by $\\psi\\chi$: $i\\hbar\\frac{\\dot\\chi}{\\chi}=\\frac{H\\psi}{\\psi}$ (2.34). The left side depends only on $t$, the right side only on $x$: both must equal one constant, called $E$."
+      },
+      {
+       "kind": "eq",
+       "tex": "i\\hbar\\dot\\chi(t)=E\\chi(t)\\ \\Rightarrow\\ \\chi(t)=e^{-iEt/\\hbar},\\qquad H\\psi(x)=E\\psi(x)",
+       "label": "script 2.35-2.36, 2.38 (time-independent Schrödinger equation)"
+      },
+      {
+       "kind": "text",
+       "html": "So the <b>time-independent</b> Schrödinger equation $H\\psi=E\\psi$ is the eigenvalue problem of $H$, and each solution gives a solution of the full equation, $\\Psi(x,t)=\\psi(x)e^{-iEt/\\hbar}$ (2.37). It is called <b>stationary</b>: $|\\Psi|^2=|\\psi|^2$ never changes (2.39), so no expectation value of a time-independent operator moves. Check it yourself: $i\\hbar\\partial_t$ of $e^{-iEt/\\hbar}$ brings down $i\\hbar\\cdot(-\\tfrac{iE}\\hbar)=E$, the same number $H$ gives."
+      },
+      {
+       "kind": "text",
+       "html": "<b>Any state, not just eigenstates</b> (script 2.6). Expand the initial state in the eigenfunctions, $\\Psi(x,0)=\\sum_na_n\\psi_n(x)$ with $a_n=\\int\\psi_n^*\\Psi(x,0)dx$. The equation is <b>linear</b> (superposition principle), so each term evolves on its own with its own phase:"
+      },
+      {
+       "kind": "eq",
+       "tex": "\\Psi(x,t)=\\sum_na_n\\,\\psi_n(x)\\,e^{-iE_nt/\\hbar}",
+       "label": "script 2.47"
+      },
+      {
+       "kind": "text",
+       "html": "<b>Recipe for every 'find $\\Psi(t)$' question:</b> (1) eigenstates and energies of $H$; (2) coefficients $a_n$ of the initial state; (3) attach $e^{-iE_nt/\\hbar}$ to each term. Compact form (script 11.63-11.66): $\\Psi(t)=U(t)\\Psi(0)$ with $U(t)=e^{-iHt/\\hbar}$ for time-independent $H$; on an eigenstate the operator $H$ in the exponent simply becomes the number $E_n$, which is (2.47) again. In Dirac notation: $|\\psi(t)\\rangle=\\sum_n\\langle n|\\psi(0)\\rangle e^{-iE_nt/\\hbar}|n\\rangle$."
+      },
+      {
+       "kind": "text",
+       "html": "<b>Why the relative phases matter.</b> $|a_n|^2$ never changes: the probability to measure $E_n$ is constant in time (script 2.7), and the eigenfunctions of different $E_n$ are orthogonal (2.48) with real $E_n$ (2.52). But expectation values like $\\langle x\\rangle$ contain cross terms $a_m^*a_ne^{-i(E_n-E_m)t/\\hbar}$: they oscillate at the <b>Bohr frequencies</b> $(E_n-E_m)/\\hbar$. A common phase of all terms (e.g. $e^{-i\\omega t/2}$ from the oscillator's zero-point energy) cancels everywhere and is unobservable."
+      },
+      {
+       "kind": "intuition",
+       "html": "Oscillator example (sheet 7 Q3 (ii)): $E_n=\\hbar\\omega(n+\\frac12)$, so $|n\\rangle\\to e^{-i\\omega(n+\\frac12)t}|n\\rangle=e^{-i\\omega t/2}(e^{-i\\omega t})^n|n\\rangle$. In a coherent state the $(e^{-i\\omega t})^n$ merges with $\\alpha^n$: the state stays coherent with $\\alpha(t)=\\alpha e^{-i\\omega t}$, and the rest is the global phase $e^{-i\\omega t/2}$."
+      },
+      {
+       "kind": "pitfall",
+       "html": "(1) Each term gets <b>its own</b> $E_n$; writing one common $e^{-iEt/\\hbar}$ for a superposition is the classic slip (it would make every state stationary). (2) A superposition of different energies is <b>not</b> stationary, even though each piece is. (3) The recipe needs $V$ independent of $t$; for time-dependent $H$ (sudden changes, perturbations) use it piecewise or chapter 11."
+      },
+      {
+       "kind": "exam",
+       "html": "Appears in almost every exam as a sub-question: 'give $\\Psi(x,t)$' after a sudden change (sheet 3 Q4, FS26 Q2), 'compute $\\langle x\\rangle(t)$' for a two-level superposition, or the time evolution of a coherent state (sheet 7 Q3)."
+      }
+     ],
+     "check": [
+      {
+       "q": "$\\Psi(x,0)=\\frac1{\\sqrt2}(\\psi_1+\\psi_2)$ with $H\\psi_n=E_n\\psi_n$. Then $\\Psi(x,t)=$",
+       "options": [
+        "$\\frac1{\\sqrt2}(\\psi_1+\\psi_2)e^{-i(E_1+E_2)t/2\\hbar}$",
+        "$\\frac1{\\sqrt2}(\\psi_1e^{-iE_1t/\\hbar}+\\psi_2e^{-iE_2t/\\hbar})$",
+        "$\\frac1{\\sqrt2}(\\psi_1+\\psi_2)$, because each $\\psi_n$ is stationary",
+        "$\\frac1{\\sqrt2}(\\psi_1e^{iE_1t/\\hbar}+\\psi_2e^{iE_2t/\\hbar})$"
+       ],
+       "correct": 1,
+       "explain": "Linearity: each eigenfunction evolves with its own $e^{-iE_nt/\\hbar}$ (script 2.47); the sign follows from $i\\hbar\\dot\\chi=E\\chi$."
+      },
+      {
+       "q": "For that state, $\\langle x\\rangle(t)$ oscillates with angular frequency",
+       "options": [
+        "$E_1/\\hbar$",
+        "$(E_1+E_2)/\\hbar$",
+        "$(E_2-E_1)/\\hbar$",
+        "it does not oscillate"
+       ],
+       "correct": 2,
+       "explain": "Only the cross term $\\psi_1^*\\psi_2e^{-i(E_2-E_1)t/\\hbar}$ + c.c. depends on $t$: the Bohr frequency."
+      },
+      {
+       "q": "Where does the separation constant $E$ come from?",
+       "options": [
+        "It is put in by hand as the classical energy",
+        "A function of $t$ alone equals a function of $x$ alone, so both are a constant",
+        "From normalisation",
+        "From the boundary conditions"
+       ],
+       "correct": 1,
+       "explain": "Script 2.34: $i\\hbar\\dot\\chi/\\chi=H\\psi/\\psi$; the two sides depend on different variables."
+      }
+     ]
+    }
+   },
+   {
+    "after": "qm-wm-L3",
+    "lesson": {
+     "type": "lesson",
+     "tier": "theory",
+     "minutes": 12,
+     "xp": 20,
+     "id": "qm-wm-L6",
+     "title": "Plane waves cannot be normalised: δ-normalisation, Fourier transform and wave packets",
+     "source": [
+      {
+       "file": "materials/quantum-mechanics/scripts/QM25.Kap1+2+3+4+5+6+7+8+9+10+11.pdf",
+       "where": "Ch. 3.4, eqs. (3.45)-(3.57), pp. 33-36"
+      },
+      {
+       "file": "materials/quantum-mechanics/exercises/Exercises 3.pdf",
+       "where": "Q1 Gaussian packet"
+      }
+     ],
+     "blocks": [
+      {
+       "kind": "text",
+       "html": "<b>The problem (script 3.4).</b> A free particle with sharp $k$ has $\\psi_k(x)=e^{ikx}$ and $|\\psi_k|^2=1$ everywhere: $\\int|\\psi_k|^2dx=\\infty$. This happens whenever the solutions of $H\\psi=E\\psi$ are labelled by a <b>continuous</b> parameter (scattering states, free particle). They are not states in $L^2$, but they are a useful basis: every physical state is a superposition of them, a <b>wave packet</b>"
+      },
+      {
+       "kind": "eq",
+       "tex": "\\Psi(x,t)=\\frac1{\\sqrt{2\\pi}}\\int dk\\,f(k)\\,e^{ikx}\\,e^{-iE_kt/\\hbar},\\qquad E_k=\\frac{\\hbar^2k^2}{2m}",
+       "label": "script 3.45"
+      },
+      {
+       "kind": "text",
+       "html": "<b>The tool: the δ-distribution.</b> $\\delta$ is defined by what it does under an integral, $\\int dx\\,f(x)\\delta(x)=f(0)$ (3.47); its derivative by partial integration, $\\int f\\delta'=-f'(0)$ (3.48). Fourier transform $\\tilde f(p)=\\frac1{\\sqrt{2\\pi}}\\int dx\\,e^{-ipx}f(x)$ and its inverse (3.49-3.50); inserting one into the other (3.51) shows"
+      },
+      {
+       "kind": "eq",
+       "tex": "\\int_{\\mathbb R}dx\\,e^{ikx}=2\\pi\\,\\delta(k)",
+       "label": "script 3.46"
+      },
+      {
+       "kind": "text",
+       "html": "<b>Normalisation of the packet</b> (3.52): in $\\int|\\Psi|^2dx$ the $x$-integral gives $2\\pi\\delta(k-k')$, which kills one $k$-integral and also the time phases. Result: $\\int dx|\\Psi(x,t)|^2=\\int dk\\,|f(k)|^2$. So the packet is normalised iff $f$ is, at all times. The only property used is the <b>continuum orthonormality</b>"
+      },
+      {
+       "kind": "eq",
+       "tex": "\\int dx\\,\\psi_{k'}(x)^*\\psi_k(x)=\\delta(k-k')",
+       "label": "script 3.53: the 'orthonormality' of a continuous spectrum"
+      },
+      {
+       "kind": "text",
+       "html": "<b>Gaussian example</b> (3.54-3.57): $f(k)=\\frac{\\sqrt a}{\\pi^{1/4}}e^{-a^2(k-k_0)^2/2}$, momenta around $k_0$ with width $1/a$. Completing the square with $b^2=\\frac{a^2}2+i\\frac{\\hbar t}{2m}$, $c=ix+a^2k_0$ gives again a Gaussian in $x$, of width $\\propto|b|$. Since $|b|$ grows like $t$ for large $t$, the packet <b>spreads</b> (lesson 'Gaussian packet' does the widths in detail)."
+      },
+      {
+       "kind": "intuition",
+       "html": "Think of $e^{ikx}$ like the unit vectors of a basis with infinitely many, infinitely close directions: you never are 'in' one of them, you only use them to write down real states. $\\delta(k-k')$ is the continuum version of $\\delta_{mn}$; sums become integrals."
+      },
+      {
+       "kind": "pitfall",
+       "html": "(1) $\\delta(0)=\\infty$: never write $\\langle\\psi_k|\\psi_k\\rangle=1$ for a plane wave. (2) The factor $\\frac1{\\sqrt{2\\pi}}$ (or $\\frac1{\\sqrt{2\\pi\\hbar}}$ with $p$) sits in front of the Fourier integral; with it, $\\int|f|^2dk=\\int|\\Psi|^2dx$ (Parseval). (3) Products of distributions like $\\delta(x)^2$ are not defined."
+      },
+      {
+       "kind": "exam",
+       "html": "Shows up in tunnelling/scattering questions ('why can a plane wave not be normalised, how is the transmission still meaningful?' → use the current ratio) and in Gaussian packet problems (sheet 3, HS18 Q2)."
+      }
+     ],
+     "check": [
+      {
+       "q": "Why is $\\psi_k=e^{ikx}$ not a physical state?",
+       "options": [
+        "It is not a solution of the Schrödinger equation",
+        "$\\int|\\psi_k|^2dx=\\infty$: it is not square integrable",
+        "It has negative energy",
+        "It violates $[x,p]=i\\hbar$"
+       ],
+       "correct": 1,
+       "explain": "$|\\psi_k|^2=1$ everywhere (script 3.4)."
+      },
+      {
+       "q": "$\\int dx\\,e^{i(k-k')x}=$",
+       "options": [
+        "$1$",
+        "$2\\pi\\delta(k-k')$",
+        "$\\delta(k-k')/2\\pi$",
+        "$0$"
+       ],
+       "correct": 1,
+       "explain": "Script 3.46, from inserting the Fourier transform into its inverse."
+      },
+      {
+       "q": "The packet $\\Psi=\\frac1{\\sqrt{2\\pi}}\\int dk\\,f(k)e^{ikx-iE_kt/\\hbar}$ is normalised iff",
+       "options": [
+        "$f(k_0)=1$",
+        "$\\int|f(k)|^2dk=1$",
+        "$\\int f(k)dk=1$",
+        "$E_k$ is real"
+       ],
+       "correct": 1,
+       "explain": "Script 3.52: $\\int|\\Psi|^2dx=\\int|f|^2dk$ for all $t$."
+      }
+     ]
+    }
+   }
+  ],
+  "formalism-and-uncertainty": [
+   {
+    "after": "qm-fu-L4",
+    "lesson": {
+     "type": "lesson",
+     "tier": "theory",
+     "minutes": 10,
+     "xp": 20,
+     "id": "qm-fu-L5",
+     "title": "Position space and momentum space: the same state in two bases",
+     "source": [
+      {
+       "file": "materials/quantum-mechanics/scripts/QM25.Kap1+2+3+4+5+6+7+8+9+10+11.pdf",
+       "where": "Ch. 4.7, eqs. (4.49)-(4.58), pp. 50-51; Ch. 3.4 (3.49)-(3.50)"
+      }
+     ],
+     "blocks": [
+      {
+       "kind": "text",
+       "html": "<b>Wave mechanics is one basis choice (script 4.7).</b> In the <b>position representation</b> the Hilbert space is $L^2(\\mathbb R)$ of functions of $x$; $x$ acts by multiplication, $p$ by differentiation (4.49-4.50): $(x\\psi)(x)=x\\psi(x)$, $(p\\psi)(x)=-i\\hbar\\psi'(x)$. But nothing forces this: the state $|\\Psi\\rangle$ can be expanded in momentum eigenstates instead."
+      },
+      {
+       "kind": "eq",
+       "tex": "\\tilde\\Psi(p,t)=\\frac1{\\sqrt{2\\pi\\hbar}}\\int_{-\\infty}^{\\infty}dx\\,\\Psi(x,t)\\,e^{-ipx/\\hbar}",
+       "label": "script 4.51: momentum-space wave function"
+      },
+      {
+       "kind": "text",
+       "html": "In the <b>momentum representation</b> the roles swap (4.52-4.53): $p$ multiplies, $x$ differentiates with the opposite sign:"
+      },
+      {
+       "kind": "eq",
+       "tex": "(p\\tilde\\Psi)(p)=p\\,\\tilde\\Psi(p),\\qquad (x\\tilde\\Psi)(p)=+i\\hbar\\,\\frac{\\partial\\tilde\\Psi}{\\partial p}",
+       "label": "script 4.52-4.53"
+      },
+      {
+       "kind": "text",
+       "html": "<b>Check with the commutator</b> (4.54-4.58). In position space, on any $f$: $xpf=-i\\hbar xf'$ and $pxf=-i\\hbar(f+xf')$, so $[x,p]f=i\\hbar f$, i.e. $[x,p]=i\\hbar$. In momentum space: $xpf=i\\hbar\\partial_p(pf)=i\\hbar(f+pf')$ and $pxf=i\\hbar pf'$, so again $[x,p]=i\\hbar$. The algebra is representation independent; that is what makes both descriptions equivalent. A third common choice is the <b>energy representation</b>, where $H$ is diagonal (matrices $\\langle m|A|n\\rangle$, e.g. the oscillator)."
+      },
+      {
+       "kind": "text",
+       "html": "<b>Meaning.</b> $|\\tilde\\Psi(p)|^2dp$ is the probability to measure momentum in $[p,p+dp]$; by Parseval $\\int|\\tilde\\Psi|^2dp=\\int|\\Psi|^2dx=1$. In Dirac notation $\\Psi(x)=\\langle x|\\Psi\\rangle$, $\\tilde\\Psi(p)=\\langle p|\\Psi\\rangle$ and $\\langle x|p\\rangle=\\frac{e^{ipx/\\hbar}}{\\sqrt{2\\pi\\hbar}}$."
+      },
+      {
+       "kind": "intuition",
+       "html": "Same vector, different coordinates. A narrow $\\Psi(x)$ has a wide $\\tilde\\Psi(p)$ (Fourier), which is the uncertainty relation seen from the representation side. For a Gaussian of width $\\sigma$ in $x$ the momentum Gaussian has width $\\hbar/(2\\sigma)$."
+      },
+      {
+       "kind": "pitfall",
+       "html": "(1) Sign: $x=+i\\hbar\\partial_p$ but $p=-i\\hbar\\partial_x$; the opposite sign is required for $[x,p]=i\\hbar$ in both. (2) Use $\\frac1{\\sqrt{2\\pi\\hbar}}$ with $e^{-ipx/\\hbar}$ (variable $p$), $\\frac1{\\sqrt{2\\pi}}$ with $e^{-ikx}$ (variable $k$); mixing them breaks normalisation. (3) $\\langle p\\rangle$ can be computed either as $\\int\\Psi^*(-i\\hbar\\Psi')dx$ or $\\int p|\\tilde\\Psi|^2dp$."
+      },
+      {
+       "kind": "exam",
+       "html": "Typical sub-question: 'compute the momentum distribution of the box ground state / Gaussian / bound state of the δ-potential' (Fourier transform, then $|\\tilde\\Psi|^2$), or 'show $[x,p]=i\\hbar$ in momentum space'."
+      }
+     ],
+     "check": [
+      {
+       "q": "In momentum space, the position operator acts as",
+       "options": [
+        "$-i\\hbar\\partial_p$",
+        "$+i\\hbar\\partial_p$",
+        "multiplication by $p$",
+        "multiplication by $x$"
+       ],
+       "correct": 1,
+       "explain": "Script 4.53; the sign keeps $[x,p]=i\\hbar$."
+      },
+      {
+       "q": "$\\Psi(x)=\\frac1{\\sqrt a}$ on $[0,a]$, 0 elsewhere. Then $\\tilde\\Psi(p)$",
+       "options": [
+        "is again a step function",
+        "is proportional to $\\frac{\\sin(pa/2\\hbar)}{p}$ times a phase: a sinc",
+        "is a Gaussian",
+        "vanishes"
+       ],
+       "correct": 1,
+       "explain": "$\\int_0^ae^{-ipx/\\hbar}dx=\\frac{2\\hbar}{p}e^{-ipa/2\\hbar}\\sin\\frac{pa}{2\\hbar}$."
+      },
+      {
+       "q": "What makes position and momentum representation physically equivalent?",
+       "options": [
+        "Both are finite-dimensional",
+        "The same operator algebra $[x,p]=i\\hbar$ holds in both, and the Fourier transform is unitary",
+        "Both have discrete spectra",
+        "Nothing, they give different predictions"
+       ],
+       "correct": 1,
+       "explain": "Script 4.7: same algebraic structure; Parseval guarantees the same probabilities."
+      }
+     ]
+    }
+   }
+  ],
+  "harmonic-oscillator-elevator": [
+   {
+    "after": "qm-ho-L2",
+    "lesson": {
+     "type": "lesson",
+     "tier": "theory",
+     "minutes": 14,
+     "xp": 20,
+     "id": "qm-ho-L5",
+     "title": "The oscillator the conventional way (series ansatz) and its classical limit",
+     "source": [
+      {
+       "file": "materials/quantum-mechanics/scripts/QM25.Kap1+2+3+4+5+6+7+8+9+10+11.pdf",
+       "where": "Ch. 6.1 (6.1-6.5), 6.1.1 (6.6-6.13), 6.2 (6.35-6.38, Figs. 10-11), pp. 59-66"
+      },
+      {
+       "file": "materials/quantum-mechanics/old-exams/FS19.pdf",
+       "where": "Q2 explicit oscillator wave functions"
+      }
+     ],
+     "blocks": [
+      {
+       "kind": "text",
+       "html": "<b>Set-up (script 6.1).</b> With $x=\\sqrt{m\\omega/\\hbar}\\,q$ the eigenvalue problem becomes dimensionless, with $\\lambda=2E/\\hbar\\omega$ and the boundary condition $\\psi\\to0$ for $x\\to\\pm\\infty$:"
+      },
+      {
+       "kind": "eq",
+       "tex": "\\big(\\partial_x^2+\\lambda-x^2\\big)\\psi=0,\\qquad \\lambda=\\frac{2E}{\\hbar\\omega}",
+       "label": "script 6.5"
+      },
+      {
+       "kind": "text",
+       "html": "<b>Step 1: peel off the asymptotics</b> (6.6-6.7). For $x^2\\gg\\lambda$: $\\psi''\\approx x^2\\psi$, solved by $e^{-x^2/2}$ (check: $\\psi''=(x^2-1)\\psi\\approx x^2\\psi$). The other solution $e^{+x^2/2}$ is not normalisable. Ansatz $\\psi=H(x)e^{-x^2/2}$ gives the <b>Hermite equation</b>"
+      },
+      {
+       "kind": "eq",
+       "tex": "H''-2xH'+(\\lambda-1)H=0",
+       "label": "script 6.8"
+      },
+      {
+       "kind": "text",
+       "html": "<b>Step 2: power series</b> (6.9-6.10). $H=x^s\\sum_na_nx^n$, $a_0\\neq0$. Comparing coefficients: $s=0$ (even solutions) or $s=1$ (odd): definite parity because $V(q)=V(-q)$. The recursion is"
+      },
+      {
+       "kind": "eq",
+       "tex": "a_{n+2}=\\frac{2s+2n+1-\\lambda}{(s+n+2)(s+n+1)}\\,a_n",
+       "label": "script 6.10"
+      },
+      {
+       "kind": "text",
+       "html": "<b>Step 3: the series must terminate.</b> If it does not, $a_{n+2}/a_n\\to2/n$, the ratio of the series of $e^{x^2}$; then $\\psi\\sim e^{x^2}e^{-x^2/2}=e^{x^2/2}$, not normalisable. So the numerator must vanish for some $n$: $\\lambda=2n+1$ (with $s=0$). Then $H=H_n$, a polynomial of degree $n$ ($H_0=1,H_1=2x,H_2=4x^2-2$), and"
+      },
+      {
+       "kind": "eq",
+       "tex": "E_n=\\hbar\\omega\\Big(n+\\frac12\\Big),\\qquad \\psi_n=\\frac{1}{\\pi^{1/4}\\sqrt{2^nn!}}\\,H_n(x)\\,e^{-x^2/2}",
+       "label": "script 6.12-6.13"
+      },
+      {
+       "kind": "text",
+       "html": "This is the <b>standard recipe</b> for any 1D bound-state ODE (hydrogen radial equation uses it too, ch. 8): separate the asymptotics, series for the rest, the boundary condition forces termination, termination quantises the energy. The ladder-operator route (6.1.2) gives the same result without series."
+      },
+      {
+       "kind": "text",
+       "html": "<b>Classical limit (script 6.2).</b> A classical particle with energy $E=\\frac12m\\omega^2q_0^2$ spends time $dt=dq/|v|$ near $q$; energy conservation $\\frac12mv^2=\\frac12m\\omega^2(q_0^2-q^2)$ (6.36) gives the normalised probability density"
+      },
+      {
+       "kind": "eq",
+       "tex": "W_{kl}(q)=\\frac{1}{\\pi q_0\\sqrt{1-(q/q_0)^2}},\\qquad E_{kl}=\\tfrac12m\\omega^2q_0^2",
+       "label": "script 6.35; normalisation by $q=q_0\\sin\\theta$ (6.38)"
+      },
+      {
+       "kind": "text",
+       "html": "It is largest at the turning points $\\pm q_0$, where the particle is slowest. Fig. 10-11: $|\\psi_n|^2$ has $n$ nodes and leaks slightly beyond $\\pm q_0$ (tunnelling into the forbidden region). For $n=10$, averaged over the fast wiggles, $|\\psi_{10}|^2$ already follows $W_{kl}$ with $q_0$ from $E_{kl}=E_{10}$: correspondence principle."
+      },
+      {
+       "kind": "intuition",
+       "html": "Ground state vs classical: $|\\psi_0|^2$ peaks at $q=0$, the classical particle is mostly at the turning points. Quantum and classical agree only for large $n$, and only after averaging over the oscillations of wavelength $\\sim h/p(q)$."
+      },
+      {
+       "kind": "pitfall",
+       "html": "(1) The termination condition gives $\\lambda=2n+1$, i.e. $E=\\hbar\\omega(n+\\frac12)$, not $n\\hbar\\omega$. (2) $s=0$ and $s=1$ are the even and odd families; do not combine them into one series. (3) The classical density diverges at $\\pm q_0$ but stays integrable."
+      },
+      {
+       "kind": "exam",
+       "html": "FS19 Q2 asks for $\\psi_1,\\psi_2$ explicitly; a 'conventional' derivation question ('show that the series must terminate and deduce $E_n$') is a classic short derivation; 'compare $|\\psi_n|^2$ with the classical probability' is a standard interpretation part."
+      }
+     ],
+     "check": [
+      {
+       "q": "Why must the series for $H(x)$ terminate?",
+       "options": [
+        "Otherwise $H$ is not real",
+        "Otherwise $H\\sim e^{x^2}$ and $\\psi\\sim e^{x^2/2}$ is not normalisable",
+        "Because $s$ must be 0",
+        "Because of the uncertainty relation"
+       ],
+       "correct": 1,
+       "explain": "Script 6.1.1: $a_{n+2}/a_n\\to2/n$ like $e^{x^2}$."
+      },
+      {
+       "q": "The recursion numerator $2n+1-\\lambda$ vanishes. This gives",
+       "options": [
+        "$E=n\\hbar\\omega$",
+        "$E=\\hbar\\omega(n+\\frac12)$",
+        "$E=(2n+1)\\hbar\\omega$",
+        "$E=\\hbar\\omega/2$ always"
+       ],
+       "correct": 1,
+       "explain": "$\\lambda=2E/\\hbar\\omega=2n+1$."
+      },
+      {
+       "q": "The classical oscillator is most likely found",
+       "options": [
+        "at $q=0$",
+        "near the turning points $\\pm q_0$",
+        "uniformly anywhere in $[-q_0,q_0]$",
+        "outside $[-q_0,q_0]$"
+       ],
+       "correct": 1,
+       "explain": "$W_{kl}\\propto(1-q^2/q_0^2)^{-1/2}$ is largest where $v\\to0$ (script 6.35)."
+      }
+     ]
+    }
+   }
+  ],
+  "angular-momentum-spin": [
+   {
+    "after": "qm-am-L4",
+    "lesson": {
+     "type": "lesson",
+     "tier": "theory",
+     "minutes": 10,
+     "xp": 20,
+     "id": "qm-am-L5",
+     "title": "Wigner's theorem: symmetries are unitary or anti-unitary (time reversal)",
+     "source": [
+      {
+       "file": "materials/quantum-mechanics/scripts/QM25.Kap1+2+3+4+5+6+7+8+9+10+11.pdf",
+       "where": "Ch. 7.6 (projective representations), 7.8 eqs. (7.88)-(7.93), pp. 77-81"
+      }
+     ],
+     "blocks": [
+      {
+       "kind": "text",
+       "html": "<b>What a symmetry must preserve (script 7.8).</b> States are rays: $\\psi$ and $e^{i\\alpha}\\psi$ are the same physics. So a symmetry need not preserve every inner product, only the transition probabilities"
+      },
+      {
+       "kind": "eq",
+       "tex": "\\frac{|\\langle\\phi|\\psi\\rangle|^2}{\\langle\\phi|\\phi\\rangle\\langle\\psi|\\psi\\rangle}",
+       "label": "script 7.88: what a symmetry must leave invariant"
+      },
+      {
+       "kind": "text",
+       "html": "Unitary operators do it ($\\langle U\\phi|U\\psi\\rangle=\\langle\\phi|\\psi\\rangle$). So do <b>anti-unitary</b> ones, which are anti-linear ($U(c\\psi)=\\bar cU\\psi$) and satisfy"
+      },
+      {
+       "kind": "eq",
+       "tex": "\\langle U\\phi|U\\psi\\rangle=\\overline{\\langle\\phi|\\psi\\rangle}=\\langle\\psi|\\phi\\rangle",
+       "label": "script 7.89"
+      },
+      {
+       "kind": "text",
+       "html": "<b>Wigner's theorem:</b> these are the only two options. If $G$ acts on states preserving (7.88), each $g$ is represented by a unitary or anti-unitary $U(g)$ with $U(gh)=c(g,h)U(g)U(h)$ (7.90). The phases $c(g,h)$ (cocycle) are exactly the freedom of a <b>projective</b> representation (7.6): this is why spin 1/2 is allowed, a $2\\pi$ rotation giving $-1$ is just a phase."
+      },
+      {
+       "kind": "text",
+       "html": "<b>Time reversal is anti-unitary.</b> $(T\\Psi)(t,x)=\\overline{\\Psi(-t,x)}$ (7.91). The complex conjugation is needed: if $i\\hbar\\partial_t\\Psi=H\\Psi$ with real $H$, then $\\Psi'(t)=\\bar\\Psi(-t)$ also solves it (conjugate the equation and flip $t$). Charge conjugation is anti-unitary too."
+      },
+      {
+       "kind": "text",
+       "html": "<b>Weyl's lemma: continuous symmetries are unitary.</b> $U(g^2)=c(g,g)U(g)U(g)$ (7.92), and the product of two anti-unitaries is unitary: $\\langle U^2\\phi|U^2\\psi\\rangle=\\overline{\\langle U\\phi|U\\psi\\rangle}=\\langle\\phi|\\psi\\rangle$ (7.93). Every rotation is the square of the rotation by half the angle, so <b>every rotation is unitary</b>; the same holds for translations and time evolution."
+      },
+      {
+       "kind": "intuition",
+       "html": "Anti-unitary = unitary times complex conjugation. Conjugation flips $e^{-iEt/\\hbar}$ into $e^{+iEt/\\hbar}$: running the film backwards. That is why only a discrete symmetry like $T$ can be anti-unitary; anything connected continuously to the identity is a square, hence unitary."
+      },
+      {
+       "kind": "pitfall",
+       "html": "(1) Anti-unitary operators are <b>anti-linear</b>: $T(i\\psi)=-iT\\psi$. Do not pull complex constants through $T$. (2) $T$ maps $p\\to-p$ ($\\bar\\psi$ of $e^{ikx}$ is $e^{-ikx}$) but $x\\to x$. (3) Projective phases $c(g,h)$ are allowed; do not call spin-1/2 'not a representation of rotations', call it projective."
+      },
+      {
+       "kind": "exam",
+       "html": "Conceptual question material ('why can symmetries be represented by unitary operators? which symmetry is anti-unitary?'), and the background for spin 1/2 being a projective representation of SO(3) (sheet 9/11 rotations of spin)."
+      }
+     ],
+     "check": [
+      {
+       "q": "A symmetry in QM must leave invariant",
+       "options": [
+        "every inner product $\\langle\\phi|\\psi\\rangle$",
+        "the transition probabilities $|\\langle\\phi|\\psi\\rangle|^2$ of normalised states",
+        "the Hamiltonian's eigenvalues only",
+        "the phases of all states"
+       ],
+       "correct": 1,
+       "explain": "Script 7.88; states are rays, so overall phases do not matter."
+      },
+      {
+       "q": "Time reversal $(T\\Psi)(t,x)=\\overline{\\Psi(-t,x)}$ is",
+       "options": [
+        "unitary",
+        "anti-unitary",
+        "hermitian",
+        "not a symmetry"
+       ],
+       "correct": 1,
+       "explain": "It contains complex conjugation (script 7.91)."
+      },
+      {
+       "q": "Why must every rotation be represented unitarily?",
+       "options": [
+        "Because rotations commute",
+        "Each rotation is the square of another, and $U(g)^2$ is unitary even for anti-unitary $U(g)$",
+        "Because $J^2$ is hermitian",
+        "Because SO(3) is finite"
+       ],
+       "correct": 1,
+       "explain": "Weyl's lemma, script 7.92-7.93."
+      }
+     ]
+    }
+   }
+  ],
+  "hydrogen-lamp": [
+   {
+    "before": "qm-hl-L4",
+    "lesson": {
+     "type": "lesson",
+     "tier": "theory",
+     "minutes": 12,
+     "xp": 20,
+     "id": "qm-hl-L5",
+     "title": "Charged particle in a magnetic field: magnetic moment and the normal Zeeman effect",
+     "source": [
+      {
+       "file": "materials/quantum-mechanics/scripts/QM25.Kap1+2+3+4+5+6+7+8+9+10+11.pdf",
+       "where": "Ch. 9.6.1, eqs. (9.37)-(9.51), Figs. 17-18, pp. 102-104; Ch. 9.7 (9.52)-(9.56)"
+      },
+      {
+       "file": "materials/quantum-mechanics/exercises/Exercises 14.pdf",
+       "where": "Q3 Zeeman Hamiltonian"
+      }
+     ],
+     "blocks": [
+      {
+       "kind": "text",
+       "html": "<b>Minimal coupling (script 9.6.1).</b> Fields from potentials, $\\vec E=-\\frac1c\\partial_t\\vec A-\\nabla\\Phi$, $\\vec B=\\nabla\\wedge\\vec A$ (Gaussian units). The classical Hamiltonian of a charge $q$ is"
+      },
+      {
+       "kind": "eq",
+       "tex": "H=\\frac1{2m}\\Big(\\vec p-\\frac qc\\vec A\\Big)^2+q\\Phi",
+       "label": "script 9.39: $\\vec p=m\\dot{\\vec x}+\\frac qc\\vec A$ is the canonical momentum"
+      },
+      {
+       "kind": "text",
+       "html": "Quantise $\\vec p\\to-i\\hbar\\nabla$ and expand (9.41). In Coulomb gauge $\\nabla\\cdot\\vec A=0$ (9.42) the operator $\\nabla$ can be moved past $\\vec A$, leaving $H=-\\frac{\\hbar^2}{2m}\\Delta+i\\frac{\\hbar q}{mc}\\vec A\\cdot\\nabla+\\frac{q^2}{2mc^2}\\vec A^2+q\\Phi$ (9.43)."
+      },
+      {
+       "kind": "text",
+       "html": "<b>Constant field.</b> Choose $\\vec A=-\\frac12\\vec x\\wedge\\vec B$ (9.44); one checks $\\nabla\\wedge\\vec A=\\vec B$. The linear term becomes $i\\frac{\\hbar q}{2mc}(\\vec x\\wedge\\nabla)\\cdot\\vec B=-\\frac q{2mc}\\vec L\\cdot\\vec B$ with $\\vec L=-i\\hbar\\,\\vec x\\wedge\\nabla$ (9.45). So the orbit carries a magnetic moment and couples like a classical dipole:"
+      },
+      {
+       "kind": "eq",
+       "tex": "\\vec M=\\frac{q}{2mc}\\vec L,\\qquad H_Z=-\\vec M\\cdot\\vec B",
+       "label": "script 9.46-9.47 (normal Zeeman term)"
+      },
+      {
+       "kind": "text",
+       "html": "The remaining $\\frac{q^2}{2mc^2}\\vec A^2$ is the diamagnetic term (9.48), negligible for hydrogen in lab fields. <b>Hydrogen in $B\\hat z$</b>: with $q=-e$, $H_Z=\\frac{eB}{2mc}L_z$ commutes with $H_0$, so the $|n,l,m\\rangle$ stay eigenstates and the $m$-degeneracy is lifted:"
+      },
+      {
+       "kind": "eq",
+       "tex": "\\Delta E_Z=\\mu_BB_z\\,m,\\qquad \\mu_B=\\frac{e\\hbar}{2m_ec}",
+       "label": "script 9.50-9.51 (Bohr magneton)"
+      },
+      {
+       "kind": "text",
+       "html": "<b>Spin adds its own moment</b> (9.52-9.56): $\\vec M_{el}=-g\\frac{e}{2mc}\\vec S$ with $g=2+\\frac\\alpha\\pi+\\dots$ (QED), so $H_Z=\\frac{eB_z}{2mc}(L_z+gS_z)$. Because $g\\approx2$ compensates the half-integer $m_s$, a $p$ level (6-fold: $3\\times2$) splits into 5 levels $\\mu_BB(m_l+2m_s)$ with the middle one doubly degenerate (Fig. 18). Proton $g_p\\approx5.59$, neutron $g_n\\approx3.83$: even neutral particles have a moment."
+      },
+      {
+       "kind": "intuition",
+       "html": "$q/2mc$ is the classical gyromagnetic ratio of a circulating charge: current $\\times$ area $/c$ equals $\\frac q{2mc}L$. The electron's spin is 'twice as magnetic' ($g\\approx2$), which is why the weak-field (anomalous) pattern needs the Landé factor (next card)."
+      },
+      {
+       "kind": "pitfall",
+       "html": "(1) Gaussian units: $\\mu_B=e\\hbar/2m_ec$; in SI drop the $c$. (2) Electron $q=-e$: $\\vec M$ is antiparallel to $\\vec L$, so $H_Z=+\\mu_BBL_z/\\hbar$, lowest energy for $m=-l$. (3) Normal Zeeman uses $L_z$ only; once spin matters you need $L_z+2S_z$."
+      },
+      {
+       "kind": "exam",
+       "html": "Sheet 14 Q3 and HS16: start from $H_Z=\\frac{\\mu_BB}\\hbar(L_z+2S_z)$; exams sometimes ask to derive the $-\\frac q{2mc}\\vec L\\cdot\\vec B$ term from minimal coupling with $\\vec A=-\\frac12\\vec x\\wedge\\vec B$, or to count the lines of a split $p$ level."
+      }
+     ],
+     "check": [
+      {
+       "q": "In a constant field, with $\\vec A=-\\frac12\\vec x\\wedge\\vec B$, the term linear in $\\vec A$ equals",
+       "options": [
+        "$-\\frac q{2mc}\\vec L\\cdot\\vec B$",
+        "$+\\frac q{mc}\\vec p\\cdot\\vec B$",
+        "$\\frac{q^2}{2mc^2}B^2r^2$",
+        "$0$ in Coulomb gauge"
+       ],
+       "correct": 0,
+       "explain": "Script 9.45."
+      },
+      {
+       "q": "A hydrogen $d$ level ($l=2$), ignoring spin, in a field $B\\hat z$ splits into",
+       "options": [
+        "2 levels",
+        "3 levels",
+        "5 equally spaced levels, spacing $\\mu_BB$",
+        "9 levels"
+       ],
+       "correct": 2,
+       "explain": "$\\Delta E=\\mu_BBm$, $m=-2..2$ (script 9.50)."
+      },
+      {
+       "q": "Why does a $p$ level including spin give 5 lines, not 6?",
+       "options": [
+        "Spin does not couple",
+        "With $g\\approx2$, $m_l+2m_s$ takes values $2,1,0,0,-1,-2$: the 0 is doubly degenerate",
+        "Because $l=1$ has 2 states",
+        "Because of the diamagnetic term"
+       ],
+       "correct": 1,
+       "explain": "Script Fig. 18."
+      }
+     ]
+    }
+   }
+  ],
+  "entanglement-lab": [
+   {
+    "after": "qm-ent-L4",
+    "lesson": {
+     "type": "lesson",
+     "tier": "theory",
+     "minutes": 10,
+     "xp": 20,
+     "id": "qm-ent-L5",
+     "title": "Quantum teleportation: sending an unknown spin state with two classical bits",
+     "source": [
+      {
+       "file": "materials/quantum-mechanics/scripts/QM25.Kap1+2+3+4+5+6+7+8+9+10+11.pdf",
+       "where": "Ch. 10.3, eqs. (10.13)-(10.15), table p. 112"
+      }
+     ],
+     "blocks": [
+      {
+       "kind": "text",
+       "html": "<b>The task (script 10.3).</b> Alice and Bob share an EPR pair (particles 1, 2) in the singlet $|\\psi\\rangle=\\frac1{\\sqrt2}(|\\uparrow\\downarrow\\rangle-|\\downarrow\\uparrow\\rangle)$ (10.13). Alice holds an unknown $|\\varphi\\rangle=\\alpha|\\uparrow\\rangle+\\beta|\\downarrow\\rangle$ (particle 0) and must give Bob this state using only classical bits. Measuring $|\\varphi\\rangle$ directly is useless: one measurement collapses it and reveals almost nothing about $\\alpha,\\beta$."
+      },
+      {
+       "kind": "text",
+       "html": "<b>The trick: rewrite the three-particle state in the Bell basis of particles 0 and 1.</b> $|\\varphi\\rangle\\otimes|\\psi\\rangle=\\frac1{\\sqrt2}(|\\varphi,\\uparrow\\rangle\\otimes|\\downarrow\\rangle-|\\varphi,\\downarrow\\rangle\\otimes|\\uparrow\\rangle)$ (10.14). Alice measures with the projectors $P_i=|\\chi_i\\rangle\\langle\\chi_i|$ (10.15) onto"
+      },
+      {
+       "kind": "eq",
+       "tex": "|\\chi_{1,2}\\rangle=\\tfrac1{\\sqrt2}(|\\uparrow\\downarrow\\rangle\\mp|\\downarrow\\uparrow\\rangle),\\qquad |\\chi_{3,4}\\rangle=\\tfrac1{\\sqrt2}(|\\uparrow\\uparrow\\rangle\\mp|\\downarrow\\downarrow\\rangle)",
+       "label": "script 10.15: Bell basis of particles 0 and 1"
+      },
+      {
+       "kind": "text",
+       "html": "Compute one case: $\\langle\\chi_1|\\varphi,\\uparrow\\rangle=-\\beta/\\sqrt2$, $\\langle\\chi_1|\\varphi,\\downarrow\\rangle=\\alpha/\\sqrt2$, so $P_1|\\varphi\\rangle|\\psi\\rangle=|\\chi_1\\rangle\\otimes\\frac12(-\\alpha|\\uparrow\\rangle-\\beta|\\downarrow\\rangle)=-\\frac12|\\chi_1\\rangle\\otimes|\\varphi\\rangle$. Each outcome has probability $\\frac14$, independent of $\\alpha,\\beta$, and leaves Bob's spin in a fixed unitary image of $|\\varphi\\rangle$:"
+      },
+      {
+       "kind": "eq",
+       "tex": "P_i|\\varphi\\rangle|\\psi\\rangle=\\tfrac12|\\chi_i\\rangle\\otimes\\begin{cases}-\\alpha|\\uparrow\\rangle-\\beta|\\downarrow\\rangle & i=1\\\\ -\\alpha|\\uparrow\\rangle+\\beta|\\downarrow\\rangle & i=2\\\\ \\alpha|\\downarrow\\rangle+\\beta|\\uparrow\\rangle & i=3\\\\ \\alpha|\\downarrow\\rangle-\\beta|\\uparrow\\rangle & i=4\\end{cases}",
+       "label": "script p. 112"
+      },
+      {
+       "kind": "text",
+       "html": "Alice sends $i$ (2 bits). Bob applies $\\mathbb 1,\\ \\sigma_3,\\ \\sigma_1,\\ \\sigma_2$ for $i=1,2,3,4$ and gets $-|\\varphi\\rangle,\\ -|\\varphi\\rangle,\\ |\\varphi\\rangle,\\ -i|\\varphi\\rangle$: always $|\\varphi\\rangle$ up to a global phase. Uses $\\sigma_1|\\uparrow\\rangle=|\\downarrow\\rangle$, $\\sigma_2|\\uparrow\\rangle=i|\\downarrow\\rangle$, $\\sigma_2|\\downarrow\\rangle=-i|\\uparrow\\rangle$, $\\sigma_3|\\downarrow\\rangle=-|\\downarrow\\rangle$. Realised with photons by Zeilinger et al. (1997)."
+      },
+      {
+       "kind": "intuition",
+       "html": "Nothing travels faster than light: before the 2 bits arrive, Bob's spin is in the completely mixed state $\\frac12\\mathbb 1$ (average over the four outcomes), carrying no information. And no copy is made: Alice's particle 0 ends up in a Bell state, the original $|\\varphi\\rangle$ is gone (no-cloning)."
+      },
+      {
+       "kind": "pitfall",
+       "html": "(1) Bob's correction depends on Alice's outcome; with the wrong Pauli matrix he gets e.g. $\\alpha|\\downarrow\\rangle+\\beta|\\uparrow\\rangle$, a different state. (2) The resource is the shared entangled pair; with a product state the protocol fails. (3) Signs depend on which Bell state is shared (singlet here, as in the script) and on the labelling of the $\\chi_i$."
+      },
+      {
+       "kind": "exam",
+       "html": "Verification question in the style of the script: show for one outcome $i$ that Bob's state is a Pauli matrix applied to $|\\varphi\\rangle$, and explain why no superluminal signalling occurs (reduced density matrix of particle 2 is $\\frac12\\mathbb 1$)."
+      }
+     ],
+     "check": [
+      {
+       "q": "How many classical bits must Alice send?",
+       "options": [
+        "0",
+        "1",
+        "2",
+        "infinitely many (to specify $\\alpha,\\beta$)"
+       ],
+       "correct": 2,
+       "explain": "Four outcomes $i=1..4$ (script 10.3)."
+      },
+      {
+       "q": "Alice finds $|\\chi_3\\rangle$. Bob's spin is $\\alpha|\\downarrow\\rangle+\\beta|\\uparrow\\rangle$. He should apply",
+       "options": [
+        "$\\mathbb 1$",
+        "$\\sigma_1$",
+        "$\\sigma_3$",
+        "$\\sigma_2$"
+       ],
+       "correct": 1,
+       "explain": "$\\sigma_1$ swaps $\\uparrow\\leftrightarrow\\downarrow$, giving $\\alpha|\\uparrow\\rangle+\\beta|\\downarrow\\rangle$."
+      },
+      {
+       "q": "Why is teleportation not faster than light?",
+       "options": [
+        "The EPR pair is destroyed",
+        "Before the classical bits arrive, Bob's reduced state is $\\frac12\\mathbb 1$, independent of $|\\varphi\\rangle$",
+        "Alice's measurement takes time",
+        "The Pauli matrices are slow"
+       ],
+       "correct": 1,
+       "explain": "Each outcome has probability $\\frac14$; averaging gives the maximally mixed state."
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

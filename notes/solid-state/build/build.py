@@ -19,6 +19,7 @@ def shuffle(q):
     order = list(range(len(q['options']))); rng.shuffle(order)
     q['options'] = [q['options'][i] for i in order]; q['correct'] = order.index(q['correct'])
 
+AUDIT = json.load(open(os.path.join(HERE, 'audit-lessons.json')))
 ids = []
 for mod, short, extra in ROOMS:
     room = mod.room(); room.pop('_extras', None)
@@ -29,6 +30,9 @@ for mod, short, extra in ROOMS:
         if e.get('requires'): e['requires'] = f"ss-{short}-{e['requires']}"
     for e in encs:
         for q in e.get('questions', []) + e.get('check', []): shuffle(q)
+    for a in AUDIT['rooms'].get(room['file'], []):  # theory cards from the coverage audit (audit-lessons.json)
+        encs = [e for e in encs if e['id'] != a['lesson']['id']]
+        encs.insert([e['id'] for e in encs].index(a['after']) + 1, a['lesson'])
     room['encounters'] = encs
     room.setdefault('links', []).extend(EXTRA_LINKS.get(short, []))
     for l in room['links']:                     # course = folder name; mark rooms the other sessions have not built yet

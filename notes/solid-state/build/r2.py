@@ -2,11 +2,11 @@ from common import *
 
 def room():
     c1 = calc('c1', "A diatomic chain: acoustic and optical branches", 'normal',
-      "Script 2.2.5: $N$ cells of lattice constant $a$, two atoms per cell (masses $M_1,M_2$ at fractional positions $0$ and $\\frac12$), nearest-neighbour springs $k$, longitudinal motion. The dispersion is $\\omega^2=k\\big(\\tfrac1{M_1}+\\tfrac1{M_2}\\big)\\pm k\\sqrt{\\big(\\tfrac1{M_1}+\\tfrac1{M_2}\\big)^2-\\tfrac{2}{M_1M_2}(1-\\cos qa)}$. Take a toy NaCl chain: $M_1=22.99\\,$u (Na), $M_2=35.45\\,$u (Cl), $k=15$ N/m, $a=5.64$ Å. Give frequencies as $\\nu=\\omega/2\\pi$ in THz.",
+      "Script 2.2.5: $N$ cells of lattice constant $a$, two atoms per cell (masses $M_1,M_2$ at fractional positions $0$ and $\\frac12$), nearest-neighbour springs $k$, longitudinal motion. The dispersion is $\\omega^2=k\\big(\\tfrac1{M_1}+\\tfrac1{M_2}\\big)\\pm k\\sqrt{\\big(\\tfrac1{M_1}+\\tfrac1{M_2}\\big)^2-\\tfrac{2}{M_1M_2}(1-\\cos qa)}$. Take a toy NaCl chain: $M_1=22.99\\,$u (Na), $M_2=35.45\\,$u (Cl), with the atomic mass unit $1\\,\\mathrm{u}=1.6605\\times10^{-27}$ kg, $k=15$ N/m, $a=5.64$ Å. Give frequencies as $\\nu=\\omega/2\\pi$ in THz.",
       V('u', M1=22.99, M2=35.45, k=15.0, a=5.64e-10),
       [step('nuopt0', "Optical branch at $q=0$: $\\omega=\\sqrt{2k(1/M_1+1/M_2)}$. Give $\\nu$ in THz.", "sqrt(2*k*(1/(M1*u)+1/(M2*u)))/(2*pi)/1e12", "THz", ["THz", "rad/s", "meV", "m/s"], 0.02,
             "At $q=0$: $(1-\\cos qa)=0$, the root is $2k(1/M_1+1/M_2)$ (plus sign) or 0 (acoustic). The two atoms in the cell move against each other."),
-       step('nuac', "Acoustic branch at the zone edge $q=\\pi/a$ (the upper end of the acoustic branch is set by the **heavier** mass): $\\nu=\\frac1{2\\pi}\\sqrt{2k/M_2}$ in THz.", "sqrt(2*k/(M2*u))/(2*pi)/1e12", "THz", ["THz", "rad/s", "meV", "m/s"], 0.02,
+       step('nuac', "Acoustic branch at the zone edge $q=\\pi/a$ (the upper end of the acoustic branch is set by the <b>heavier</b> mass): $\\nu=\\frac1{2\\pi}\\sqrt{2k/M_2}$ in THz.", "sqrt(2*k/(M2*u))/(2*pi)/1e12", "THz", ["THz", "rad/s", "meV", "m/s"], 0.02,
             "At $q=\\pi/a$, $1-\\cos qa=2$ and the square root becomes $k|1/M_1-1/M_2|$, so $\\omega^2=2k/M_{\\max}$ (acoustic) and $2k/M_{\\min}$ (optical)."),
        step('nuop', "Optical branch at $q=\\pi/a$: $\\nu=\\frac1{2\\pi}\\sqrt{2k/M_1}$ in THz.", "sqrt(2*k/(M1*u))/(2*pi)/1e12", "THz", ["THz", "rad/s", "meV", "m/s"], 0.02,
             "Lighter atom oscillates against a nearly still heavy neighbour."),

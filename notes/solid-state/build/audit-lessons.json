@@ -1,0 +1,413 @@
+{
+ "about": "Theory cards added by the coverage audit (Dec 2026). build.py splices each lesson in after the named encounter. Edit here, not in game/content.",
+ "rooms": {
+  "drift-corridor": [
+   {
+    "after": "ss-dri-L1",
+    "lesson": {
+     "type": "lesson",
+     "tier": "theory",
+     "minutes": 15,
+     "xp": 20,
+     "id": "ss-dri-L3",
+     "title": "Band electrons in a field: wave packets, effective mass, Bloch oscillations, holes, σ from the shifted Fermi sea",
+     "source": [
+      {
+       "file": "materials/solid-state/scripts/Script-2026_2026-09-01.pdf",
+       "where": "Ch. 4.2.1-4.2.4, eqs. (4.10)-(4.22), Figs. 4.2-4.6, pp. 95-102"
+      },
+      {
+       "file": "Exercises/Weekly Problem Set 10.pdf",
+       "where": "Q1-Q2 effective mass, holes, Hall sign"
+      }
+     ],
+     "blocks": [
+      {
+       "kind": "text",
+       "html": "<b>Why wave packets (script 4.2.1).</b> A Bloch state has sharp $\\vec k$ but is spread over every unit cell, useless for transport ('where is the electron?'). Build a packet from Bloch waves with $|\\vec k'-\\vec k|<\\Delta k$ (4.10). It must be smaller than the mean free path, $\\Delta k\\gg1/l$, and still have a sharp $k$, $\\Delta k\\ll1/a$: the picture needs $l\\gg a$. Expanding $\\varepsilon(\\vec k')$ around $\\vec k$ (4.11), the envelope is a function of $\\vec r-\\nabla_k\\varepsilon\\,t/\\hbar$: a blob of size $1/\\Delta k$ moving with the <b>group velocity</b>"
+      },
+      {
+       "kind": "eq",
+       "tex": "\\vec v=\\frac1\\hbar\\nabla_{\\vec k}\\,\\varepsilon(\\vec k)",
+       "label": "script 4.11"
+      },
+      {
+       "kind": "text",
+       "html": "<b>'Newton' for quasimomentum (4.2.2).</b> The work of the field, $dW=-e\\vec E\\cdot\\vec v\\,dt$ (4.12), raises the band energy, $d\\varepsilon=\\nabla_k\\varepsilon\\cdot\\dot{\\vec k}\\,dt=\\hbar\\vec v\\cdot\\dot{\\vec k}\\,dt$ (4.13). Hence"
+      },
+      {
+       "kind": "eq",
+       "tex": "\\hbar\\dot{\\vec k}=-e\\vec E,\\qquad \\dot v_\\alpha=-\\frac e{\\hbar^2}\\sum_\\beta\\frac{\\partial^2\\varepsilon}{\\partial k_\\alpha\\partial k_\\beta}E_\\beta",
+       "label": "script 4.14-4.15"
+      },
+      {
+       "kind": "text",
+       "html": "Comparing with a free electron, $\\dot{\\vec v}=-e\\vec E/m_e$ (4.16), defines the <b>effective mass tensor</b>; for an isotropic band it is one number:"
+      },
+      {
+       "kind": "eq",
+       "tex": "\\big(m^*\\big)^{-1}_{\\alpha\\beta}=\\frac1{\\hbar^2}\\frac{\\partial^2\\varepsilon}{\\partial k_\\alpha\\partial k_\\beta},\\qquad m^*=\\frac{\\hbar^2}{d^2\\varepsilon/dk^2},\\qquad \\dot{\\vec v}=-\\frac{e}{m^*}\\vec E",
+       "label": "script 4.17-4.19"
+      },
+      {
+       "kind": "text",
+       "html": "<b>Bloch oscillation.</b> Tight-binding $\\varepsilon=E_i-A_i-2B_i\\cos ka$ gives $m^*=\\hbar^2/(2B_ia^2\\cos ka)$: positive near $k=0$, infinite at the inflection point $ka=\\pi/2$, negative near the zone boundary (Fig. 4.3). Under a constant force $k$ grows linearly, the electron speeds up, slows down, stops at $k=\\pi/a$ ($v=0$ there), re-enters at $-\\pi/a$ and moves <i>against</i> the force: it oscillates instead of accelerating. One period is the time to sweep the zone, $\\Delta k=2\\pi/a$ at rate $eE/\\hbar$: $T_B=2\\pi\\hbar/(eEa)$."
+      },
+      {
+       "kind": "text",
+       "html": "<b>All electrons (4.2.3).</b> The whole Fermi sea creeps through $k$-space at $\\dot k=-eE/\\hbar$ (Fig. 4.4). Without scattering the current would only slosh back and forth. <b>Scattering</b> lets electrons on the leading edge (higher energy) drop into empty states on the trailing edge; a steady state forms with the sea shifted by $\\delta k=-eE\\tau/\\hbar$, and the current is proportional to $E$: Ohm's law. Consequences: (1) a <b>full band carries no current</b> (shifting it changes nothing); (2) only states near $\\epsilon_F$ matter. In a nearly full band the carriers near $\\epsilon_F$ have $m^*<0$: they deflect against the Lorentz force and $R_H>0$ (Pb, Zn), equivalently described by <b>holes</b> with charge $+e$ and positive mass (Fig. 4.5)."
+      },
+      {
+       "kind": "text",
+       "html": "<b>Conductivity (4.2.4).</b> Summing $\\hbar k_x/m_e$ over the displaced sphere (4.20) and multiplying by $-e/V$:"
+      },
+      {
+       "kind": "eq",
+       "tex": "\\sigma=\\frac{(ev_F)^2}{3}\\,\\tau\\,\\nu(\\epsilon_F)=\\frac{n_ee^2\\tau}{m^*}",
+       "label": "script 4.21-4.22"
+      },
+      {
+       "kind": "text",
+       "html": "Same form as Drude, but different physics: in Drude all $n_e$ electrons drift with thermal speeds; in the band picture only a fraction $\\sim k_BT/\\epsilon_F$ near $\\epsilon_F$ carries current, but they move with $v_F\\gg v_{th}$; the two factors cancel. The first form, with $\\nu(\\epsilon_F)$, is the honest one."
+      },
+      {
+       "kind": "intuition",
+       "html": "$\\hbar k$ is not momentum; it is a label that the field pushes uniformly. The velocity is the slope of the band, so near a band top the electron behaves as if it had negative mass. Holes are just the bookkeeping that turns 'many electrons with $m^*<0$ and charge $-e$' into 'few particles with $m^*>0$ and charge $+e$'."
+      },
+      {
+       "kind": "pitfall",
+       "html": "(1) $m^*$ is $\\hbar^2/\\varepsilon''$, the <b>curvature</b>, not $\\hbar k/v$. (2) The sign of $R_H$ tells the sign of the carriers' $e/m^*$, not the sign of the electron charge. (3) The shift $eE\\tau/\\hbar$ is tiny compared with $k_F$; do not picture the whole sea moving far."
+      },
+      {
+       "kind": "exam",
+       "html": "Exam favourites: compute $v(k)$ and $m^*(k)$ for a tight-binding band and say where $m^*$ changes sign; explain why a filled band does not conduct; explain a positive Hall coefficient (sheet 10 Q1-Q2); derive $\\sigma=ne^2\\tau/m^*$ from the shifted Fermi sea."
+      }
+     ],
+     "check": [
+      {
+       "q": "For $\\varepsilon=E_0-2B\\cos ka$, the group velocity vanishes at",
+       "options": [
+        "$k=\\pi/2a$",
+        "$k=0$ and $k=\\pm\\pi/a$",
+        "only at $k=0$",
+        "nowhere"
+       ],
+       "correct": 1,
+       "explain": "$v=\\frac{2Ba}{\\hbar}\\sin ka$ is zero at the band bottom and at the zone boundary."
+      },
+      {
+       "q": "Why does a completely filled band carry no current?",
+       "options": [
+        "Its electrons have $m^*=\\infty$",
+        "Shifting a full band in $k$ changes nothing: for every $\\vec v$ there is a $-\\vec v$",
+        "The field cannot act on it",
+        "Its electrons are localised"
+       ],
+       "correct": 1,
+       "explain": "Script 4.2.3."
+      },
+      {
+       "q": "Free electrons: $\\nu(\\epsilon_F)=3n/2\\epsilon_F$. Then $\\frac{(ev_F)^2}3\\tau\\nu(\\epsilon_F)=$",
+       "options": [
+        "$ne^2\\tau/m$",
+        "$2ne^2\\tau/m$",
+        "$ne^2\\tau/(2m)$",
+        "$ne\\tau/m$"
+       ],
+       "correct": 0,
+       "explain": "$\\epsilon_F=\\frac12mv_F^2$ gives $\\frac{e^2v_F^2\\tau}{3}\\frac{3n}{mv_F^2}=\\frac{ne^2\\tau}m$."
+      }
+     ]
+    }
+   },
+   {
+    "after": "ss-dri-L2",
+    "lesson": {
+     "type": "lesson",
+     "tier": "theory",
+     "minutes": 10,
+     "xp": 20,
+     "id": "ss-dri-L4",
+     "title": "Screening: why a charge in a metal is invisible after an ångström (Thomas-Fermi)",
+     "source": [
+      {
+       "file": "materials/solid-state/scripts/Script-2026_2026-09-01.pdf",
+       "where": "Ch. 4.4, eqs. (4.42)-(4.46), Fig. 4.9, pp. 111-112"
+      }
+     ],
+     "blocks": [
+      {
+       "kind": "text",
+       "html": "<b>The picture (script 4.4).</b> Put a positive charge $Q$ into a metal. Conduction electrons gather around it; Pauli exclusion keeps the cloud from collapsing. As long as any field is felt far away, more electrons are pulled in, until the cloud carries exactly $-Q$: far away there is no field at all. Close to $Q$ the bare Coulomb field dominates; beyond a <b>screening length</b> $r_0$ the field dies off much faster than $1/r^2$."
+      },
+      {
+       "kind": "text",
+       "html": "<b>The calculation.</b> A slowly varying potential $\\phi(\\vec r)$ shifts the local dispersion, $\\varepsilon(k)\\to\\varepsilon(k)-e\\phi$, while the Fermi energy (electrochemical equilibrium) stays fixed (Fig. 4.9). More states drop below $\\epsilon_F$, so the density changes by the density of states times the shift:"
+      },
+      {
+       "kind": "eq",
+       "tex": "\\delta n=e\\phi\\,\\nu(\\epsilon_F),\\qquad \\delta\\rho=-e\\,\\delta n=-e^2\\nu(\\epsilon_F)\\,\\phi,\\qquad \\varepsilon_0\\Delta\\phi=e^2\\nu(\\epsilon_F)\\,\\phi",
+       "label": "script 4.42-4.44 (Poisson with the induced charge)"
+      },
+      {
+       "kind": "text",
+       "html": "The solution that looks like $Q/4\\pi\\varepsilon_0r$ near the origin is the <b>Yukawa</b> (screened Coulomb) potential:"
+      },
+      {
+       "kind": "eq",
+       "tex": "\\phi_{\\rm screened}=\\frac{1}{4\\pi\\varepsilon_0}\\frac Qr\\,e^{-r/r_0},\\qquad r_0^2=\\frac{\\varepsilon_0}{e^2\\nu(\\epsilon_F)}",
+       "label": "script 4.45-4.46 (Thomas-Fermi length)"
+      },
+      {
+       "kind": "text",
+       "html": "Check it: for $f=e^{-r/r_0}/r$, $\\Delta f=\\frac1r(rf)''=f/r_0^2$ for $r>0$. Free electrons, $\\nu=3n/2\\epsilon_F$: $r_0=\\frac12\\sqrt{\\pi a_0/k_F}$ with the Bohr radius $a_0=0.53$ Å. Copper ($n=8.5\\times10^{22}$ cm$^{-3}$): $r_0\\approx0.55$ Å, less than a unit cell. Small $\\nu(\\epsilon_F)$ (nearly empty or full band, semiconductors) means long screening lengths."
+      },
+      {
+       "kind": "intuition",
+       "html": "Screening is the metal's way of staying neutral on every scale bigger than $r_0$. It is why the free-electron model works at all: each electron sees the others' Coulomb repulsion only at short range. More states at $\\epsilon_F$ = more electrons ready to move = shorter $r_0$."
+      },
+      {
+       "kind": "pitfall",
+       "html": "(1) $r_0^2\\propto1/\\nu(\\epsilon_F)$, so $r_0\\propto n^{-1/6}$ for free electrons: denser metal, slightly shorter $r_0$. (2) The derivation assumes $\\phi$ varies slowly on the scale of $1/k_F$; it is a long-wavelength approximation. (3) SI units here ($\\varepsilon_0$), unlike the QM script."
+      },
+      {
+       "kind": "exam",
+       "html": "Short question type: 'explain screening, derive $r_0$ from $\\delta n=e\\phi\\nu(\\epsilon_F)$ and Poisson, estimate $r_0$ for a given $n$'; or compare metals and semiconductors."
+      }
+     ],
+     "check": [
+      {
+       "q": "The Thomas-Fermi length depends on the metal through",
+       "options": [
+        "the lattice constant only",
+        "the density of states at the Fermi energy, $r_0^2=\\varepsilon_0/(e^2\\nu(\\epsilon_F))$",
+        "the effective mass only via $\\tau$",
+        "the temperature"
+       ],
+       "correct": 1,
+       "explain": "Script 4.46."
+      },
+      {
+       "q": "Far from a screened impurity of charge $Q$ the potential",
+       "options": [
+        "falls like $1/r$",
+        "falls like $1/r^2$",
+        "falls exponentially, $e^{-r/r_0}/r$",
+        "is constant"
+       ],
+       "correct": 2,
+       "explain": "Yukawa form, script 4.45."
+      },
+      {
+       "q": "Doubling $\\nu(\\epsilon_F)$ changes $r_0$ by a factor",
+       "options": [
+        "$2$",
+        "$1/2$",
+        "$1/\\sqrt2$",
+        "$\\sqrt2$"
+       ],
+       "correct": 2,
+       "explain": "$r_0\\propto\\nu^{-1/2}$."
+      }
+     ]
+    }
+   }
+  ],
+  "fermi-sea": [
+   {
+    "after": "ss-fer-L2",
+    "lesson": {
+     "type": "lesson",
+     "tier": "theory",
+     "minutes": 10,
+     "xp": 20,
+     "id": "ss-fer-L3",
+     "title": "Quasiparticles of the Fermi sea and how ARPES sees them",
+     "source": [
+      {
+       "file": "materials/solid-state/scripts/Script-2026_2026-09-01.pdf",
+       "where": "Ch. 3.3, eqs. (3.67)-(3.72), Figs. 3.8-3.9, pp. 88-90; Ch. 3.4, pp. 91-92"
+      }
+     ],
+     "blocks": [
+      {
+       "kind": "text",
+       "html": "<b>Excitations, not electrons (script 3.3).</b> The filled Fermi sea is the ground state. The simplest excited states have a definite momentum and energy. Add an electron at $\\vec k$ outside the sea to an $(N_e-1)$-sea: total energy $E_{N_e-1}+\\varepsilon(\\vec k)$, and since $E_{N_e}=E_{N_e-1}+\\epsilon_F$ (3.67) the excitation energy is $\\varepsilon(\\vec k)-\\epsilon_F$. Remove an electron at $-\\vec k$ inside the sea of an $(N_e+1)$-system: momentum $\\hbar\\vec k$, energy $\\epsilon_F-\\varepsilon$. These are the <b>quasielectron</b> and the <b>quasihole</b>; the filled sea is their vacuum:"
+      },
+      {
+       "kind": "eq",
+       "tex": "\\tilde\\varepsilon(\\vec k)=\\begin{cases}\\varepsilon(\\vec k)-\\epsilon_F>0 & |\\vec k|>k_F\\ \\text{(quasielectron)}\\\\ \\epsilon_F-\\varepsilon(\\vec k)>0 & |\\vec k|<k_F\\ \\text{(quasihole)}\\end{cases}",
+       "label": "script 3.68-3.69"
+      },
+      {
+       "kind": "text",
+       "html": "Quasiparticle energies are <b>never negative</b> and vanish on the Fermi surface (Fig. 3.9: the parabola is folded up at $\\pm k_F$, linear near $k_F$). Their density of states is $\\tilde\\nu(\\tilde\\varepsilon)=\\nu(\\epsilon_F\\pm\\tilde\\varepsilon)$ (3.70). They are fermions with <b>zero chemical potential</b>:"
+      },
+      {
+       "kind": "eq",
+       "tex": "\\tilde f(\\tilde\\varepsilon)=f(\\tilde\\varepsilon+\\epsilon_F)=\\frac1{e^{\\tilde\\varepsilon/k_BT}+1},\\qquad 1-f(\\epsilon_F-\\tilde\\varepsilon)=\\frac1{e^{\\tilde\\varepsilon/k_BT}+1}",
+       "label": "script 3.71-3.72 (quasielectrons, quasiholes)"
+      },
+      {
+       "kind": "text",
+       "html": "At ordinary $T$ only a few quasiparticles exist within $\\sim k_BT$ of $\\epsilon_F$: a <b>dilute gas</b>, which is why interactions can often be ignored, and why $c_V\\propto T$ (exercise in the script: redo 3.32 with quasiparticles)."
+      },
+      {
+       "kind": "text",
+       "html": "<b>ARPES (script 3.4).</b> A monochromatic X-ray photon ($\\hbar\\vec k_i$, $\\hbar\\omega_i$) is absorbed, an electron is ejected and its $\\vec p_f$, $E_f=p_f^2/2m_e$ are measured. Momentum $\\Delta\\vec p=\\hbar\\vec k_i-\\vec p_f$ and energy $\\Delta E=\\hbar\\omega_i-p_f^2/2m_e$ are left behind, mostly as <b>one quasihole</b>. So the intensity peaks at $\\Delta E=\\tilde\\varepsilon(\\Delta\\vec p/\\hbar)$: scanning $\\Delta\\vec p$ maps the quasihole dispersion; at $\\Delta E=0$ only $\\Delta\\vec p$ on the Fermi surface give signal, mapping the Fermi surface. The peak width is the inverse quasihole lifetime."
+      },
+      {
+       "kind": "text",
+       "html": "Limits: you can only remove electrons, so ARPES sees occupied states (quasiholes; quasielectrons only within $k_BT$). It is surface sensitive, needs ultra-high vacuum and freshly cleaved surfaces, and intense monochromatic X-rays (synchrotrons such as SLS)."
+      },
+      {
+       "kind": "intuition",
+       "html": "Quasiparticles are 'electrons viewed from the Fermi surface'. Same spin and crystal momentum as electrons, but energy measured from $\\epsilon_F$, so creating either kind always costs energy."
+      },
+      {
+       "kind": "pitfall",
+       "html": "(1) A quasihole at $\\hbar\\vec k$ is made by removing the electron at $-\\vec k$. (2) Quasiparticle $\\mu=0$, not $\\epsilon_F$. (3) ARPES measures occupied states; an empty conduction band is invisible to it."
+      },
+      {
+       "kind": "exam",
+       "html": "Conceptual MC/short-answer material: sign of quasiparticle energies, their statistics, what ARPES measures and why it needs UHV and synchrotron light."
+      }
+     ],
+     "check": [
+      {
+       "q": "The quasiparticle chemical potential is",
+       "options": [
+        "$\\epsilon_F$",
+        "$0$",
+        "$k_BT$",
+        "$-\\epsilon_F$"
+       ],
+       "correct": 1,
+       "explain": "Script 3.71-3.72."
+      },
+      {
+       "q": "ARPES at zero energy transfer gives intensity only for momentum transfers",
+       "options": [
+        "at the zone centre",
+        "on the Fermi surface",
+        "at the zone boundary",
+        "anywhere"
+       ],
+       "correct": 1,
+       "explain": "$\\tilde\\varepsilon=0$ defines the Fermi surface."
+      },
+      {
+       "q": "Why is ARPES mostly sensitive to quasiholes?",
+       "options": [
+        "Photons only create holes in semiconductors",
+        "It ejects electrons, which exist only in occupied states below $\\epsilon_F$",
+        "Quasielectrons are uncharged",
+        "Because of the analyser"
+       ],
+       "correct": 1,
+       "explain": "Script 3.4."
+      }
+     ]
+    }
+   }
+  ],
+  "phonon-halls": [
+   {
+    "after": "ss-pho-L1",
+    "lesson": {
+     "type": "lesson",
+     "tier": "theory",
+     "minutes": 10,
+     "xp": 20,
+     "id": "ss-pho-L3",
+     "title": "Anharmonicity, phonon lifetimes, and how phonon dispersions are measured",
+     "source": [
+      {
+       "file": "materials/solid-state/scripts/Script-2026_2026-09-01.pdf",
+       "where": "Ch. 2.3.3 eqs. (2.56)-(2.58), 2.3.4 eq. (2.59), pp. 55-58"
+      }
+     ],
+     "blocks": [
+      {
+       "kind": "text",
+       "html": "<b>Anharmonic terms (script 2.3.3).</b> Keep the cubic and higher terms in the expansion of the potential (2.17). Normal modes are no longer exact: a mode slowly passes energy to other modes and decays like a damped oscillator, $e^{i(\\vec q\\cdot\\vec r_i-\\omega t)}\\to e^{i(\\vec q\\cdot\\vec r_i-\\omega t)}e^{-\\gamma t}$ (2.56). Energy is still conserved; it only moves between modes (no friction)."
+      },
+      {
+       "kind": "text",
+       "html": "<b>What scattering sees.</b> The scattered wave from the phonon-creation term now decays, $e^{-i(\\omega_i-\\omega_q)t}e^{-\\gamma_qt}$ (2.57). Fourier transforming, a decaying oscillation is a superposition of frequencies with a <b>Lorentzian</b> weight:"
+      },
+      {
+       "kind": "eq",
+       "tex": "e^{-i(\\omega_i-\\omega_q)t}e^{-\\gamma_qt}\\ \\propto\\ \\int d\\omega\\,e^{-i\\omega t}\\,\\frac{1}{\\gamma_q^2+[\\omega-(\\omega_i-\\omega_q)]^2}",
+       "label": "script 2.58"
+      },
+      {
+       "kind": "text",
+       "html": "So the inelastic peak at $\\omega_f=\\omega_i-\\omega_q$ has a finite width; its half-width at half maximum is the decay rate $\\gamma_q$, the inverse <b>phonon lifetime</b>. Same result from the driven damped oscillator: power absorbed is resonant at $\\hbar\\omega(\\vec q)$ with width $\\gamma$. In phonon language: a phonon decays into two (rarely more) phonons with $\\hbar\\vec q=\\hbar\\vec q_1+\\hbar\\vec q_2$ (up to $\\vec G$) and $\\omega=\\omega_1+\\omega_2$. Anharmonicity is also what gives thermal expansion and finite thermal conductivity of insulators."
+      },
+      {
+       "kind": "text",
+       "html": "<b>Techniques (script 2.3.4).</b> Monochromate the incoming beam by Bragg reflection on a crystal (graphite (002), Si (111), Cu, Be) at the angle where"
+      },
+      {
+       "kind": "eq",
+       "tex": "\\sin\\theta_m=\\frac{q}{2k_i}",
+       "label": "script 2.59: monochromator Bragg condition ($q$ = the monochromator's reciprocal lattice vector)"
+      },
+      {
+       "kind": "text",
+       "html": "<b>3-axis spectrometer</b> (X-rays and neutrons): a second crystal, the analyser, in front of the detector selects $k_f$; full control of $\\vec k_i,\\vec k_f$, so of $\\vec K=\\vec k_i-\\vec k_f$ and $\\hbar\\omega=E_i-E_f$, but only one final energy at a time: slow. <b>Time of flight</b> (neutrons only): a pulsed beam (spallation source or two de-phased choppers a distance $l$ apart passing only $v=l/\\tau$); all scattered neutrons are detected with direction and arrival time, giving $\\vec k_f$ for every neutron at once."
+      },
+      {
+       "kind": "intuition",
+       "html": "Harmonic crystal: phonons live forever, peaks are delta functions. Real crystal: peaks broaden, and the width is a direct measure of how strongly phonons talk to each other. Neutrons suit phonons because their energy ($\\sim$ meV-tens of meV at $\\lambda\\sim$ Å) matches phonon energies, so the energy change is a large fraction."
+      },
+      {
+       "kind": "pitfall",
+       "html": "(1) The width of an inelastic peak is the lifetime, its position the dispersion: do not mix them. (2) Anharmonic decay conserves energy and crystal momentum (up to $\\vec G$); it is not dissipation to the outside. (3) Time of flight needs massive particles with $v$ depending on energy: neutrons, not photons."
+      },
+      {
+       "kind": "exam",
+       "html": "MC/short questions: what limits a phonon's lifetime, what the linewidth in neutron scattering means, why neutrons and not light for phonons across the whole zone, how a monochromator works (Bragg)."
+      }
+     ],
+     "check": [
+      {
+       "q": "In inelastic neutron scattering the half-width of a phonon peak measures",
+       "options": [
+        "the phonon frequency",
+        "the inverse phonon lifetime $\\gamma$ (from anharmonic decay)",
+        "the Debye temperature",
+        "the instrument's monochromator angle"
+       ],
+       "correct": 1,
+       "explain": "Script 2.58: Lorentzian of width $\\gamma_q$."
+      },
+      {
+       "q": "A phonon decays into two phonons. Which is conserved?",
+       "options": [
+        "Only energy",
+        "Energy and crystal momentum (up to a reciprocal lattice vector)",
+        "Only the number of phonons",
+        "Nothing"
+       ],
+       "correct": 1,
+       "explain": "Script 2.3.3."
+      },
+      {
+       "q": "The main advantage of time-of-flight over a 3-axis spectrometer is",
+       "options": [
+        "better energy resolution always",
+        "all scattering directions and final energies are recorded at once",
+        "it works with X-rays",
+        "it needs no sample"
+       ],
+       "correct": 1,
+       "explain": "Script 2.3.4."
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

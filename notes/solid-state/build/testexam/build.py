@@ -72,7 +72,7 @@ ag = {'type': 'boss', 'id': 'ss-tx-b3', 'xp': 80, 'minutes': 15,
       'source': {'file': SRC, 'where': 'Problem 3 (a)-(d), pages 8-11; official solution: Midterm_Exam_FKP_HS26_solutions.pdf p. 7 (agrees: n=5.86e22 cm^-3, k_F=1.2 1/Å, E_F=5.5 eV, T_F=6.38e4 K), numbers checked in build.py'},
       'instructions': 'Solve on paper under the timer (hand calculator only, as in the exam). Enter at least 3 significant digits.',
       'statement': [
-           r'Silver: free-electron model (nearly spherical Fermi surface), one valence electron per atom, mass density $10.5\ {\rm g/cm^3}$, atomic mass $107.8$ u.',
+           r'Silver: free-electron model (nearly spherical Fermi surface), one valence electron per atom, mass density $10.5\ {\rm g/cm^3}$, atomic mass $107.8$ u (atomic mass unit: $1\,\mathrm{u}=1.6605\times10^{-27}$ kg).',
            r'(a) (1 pt) Electron density of the valence electrons.',
            r'(b) (2 pt) Radius of the Fermi surface in $\text{Å}^{-1}$.',
            r'(c) (1 pt) Fermi energy and Fermi temperature (in K).',

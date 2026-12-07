@@ -34,7 +34,7 @@
   "qm-tunnel-L2#1": "Finite well: graphical bound-state conditions",
   "qm-tunnel-L4#0": "Finite well: even/odd matching conditions",
   "qm-wm-L2#0": "Continuity equation and probability current",
-  "ss-dri-L3#1": "Semiclassical motion: ħk̇ = −eE, effective mass",
+  "ss-dri-L3#1": "Semiclassical equation of motion",
   "ss-sem-L3#0": "Electron and hole densities (integrals)",
   "ss-sem-L3#3": "Electron density in the freeze-out regime",
   "ss-mag-L3#0": "Curie law from a spin ½ (tanh)",
@@ -172,7 +172,7 @@
   "ss-dri-L2#0": "Matthiessen’s rule",
   "ss-dri-G1#2": "Thomas-Fermi screening",
   "ss-dri-L3#0": "Group velocity of a band electron",
-  "ss-dri-L3#2": "Effective mass",
+  "ss-dri-L3#2": "Effective mass tensor",
   "ss-sem-L1#0": "Carrier densities (Boltzmann tails)",
   "ss-sem-L1#1": "Mass-action law and intrinsic Fermi level",
   "ss-sem-L2#0": "Donor binding energy (hydrogen model)",
@@ -284,6 +284,13 @@
   "qm-hl-L5#0": "Hamiltonian of a charge in an EM field (minimal coupling)",
   "qm-hl-L5#1": "Orbital magnetic moment and Zeeman term",
   "qm-hl-L5#2": "Normal Zeeman splitting, Bohr magneton",
-  "qm-ent-L5#0": "Bell basis"
+  "qm-ent-L5#0": "Bell basis",
+  "ss-dri-L3#3": "Conductivity from the shifted Fermi sea",
+  "ss-dri-L4#0": "Induced charge and Poisson equation (screening)",
+  "ss-dri-L4#1": "Screened Coulomb potential, Thomas-Fermi length",
+  "ss-fer-L3#0": "Quasiparticle energies",
+  "ss-fer-L3#1": "Quasiparticle occupation (Fermi function with μ = 0)",
+  "ss-pho-L3#0": "Lorentzian line from a decaying mode",
+  "ss-pho-L3#1": "Monochromator Bragg condition"
  }
 }

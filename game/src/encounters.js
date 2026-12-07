@@ -603,7 +603,8 @@ function mountDerive(enc, el, env) {
     ${sheetHtml(enc)}
     ${enc.given?.length ? `<h3>Given</h3><ul>${enc.given.map((g) => `<li>${g}</li>`).join('')}</ul>` : ''}
     <p class="src">Do each step on paper first, then reveal the reference step and compare. Never seen it before? Walk through the reference solution first, then try it on paper.</p>
-    <div class="row">${guideFor(enc.id) ? `<button class="chip btn gbtn" id="dguide">${ic('speech')} Guide me: small questions, one at a time</button>` : ''}<button class="chip btn" id="dwalk">${ic('steps')} Walk me through it: open the next step</button></div>
+    <div class="row">${guideFor(enc.id) ? `<button class="chip btn gbtn" id="dguide">${ic('speech')} Guide me: small questions, one at a time</button>` : ''}<button class="chip btn" id="dwalk">${ic('steps')} Walk me through it: open the next step</button>${env.sideQuest ? `<button class="chip btn sidebtn" id="dside" title="Concentration gone, nothing clicks? Take a smaller related question, see why this one matters, earn XP and a free hint for when you come back">${ic('compass')} Losing focus? Side quest</button>` : ''}</div>
+    ${env.bounty ? `<div class="bountytag">${ic('swords')} Bounty <b>+${env.bounty.xp} XP</b> when you pass it${env.bounty.clean ? `, <b>+${env.bounty.clean}</b> more for a clean kill (no hints)` : ''}${env.freeHints?.() ? ` \u00b7 <span class="freeh">${env.freeHints()} free hint${env.freeHints() === 1 ? '' : 's'} from side quests</span>` : ''}</div>` : ''}
     <div id="dguidebox"></div><div id="dsteps"></div><div id="dkeys"></div><div id="result"></div>`);
   const host = el.querySelector('#dsteps'); let revealed = 0;
   enc.steps.forEach((s, n) => {
@@ -616,18 +617,20 @@ function mountDerive(enc, el, env) {
     host.appendChild(d);
     // graded hints (nudge, method, key step): one at a time, each costs a little XP, none after the reference step is open
     const hb = d.querySelector('[data-hint]'); let shown = 0;
-    if (hb) hb.onclick = () => {
+    const label = () => `Hint ${shown + 1} of ${hs.length} (${env.freeHints?.() ? 'free: side-quest reward' : `\u2212${STEP_HINT_COST} XP`})`;
+    if (hb) { hb.textContent = label(); hb.onclick = () => {
       d.querySelector('[data-hb]').insertAdjacentHTML('beforeend', M(`<div class="hint"><b>Hint ${shown + 1}.</b> ${hs[shown]}</div>`));
-      shown++; store.addXp(-STEP_HINT_COST); env.onChange();
-      if (shown === hs.length) hb.remove(); else hb.textContent = `Hint ${shown + 1} of ${hs.length} (\u2212${STEP_HINT_COST} XP)`;
-    };
+      shown++; if (!env.useFreeHint?.()) store.addXp(-STEP_HINT_COST); env.noteHint?.(); env.onChange();
+      if (shown === hs.length) hb.remove(); else hb.textContent = label();
+    }; }
     d.querySelector('[data-rv]').onclick = () => {
       d.querySelector('.after').style.display = ''; d.querySelector('[data-rv]').style.display = 'none'; d.querySelector('[data-hint]')?.remove();
       if (++revealed === enc.steps.length) keys();
     };
   });
   // guide me: the Socratic path (guide.js), above the reference steps
-  const gb = el.querySelector('#dguide'); if (gb) gb.onclick = () => { gb.remove(); mountGuide(el.querySelector('#dguidebox'), enc, M); };
+  const gb = el.querySelector('#dguide'); if (gb) gb.onclick = () => { gb.remove(); env.noteHint?.(); mountGuide(el.querySelector('#dguidebox'), enc, M); };
+  const sq = el.querySelector('#dside'); if (sq) sq.onclick = () => env.sideQuest(el.querySelector('#dguidebox'));
   // walk-through: open the reference steps one by one, in order (the same as pressing each step's reveal button)
   const walk = el.querySelector('#dwalk');
   if (walk) walk.onclick = () => { const nx = [...host.querySelectorAll('[data-rv]')].find((b) => b.style.display !== 'none'); if (!nx) { walk.remove(); return; } nx.click(); nx.closest('.step')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); if (![...host.querySelectorAll('[data-rv]')].some((b) => b.style.display !== 'none')) walk.remove(); };

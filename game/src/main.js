@@ -27,6 +27,7 @@ import { renderForge, renderSummary, renderUnits, forgeDue, pinned, pin, summary
 import { renderDerivs, nextDeriv, runDeriv } from './derivui.js';
 import { configureFeedback, floatXp, pulse, sfx, watchAnswers } from './feedback.js';
 import { headers as apiHeaders, initSync, listProfiles, switchProfile, sync, onSyncStatus, push as pushNow } from './sync.js';
+import { createSideQuests } from './sidequest.js';
 import { ACH, context as achContext, unlockedNow, achHtml, nextUp } from './achievements.js';
 import { buildMissions, examPlan, levelOf, todayStr, yesterdayStr, dayBeforeYesterdayStr, daysToExam, setExamDates, examDateOf, examDateKnown, EXAM_DATE } from './missions.js';
 
@@ -159,6 +160,7 @@ async function boot() {
     openQueue: (ids, label, startId) => { queueLabel = label || 'pile'; pileQueue = label ? ids : []; closeOverlay(true); openById(startId); player.enabled = true; }, toast, courseName: (id) => findCourse(id)?.name || id, sheetDue, M, onChange: () => refresh(), openCampaign: () => openOverlay('campaign'), setDungeon: (on) => document.body.classList.toggle('dungeon', !!on), forgeDue: () => forgeDue(forgeItems).length, nextDeriv: () => runDeriv(derivItems), mistakes, openTab: (t, arg) => { derivStart = t === 'derivs' ? arg || null : null; summaryStart = t === 'summary' ? arg || null : null; openOverlay('pile'); renderStudy(t); derivStart = null; summaryStart = null; }, openExam: (c) => { if (c) store.setVal('exam-course', c); closeOverlay(true); openOverlay('exam'); }, openMissions: () => openOverlay('missions'), openConnection: (k) => { closeOverlay(true); openConnections(k); },
     missions: () => { const day = store.missionsOf(todayStr()); return todays().map((m) => ({ title: String(m.title || '').replace(/<[^>]+>/g, ''), done: !!day.done[m.id] })); },
     dayStreak: () => streakNow().count, radar: () => drillData.radar?.topics || (Array.isArray(drillData.radar) ? drillData.radar : []), links: () => linksData }); } catch (e) { console.warn('campaign unavailable', e); campaign = null; }
+  try { initSideQuests(); } catch (e) { console.warn('side quests unavailable', e); }
   // compact HUD (run, campaign, menu) unless the full chip row was chosen in the menu; tests keep the full row unless they ask for hud=compact
   if (params.get('hud') === 'compact' || (!params.has('test') && params.get('hud') !== 'full' && (store.val('settings', {}) || {}).hud !== 'full')) document.body.classList.add('hudc');
   progress(88, 'Building the 3D world...'); await nextFrame();
@@ -592,6 +594,8 @@ function runAchievements() {
   toast(`<div class="achtoast">\u{1F3C6} <b>Trophy${fresh.length > 1 ? `s (${fresh.length})` : ''} unlocked</b> \u00b7 +${xp} XP<br>${list}</div>`, 6500);
   sfx.goal?.(); pulse?.('right'); try { world?.successEffect?.(); } catch { /* no 3D scene */ } refresh();
 }
+// the player card on top of the campaign: rank, level, XP to the next level, streak, trophies, XP today
+function heroData() { const lv = levelOf(store.xp), have = store.val('ach', {}) || {}; return { ...lv, xp: store.xp, streak: streakNow().count, trophies: ACH.filter((a) => have[a.id]).length, of: ACH.length, today: store.xpOn(todayStr()) }; }
 const trophiesHtml = () => achHtml(achCtx(), store.val('ach', {}) || {});
 const nextTrophies = () => nextUp(achCtx(), store.val('ach', {}) || {});
 window.addEventListener('encounter-done', () => setTimeout(runAchievements, 600));
@@ -647,6 +651,14 @@ let derivItems = [], derivStart = null; // derivStart: {id, mode} the run asks t
 let unitsDuel = { items: [], seconds: 75 }; // content/units-duel.json
 let forgeItems = []; // QM formulas to know by heart (content/qm/forge.json)
 let campaign = null; // catch-up campaign and daily run (campaignui.js)
+let sideq = null; // side quests and bounties around sheet / book questions (sidequest.js)
+function initSideQuests() {
+  sideq = createSideQuests({ store, encIndex, catalog, radar: () => drillData.radar?.topics || (Array.isArray(drillData.radar) ? drillData.radar : []), links: () => linksData,
+    weekRoomsOf: (enc) => { const ref = encIndex.get(enc.id), ws = campaign?.weeks()?.[ref?.course] || [], w = ws.find((x) => [...x.theory, ...x.practice, ...(x.reading || []), ...(x.extra || [])].includes(enc.id)); return w ? [...new Set([...w.theory, ...w.practice].map((id) => encIndex.get(id)?.roomId).filter(Boolean))] : []; },
+    isLocked: (e) => isLocked(e), isPassed: (id) => store.isPassed(id), openQueue: (ids, label, startId) => { queueLabel = label; pileQueue = ids; closeOverlay(true); openById(startId); player.enabled = true; },
+    toast, M, courseName: (id) => findCourse(id)?.name || id, offerBreak: () => offerBreak(), onChange: () => refresh() });
+}
+window.addEventListener('encounter-done', (ev) => { if (sideq && ev.detail?.id) setTimeout(() => sideq.onDone(ev.detail.id, !!ev.detail.ok), 300); });
 // the position shown above an exercise in a queue; for today's run the run's own progress (all stops, also the practice ones
 // that are not exercises), so a long run does not look like "1 / 5"
 function queueText(qi) {
@@ -1349,7 +1361,7 @@ function openOverlay(kind, { back = false } = {}) {
   document.querySelectorAll('[data-goto]').forEach((b) => (b.onclick = async () => { const [c, r] = b.dataset.goto.split('/'); if (lite) { await loadRoom(c, r, { silent: true }); openOverlay('roomMenu'); return; } loadRoom(c, r, { silent: false }); if (!player.enabled) player.enabled = true; }));
 }
 let stopExam = null;
-function renderCampaign() { if (!campaign) { $('ov-body').innerHTML = '<p>The campaign could not be loaded.</p>'; return; } const b = $('ov-body'), y = b.scrollTop; b.innerHTML = M(campaign.html({ stats: () => `<div class="cp-stats" id="cp-stats">${statsHtml()}</div>`, trophies: trophiesHtml, next: nextTrophies })); campaign.wire(b, renderCampaign); b.scrollTop = y; }
+function renderCampaign() { if (!campaign) { $('ov-body').innerHTML = '<p>The campaign could not be loaded.</p>'; return; } const b = $('ov-body'), y = b.scrollTop; b.innerHTML = M(campaign.html({ stats: () => `<div class="cp-stats" id="cp-stats">${statsHtml()}</div>`, trophies: trophiesHtml, next: nextTrophies, board: () => sideq?.board(sheetsByCourse, sheetDue) || [], hero: heroData })); campaign.wire(b, renderCampaign); b.scrollTop = y; }
 function updateRunChips() {
   if (!campaign) return; const r = $('btn-run'), c = $('btn-campaign'); if (!r || !c) return;
   r.innerHTML = campaign.chipText(); r.classList.toggle('done', campaign.isSetup() && (campaign.runInfo().complete || !campaign.runInfo().total)); c.textContent = campaign.isSetup() ? `Campaign \u00b7 ${campaign.behindText()}` : 'Campaign'; c.style.display = campaign.isSetup() ? '' : 'none'; // before the setup it would open the same thing as the gold button next to it
@@ -1557,6 +1569,8 @@ function openEncounter(enc, fromGroup) {
   const next = inRun ? () => { closePanel(true); campaign.startRun(enc.id); } : queueNext ? () => openFromPile(queueNext, true) : roomNext ? () => openEncounter(roomNext) : null;
   const env = {
     readFirst: ['derive', 'calc', 'boss'].includes(enc.type) ? readingForAny(enc) : null,
+    ...(sideq && (enc.sheet || enc.book) && !enc.synthetic ? { sideQuest: (host) => sideq.render(host, enc), bounty: (store.val('bounties', {}) || {})[enc.id] ? null : sideq.bounty(enc),
+      freeHints: () => sideq.freeHints(enc.id), useFreeHint: () => sideq.useFreeHint(enc.id), noteHint: () => sideq.noteHint(enc.id) } : {}),
     groundwork: enc.synthetic || enc.type === 'sandbox' ? null : (why) => needGroundwork(enc, why, inRun),
     openRead: (id) => { closePanel(true); openById(id); },
     hasNext: !!next,

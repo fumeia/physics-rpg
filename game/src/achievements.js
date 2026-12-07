@@ -73,6 +73,11 @@ export const ACH = [
   count('xp15000', 'skill', 'Fifteen thousand XP', 'Earn 15 000 XP.', (c) => c.xp, 15000, 100),
   count('rank5', 'skill', 'Researcher', 'Reach rank level 5.', (c) => c.level, 5, 30),
   count('rank10', 'skill', 'Professor', 'Reach rank level 10.', (c) => c.level, 10, 80),
+  flag('second-wind', 'skill', 'Second wind', 'Stuck on a sheet question? Finish a side quest and go back to it.', (c) => c.stats.sidequests >= 1, 20),
+  count('pathfinder', 'skill', 'Pathfinder', 'Finish 10 side quests.', (c) => c.stats.sidequests, 10, 50),
+  count('bounty1', 'skill', 'Bounty hunter', 'Claim 5 sheet bounties.', (c) => c.stats.bounties, 5, 40),
+  count('bounty20', 'skill', 'Head hunter', 'Claim 20 sheet bounties.', (c) => c.stats.bounties, 20, 100),
+  count('cleankill', 'skill', 'Clean kill', 'Pass 5 sheet questions without a single hint.', (c) => c.stats.clean, 5, 60),
   // odd hours and quirks
   flag('early', 'fun', 'Early bird', 'Pass an exercise before 8 in the morning.', (c) => c.early, 20),
   flag('owl', 'fun', 'Night owl', 'Pass an exercise after 11 at night.', (c) => c.owl, 20),
@@ -108,7 +113,7 @@ export function context({ catalog, isPassed, store, level, streak, extra = {} })
   const guided = Object.values(store.val('guidePos', {}) || {}).reduce((a, v) => a + (+v || 0), 0);
   return {
     n: new Proxy(n, { get: (t, k) => t[k] || 0 }), total, sheet, book, courses: courses.size, clearedRooms, streak, xp: store.xp, level,
-    stats: { links: 0, missions: 0, dungeons: 0, dungeonClears: 0, ...(store.val('stats', {}) || {}) }, studySeconds: store.activeTotal(),
+    stats: { links: 0, missions: 0, dungeons: 0, dungeonClears: 0, sidequests: 0, bounties: 0, clean: 0, ...(store.val('stats', {}) || {}) }, studySeconds: store.activeTotal(),
     pct: extra.pct || {}, guided, mocks, runs: runLog.length, perfect: runLog.filter((r) => r.stops && r.ok === r.stops).length,
     risky: runLog.filter((r) => r.risk).length, reso: runLog.filter((r) => r.reso).length, maxRunsDay: Math.max(0, ...Object.values(runsByDay)),
     gold: chests.filter((t) => t >= 3).length, gradeA: grades.filter((g) => g?.g === 'A').length, maxDay: Math.max(0, ...Object.values(perDay)),

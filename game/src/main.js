@@ -643,7 +643,7 @@ let campaign = null; // catch-up campaign and daily run (campaignui.js)
 // the position shown above an exercise in a queue; for today's run the run's own progress (all stops, also the practice ones
 // that are not exercises), so a long run does not look like "1 / 5"
 function queueText(qi) {
-  if (queueLabel === 'Today\u2019s run' && campaign) { try { const { done, total, r } = campaign.runInfo(); return `Today\u2019s run${r.n > 1 ? ` #${r.n}` : ''}: ${done} of ${total} stops done (${r.minutes || r.est} min run)`; } catch { /* fall back */ } }
+  if (queueLabel === 'Today\u2019s run' && campaign) { try { const { done, total, r } = campaign.runInfo(); return `Today\u2019s run${r.n > 1 ? ` #${r.n}` : ''}: ${done} of ${total} stops done`; } catch { /* fall back */ } }
   return `${queueLabel} ${qi + 1} / ${pileQueue.length}`;
 }
 // inside today's run: the optional bonus stops, as a choice next to "Next" (they lead to the practice tab named on the chip)
@@ -765,7 +765,7 @@ function scriptHtml() {
   const pass = rr ? `<p class="src">${ic('again')} Second pass from week ${rr.from}: ${cards.filter((e) => e.week >= rr.from && rr.done.has(e.id)).length} of ${cards.filter((e) => e.week >= rr.from).length} read again. <button class="chip btn" data-sstop>Stop the second pass</button></p>`
     : `<p class="src">Second pass: go through ${book} again, one card per daily run. <button class="chip btn" data-sstart="1">Start from the beginning</button></p>`;
   const rows = cards.map((e) => { const ok = store.isPassed(e.id), again = rr?.done.has(e.id);
-    return `<div class="maprow srow"><button class="link" data-sread="${e.id}"><span class="mt">${again ? ic('again') : ok ? ic('check') : '○'} ${e.title.replace(/^Read /, '')}</span></button><span class="src">pp. ${e.pages} · week ${e.week} · ${e.minutes} min</span>${`<button class="sfrom" data-sfrom="${e.week}" title="Start the second pass at week ${e.week}">↺ from here</button>`}</div>`; }).join('');
+    return `<div class="maprow srow"><button class="link" data-sread="${e.id}"><span class="mt">${again ? ic('again') : ok ? ic('check') : '○'} ${e.title.replace(/^Read /, '')}</span></button><span class="src">pp. ${e.pages} · week ${e.week}</span>${`<button class="sfrom" data-sfrom="${e.week}" title="Start the second pass at week ${e.week}">↺ from here</button>`}</div>`; }).join('');
   return `${tabs}<p class="src">Guided reading of ${book}: questions to keep in mind, the pages, questions to answer afterwards. ${read} of ${cards.length} read (✓).</p>${pass}<div class="list">${rows}</div>`;
 }
 function wireScript(host) {

@@ -450,7 +450,7 @@ function mountLesson(enc, el, env) {
   env.previewBanner(enc);
   if (enc.reading && readPartCount(enc) > 1 && !store.isPassed(enc.id)) return mountReadingParts(enc, el, env);
   const qs = enc.check || [];
-  el.innerHTML = M(`<h2>${enc.title} <span class="src">(${enc.tier === 'intuition' ? 'intuition' : 'theory'}, about ${enc.minutes || 10} min)</span></h2>
+  el.innerHTML = M(`<h2>${enc.title} <span class="src">(${enc.tier === 'intuition' ? 'intuition' : 'theory'})</span></h2>
     ${sourceHtml(enc.source)}
     <div class="lesson">${enc.blocks.map((b) => blockHtml(b, enc.title)).join('')}</div>
     <h3>Check yourself</h3><div id="checks"></div><div id="result"></div>`);
@@ -608,8 +608,9 @@ function mountDerive(enc, el, env) {
   const host = el.querySelector('#dsteps'); let revealed = 0;
   enc.steps.forEach((s, n) => {
     const d = document.createElement('div'); d.className = 'step';
-    // hints: the step's own graded hints, else its explanation (the "why this way" of the step), one paragraph at a time
-    const hs = s.hints?.length ? s.hints : s.explain ? (String(s.explain).match(/<p>[\s\S]*?<\/p>/g) || [s.explain]).map((x) => x.replace(/^<p>|<\/p>$/g, '')).filter((x) => x.trim()).slice(0, 3) : enc.keyPoints?.length ? [`The key idea of this step: ${enc.keyPoints[Math.min(n, enc.keyPoints.length - 1)]}`] : [];
+    // hints: only the step's own graded hints (never the explanation: that is shown after the reveal, the same text twice helps nobody);
+    // a step without its own hints gets one nudge from the key points when it has no explanation either
+    const hs = s.hints?.length ? s.hints : !s.explain && enc.keyPoints?.length ? [`The key idea of this step: ${enc.keyPoints[Math.min(n, enc.keyPoints.length - 1)]}`] : [];
     const sp = sheetPart(enc, s.prompt);
     d.innerHTML = M(`<div><b>${n + 1}.</b> ${s.prompt}</div>${sp ? `<div class="sheetpart">${sp}</div>` : ''}<div class="hintbox" data-hb></div><div class="row">${hs.length ? `<button class="chip btn hintbtn" data-hint>Hint 1 of ${hs.length} (\u2212${STEP_HINT_COST} XP)</button>` : ''}<button class="go" data-rv>Reveal reference step</button></div><div class="after" style="display:none">${s.reveal}${s.explain ? `<details class="dexp"><summary>${ic('bulb')} Explain this step: why it is done this way</summary><div>${s.explain}</div></details>` : ''}</div>`);
     host.appendChild(d);

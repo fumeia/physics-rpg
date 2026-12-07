@@ -650,7 +650,7 @@ function queueText(qi) {
 function runBonusHtml() {
   if (queueLabel !== 'Today\u2019s run' || !campaign) return '';
   let b = []; try { b = campaign.bonusOpen(); } catch { return ''; } if (!b.length) return '';
-  return `<span class="src rb-or">or a bonus:</span>${b.slice(0, 3).map((x) => `<button class="chip btn rb-chip" data-rbonus="${x.id}" title="${String(x.why || '').replace(/"/g, '&quot;')} (optional, about ${x.min} min)">${ic('sparkle')} ${x.label} ${x.min}\u2032</button>`).join('')}`;
+  return `<span class="src rb-or">or a bonus:</span>${b.slice(0, 3).map((x) => `<button class="chip btn rb-chip" data-rbonus="${x.id}" title="${String(x.why || '').replace(/"/g, '&quot;')} (optional)">${ic('sparkle')} ${x.label}</button>`).join('')}`;
 }
 function pileBar(enc) {
   const bar = document.createElement('div'); bar.className = 'pilebar';
@@ -906,7 +906,7 @@ function renderPlan(host) {
   const draw = () => {
     const cur = store.val('session', {}) || {}, st = cur.date === today ? cur.steps : null, dn = cur.date === today ? cur.done || {} : {};
     host.innerHTML = M(`<p class="src">Tell me how much time you have. I pick the course that needs it most and the next exercises of its guided route, plus your due respawns, open mistakes, pile and weak spots. Nothing is forced: skip what you like.</p><div class="row">${[30, 60, 90, 120].map((x) => `<button class="${(cur.minutes || 60) === x && st ? 'go' : 'chip btn'}" data-pm="${x}">${x} min</button>`).join('')}</div>
-      ${st ? `<h3>Today's session (${st.reduce((s, x) => s + x.min, 0)} min, ${st.filter((x) => dn[x.key]).length}/${st.length} done)</h3><p class="src">Review first (${st.filter((x) => ['respawn', 'mistake', 'pile'].includes(x.kind)).reduce((s, x) => s + x.min, 0)} min), then new material in the course that needs it most, then a weak spot, Feynman and an exam problem for long sessions.</p><div class="maplist">${st.map((x) => `<div class="maprow pilerow${dn[x.key] ? ' fixed' : ''}"><label class="mt"><input type="checkbox" data-pdone="${x.key}" ${dn[x.key] ? 'checked' : ''}> ${x.label}</label><span class="mp">${x.min} min</span><span class="md">${x.room ? x.room + ' · ' : ''}<button class="go" data-pstart="${x.key}">Start</button></span></div>`).join('')}</div>` : '<p>Choose a duration to get a session.</p>'}`);
+      ${st ? `<h3>Today's session (${st.reduce((s, x) => s + x.min, 0)} min, ${st.filter((x) => dn[x.key]).length}/${st.length} done)</h3><p class="src">Review first (${st.filter((x) => ['respawn', 'mistake', 'pile'].includes(x.kind)).reduce((s, x) => s + x.min, 0)} min), then new material in the course that needs it most, then a weak spot, Feynman and an exam problem for long sessions.</p><div class="maplist">${st.map((x) => `<div class="maprow pilerow${dn[x.key] ? ' fixed' : ''}"><label class="mt"><input type="checkbox" data-pdone="${x.key}" ${dn[x.key] ? 'checked' : ''}> ${x.label}</label><span class="md">${x.room ? x.room + ' · ' : ''}<button class="go" data-pstart="${x.key}">Start</button></span></div>`).join('')}</div>` : '<p>Choose a duration to get a session.</p>'}`);
     host.querySelectorAll('[data-pm]').forEach((b) => (b.onclick = () => { store.setVal('session', { date: today, minutes: +b.dataset.pm, steps: planSteps(+b.dataset.pm), done: {} }); draw(); }));
     host.querySelectorAll('[data-pdone]').forEach((c) => (c.onchange = () => { const s2 = store.val('session', {}); store.setVal('session', { ...s2, done: { ...(s2.done || {}), [c.dataset.pdone]: c.checked } }); draw(); }));
     host.querySelectorAll('[data-pstart]').forEach((b) => (b.onclick = () => { const x = (store.val('session', {}).steps || []).find((y) => y.key === b.dataset.pstart); if (!x) return; if (x.act.tab) { renderStudy(x.act.tab); return; } const s2 = store.val('session', {}); store.setVal('session', { ...s2, done: { ...(s2.done || {}), [x.key]: true } }); closeOverlay(true); openById(x.act.open); player.enabled = true; }));
@@ -992,7 +992,7 @@ function showSuggest(spec) {
   if (spec === 'quick') { title = 'Quick session'; detail = quickInfo(); start = () => startQuick(); }
   else if (spec === 'run' && campaign) { title = 'Today\u2019s run'; detail = campaign.startLine(); start = () => campaign.startRun(); }
   else if (spec.startsWith('open:') && encIndex.has(spec.slice(5))) {
-    const ref = encIndex.get(spec.slice(5)), e = ref.enc; title = `${typeName[e.type] || e.type} \u201c${prettyText(e.title || e.id)}\u201d`; detail = `${findRoom(ref.course, ref.roomId)?.title || ''}, about ${EST[e.type] || 10} min`; start = () => openById(e.id);
+    const ref = encIndex.get(spec.slice(5)), e = ref.enc; title = `${typeName[e.type] || e.type} \u201c${prettyText(e.title || e.id)}\u201d`; detail = `${findRoom(ref.course, ref.roomId)?.title || ''}`; start = () => openById(e.id);
   } else return false;
   const soon = new Date(Date.now() + 3600e3), hhmm = `${String(soon.getHours()).padStart(2, '0')}:${String(Math.ceil(soon.getMinutes() / 5) * 5 % 60).padStart(2, '0')}`;
   suggestion = { spec, what: `${title}: ${detail}`, start, html: `<p class="src">Suggested for now</p><h2>${title}</h2><p class="src">${detail}</p>
@@ -1117,7 +1117,7 @@ function quickIds() {
   }
   return out.slice(0, 3);
 }
-function quickInfo() { const ids = quickIds(); if (!ids.length) return 'nothing left'; const min = ids.reduce((s, id) => s + (EST[encIndex.get(id).enc.type] || 10), 0); return `${ids.length} exercise${ids.length > 1 ? 's' : ''}, about ${Math.max(5, Math.round(min / 5) * 5)} min`; }
+function quickInfo() { const ids = quickIds(); if (!ids.length) return 'nothing left'; const min = ids.reduce((s, id) => s + (EST[encIndex.get(id).enc.type] || 10), 0); return `${ids.length} exercise${ids.length > 1 ? 's' : ''}`; }
 function startQuick() {
   const ids = quickIds();
   if (!ids.length) { toast('Nothing to do right now: no respawns are due and the guided route is finished. Try the exam hall.'); return; }

@@ -216,23 +216,51 @@ EXPLAIN[(7, 1)] = [
     with eigenvalues $\pm i$: the combinations $|1,0\rangle\pm i|0,1\rangle$, which are $x\pm iy$ states, i.e. angular momentum $\pm\hbar$.</p>""",
 ]
 EXPLAIN[(7, 2)] = [
-    r"""<p><b>Expand in number states</b> $|\alpha\rangle=\sum c_n|n\rangle$. $a$ lowers: $a|n\rangle=\sqrt n|n-1\rangle$. Comparing coefficients of $|n\rangle$ in
-    $a|\alpha\rangle=\alpha|\alpha\rangle$ gives $c_{n+1}\sqrt{n+1}=\alpha c_n$, so $c_n=\frac{\alpha^n}{\sqrt{n!}}c_0$. And $\frac{\alpha^n}{\sqrt{n!}}|n\rangle=\frac{(\alpha a^\dagger)^n}{n!}|0\rangle$: the sum is
-    an exponential. Normalisation: $\sum\frac{|\alpha|^{2n}}{n!}=e^{|\alpha|^2}$.</p>""",
-    r"""<p>Each $|n\rangle$ picks up $e^{-i\omega(n+\frac12)t}$. The $n$-dependent part combines with $\alpha^n$ into $(\alpha e^{-i\omega t})^n$; the $\frac12$ is a common
-    phase. So a coherent state stays coherent, with $\alpha$ turning in the complex plane at frequency $\omega$.</p>""",
-    r"""<p>Write $x,p$ with $a,a^\dagger$; then $\langle a\rangle=\alpha(t)$ and $\langle a^\dagger\rangle=\bar\alpha(t)$, so $\langle x\rangle\propto\mathrm{Re}\,\alpha(t)$, $\langle p\rangle\propto\mathrm{Im}\,\alpha(t)$:
-    a point going round a circle, which is exactly the classical oscillator. Ehrenfest (sheet 2) is exact here because the force is
-    linear.</p>""",
-    r"""<p>For $\langle x^2\rangle$ expand $(a+a^\dagger)^2$ and bring every $a$ to the right ($aa^\dagger=a^\dagger a+1$); then $a$ acts on the right ket
-    and $a^\dagger$ on the left bra as $\alpha$, $\bar\alpha$. The only $\alpha$-independent leftover is the 1: $(\Delta x)^2=\frac{\hbar}{2m\omega}$, the
-    ground-state value. Coherent states are shifted ground states: minimal uncertainty forever.</p>""",
-    r"""<p><b>Polar coordinates in the complex plane:</b> the angular integral of $e^{i(n-m)\theta}$ is $2\pi\delta_{nm}$, so only diagonal terms
-    $|n\rangle\langle n|$ survive; the radial integral is a Gamma function equal to $n!$, which cancels the $1/n!$. What is left is
-    $\sum_n|n\rangle\langle n|=I$. (Coherent states are overcomplete: not orthogonal, but they still resolve the identity.)</p>""",
-    r"""<p>In position space $a$ is the differential operator $\sqrt{\frac{m\omega}{2\hbar}}x+\sqrt{\frac{\hbar}{2m\omega}}\frac{d}{dx}$. The eigenvalue equation is
-    first order, $\psi'=(\text{linear in }x)\psi$, so $\psi$ is the exponential of a quadratic: the ground-state Gaussian shifted to the
-    centre $\sqrt{2\hbar/m\omega}\,\alpha$.</p>""",
+    r"""<p><b>The idea.</b> We know $a$ only through what it does to the number states: $a|n\rangle=\sqrt n\,|n-1\rangle$ (script 6.1). So write the
+    unknown state in that basis, $|\alpha\rangle=\sum_{n\ge0}c_n|n\rangle$, and turn $a|\alpha\rangle=\alpha|\alpha\rangle$ into conditions on the numbers $c_n$.</p>
+    <p><b>Step by step.</b> Left side: $a\sum_nc_n|n\rangle=\sum_{n\ge1}c_n\sqrt n\,|n-1\rangle$. Rename $n-1\to n$ so both sides are sums over $|n\rangle$:
+    $\sum_{n\ge0}c_{n+1}\sqrt{n+1}\,|n\rangle=\sum_{n\ge0}\alpha c_n|n\rangle$. The $|n\rangle$ are a basis, so the coefficients agree one by one:
+    $c_{n+1}=\frac{\alpha}{\sqrt{n+1}}c_n$. Run the recursion down to $c_0$: $c_n=\frac{\alpha}{\sqrt n}\frac{\alpha}{\sqrt{n-1}}\cdots\frac\alpha{\sqrt1}c_0=\frac{\alpha^n}{\sqrt{n!}}c_0$.</p>
+    <p><b>Why it is an exponential.</b> $|n\rangle=\frac{(a^\dagger)^n}{\sqrt{n!}}|0\rangle$, so $\frac{\alpha^n}{\sqrt{n!}}|n\rangle=\frac{(\alpha a^\dagger)^n}{n!}|0\rangle$ and the sum is the
+    power series of $e^{\alpha a^\dagger}$. <b>Normalisation:</b> $\langle\alpha|\alpha\rangle=|c_0|^2\sum_n\frac{|\alpha|^{2n}}{n!}=|c_0|^2e^{|\alpha|^2}=1$, so $c_0=e^{-|\alpha|^2/2}$
+    (any extra phase $e^{i\varphi}$ is the &ldquo;global phase&rdquo; the question allows).</p>""",
+    r"""<p><b>Where the time evolution comes from.</b> It is the Schrödinger equation $i\hbar\,\partial_t|\psi(t)\rangle=H|\psi(t)\rangle$, nothing new. Two facts
+    from the script make it easy here:</p>
+    <ul><li><b>An energy eigenstate only picks up a phase</b> (script 2.5, the time-independent Schrödinger equation): if $H|n\rangle=E_n|n\rangle$, then
+    $|\psi(t)\rangle=e^{-iE_nt/\hbar}|n\rangle$ solves it. Check: $i\hbar\partial_t$ of it brings down $i\hbar\cdot(-iE_n/\hbar)=E_n$, which is exactly what $H$ gives.</li>
+    <li><b>The equation is linear</b> (script 2.6): a superposition $\sum_nc_n|n\rangle$ evolves term by term, each with its own phase:
+    $\sum_nc_ne^{-iE_nt/\hbar}|n\rangle$. Written as one operator this is $U(t)=e^{-iHt/\hbar}$ (script eq. 11.66, valid because $H$ does not depend on time);
+    acting on $|n\rangle$ the $H$ in the exponent just becomes the number $E_n$.</li></ul>
+    <p><b>Now the oscillator.</b> $E_n=\hbar\omega(n+\tfrac12)$ (script 6.1), so $|n\rangle\to e^{-i\omega(n+\frac12)t}|n\rangle$. Apply this to the expansion from (i):
+    $$|\alpha\rangle(t)=e^{-|\alpha|^2/2}\sum_n\frac{\alpha^n}{\sqrt{n!}}e^{-i\omega(n+\frac12)t}|n\rangle.$$
+    Split the phase: $e^{-i\omega(n+\frac12)t}=e^{-i\omega t/2}\,(e^{-i\omega t})^n$. The first factor is the same for every $n$: pull it out of the sum. The second
+    has the power $n$, like $\alpha^n$, so they merge: $\alpha^n(e^{-i\omega t})^n=(\alpha e^{-i\omega t})^n$. Also $|\alpha e^{-i\omega t}|=|\alpha|$, so the prefactor
+    $e^{-|\alpha|^2/2}$ is already the right one for the new label:
+    $$|\alpha\rangle(t)=e^{-i\omega t/2}\underbrace{e^{-|\alpha(t)|^2/2}\sum_n\frac{\alpha(t)^n}{\sqrt{n!}}|n\rangle}_{=|\alpha(t)\rangle\text{ by (i)}},\qquad\alpha(t)=\alpha e^{-i\omega t}.$$</p>
+    <p><b>What it means.</b> The state stays a coherent state; only its label $\alpha$ turns around the complex plane once per period. The overall $e^{-i\omega t/2}$
+    is a global phase (unobservable); the rotation of $\alpha$ is physical: it is the oscillation you see in (iii).</p>""",
+    r"""<p><b>Tool:</b> express $x$ and $p$ through $a,a^\dagger$ (script 6.1): $x=\sqrt{\frac\hbar{2m\omega}}(a+a^\dagger)$, $p=-i\sqrt{\frac{m\hbar\omega}2}(a-a^\dagger)$.
+    In $\langle\alpha(t)|\,\cdot\,|\alpha(t)\rangle$, $a$ acting to the right gives $\alpha(t)$, and $a^\dagger$ acting to the left (the adjoint of $a|\alpha\rangle=\alpha|\alpha\rangle$ is
+    $\langle\alpha|a^\dagger=\bar\alpha\langle\alpha|$) gives $\bar\alpha(t)$. So $\langle a+a^\dagger\rangle=2\,\mathrm{Re}\,\alpha(t)$ and $\langle a-a^\dagger\rangle=2i\,\mathrm{Im}\,\alpha(t)$.</p>
+    <p><b>Insert $\alpha(t)$:</b> with $\alpha=|\alpha|e^{i\phi_0}$, $\alpha(t)=|\alpha|e^{-i(\omega t-\phi_0)}$, real part $|\alpha|\cos(\omega t-\phi_0)$, imaginary part
+    $-|\alpha|\sin(\omega t-\phi_0)$. That is the classical oscillator: $\langle p\rangle=m\frac{d}{dt}\langle x\rangle$. Ehrenfest (sheet 2) holds exactly here because the force
+    $-m\omega^2x$ is linear, so $\langle V'(x)\rangle=V'(\langle x\rangle)$.</p>""",
+    r"""<p><b>Plan:</b> $(\Delta x)^2=\langle x^2\rangle-\langle x\rangle^2$; $\langle x\rangle$ is known from (iii) (take $t=0$). For $\langle x^2\rangle$ expand
+    $(a+a^\dagger)^2=a^2+a^{\dagger2}+aa^\dagger+a^\dagger a$. The term $aa^\dagger$ has $a$ on the wrong side (it would act on the bra as $a^\dagger$ does not); use
+    $[a,a^\dagger]=1$: $aa^\dagger=a^\dagger a+1$. Now every term has $a^\dagger$'s left of $a$'s, and the expectation value replaces $a\to\alpha$, $a^\dagger\to\bar\alpha$:
+    $\langle x^2\rangle=\frac\hbar{2m\omega}(\alpha^2+\bar\alpha^2+2|\alpha|^2+1)$.</p>
+    <p><b>Subtract</b> $\langle x\rangle^2=\frac\hbar{2m\omega}(\alpha+\bar\alpha)^2=\frac\hbar{2m\omega}(\alpha^2+\bar\alpha^2+2|\alpha|^2)$: only the $1$ survives. Same for $p$. So $\Delta x$, $\Delta p$ are
+    the ground-state values and $\Delta x\Delta p=\hbar/2$; by (ii) the state stays coherent, so this holds at all times. A coherent state is the ground state shifted in phase space.</p>""",
+    r"""<p><b>Strategy:</b> insert the expansion from (i) twice: $|\alpha\rangle\langle\alpha|=e^{-|\alpha|^2}\sum_{n,m}\frac{\alpha^n\bar\alpha^m}{\sqrt{n!m!}}|n\rangle\langle m|$, and integrate over the
+    complex plane in polar coordinates $\alpha=re^{i\theta}$ (the measure $\frac{d\alpha^*d\alpha}{2\pi i}=\frac{r\,dr\,d\theta}\pi$).</p>
+    <p><b>The angle</b> appears only in $\alpha^n\bar\alpha^m=r^{n+m}e^{i(n-m)\theta}$, and $\int_0^{2\pi}e^{i(n-m)\theta}d\theta=2\pi\delta_{nm}$: only $n=m$ survives. <b>The radius:</b>
+    $\frac{2}{n!}\int_0^\infty e^{-r^2}r^{2n+1}dr$; substitute $u=r^2$: $\frac1{n!}\int_0^\infty e^{-u}u^ndu=\frac{\Gamma(n+1)}{n!}=1$. What remains is $\sum_n|n\rangle\langle n|=I$.
+    (Coherent states are not orthogonal, $|\langle\beta|\alpha\rangle|^2=e^{-|\alpha-\beta|^2}$, yet they resolve the identity: &ldquo;overcomplete&rdquo;.)</p>""",
+    r"""<p><b>Turn the definition into a differential equation.</b> In position space $p=-i\hbar\frac d{dx}$, so $a=\sqrt{\frac{m\omega}{2\hbar}}x+\sqrt{\frac\hbar{2m\omega}}\frac d{dx}$
+    and $a|\alpha\rangle=\alpha|\alpha\rangle$ becomes the first-order equation $\psi'=\left(\sqrt{\frac{2m\omega}\hbar}\alpha-\frac{m\omega}\hbar x\right)\psi$.</p>
+    <p><b>Solve it</b> like $\psi'=f(x)\psi$: $\psi=A\exp\int f=A\exp\left(-\frac{m\omega}{2\hbar}x^2+\sqrt{\frac{2m\omega}\hbar}\alpha x\right)$; completing the square gives
+    $A'\exp\left[-\frac{m\omega}{2\hbar}\left(x-\sqrt{\frac{2\hbar}{m\omega}}\alpha\right)^2\right]$: the ground-state Gaussian, centred at $\sqrt{2\hbar/m\omega}\,\mathrm{Re}\,\alpha$ (the imaginary
+    part of $\alpha$ becomes a momentum phase $e^{i\langle p\rangle x/\hbar}$). For $\alpha=0$ it is $\psi_0$, the Gaussian of sheet 3 Q1, which the ladder method already gave.</p>""",
 ]
 EXPLAIN[(7, 3)] = [
     r"""<p><b>Multiplying out</b> a product of $k$ series gives every term $s^{n_1}\cdots s^{n_k}=s^{n_1+\dots+n_k}$ once. Collecting all terms with the

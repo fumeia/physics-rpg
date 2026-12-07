@@ -287,9 +287,9 @@ def campaign_message(P, slot, cs, base, cfg):
         try: bdays = (dt.date.fromisoformat(boss['due']) - dt.date.fromisoformat(P.today)).days
         except ValueError: bdays = None
     plan = P.exam_plan(); lines, tags, prio = [], [], 3
-    run_line = (f"{run['stops'] - run.get('done', 0)} stops left, about {max(5, run.get('min', 20))} min." if fresh and run.get('stops') and not done_run
+    run_line = (f"{run['stops'] - run.get('done', 0)} stops left." if fresh and run.get('stops') and not done_run
                 else 'A new run is ready: the next part of the script, its theory card and exercise; reviews come at the end.')
-    if bonus_open: run_line = f"Today's run is done ({plural(runs_done, 'run')}). Bonus run #{run.get('n', 2)}: {run['stops'] - run.get('done', 0)} stops left, about {max(5, run.get('min', 20))} min."
+    if bonus_open: run_line = f"Today's run is done ({plural(runs_done, 'run')}). Bonus run #{run.get('n', 2)}: {run['stops'] - run.get('done', 0)} stops left."
 
     def boss_line():
         if bdays is None or bdays < 0 or bdays > 3: return None
@@ -302,7 +302,7 @@ def campaign_message(P, slot, cs, base, cfg):
     streak, days, chest = cs.get('runStreak', 0), cs.get('runDays', 0), cs.get('chestAt')
     chest_line = f"{plural(days, 'run day')} this week, chest at {chest}." if chest else f"{plural(days, 'run day')} this week: the gold chest is open."
     if slot == 'morning':
-        title = "Today's run" + (f": {run['stops'] - run.get('done', 0)} stops, about {max(5, run.get('min', 20))} min" if fresh and run.get('stops') and not done_run else ' is ready')
+        title = "Today's run" + (f": {run['stops'] - run.get('done', 0)} stops" if fresh and run.get('stops') and not done_run else ' is ready')
         lines.append(pick(['Fresh head, best time for the run.', 'One run today, before anything else gets in the way.', 'Start the run now: the first stop is the easy one.']))
         for x in (boss_line(), ghost, fading): 
             if x: lines.append(x)
@@ -311,16 +311,16 @@ def campaign_message(P, slot, cs, base, cfg):
         tags = ['crossed_swords']
     elif slot == 'midday':
         if done_run or P.minutes_today() >= 5 or P.finished_today() >= 1: return None, 'already studied today'
-        title = pick(['The run has not started yet', 'Twenty minutes: the short run', 'Start with the first stop: it is the easy one'])
+        title = pick(['The run has not started yet', 'The short run is enough today', 'Start with the first stop: it is the easy one'])
         lines.append(run_line)
         for x in (boss_line(), ghost): 
             if x: lines.append(x)
         tags = ['hourglass_flowing_sand']
     elif slot == 'evening':
         if done_run: return None, 'run done today'
-        title = f'Keep your {streak}-day run streak' if streak else pick(['One short run tonight', 'A 20-minute run still counts'])
-        lines.append('Only a finished run counts for the streak. One missed day a week is forgiven.' if streak else 'A finished run starts the streak; the short one takes about 20 minutes.')
-        lines.append(run_line if fresh and run.get('started') else 'Pick the short run (20 min) on the campaign screen if the day was long.')
+        title = f'Keep your {streak}-day run streak' if streak else pick(['One short run tonight', 'A short run still counts'])
+        lines.append('Only a finished run counts for the streak. One missed day a week is forgiven.' if streak else 'A finished run starts the streak; the short one counts too.')
+        lines.append(run_line if fresh and run.get('started') else 'Pick the short run on the campaign screen if the day was long.')
         lines.append(chest_line); b = boss_line()
         if b: lines.append(b)
         prio = 4 if streak or (bdays is not None and bdays <= 1) else 3; tags = ['fire'] if streak else ['seedling']
@@ -329,7 +329,7 @@ def campaign_message(P, slot, cs, base, cfg):
         left = run.get('stops', 0) - run.get('done', 0)
         if fresh and run.get('started') and run.get('done', 0) > 0:
             title = pick([f"{plural(left, 'stop')} left in today's run", 'Half-way there: finish the run', 'You started well: finish today\u2019s run'])
-            lines.append(f"{run.get('done', 0)} of {run.get('stops', 0)} stops done. {plural(left, 'stop')} left, about {max(5, run.get('min', 20))} min.")
+            lines.append(f"{run.get('done', 0)} of {run.get('stops', 0)} stops done. {plural(left, 'stop')} left.")
         else:
             title = pick(['No stop done yet today', 'The afternoon is still yours', 'One stop now, the rest follows'])
             lines.append(run_line + ' Open the game and do just the first stop.')
@@ -341,7 +341,7 @@ def campaign_message(P, slot, cs, base, cfg):
         hour = dt.datetime.now().hour
         if done and left:
             title = pick([f'{done} done, {left} to go', 'Keep the momentum: next stop', f"{plural(left, 'stop')} between you and a finished run", 'Back to it: one more stop'])
-            lines.append(pick([f'You already did {plural(done, "stop")} today. The next one takes about {max(5, round(run.get("min", 20) / max(1, left)))} min.',
+            lines.append(pick([f'You already did {plural(done, "stop")} today. The next stop is waiting.',
                                'Momentum is easier to keep than to restart: do the next stop now.', 'A finished run is what counts. You are on the way.']))
         else:
             title = pick(['Your run is waiting', 'Five minutes: just open the first stop', 'Start small: one stop', 'Today counts too'] if hour < 17 else
@@ -401,7 +401,7 @@ def message(P, slot, base, cfg=None):
     elif slot == 'midday':
         if today_min >= 5 or ex >= 1 or P.missions_done(P.today): return None, 'already studied today'
         title = pick(['Ten minutes, right now', 'A quick win before the afternoon', 'Nothing studied yet today'])
-        lines.append(f"Quick session: {plural(quick, 'exercise')}, about {qmin} minutes." if quick else 'Nothing is due. One new exercise is enough.')
+        lines.append(f"Quick session: {plural(quick, 'exercise')}." if quick else 'Nothing is due. One new exercise is enough.')
         if due: lines.append(f"{plural(len(due), 'respawn')} due. They are the cheapest points you can collect.")
         if nxt: lines.append(f'Next: {nxt}')
         if st['alive'] and not st['today']: lines.append(f"Streak: {st['count']} days. Do not let it end today.")

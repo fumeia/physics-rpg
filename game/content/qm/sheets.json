@@ -993,15 +993,30 @@
       "steps": [
        {
         "prompt": "(i) Separation.",
-        "reveal": "$H=\\frac1{2m}\\left(p_x^2+\\left(p_y+\\frac{eB}cx\\right)^2\\right)$ does not contain $y$, so $[p_y,H]=0$: take $\\psi=\\chi(x)e^{ik_yy}$ ($k_y$ a wave number). Then $\\left(-\\frac{\\hbar^2}{2m}\\partial_x^2+\\frac m2\\omega_c^2\\left(x+k_y\\ell^2\\right)^2\\right)\\chi=E\\chi$, using $\\frac{eB}c=m\\omega_c$ and $\\hbar=m\\omega_c\\ell^2$."
+        "reveal": "$H=\\frac1{2m}\\left(p_x^2+\\left(p_y+\\frac{eB}cx\\right)^2\\right)$ does not contain $y$, so $[p_y,H]=0$: take $\\psi=\\chi(x)e^{ik_yy}$ ($k_y$ a wave number). Then $\\left(-\\frac{\\hbar^2}{2m}\\partial_x^2+\\frac m2\\omega_c^2\\left(x+k_y\\ell^2\\right)^2\\right)\\chi=E\\chi$, using $\\frac{eB}c=m\\omega_c$ and $\\hbar=m\\omega_c\\ell^2$.",
+        "hints": [
+         "Look at $H$ in the Landau gauge: which coordinate does not appear? What does that mean for the corresponding momentum?",
+         "$y$ is absent, so $[p_y,H]=0$: make the ansatz $\\psi=\\chi(x)e^{ik_yy}$ and replace $p_y\\to\\hbar k_y$.",
+         "Factor $\\left(\\hbar k_y+\\frac{eB}cx\\right)^2=\\left(\\frac{eB}c\\right)^2(x+\\dots)^2$ and write $\\frac{eB}c=m\\omega_c$, $\\hbar=m\\omega_c\\ell^2$."
+        ]
        },
        {
         "prompt": "(i) Landau levels.",
-        "reveal": "A harmonic oscillator of frequency $\\omega_c$ centred at $x_0=-k_y\\ell^2$: $E_n=\\hbar\\omega_c\\left(n+\\frac12\\right)$, $\\psi_{n,k_y}(x,y)=e^{ik_yy}\\chi_n(x+k_y\\ell^2)$. $E_n$ does not depend on $k_y$: every level is degenerate, with one state per allowed $k_y$ (infinitely many on the infinite plane)."
+        "reveal": "A harmonic oscillator of frequency $\\omega_c$ centred at $x_0=-k_y\\ell^2$: $E_n=\\hbar\\omega_c\\left(n+\\frac12\\right)$, $\\psi_{n,k_y}(x,y)=e^{ik_yy}\\chi_n(x+k_y\\ell^2)$. $E_n$ does not depend on $k_y$: every level is degenerate, with one state per allowed $k_y$ (infinitely many on the infinite plane).",
+        "hints": [
+         "The $x$ equation you got is a familiar problem, only shifted. Which one?",
+         "$-\\frac{\\hbar^2}{2m}\\chi''+\\frac m2\\omega_c^2(x-x_0)^2\\chi=E\\chi$: a 1D oscillator with frequency $\\omega_c$ centred at $x_0$; read off $x_0$.",
+         "Take the oscillator spectrum and eigenfunctions $\\chi_n$, shifted by $x_0$. Does $E$ depend on $k_y$? What does that mean for the degeneracy?"
+        ]
        },
        {
         "prompt": "(ii) Electric field.",
-        "reveal": "The charge $-e$ in $\\phi=-\\mathcal Ex$ has potential energy $+e\\mathcal Ex$; $H$ still does not contain $y$. Completing the square: $\\frac m2\\omega_c^2(x+k_y\\ell^2)^2+e\\mathcal Ex=\\frac m2\\omega_c^2\\left(x+k_y\\ell^2+\\frac{e\\mathcal E}{m\\omega_c^2}\\right)^2-\\hbar k_y\\frac{\\mathcal Ec}B-\\frac m2\\frac{\\mathcal E^2c^2}{B^2}$: a shifted oscillator. $E_{n,k_y}=\\hbar\\omega_c\\left(n+\\frac12\\right)-\\hbar k_y\\frac{\\mathcal Ec}B-\\frac m2\\frac{\\mathcal E^2c^2}{B^2}$: the spacing $\\hbar\\omega_c$ stays, the degeneracy in $k_y$ is lifted (the energy now depends on where the orbit sits, $x_0$, through the potential; $\\mathcal Ec/B$ is the drift velocity)."
+        "reveal": "The charge $-e$ in $\\phi=-\\mathcal Ex$ has potential energy $+e\\mathcal Ex$; $H$ still does not contain $y$. Completing the square: $\\frac m2\\omega_c^2(x+k_y\\ell^2)^2+e\\mathcal Ex=\\frac m2\\omega_c^2\\left(x+k_y\\ell^2+\\frac{e\\mathcal E}{m\\omega_c^2}\\right)^2-\\hbar k_y\\frac{\\mathcal Ec}B-\\frac m2\\frac{\\mathcal E^2c^2}{B^2}$: a shifted oscillator. $E_{n,k_y}=\\hbar\\omega_c\\left(n+\\frac12\\right)-\\hbar k_y\\frac{\\mathcal Ec}B-\\frac m2\\frac{\\mathcal E^2c^2}{B^2}$: the spacing $\\hbar\\omega_c$ stays, the degeneracy in $k_y$ is lifted (the energy now depends on where the orbit sits, $x_0$, through the potential; $\\mathcal Ec/B$ is the drift velocity).",
+        "hints": [
+         "What potential energy does a charge $-e$ have in $\\phi=-\\mathcal Ex$? Does $y$ appear in $H$ now?",
+         "The extra term is linear in $x$: add it to the oscillator potential and complete the square, as you would for $\\frac12kx^2+Fx$.",
+         "The square gives a new centre; the leftover constant depends on $k_y$. Read off $E_{n,k_y}$: what happens to the spacing and to the degeneracy?"
+        ]
        }
       ],
       "keyPoints": [
@@ -1039,26 +1054,51 @@
        {
         "prompt": "(i) Two independent 1D oscillators.",
         "reveal": "$a=\\frac1{\\sqrt2}(x+\\partial_x)$, $a^\\dagger=\\frac1{\\sqrt2}(x-\\partial_x)$, same for $b$ with $y$. $[a,a^\\dagger]=[b,b^\\dagger]=1$, all other commutators vanish. $a^\\dagger a=\\frac12(x^2-1-\\partial_x^2)$, hence $H=\\hbar\\omega(a^\\dagger a+b^\\dagger b+1)$.",
+        "hints": [
+         "The two directions do not talk to each other: $H=H_x+H_y$. What do you already know about one 1D oscillator in dimensionless units?",
+         "Copy the 1D ladder operators (script 6.1) with $m\\omega/\\hbar=1$: $a=\\frac1{\\sqrt2}(x+\\partial_x)$; do the same with $y$ for $b$. Operators of different coordinates commute.",
+         "Compute $a^\\dagger a$ explicitly, using $[\\partial_x,x]=1$ for the cross terms; solve it for $-\\partial_x^2+x^2$ and insert into $H$."
+        ],
         "explain": "<p><b>Why it separates:</b> $H$ is a sum of an $x$ part and a $y$ part, each a 1D oscillator. So build ladder operators for each separately;\n    operators for different coordinates commute.</p>\n    <p><b>Check $a^\\dagger a$:</b> $\\frac12(x-\\partial_x)(x+\\partial_x)=\\frac12(x^2+x\\partial_x-\\partial_xx-\\partial_x^2)$, and $\\partial_x x-x\\partial_x=1$ (product rule), so\n    $a^\\dagger a=\\frac12(x^2-\\partial_x^2-1)$. Adding both coordinates: $H=\\hbar\\omega(a^\\dagger a+\\frac12+b^\\dagger b+\\frac12)$.</p>"
        },
        {
         "prompt": "(ii) Eigenstates and vacuum.",
         "reveal": "$|m,n\\rangle=\\frac{(a^\\dagger)^m(b^\\dagger)^n}{\\sqrt{m!\\,n!}}|0,0\\rangle$, $E=\\hbar\\omega(m+n+1)$ (degeneracy $N+1$ at $E=\\hbar\\omega(N+1)$). $a|0\\rangle=b|0\\rangle=0$ gives $(x+\\partial_x)\\psi_0=(y+\\partial_y)\\psi_0=0$: $\\psi_0=\\pi^{-1/2}e^{-(x^2+y^2)/2}$.",
+        "hints": [
+         "Two independent oscillators: the eigenstates are products of 1D eigenstates. Which state is annihilated by both $a$ and $b$?",
+         "Build states by applying $a^\\dagger$ and $b^\\dagger$ to $|0,0\\rangle$ (normalised like in 1D). For the vacuum write $a\\psi_0=0$, $b\\psi_0=0$ as differential equations.",
+         "$(x+\\partial_x)\\psi_0=0$ is first order and separable in $x$: $\\psi_0'=-x\\psi_0$. Same for $y$; then normalise over the plane."
+        ],
         "explain": "<p><b>Eigenstates</b> are products: $m$ quanta in $x$ and $n$ in $y$. The energy depends only on $m+n=N$, and there are $N+1$ ways to\n    split $N$: degeneracy $N+1$. The vacuum is killed by $a$ and $b$, two first-order equations whose solution is the Gaussian.</p>"
        },
        {
         "prompt": "(iii) The symmetry.",
         "reveal": "$H=\\hbar\\omega\\,(a^\\dagger\\ b^\\dagger)\\binom ab+\\hbar\\omega$ and $R^TR=I$, so $H$ is invariant. Since $x=(a+a^\\dagger)/\\sqrt2$, $y=(b+b^\\dagger)/\\sqrt2$, $x,y$ are rotated by the same $R(\\varphi)$: rotational symmetry of the isotropic oscillator.",
+        "hints": [
+         "Write $H$ as a row vector times a column vector of operators. What does a transformation $R$ do to that product?",
+         "$H-\\hbar\\omega=\\hbar\\omega\\,(a^\\dagger\\ b^\\dagger)\\binom ab$. Under the map the column gets $R$, the row gets $R^T$ (R is real).",
+         "Check $R^TR=I$. For $x,y$ use $x=(a+a^\\dagger)/\\sqrt2$, $y=(b+b^\\dagger)/\\sqrt2$: both pieces transform with the same $R$."
+        ],
         "explain": "<p><b>Invariance:</b> $H$ contains $a^\\dagger a+b^\\dagger b$, the \"length squared\" of the vector $(a,b)$. A rotation (real orthogonal, $R^TR=I$) keeps\n    length. Since $x\\propto a+a^\\dagger$ and $y\\propto b+b^\\dagger$, rotating $(a,b)$ rotates $(x,y)$ by the same angle: the symmetry is ordinary\n    rotation of the plane.</p>"
        },
        {
         "prompt": "(iv) Generator.",
         "reveal": "$\\frac{d}{d\\varphi}a(\\varphi)|_0=-b$, $\\frac{d}{d\\varphi}b(\\varphi)|_0=a$; $J=a^\\dagger b-b^\\dagger a$ does it ($[a^\\dagger b,a]=-b$, $[-b^\\dagger a,b]=a$). $iJ$ is (up to $\\hbar$) the angular momentum $L_z$.",
+        "hints": [
+         "Expand $a(\\varphi)$, $b(\\varphi)$ to first order in $\\varphi$: which operator multiplies $\\varphi$?",
+         "From $R(\\varphi)$: $\\frac{d}{d\\varphi}a(\\varphi)|_0=-b$, $\\frac{d}{d\\varphi}b(\\varphi)|_0=a$. Make an ansatz for $J$ that is bilinear: a combination of $a^\\dagger b$ and $b^\\dagger a$.",
+         "Use $[a^\\dagger,a]=-1$: $[a^\\dagger b,a]=-b$. Fix the coefficient of $b^\\dagger a$ the same way from $[J,b]=a$."
+        ],
         "explain": "<p><b>Generator</b> = the derivative of the transformation at $\\varphi=0$: $a\\to a-\\varphi b$, $b\\to b+\\varphi a$. We need an operator whose\n    commutators reproduce this. Try $J=a^\\dagger b-b^\\dagger a$ and use $[a^\\dagger,a]=-1$: $[J,a]=-b$, $[J,b]=a$. Up to $i\\hbar$ it is $L_z$.</p>"
        },
        {
         "prompt": "(v) $[H,J]=0$ and the matrix of $J$.",
         "reveal": "$[H,a^\\dagger b]=a^\\dagger(-\\hbar\\omega b)+\\hbar\\omega a^\\dagger b=0$, same for $b^\\dagger a$. $J|m,n\\rangle=\\sqrt{(m+1)n}|m+1,n-1\\rangle-\\sqrt{m(n+1)}|m-1,n+1\\rangle$. On $\\{|0,0\\rangle,|1,0\\rangle,|0,1\\rangle\\}$: $J=\\begin{pmatrix}0&0&0\\\\0&0&1\\\\0&-1&0\\end{pmatrix}$, eigenvectors $|0,0\\rangle$ (0), $\\frac1{\\sqrt2}(|1,0\\rangle\\pm i|0,1\\rangle)$ ($\\pm i$).",
+        "hints": [
+         "$H$ counts quanta. Does $a^\\dagger b$ change the total number of quanta?",
+         "$[H,a^\\dagger]=\\hbar\\omega a^\\dagger$, $[H,b]=-\\hbar\\omega b$ (script 6.1); use the product rule $[H,AB]=[H,A]B+A[H,B]$.",
+         "Act with $J$ on $|0,0\\rangle,|1,0\\rangle,|0,1\\rangle$ (only these have $E\\le2\\hbar\\omega$), write the 3×3 matrix and diagonalise the 2×2 block."
+        ],
         "explain": "<p><b>$[H,J]=0$:</b> $a^\\dagger b$ removes a quantum from $y$ and adds one to $x$, so it does not change $N$, hence not $E$. A conserved\n    operator can be diagonalised inside each energy level. On the level $N=1$ ($|1,0\\rangle,|0,1\\rangle$) $J$ is a $2\\times2$ antisymmetric matrix\n    with eigenvalues $\\pm i$: the combinations $|1,0\\rangle\\pm i|0,1\\rangle$, which are $x\\pm iy$ states, i.e. angular momentum $\\pm\\hbar$.</p>"
        }
       ],
@@ -1096,34 +1136,64 @@
       "given": [],
       "steps": [
        {
-        "prompt": "(i) Expand in $|n\rangle$.",
+        "prompt": "(i) Expand in $|n\\rangle$.",
         "reveal": "$a\\sum c_n|n\\rangle=\\sum c_{n+1}\\sqrt{n+1}|n\\rangle=\\alpha\\sum c_n|n\\rangle$ gives $c_n=\\frac{\\alpha^n}{\\sqrt{n!}}c_0$, i.e. $|\\alpha\\rangle=c_0e^{\\alpha a^\\dagger}|0\\rangle$; normalisation $|c_0|^2e^{|\\alpha|^2}=1$.",
-        "explain": "<p><b>Expand in number states</b> $|\\alpha\\rangle=\\sum c_n|n\\rangle$. $a$ lowers: $a|n\\rangle=\\sqrt n|n-1\\rangle$. Comparing coefficients of $|n\\rangle$ in\n    $a|\\alpha\\rangle=\\alpha|\\alpha\\rangle$ gives $c_{n+1}\\sqrt{n+1}=\\alpha c_n$, so $c_n=\\frac{\\alpha^n}{\\sqrt{n!}}c_0$. And $\\frac{\\alpha^n}{\\sqrt{n!}}|n\\rangle=\\frac{(\\alpha a^\\dagger)^n}{n!}|0\\rangle$: the sum is\n    an exponential. Normalisation: $\\sum\\frac{|\\alpha|^{2n}}{n!}=e^{|\\alpha|^2}$.</p>"
+        "hints": [
+         "You only know $a$ through its action on $|n\\rangle$. Write the unknown $|\\alpha\\rangle$ in that basis.",
+         "Ansatz $|\\alpha\\rangle=\\sum_nc_n|n\\rangle$, apply $a|n\\rangle=\\sqrt n|n-1\\rangle$ (script 6.1), shift the summation index and compare coefficients of each $|n\\rangle$.",
+         "You get a recursion $c_{n+1}=\\dots c_n$. Iterate it down to $c_0$, then recognise $(a^\\dagger)^n|0\\rangle/n!$ and the exponential series; $c_0$ from $\\langle\\alpha|\\alpha\\rangle=1$."
+        ],
+        "explain": "<p><b>The idea.</b> We know $a$ only through what it does to the number states: $a|n\\rangle=\\sqrt n\\,|n-1\\rangle$ (script 6.1). So write the\n    unknown state in that basis, $|\\alpha\\rangle=\\sum_{n\\ge0}c_n|n\\rangle$, and turn $a|\\alpha\\rangle=\\alpha|\\alpha\\rangle$ into conditions on the numbers $c_n$.</p>\n    <p><b>Step by step.</b> Left side: $a\\sum_nc_n|n\\rangle=\\sum_{n\\ge1}c_n\\sqrt n\\,|n-1\\rangle$. Rename $n-1\\to n$ so both sides are sums over $|n\\rangle$:\n    $\\sum_{n\\ge0}c_{n+1}\\sqrt{n+1}\\,|n\\rangle=\\sum_{n\\ge0}\\alpha c_n|n\\rangle$. The $|n\\rangle$ are a basis, so the coefficients agree one by one:\n    $c_{n+1}=\\frac{\\alpha}{\\sqrt{n+1}}c_n$. Run the recursion down to $c_0$: $c_n=\\frac{\\alpha}{\\sqrt n}\\frac{\\alpha}{\\sqrt{n-1}}\\cdots\\frac\\alpha{\\sqrt1}c_0=\\frac{\\alpha^n}{\\sqrt{n!}}c_0$.</p>\n    <p><b>Why it is an exponential.</b> $|n\\rangle=\\frac{(a^\\dagger)^n}{\\sqrt{n!}}|0\\rangle$, so $\\frac{\\alpha^n}{\\sqrt{n!}}|n\\rangle=\\frac{(\\alpha a^\\dagger)^n}{n!}|0\\rangle$ and the sum is the\n    power series of $e^{\\alpha a^\\dagger}$. <b>Normalisation:</b> $\\langle\\alpha|\\alpha\\rangle=|c_0|^2\\sum_n\\frac{|\\alpha|^{2n}}{n!}=|c_0|^2e^{|\\alpha|^2}=1$, so $c_0=e^{-|\\alpha|^2/2}$\n    (any extra phase $e^{i\\varphi}$ is the &ldquo;global phase&rdquo; the question allows).</p>"
        },
        {
         "prompt": "(ii) Time evolution.",
         "reveal": "$e^{-iHt/\\hbar}|n\\rangle=e^{-i\\omega(n+\\frac12)t}|n\\rangle$, so $\\alpha^n\\to(\\alpha e^{-i\\omega t})^n$ and a global $e^{-i\\omega t/2}$: again coherent with $\\alpha(t)=\\alpha e^{-i\\omega t}$.",
-        "explain": "<p>Each $|n\\rangle$ picks up $e^{-i\\omega(n+\\frac12)t}$. The $n$-dependent part combines with $\\alpha^n$ into $(\\alpha e^{-i\\omega t})^n$; the $\\frac12$ is a common\n    phase. So a coherent state stays coherent, with $\\alpha$ turning in the complex plane at frequency $\\omega$.</p>"
+        "hints": [
+         "No new rule is needed: it is the Schrödinger equation $i\\hbar\\partial_t|\\psi\\rangle=H|\\psi\\rangle$ with a time-independent $H$. How does an energy eigenstate evolve? (script 2.5)",
+         "An eigenstate $|n\\rangle$ only picks up the phase $e^{-iE_nt/\\hbar}$; the equation is linear, so each term of the expansion from (i) evolves with its own phase. Use $E_n=\\hbar\\omega(n+\\frac12)$.",
+         "Split $e^{-i\\omega(n+\\frac12)t}=e^{-i\\omega t/2}\\,(e^{-i\\omega t})^n$: pull the first factor out of the sum, merge the second with $\\alpha^n$, then compare with the result of (i)."
+        ],
+        "explain": "<p><b>Where the time evolution comes from.</b> It is the Schrödinger equation $i\\hbar\\,\\partial_t|\\psi(t)\\rangle=H|\\psi(t)\\rangle$, nothing new. Two facts\n    from the script make it easy here:</p>\n    <ul><li><b>An energy eigenstate only picks up a phase</b> (script 2.5, the time-independent Schrödinger equation): if $H|n\\rangle=E_n|n\\rangle$, then\n    $|\\psi(t)\\rangle=e^{-iE_nt/\\hbar}|n\\rangle$ solves it. Check: $i\\hbar\\partial_t$ of it brings down $i\\hbar\\cdot(-iE_n/\\hbar)=E_n$, which is exactly what $H$ gives.</li>\n    <li><b>The equation is linear</b> (script 2.6): a superposition $\\sum_nc_n|n\\rangle$ evolves term by term, each with its own phase:\n    $\\sum_nc_ne^{-iE_nt/\\hbar}|n\\rangle$. Written as one operator this is $U(t)=e^{-iHt/\\hbar}$ (script eq. 11.66, valid because $H$ does not depend on time);\n    acting on $|n\\rangle$ the $H$ in the exponent just becomes the number $E_n$.</li></ul>\n    <p><b>Now the oscillator.</b> $E_n=\\hbar\\omega(n+\\tfrac12)$ (script 6.1), so $|n\\rangle\\to e^{-i\\omega(n+\\frac12)t}|n\\rangle$. Apply this to the expansion from (i):\n    $$|\\alpha\\rangle(t)=e^{-|\\alpha|^2/2}\\sum_n\\frac{\\alpha^n}{\\sqrt{n!}}e^{-i\\omega(n+\\frac12)t}|n\\rangle.$$\n    Split the phase: $e^{-i\\omega(n+\\frac12)t}=e^{-i\\omega t/2}\\,(e^{-i\\omega t})^n$. The first factor is the same for every $n$: pull it out of the sum. The second\n    has the power $n$, like $\\alpha^n$, so they merge: $\\alpha^n(e^{-i\\omega t})^n=(\\alpha e^{-i\\omega t})^n$. Also $|\\alpha e^{-i\\omega t}|=|\\alpha|$, so the prefactor\n    $e^{-|\\alpha|^2/2}$ is already the right one for the new label:\n    $$|\\alpha\\rangle(t)=e^{-i\\omega t/2}\\underbrace{e^{-|\\alpha(t)|^2/2}\\sum_n\\frac{\\alpha(t)^n}{\\sqrt{n!}}|n\\rangle}_{=|\\alpha(t)\\rangle\\text{ by (i)}},\\qquad\\alpha(t)=\\alpha e^{-i\\omega t}.$$</p>\n    <p><b>What it means.</b> The state stays a coherent state; only its label $\\alpha$ turns around the complex plane once per period. The overall $e^{-i\\omega t/2}$\n    is a global phase (unobservable); the rotation of $\\alpha$ is physical: it is the oscillation you see in (iii).</p>"
        },
        {
         "prompt": "(iii) Expectation values.",
         "reveal": "$x=\\sqrt{\\frac{\\hbar}{2m\\omega}}(a+a^\\dagger)$, $p=-i\\sqrt{\\frac{m\\hbar\\omega}2}(a-a^\\dagger)$: $\\langle x\\rangle=\\sqrt{\\frac{2\\hbar}{m\\omega}}|\\alpha|\\cos(\\omega t-\\phi_0)$, $\\langle p\\rangle=-\\sqrt{2m\\hbar\\omega}|\\alpha|\\sin(\\omega t-\\phi_0)$: the classical oscillation (Ehrenfest is exact for the oscillator, $\\langle V^\\prime(x)\\rangle=V^\\prime(\\langle x\\rangle)$).",
-        "explain": "<p>Write $x,p$ with $a,a^\\dagger$; then $\\langle a\\rangle=\\alpha(t)$ and $\\langle a^\\dagger\\rangle=\\bar\\alpha(t)$, so $\\langle x\\rangle\\propto\\mathrm{Re}\\,\\alpha(t)$, $\\langle p\\rangle\\propto\\mathrm{Im}\\,\\alpha(t)$:\n    a point going round a circle, which is exactly the classical oscillator. Ehrenfest (sheet 2) is exact here because the force is\n    linear.</p>"
+        "hints": [
+         "Write $x$ and $p$ in terms of $a$ and $a^\\dagger$. What do $a$ and $a^\\dagger$ give inside $\\langle\\alpha|\\cdot|\\alpha\\rangle$?",
+         "$a$ acts to the right and gives $\\alpha(t)$; $a^\\dagger$ acts to the left (take the adjoint of the eigenvalue equation) and gives $\\bar\\alpha(t)$.",
+         "So $\\langle x\\rangle\\propto\\mathrm{Re}\\,\\alpha(t)$, $\\langle p\\rangle\\propto\\mathrm{Im}\\,\\alpha(t)$; insert $\\alpha(t)$ from (ii) with $\\alpha=|\\alpha|e^{i\\phi_0}$."
+        ],
+        "explain": "<p><b>Tool:</b> express $x$ and $p$ through $a,a^\\dagger$ (script 6.1): $x=\\sqrt{\\frac\\hbar{2m\\omega}}(a+a^\\dagger)$, $p=-i\\sqrt{\\frac{m\\hbar\\omega}2}(a-a^\\dagger)$.\n    In $\\langle\\alpha(t)|\\,\\cdot\\,|\\alpha(t)\\rangle$, $a$ acting to the right gives $\\alpha(t)$, and $a^\\dagger$ acting to the left (the adjoint of $a|\\alpha\\rangle=\\alpha|\\alpha\\rangle$ is\n    $\\langle\\alpha|a^\\dagger=\\bar\\alpha\\langle\\alpha|$) gives $\\bar\\alpha(t)$. So $\\langle a+a^\\dagger\\rangle=2\\,\\mathrm{Re}\\,\\alpha(t)$ and $\\langle a-a^\\dagger\\rangle=2i\\,\\mathrm{Im}\\,\\alpha(t)$.</p>\n    <p><b>Insert $\\alpha(t)$:</b> with $\\alpha=|\\alpha|e^{i\\phi_0}$, $\\alpha(t)=|\\alpha|e^{-i(\\omega t-\\phi_0)}$, real part $|\\alpha|\\cos(\\omega t-\\phi_0)$, imaginary part\n    $-|\\alpha|\\sin(\\omega t-\\phi_0)$. That is the classical oscillator: $\\langle p\\rangle=m\\frac{d}{dt}\\langle x\\rangle$. Ehrenfest (sheet 2) holds exactly here because the force\n    $-m\\omega^2x$ is linear, so $\\langle V'(x)\\rangle=V'(\\langle x\\rangle)$.</p>"
        },
        {
         "prompt": "(iv) Minimal uncertainty.",
         "reveal": "With $aa^\\dagger=a^\\dagger a+1$: $\\langle x^2\\rangle=\\frac{\\hbar}{2m\\omega}(1+2|\\alpha|^2+\\alpha^2+\\bar\\alpha^2)$, so $(\\Delta x)^2=\\frac{\\hbar}{2m\\omega}$, $(\\Delta p)^2=\\frac{m\\hbar\\omega}2$, $\\Delta x\\Delta p=\\hbar/2$ at all times.",
-        "explain": "<p>For $\\langle x^2\\rangle$ expand $(a+a^\\dagger)^2$ and bring every $a$ to the right ($aa^\\dagger=a^\\dagger a+1$); then $a$ acts on the right ket\n    and $a^\\dagger$ on the left bra as $\\alpha$, $\\bar\\alpha$. The only $\\alpha$-independent leftover is the 1: $(\\Delta x)^2=\\frac{\\hbar}{2m\\omega}$, the\n    ground-state value. Coherent states are shifted ground states: minimal uncertainty forever.</p>"
+        "hints": [
+         "You need $\\langle x^2\\rangle$; $\\langle x\\rangle$ you have from (iii). Which ordering of $a,a^\\dagger$ can you evaluate directly in a coherent state?",
+         "Expand $(a+a^\\dagger)^2$. Terms with $a^\\dagger$ to the left of $a$ are easy; rewrite $aa^\\dagger$ with $[a,a^\\dagger]=1$.",
+         "Subtract $\\langle x\\rangle^2$: almost everything cancels. Do the same for $p$ and multiply."
+        ],
+        "explain": "<p><b>Plan:</b> $(\\Delta x)^2=\\langle x^2\\rangle-\\langle x\\rangle^2$; $\\langle x\\rangle$ is known from (iii) (take $t=0$). For $\\langle x^2\\rangle$ expand\n    $(a+a^\\dagger)^2=a^2+a^{\\dagger2}+aa^\\dagger+a^\\dagger a$. The term $aa^\\dagger$ has $a$ on the wrong side (it would act on the bra as $a^\\dagger$ does not); use\n    $[a,a^\\dagger]=1$: $aa^\\dagger=a^\\dagger a+1$. Now every term has $a^\\dagger$'s left of $a$'s, and the expectation value replaces $a\\to\\alpha$, $a^\\dagger\\to\\bar\\alpha$:\n    $\\langle x^2\\rangle=\\frac\\hbar{2m\\omega}(\\alpha^2+\\bar\\alpha^2+2|\\alpha|^2+1)$.</p>\n    <p><b>Subtract</b> $\\langle x\\rangle^2=\\frac\\hbar{2m\\omega}(\\alpha+\\bar\\alpha)^2=\\frac\\hbar{2m\\omega}(\\alpha^2+\\bar\\alpha^2+2|\\alpha|^2)$: only the $1$ survives. Same for $p$. So $\\Delta x$, $\\Delta p$ are\n    the ground-state values and $\\Delta x\\Delta p=\\hbar/2$; by (ii) the state stays coherent, so this holds at all times. A coherent state is the ground state shifted in phase space.</p>"
        },
        {
         "prompt": "(v) Completeness.",
         "reveal": "Polar coordinates $\\alpha=re^{i\\theta}$, $d\\alpha^*d\\alpha=2i\\,r\\,dr\\,d\\theta$: the $\\theta$ integral gives $2\\pi\\delta_{nm}$, then $\\frac{2}{n!}\\int_0^\\infty e^{-r^2}r^{2n+1}dr=\\frac{\\Gamma(n+1)}{n!}=1$: $\\sum_n|n\\rangle\\langle n|=I$.",
-        "explain": "<p><b>Polar coordinates in the complex plane:</b> the angular integral of $e^{i(n-m)\\theta}$ is $2\\pi\\delta_{nm}$, so only diagonal terms\n    $|n\\rangle\\langle n|$ survive; the radial integral is a Gamma function equal to $n!$, which cancels the $1/n!$. What is left is\n    $\\sum_n|n\\rangle\\langle n|=I$. (Coherent states are overcomplete: not orthogonal, but they still resolve the identity.)</p>"
+        "hints": [
+         "Insert the expansion from (i) for both the ket and the bra: what double sum do you get?",
+         "Polar coordinates $\\alpha=re^{i\\theta}$; the measure $\\frac{d\\alpha^*d\\alpha}{2\\pi i}$ becomes $\\frac{r\\,dr\\,d\\theta}{\\pi}$. Where does $\\theta$ appear?",
+         "The $\\theta$ integral of $e^{i(n-m)\\theta}$ kills $n\\ne m$; for the radial integral substitute $u=r^2$ and recognise $\\Gamma(n+1)=n!$."
+        ],
+        "explain": "<p><b>Strategy:</b> insert the expansion from (i) twice: $|\\alpha\\rangle\\langle\\alpha|=e^{-|\\alpha|^2}\\sum_{n,m}\\frac{\\alpha^n\\bar\\alpha^m}{\\sqrt{n!m!}}|n\\rangle\\langle m|$, and integrate over the\n    complex plane in polar coordinates $\\alpha=re^{i\\theta}$ (the measure $\\frac{d\\alpha^*d\\alpha}{2\\pi i}=\\frac{r\\,dr\\,d\\theta}\\pi$).</p>\n    <p><b>The angle</b> appears only in $\\alpha^n\\bar\\alpha^m=r^{n+m}e^{i(n-m)\\theta}$, and $\\int_0^{2\\pi}e^{i(n-m)\\theta}d\\theta=2\\pi\\delta_{nm}$: only $n=m$ survives. <b>The radius:</b>\n    $\\frac{2}{n!}\\int_0^\\infty e^{-r^2}r^{2n+1}dr$; substitute $u=r^2$: $\\frac1{n!}\\int_0^\\infty e^{-u}u^ndu=\\frac{\\Gamma(n+1)}{n!}=1$. What remains is $\\sum_n|n\\rangle\\langle n|=I$.\n    (Coherent states are not orthogonal, $|\\langle\\beta|\\alpha\\rangle|^2=e^{-|\\alpha-\\beta|^2}$, yet they resolve the identity: &ldquo;overcomplete&rdquo;.)</p>"
        },
        {
         "prompt": "(vi) Wave function.",
         "reveal": "$\\left(\\sqrt{\\frac{m\\omega}{2\\hbar}}x+\\sqrt{\\frac{\\hbar}{2m\\omega}}\\frac{d}{dx}\\right)\\psi_\\alpha=\\alpha\\psi_\\alpha$ gives $\\psi_\\alpha=A\\exp\\left[-\\frac{m\\omega}{2\\hbar}\\left(x-\\sqrt{\\frac{2\\hbar}{m\\omega}}\\alpha\\right)^2\\right]$. For $\\alpha=0$ it is the ground state, which we already knew is Gaussian.",
-        "explain": "<p>In position space $a$ is the differential operator $\\sqrt{\\frac{m\\omega}{2\\hbar}}x+\\sqrt{\\frac{\\hbar}{2m\\omega}}\\frac{d}{dx}$. The eigenvalue equation is\n    first order, $\\psi'=(\\text{linear in }x)\\psi$, so $\\psi$ is the exponential of a quadratic: the ground-state Gaussian shifted to the\n    centre $\\sqrt{2\\hbar/m\\omega}\\,\\alpha$.</p>"
+        "hints": [
+         "Go to position space: the eigenvalue equation $a\\psi=\\alpha\\psi$ becomes a differential equation. Of which order?",
+         "With $p=-i\\hbar\\,d/dx$, $a$ is $\\sqrt{\\frac{m\\omega}{2\\hbar}}x+\\sqrt{\\frac\\hbar{2m\\omega}}\\frac d{dx}$: a first-order linear ODE, $\\psi'=f(x)\\psi$.",
+         "Integrate: $\\psi=A\\exp\\int f\\,dx$; the exponent is quadratic in $x$, so complete the square to read off the centre."
+        ],
+        "explain": "<p><b>Turn the definition into a differential equation.</b> In position space $p=-i\\hbar\\frac d{dx}$, so $a=\\sqrt{\\frac{m\\omega}{2\\hbar}}x+\\sqrt{\\frac\\hbar{2m\\omega}}\\frac d{dx}$\n    and $a|\\alpha\\rangle=\\alpha|\\alpha\\rangle$ becomes the first-order equation $\\psi'=\\left(\\sqrt{\\frac{2m\\omega}\\hbar}\\alpha-\\frac{m\\omega}\\hbar x\\right)\\psi$.</p>\n    <p><b>Solve it</b> like $\\psi'=f(x)\\psi$: $\\psi=A\\exp\\int f=A\\exp\\left(-\\frac{m\\omega}{2\\hbar}x^2+\\sqrt{\\frac{2m\\omega}\\hbar}\\alpha x\\right)$; completing the square gives\n    $A'\\exp\\left[-\\frac{m\\omega}{2\\hbar}\\left(x-\\sqrt{\\frac{2\\hbar}{m\\omega}}\\alpha\\right)^2\\right]$: the ground-state Gaussian, centred at $\\sqrt{2\\hbar/m\\omega}\\,\\mathrm{Re}\\,\\alpha$ (the imaginary\n    part of $\\alpha$ becomes a momentum phase $e^{i\\langle p\\rangle x/\\hbar}$). For $\\alpha=0$ it is $\\psi_0$, the Gaussian of sheet 3 Q1, which the ladder method already gave.</p>"
        }
       ],
       "keyPoints": [
@@ -1161,16 +1231,31 @@
        {
         "prompt": "(i) Product of series.",
         "reveal": "$\\prod_j\\left(\\sum_{n_j}s^{n_j}\\right)=\\sum_nc_ns^n$ where $c_n$ counts the terms with $n_1+\\dots+n_k=n$, i.e. $c_n=D_n^k$.",
+        "hints": [
+         "Multiply out $k$ geometric series $\\sum_{n_j}s^{n_j}$. Which terms give $s^n$?",
+         "Each term of the product is $s^{n_1+\\dots+n_k}$; group the terms by the value of the exponent.",
+         "The coefficient of $s^n$ is the number of tuples $(n_1,\\dots,n_k)$ with sum $n$: compare with the definition of $D_n^k$."
+        ],
         "explain": "<p><b>Multiplying out</b> a product of $k$ series gives every term $s^{n_1}\\cdots s^{n_k}=s^{n_1+\\dots+n_k}$ once. Collecting all terms with the\n    same total $n$, their number is by definition $D_n^k$. This is a generating function: counting turned into algebra.</p>"
        },
        {
         "prompt": "(ii) Geometric series.",
         "reveal": "Each factor is $(1-s)^{-1}$, so $F^k=(1-s)^{-k}=\\sum_n\\binom{n+k-1}{n}s^n$ (binomial series or $\\frac{1}{(k-1)!}\\frac{d^{k-1}}{ds^{k-1}}\\frac1{1-s}$).",
+        "hints": [
+         "Each factor of the product in (i) is a geometric series. What is it summed?",
+         "$\\sum_ns^n=\\frac1{1-s}$ for $|s|<1$, so $F^k=(1-s)^{-k}$. Now expand $(1-s)^{-k}$ again in powers of $s$.",
+         "Either the binomial series $(1-s)^{-k}=\\sum_n\\binom{-k}{n}(-s)^n$, or differentiate $\\frac1{1-s}$ $(k-1)$ times and divide by $(k-1)!$."
+        ],
         "explain": "<p>Each factor is a geometric series $\\frac1{1-s}$, so $F^k=(1-s)^{-k}$. Its Taylor coefficients follow from the binomial series (or from\n    differentiating $\\frac1{1-s}$ $k-1$ times): $\\binom{n+k-1}{n}$, the \"stars and bars\" count.</p>"
        },
        {
         "prompt": "(iii) Oscillators.",
         "reveal": "$E=\\hbar\\omega(N+\\frac k2)$ with $N=n_1+\\dots+n_k$: 2D $D_N^2=N+1$, 3D $D_N^3=\\frac{(N+1)(N+2)}2$ (1, 3, 6, 10, ...).",
+        "hints": [
+         "For the isotropic oscillator in $k$ dimensions, which number fixes the energy?",
+         "$E=\\hbar\\omega(N+\\frac k2)$ with $N=n_1+\\dots+n_k$: the degeneracy of level $N$ is the number of ways to write $N$ as such a sum.",
+         "Insert $k=2$ and $k=3$ into $D_N^k=\\binom{N+k-1}{N}$ and simplify."
+        ],
         "explain": "<p>A $k$-dimensional isotropic oscillator has energy $\\hbar\\omega(n_1+\\dots+n_k+\\frac k2)$: the degeneracy of level $N$ is the number of ways\n    to distribute $N$ quanta over $k$ directions, $D_N^k$. For $k=2$: $N+1$; for $k=3$: $\\frac{(N+1)(N+2)}{2}$.</p>"
        }
       ],

@@ -31,16 +31,31 @@
        {
         "prompt": "Draw the construction and express $\\overline{DC}$.",
         "reveal": "<img class=\"fig\" src=\"content/solid-state/fig/s1q1-trapezoid.png\" alt=\"Trapezoid ABCD with AB = AD = BC = a and the angle phi at A and at B\"><br>A trapezoid with $\\overline{AB}=\\overline{AD}=\\overline{BC}=a$. With $A$ at the origin and $B=(a,0)$: $D=a(\\cos\\phi,\\sin\\phi)$, $C=(a-a\\cos\\phi,\\,a\\sin\\phi)$, so $\\overline{DC}=(1-2\\cos\\phi)\\,a$ and $\\vec{DC}\\parallel\\vec{AB}$.",
+        "hints": [
+         "Is a rotation axis through $A$ also an axis through $B$? Why may you rotate about both?",
+         "All lattice points are equivalent, so yes. Put $A$ at the origin and $B=(a,0)$; write $D$ (rotate $B$ about $A$ by $\\phi$) and $C$ (rotate $A$ about $B$ by $-\\phi$) in coordinates.",
+         "$C$ and $D$ have the same $y$-coordinate, so $\\vec{DC}\\parallel\\vec{AB}$; subtract the $x$-coordinates."
+        ],
         "explain": "<p><b>Why this construction.</b> A rotation axis through one lattice point is an axis through <i>every</i> lattice point (all\n    points are equivalent). So we may rotate about $A$ and also about $B$, and every rotated lattice point must again be a lattice point.</p>\n    <p><b>Coordinates.</b> Put $A$ at the origin, $B=(a,0)$. Rotating $B$ about $A$ by $\\phi$ gives $D=(a\\cos\\phi,a\\sin\\phi)$; rotating\n    $A$ about $B$ by $-\\phi$ gives $C=(a-a\\cos\\phi,a\\sin\\phi)$. Both have the same height $a\\sin\\phi$, so $\\vec{DC}$ is horizontal,\n    parallel to $\\vec{AB}$, with length $x_C-x_D=a-2a\\cos\\phi$.</p>"
        },
        {
         "prompt": "Use that $C$ and $D$ are lattice points.",
         "reveal": "If the rotation is a symmetry, $C$ and $D$ are lattice points. $\\vec{DC}$ is parallel to $\\vec{AB}$, and $a$ is the lattice period in that direction, so $\\overline{DC}=(1-2\\cos\\phi)a=m\\,a$ with $m$ an integer. Hence $\\cos\\phi=\\frac{1-m}{2}\\in\\{\\pm1,\\pm\\frac12,0\\}$.",
+        "hints": [
+         "$C$ and $D$ must be lattice points on a line parallel to $\\vec{AB}$. How far apart can two such points be?",
+         "$a$ is the shortest lattice distance, so along that direction lattice points are spaced by $a$: $\\overline{DC}=ma$, $m$ integer.",
+         "Solve $(1-2\\cos\\phi)=m$ for $\\cos\\phi$ and use $-1\\le\\cos\\phi\\le1$ to list the allowed $m$."
+        ],
         "explain": "<p><b>The key argument.</b> $C$ and $D$ are lattice points on a line parallel to $\\vec{AB}$. Along that direction the lattice repeats\n    with period $a$ (we chose $a$ as the shortest distance), so two lattice points on such a line are an <i>integer</i> number of periods\n    apart: $(1-2\\cos\\phi)a=ma$.</p>\n    <p><b>Solve for $\\cos\\phi$:</b> $\\cos\\phi=\\frac{1-m}{2}$. Since $-1\\le\\cos\\phi\\le1$, only $m=-1,0,1,2,3$ are possible, giving\n    $\\cos\\phi=1,\\frac12,0,-\\frac12,-1$.</p>"
        },
        {
         "prompt": "Read off the allowed axes.",
         "reveal": "$\\phi=0^\\circ\\,(360^\\circ),\\ 180^\\circ,\\ 120^\\circ,\\ 90^\\circ,\\ 60^\\circ$: rotation axes with $n=1,2,3,4,6$. A 5-fold or 7-fold axis is incompatible with translation symmetry (this is why quasicrystals are not periodic).",
+        "hints": [
+         "Convert the allowed values of $\\cos\\phi$ into angles.",
+         "$\\cos\\phi\\in\\{1,\\frac12,0,-\\frac12,-1\\}$; then $n=2\\pi/\\phi$.",
+         "Check $n=5$: is $\\cos72^\\circ$ of the form $\\frac{1-m}2$?"
+        ],
         "explain": "<p>$\\cos\\phi=1,\\frac12,0,-\\frac12,-1$ means $\\phi=360^\\circ,60^\\circ,90^\\circ,120^\\circ,180^\\circ$, i.e. $n=2\\pi/\\phi=1,6,4,3,2$. A\n    5-fold axis would need $\\cos72^\\circ=0.309$, which is not of the form $\\frac{1-m}{2}$: a pentagon pattern cannot tile the plane\n    periodically.</p>"
        }
       ],
@@ -77,21 +92,41 @@
        {
         "prompt": "(a) Primitive cells.",
         "reveal": "<img class=\"fig\" src=\"content/solid-state/fig/s1q2-diatomic.png\" alt=\"Square arrangement of filled and empty circles with three primitive cells drawn: two parallelograms and the square Wigner-Seitz cell around a filled circle\"><br>Any cell that contains exactly one filled and one empty circle and tiles the plane is primitive: the square, any sheared parallelogram with the same base and height, and the Wigner–Seitz cell (marked WZ: the square around one filled circle whose corners are the four neighbouring empty circles).",
+        "hints": [
+         "Which translations map the whole crystal onto itself? (A filled circle must land on a filled one.)",
+         "The lattice is the square grid of filled circles. A primitive cell holds one lattice point, i.e. one filled and one empty atom.",
+         "Wigner–Seitz: the region closer to one lattice point than to any other (perpendicular bisectors to the neighbours)."
+        ],
         "explain": "<p><b>What \"primitive\" means.</b> The lattice is the set of translations that map the whole crystal onto itself. Here a filled\n    circle must land on a filled one, so the lattice is the square grid of filled circles (spacing $a$). A primitive cell contains\n    exactly one lattice point; since every lattice point carries one filled and one empty atom (the basis), each primitive cell holds\n    one of each. Many shapes do this; the Wigner–Seitz cell is the special one built from all points closer to one lattice point than\n    to any other.</p>"
        },
        {
         "prompt": "(b) Area.",
         "reveal": "$A=a^2$. If the two kinds are identical, the nearest-neighbour distance becomes $a^*=a/\\sqrt2$ and the lattice is a square lattice rotated by $45^\\circ$ with $A^*=a^{*2}=a^2/2$: half the area, because the cell now holds one atom instead of two.",
+        "hints": [
+         "All primitive cells have the same area. What is the area of the square cell?",
+         "Identical atoms: is the shift by $(\\frac a2,\\frac a2)$ now a symmetry? What does that do to the lattice?",
+         "New nearest-neighbour distance $a/\\sqrt2$, square lattice rotated by $45^\\circ$: compute its cell area."
+        ],
         "explain": "<p><b>Area.</b> All primitive cells of a lattice have the same area: one square of side $a$, $A=a^2$.</p>\n    <p><b>Identical atoms.</b> Now the shift to the square centre (length $a/\\sqrt2$, diagonal direction) also maps the crystal onto itself:\n    there are more lattice translations, the lattice is denser, and its cell is smaller. The new lattice is a square lattice of spacing\n    $a/\\sqrt2$, rotated by $45^\\circ$: area $a^2/2$, one atom per cell.</p>"
        },
        {
         "prompt": "(c) Lattice vectors and basis.",
         "reveal": "$\\mathbf a_1=a\\hat{\\mathbf x}$, $\\mathbf a_2=a\\hat{\\mathbf y}$ with the basis: one atom at $(0,0)$ and the other at $(\\frac12,\\frac12)$ (in units of $\\mathbf a_1,\\mathbf a_2$). For identical atoms these are no longer primitive; one choice is $\\mathbf a_1=\\frac a2\\hat{\\mathbf x}+\\frac a2\\hat{\\mathbf y}$, $\\mathbf a_2=-\\frac a2\\hat{\\mathbf x}+\\frac a2\\hat{\\mathbf y}$ with a single atom at $(0,0)$.",
+        "hints": [
+         "Lattice vectors: the two shortest independent translations. Basis: the atoms in one cell, in fractions of them.",
+         "Different atoms: $a\\hat x$, $a\\hat y$, atoms at $(0,0)$ and $(\\frac12,\\frac12)$.",
+         "Identical atoms: use the diagonal half-steps $\\frac a2(\\hat x\\pm\\hat y)$ as lattice vectors; how many atoms per cell now?"
+        ],
         "explain": "<p><b>Lattice vectors</b> are the two shortest independent translations of the lattice; the <b>basis</b> lists the atoms in one cell in\n    fractions of them. Different kinds: $a\\hat x$, $a\\hat y$, basis = filled atom at $(0,0)$, empty one at $(\\frac12,\\frac12)$. Identical: the\n    diagonal half-steps are now lattice vectors, so the cell contains a single atom.</p>"
        },
        {
         "prompt": "(d), (e) Three dimensions.",
         "reveal": "(d) The lattice is <b>simple cubic</b>; the basis is one atom at $(0,0,0)$ and the other at $(\\frac12,\\frac12,\\frac12)$ (the CsCl structure). It is not BCC: a lattice translation must map the crystal onto itself, and $(\\frac12,\\frac12,\\frac12)$ maps one kind of atom onto the other. (e) With identical atoms that translation becomes a symmetry: the lattice is <b>BCC</b>.",
+        "hints": [
+         "Corners of a cube one kind, centre the other: is the shift by $(\\frac12,\\frac12,\\frac12)a$ a symmetry?",
+         "No: it maps one kind onto the other. So only the cube edges are lattice vectors; the centre atom is part of the basis.",
+         "Identical atoms: that shift becomes a symmetry. Which lattice has points at the corners and the body centre?"
+        ],
         "explain": "<p><b>3D, different atoms.</b> The translation by $(\\frac12,\\frac12,\\frac12)a$ would carry a corner atom onto the centre atom, which is a\n    different kind: not a symmetry. Only the cube edges are lattice translations, so the lattice is simple cubic with a two-atom basis\n    (like CsCl).</p>\n    <p><b>3D, identical atoms.</b> Now that half-diagonal shift is a symmetry, and adding it to the simple cubic translations gives the BCC\n    lattice with one atom per lattice point. Rule to remember: the lattice is decided by which shifts map the crystal onto itself, not by\n    where the atoms happen to sit.</p>"
        }
       ],
@@ -128,16 +163,31 @@
        {
         "prompt": "(a) Orthogonality.",
         "reveal": "Compactly $\\vec g_i=\\frac{\\epsilon_{ijk}}{2}\\,2\\pi\\frac{\\vec a_j\\times\\vec a_k}{\\vec a_1\\cdot(\\vec a_2\\times\\vec a_3)}$ (summed over $j,k$), so $\\vec g_i\\cdot\\vec a_l=\\frac{\\epsilon_{ijk}}{2}2\\pi\\frac{\\vec a_l\\cdot(\\vec a_j\\times\\vec a_k)}{\\vec a_1\\cdot(\\vec a_2\\times\\vec a_3)}$. For $i\\ne l$ the vector $\\vec a_l$ appears twice in the triple product: zero. For $i=l$ the two terms ($jk$ and $kj$) are equal by $\\epsilon_{ijk}=-\\epsilon_{ikj}$, $\\vec a_j\\times\\vec a_k=-\\vec a_k\\times\\vec a_j$, and the triple product is cyclic: $2\\pi$.",
+        "hints": [
+         "$\\vec a_2\\times\\vec a_3$ is perpendicular to which vectors? That settles $\\vec g_1\\cdot\\vec a_2$ and $\\vec g_1\\cdot\\vec a_3$.",
+         "For $\\vec g_1\\cdot\\vec a_1$, the numerator becomes $\\vec a_1\\cdot(\\vec a_2\\times\\vec a_3)$, the same as the denominator.",
+         "For the general case use a triple product with a repeated vector (zero) and cyclic invariance of the triple product."
+        ],
         "explain": "<p><b>How $\\vec g_1$ is built.</b> $\\vec a_2\\times\\vec a_3$ is perpendicular to both $\\vec a_2$ and $\\vec a_3$, so $\\vec g_1\\cdot\\vec a_2=\\vec g_1\\cdot\\vec a_3=0$\n    automatically. The denominator $\\vec a_1\\cdot(\\vec a_2\\times\\vec a_3)$ (the cell volume) is chosen so that $\\vec g_1\\cdot\\vec a_1=2\\pi$\n    exactly. That is all $\\vec g_i\\cdot\\vec a_l=2\\pi\\delta_{il}$ says.</p>\n    <p><b>The $\\epsilon$ notation</b> is just a compact way to write the three cyclic formulas at once; the vanishing for $i\\ne l$ is the\n    statement \"a triple product with a repeated vector is zero\".</p>"
        },
        {
         "prompt": "(b) Reciprocal of the reciprocal.",
         "reveal": "With $\\vec R=n_i\\vec a_i$ and $\\vec G=m_i\\vec g_i$, part (a) gives $e^{i\\vec G\\cdot\\vec R}=1$: this defines the reciprocal lattice. The reciprocal of the reciprocal is the set of $\\vec K$ with $e^{i\\vec K\\cdot\\vec G}=1$ for all $\\vec G$. Every $\\vec R$ qualifies (the scalar product is symmetric). Conversely, suppose $\\vec r=x_i\\vec a_i$ qualifies with some non-integer $x_i$. Choose $\\vec G=\\vec g_i$: $e^{i\\vec r\\cdot\\vec G}=e^{2\\pi ix_i}\\ne1$. Contradiction, so the set is exactly the Bravais lattice.",
+        "hints": [
+         "Write $\\vec R=n_i\\vec a_i$, $\\vec G=m_i\\vec g_i$ and use (a): what is $\\vec G\\cdot\\vec R$?",
+         "$e^{i\\vec G\\cdot\\vec R}=1$ defines the reciprocal lattice. Apply the same definition to the $\\vec G$'s: which $\\vec K$ satisfy $e^{i\\vec K\\cdot\\vec G}=1$ for all $\\vec G$?",
+         "Every $\\vec R$ does. Conversely, take $\\vec K=x_i\\vec a_i$ and test it with $\\vec G=\\vec g_j$: what does that force on $x_j$?"
+        ],
         "explain": "<p><b>Why $e^{i\\vec G\\cdot\\vec R}=1$ is the definition.</b> With $\\vec R=n_i\\vec a_i$, $\\vec G=m_i\\vec g_i$ and (a):\n    $\\vec G\\cdot\\vec R=2\\pi\\sum_in_im_i$, an integer times $2\\pi$. The reciprocal lattice is exactly the set of wave vectors whose plane\n    waves look the same at every lattice point.</p>\n    <p><b>The argument.</b> Apply the same definition again, starting from the $\\vec G$'s. Every $\\vec R$ works (the condition is symmetric in\n    $\\vec R$ and $\\vec G$). And nothing else works: for a point with a non-integer coordinate $x_i$, the test vector $\\vec g_i$ gives\n    the phase $2\\pi x_i$, not a multiple of $2\\pi$. So we get back exactly the original lattice.</p>"
        },
        {
         "prompt": "(c) Volume.",
         "reveal": "Insert $\\vec g_1$: the claim becomes $(\\vec a_2\\times\\vec a_3)\\cdot(\\vec g_2\\times\\vec g_3)=(2\\pi)^2$. The Lagrange identity $(\\vec a\\times\\vec b)\\cdot(\\vec c\\times\\vec d)=(\\vec a\\cdot\\vec c)(\\vec b\\cdot\\vec d)-(\\vec b\\cdot\\vec c)(\\vec a\\cdot\\vec d)$ with $\\vec g_i\\cdot\\vec a_j=2\\pi\\delta_{ij}$ gives $(2\\pi)(2\\pi)-0$. So $V^*=(2\\pi)^3/V$: a large cell in real space is a small cell in reciprocal space.",
+        "hints": [
+         "Insert the definition of $\\vec g_1$ into $\\vec g_1\\cdot(\\vec g_2\\times\\vec g_3)$. What kind of product appears?",
+         "$(\\vec a_2\\times\\vec a_3)\\cdot(\\vec g_2\\times\\vec g_3)$: a dot product of two cross products. Use the Lagrange identity.",
+         "Every $\\vec a_i\\cdot\\vec g_j$ is $2\\pi$ or 0."
+        ],
         "explain": "<p><b>The trick.</b> Write $\\vec g_1$ out: $\\vec g_1\\cdot(\\vec g_2\\times\\vec g_3)=\\frac{2\\pi}{V}(\\vec a_2\\times\\vec a_3)\\cdot(\\vec g_2\\times\\vec g_3)$.\n    A dot product of two cross products is evaluated with the Lagrange identity, and every $\\vec a\\cdot\\vec g$ in it is either $2\\pi$ or\n    $0$: $(\\vec a_2\\cdot\\vec g_2)(\\vec a_3\\cdot\\vec g_3)-(\\vec a_3\\cdot\\vec g_2)(\\vec a_2\\cdot\\vec g_3)=(2\\pi)^2$. Together: $(2\\pi)^3/V$.</p>\n    <p><b>Meaning.</b> Big real-space cell, small reciprocal cell: the same \"large in $x$, small in $k$\" as for Fourier transforms.</p>"
        }
       ],
@@ -181,26 +231,51 @@
        {
         "prompt": "(a) Primitive vectors.",
         "reveal": "<img class=\"fig\" src=\"content/solid-state/fig/s2q1-bcc-cell.png\" alt=\"Conventional BCC cube with the primitive vectors a1, a2, a3 pointing from a corner to three body centres and the primitive cell shaded\"><br>$\\mathbf a_1=\\frac a2(-\\hat{\\mathbf x}+\\hat{\\mathbf y}+\\hat{\\mathbf z})$, $\\mathbf a_2=\\frac a2(\\hat{\\mathbf x}-\\hat{\\mathbf y}+\\hat{\\mathbf z})$, $\\mathbf a_3=\\frac a2(\\hat{\\mathbf x}+\\hat{\\mathbf y}-\\hat{\\mathbf z})$. The cube has volume $a^3$ and two lattice points, so the primitive cell must have $a^3/2$; indeed $(\\mathbf a_1\\times\\mathbf a_2)\\cdot\\mathbf a_3=a^3/2$.",
+        "hints": [
+         "BCC: lattice points at the cube corners and centres. Which short vectors from one point reach three other lattice points?",
+         "From the body centre to three corners: $\\frac a2(\\pm1,\\pm1,\\pm1)$ with one sign flipped. Check they generate the corners too.",
+         "Volume: the cube holds 2 lattice points, so the primitive cell is $a^3/2$; verify with the triple product."
+        ],
         "explain": "<p><b>Why these vectors.</b> In BCC every corner and every body centre is a lattice point. The vectors from a corner to the centres of\n    three neighbouring cubes, $\\frac a2(\\pm1,\\pm1,\\pm1)$ with one sign flipped, are three short independent lattice vectors, and every\n    lattice point (corners included: $\\mathbf a_2+\\mathbf a_3=a\\hat x$) is an integer combination of them.</p>\n    <p><b>Volume check without computing.</b> The cube $a^3$ contains $8\\cdot\\frac18+1=2$ lattice points, so one primitive cell (one point)\n    has $a^3/2$.</p>"
        },
        {
         "prompt": "(b) Reciprocal vectors.",
         "reveal": "$\\mathbf b_1=2\\pi\\frac{\\mathbf a_2\\times\\mathbf a_3}{\\mathbf a_1\\cdot(\\mathbf a_2\\times\\mathbf a_3)}=\\frac{2\\pi}{a}(\\hat{\\mathbf y}+\\hat{\\mathbf z})$, $\\mathbf b_2=\\frac{2\\pi}{a}(\\hat{\\mathbf x}+\\hat{\\mathbf z})$, $\\mathbf b_3=\\frac{2\\pi}{a}(\\hat{\\mathbf x}+\\hat{\\mathbf y})$. Check: $\\mathbf a_1\\cdot\\mathbf b_1=\\frac a2\\frac{2\\pi}{a}(1+1)=2\\pi$, $\\mathbf a_1\\cdot\\mathbf b_2=\\frac a2\\frac{2\\pi}a(-1+1)=0$.",
+        "hints": [
+         "Apply $\\vec b_1=2\\pi\\frac{\\vec a_2\\times\\vec a_3}{\\vec a_1\\cdot(\\vec a_2\\times\\vec a_3)}$. Start with the cross product.",
+         "$(1,-1,1)\\times(1,1,-1)$ component by component; the volume is $a^3/2$.",
+         "Check $\\vec a_i\\cdot\\vec b_j=2\\pi\\delta_{ij}$ for at least one diagonal and one off-diagonal pair."
+        ],
         "explain": "<p><b>The calculation.</b> $\\mathbf a_2\\times\\mathbf a_3=\\frac{a^2}{4}(1,-1,1)\\times(1,1,-1)=\\frac{a^2}{4}(0,2,2)=\\frac{a^2}{2}(0,1,1)$. Divide by the\n    volume $a^3/2$ and multiply by $2\\pi$: $\\mathbf b_1=\\frac{2\\pi}{a}(0,1,1)$. The others follow by cycling. The check $\\mathbf a_i\\cdot\\mathbf b_j=2\\pi\\delta_{ij}$\n    is the quickest way to catch a sign error.</p>"
        },
        {
         "prompt": "(c) Which lattice?",
         "reveal": "<img class=\"fig\" src=\"content/solid-state/fig/s2q1-reciprocal-cell.png\" alt=\"A cube of edge 4 pi over a with points on corners and face centres; b1, b2, b3 point from a corner to three face centres\"><br>Vectors from a cube corner to the centres of the three adjacent faces: an <b>FCC</b> lattice with conventional cube edge $4\\pi/a$, volume $(4\\pi/a)^3$.",
+        "hints": [
+         "Look at $(0,1,1)$, $(1,0,1)$, $(1,1,0)$ in units of $2\\pi/a$. From a cube corner, where do they point?",
+         "To the centres of three faces of a cube. Which lattice has primitive vectors 'corner to face centre'?",
+         "FCC. The cube edge is twice the unit: $2\\cdot\\frac{2\\pi}a$."
+        ],
         "explain": "<p><b>Recognise the shape.</b> $(0,1,1)$, $(1,0,1)$, $(1,1,0)$ in units of $2\\pi/a$ point from a cube corner to face centres of a cube\n    of edge $2\\cdot\\frac{2\\pi}{a}=\\frac{4\\pi}{a}$. \"Corner to face centres\" are exactly the primitive vectors of FCC. So the reciprocal of BCC\n    is FCC, conventional cube $(4\\pi/a)^3$.</p>"
        },
        {
         "prompt": "(d) First Brillouin zone.",
         "reveal": "<img class=\"fig\" src=\"content/solid-state/fig/s2q1-first-bz.png\" alt=\"Rhombic dodecahedron: the Wigner-Seitz cell of the FCC lattice\"><br>The first Brillouin zone is the Wigner–Seitz cell of the reciprocal lattice. Each FCC point has 12 nearest neighbours, so the cell is bounded by 12 planes: a rhombic dodecahedron. Its volume is that of any primitive cell: $\\mathbf b_1\\cdot(\\mathbf b_2\\times\\mathbf b_3)=\\frac14\\left(\\frac{4\\pi}{a}\\right)^3=\\frac{(2\\pi)^3}{a^3/2}$, a quarter of the conventional cube because the FCC cube holds 4 lattice points.",
+        "hints": [
+         "The first Brillouin zone is the Wigner–Seitz cell of which lattice?",
+         "Of the reciprocal (FCC) lattice: count the nearest neighbours of an FCC point, each gives one face.",
+         "Volume of a primitive cell = $\\vec b_1\\cdot(\\vec b_2\\times\\vec b_3)$, or the conventional cube divided by the 4 points it holds."
+        ],
         "explain": "<p><b>Brillouin zone = Wigner–Seitz cell in $k$-space:</b> the region closer to $\\mathbf k=0$ than to any other reciprocal lattice point.\n    Its faces are the perpendicular bisector planes to the nearest neighbours. In FCC each point has 12 nearest neighbours, so 12\n    faces: the rhombic dodecahedron. Its volume is that of a primitive cell, $(2\\pi)^3/V_{\\rm real}=(2\\pi)^3/(a^3/2)$ (sheet 1 Q3).</p>"
        },
        {
         "prompt": "(e) FCC.",
         "reveal": "BCC and FCC are reciprocal to each other (the reciprocal of the reciprocal is the original, sheet 1 Q3): the reciprocal of FCC with cube edge $a$ is BCC with cube edge $4\\pi/a$, and its first Brillouin zone is a truncated octahedron (8 hexagons from the nearest neighbours, 6 squares from the next-nearest).",
+        "hints": [
+         "Remember sheet 1 Q3(b): what is the reciprocal of the reciprocal lattice?",
+         "If BCC (edge $a$) → FCC (edge $4\\pi/a$), then the FCC of edge $a$ goes to a BCC: with which edge?",
+         "Its zone: BCC has 8 nearest and 6 next-nearest neighbours close enough to cut faces."
+        ],
         "explain": "<p><b>No new calculation needed.</b> If the reciprocal of BCC is FCC, then the reciprocal of that FCC is BCC again (reciprocal of the\n    reciprocal = original). So FCC (edge $a$) ↔ BCC (edge $4\\pi/a$). Its zone: the BCC point has 8 nearest neighbours (hexagonal faces) and 6\n    next-nearest ones close enough to cut the corners (square faces): the truncated octahedron.</p>"
        }
       ],
@@ -238,16 +313,31 @@
        {
         "prompt": "(a) Perpendicular.",
         "reveal": "The $(hkl)$ plane cuts the axes at $\\mathbf a_1/h$, $\\mathbf a_2/k$, $\\mathbf a_3/l$. Two vectors in the plane: $\\mathbf v_1=\\mathbf a_1/h-\\mathbf a_2/k$, $\\mathbf v_2=\\mathbf a_1/h-\\mathbf a_3/l$. With $[hkl]=h\\mathbf a_1+k\\mathbf a_2+l\\mathbf a_3$ and orthogonal axes: $[hkl]\\cdot\\mathbf v_1=|\\mathbf a_1|^2-|\\mathbf a_2|^2=0$ because $|\\mathbf a_1|=|\\mathbf a_2|=|\\mathbf a_3|$ in a cubic lattice; the same for $\\mathbf v_2$.",
+        "hints": [
+         "Where does the plane $(hkl)$ cut the three axes? Differences of intercepts lie in the plane.",
+         "Intercepts $\\vec a_1/h$, $\\vec a_2/k$, $\\vec a_3/l$; in-plane vectors $\\vec a_1/h-\\vec a_2/k$ and $\\vec a_1/h-\\vec a_3/l$.",
+         "Dot them with $[hkl]=h\\vec a_1+k\\vec a_2+l\\vec a_3$ using orthogonal axes; what do you need about the lengths?"
+        ],
         "explain": "<p><b>Miller indices in one sentence:</b> the plane $(hkl)$ cuts the three axes at $\\mathbf a_1/h$, $\\mathbf a_2/k$, $\\mathbf a_3/l$.\n    Differences of these intercepts lie in the plane, which gives two in-plane vectors. A direction is perpendicular to the plane exactly\n    when it is perpendicular to both.</p>\n    <p><b>The dot product.</b> $(h\\mathbf a_1+k\\mathbf a_2+l\\mathbf a_3)\\cdot(\\mathbf a_1/h-\\mathbf a_2/k)=|\\mathbf a_1|^2-|\\mathbf a_2|^2$ for orthogonal axes:\n    zero only if the axes are equally long, which is the cubic case.</p>"
        },
        {
         "prompt": "(b) Orthorhombic.",
         "reveal": "No: $|\\mathbf a_1|\\ne|\\mathbf a_2|\\ne|\\mathbf a_3|$, so $[hkl]\\cdot\\mathbf v_1=a_1^2-a_2^2\\ne0$. What is always perpendicular to $(hkl)$ is the <b>reciprocal</b> vector $\\mathbf G=h\\mathbf a^*+k\\mathbf b^*+l\\mathbf c^*$ (sheet 8 Q1); only in the cubic case is it parallel to $[hkl]$.",
+        "hints": [
+         "Redo the dot product with $|\\vec a_1|\\neq|\\vec a_2|\\neq|\\vec a_3|$.",
+         "You get $a_1^2-a_2^2$. Is it zero?",
+         "Which vector is always perpendicular to $(hkl)$? Think reciprocal lattice."
+        ],
         "explain": "<p>Same computation, but now $|\\mathbf a_1|\\ne|\\mathbf a_2|$: the dot product does not vanish. The general rule uses the reciprocal\n    vectors instead (sheet 8 Q1): they are built to be perpendicular to planes, and only for cubic axes do they point along the same\n    $[hkl]$.</p>"
        },
        {
         "prompt": "(c) Plane spacing.",
         "reveal": "Unit normal $\\hat{\\mathbf n}=\\frac{1}{\\sqrt{h^2+k^2+l^2}}(h\\hat{\\mathbf x}+k\\hat{\\mathbf y}+l\\hat{\\mathbf z})$. One plane of the family passes through the origin, the next through $\\mathbf a_1/h=a\\hat{\\mathbf x}/h$. Project: $d=\\hat{\\mathbf n}\\cdot\\frac{a\\hat{\\mathbf x}}{h}=\\frac{a}{\\sqrt{h^2+k^2+l^2}}$.",
+        "hints": [
+         "Distance between two parallel planes: project a vector connecting them onto the unit normal.",
+         "One plane passes through the origin, its neighbour through $a\\hat x/h$. The unit normal is $[hkl]$ normalised (cubic).",
+         "$d=\\hat n\\cdot\\frac{a\\hat x}h$."
+        ],
         "explain": "<p><b>Distance between parallel planes</b> = component of any vector connecting them along the unit normal. The plane through the\n    origin and the neighbouring plane through the intercept $a\\hat x/h$: project that point on $\\hat n$ (which in the cubic case is\n    $[hkl]$ normalised): $\\frac{a}{h}\\cdot\\frac{h}{\\sqrt{h^2+k^2+l^2}}$.</p>"
        }
       ],
@@ -286,21 +376,41 @@
        {
         "prompt": "(a) Lattices.",
         "reveal": "<img class=\"fig\" src=\"content/solid-state/fig/s2q3-lattices.png\" alt=\"Left: rectangular real lattice with spacings d1 and d2. Right: reciprocal lattice with spacings 2 pi over d1 = 13.4 per nm and 2 pi over d2 = 18.5 per nm\"><br>$\\mathbf a_1=d_1\\hat{\\mathbf x}$, $\\mathbf a_2=d_2\\hat{\\mathbf y}$; $\\mathbf b_1=\\frac{2\\pi}{d_1}\\hat{\\mathbf x}$, $\\mathbf b_2=\\frac{2\\pi}{d_2}\\hat{\\mathbf y}$. Again rectangular, but the long real-space direction is the short reciprocal one.",
+        "hints": [
+         "For orthogonal axes, what does the formula for $\\vec b_i$ reduce to?",
+         "$\\vec b_i=\\frac{2\\pi}{d_i}\\hat e_i$: rectangular again.",
+         "Which direction is short in reciprocal space: the one with the long $d$ or the short $d$?"
+        ],
         "explain": "<p><b>Reciprocal of a rectangle.</b> For orthogonal axes the formula simply gives $\\mathbf b_i=\\frac{2\\pi}{d_i}\\hat e_i$. Long in real space,\n    short in $k$-space: the long side $d_1$ becomes the short spacing $13.4$ nm$^{-1}$.</p>"
        },
        {
         "prompt": "(b) Wave vectors.",
         "reveal": "Elastic: $|\\mathbf k|=|\\mathbf k^\\prime|=\\frac{2\\pi}{\\lambda}=37.9\\ \\mathrm{nm^{-1}}$.",
+        "hints": [
+         "Elastic scattering: what stays the same for the X-ray photon?",
+         "Its energy, so $|\\vec k|=|\\vec k'|=2\\pi/\\lambda$.",
+         "Insert $\\lambda\\approx0.166$ nm."
+        ],
         "explain": "<p><b>Elastic</b> scattering: the X-ray loses no energy, $\\hbar ck=\\hbar ck'$, so $|\\mathbf k|=|\\mathbf k'|=2\\pi/\\lambda$. With $\\lambda=0.166$ nm:\n    $2\\pi/0.166=37.9$ nm$^{-1}$. Only the direction changes.</p>"
        },
        {
         "prompt": "(c) The $(210)$ plane and the scattering triangle.",
         "reveal": "<img class=\"fig\" src=\"content/solid-state/fig/s2q3-210-plane.png\" alt=\"Real lattice with the (210) plane through d1 over 2 on the x axis and d2 on the y axis\" style=\"max-width:300px\"> <img class=\"fig\" src=\"content/solid-state/fig/s2q3-triangle.png\" alt=\"Reciprocal lattice with k, k prime and G = 2 b1 + b2 forming an isosceles triangle\" style=\"max-width:300px\"><br>The $(210)$ plane cuts the axes at $\\mathbf a_1/2$ and $\\mathbf a_2/1$; the family is spanned in direction by $d_1\\hat{\\mathbf x}-2d_2\\hat{\\mathbf y}$. $\\mathbf G_{210}=2\\mathbf b_1+\\mathbf b_2$ is perpendicular to it. Laue: $\\mathbf k^\\prime-\\mathbf k=\\mathbf G$ with $|\\mathbf k|=|\\mathbf k^\\prime|$: an isosceles triangle.",
+        "hints": [
+         "Where does the $(210)$ plane cut the axes? Which reciprocal vector belongs to it?",
+         "Intercepts $\\vec a_1/2$ and $\\vec a_2/1$; $\\vec G_{210}=2\\vec b_1+\\vec b_2$ is perpendicular to the plane.",
+         "Laue condition $\\vec k'-\\vec k=\\vec G$ with $|\\vec k|=|\\vec k'|$: what shape is the triangle?"
+        ],
         "explain": "<p><b>Laue condition</b> $\\mathbf k'-\\mathbf k=\\mathbf G$: the change of wave vector must be a reciprocal lattice vector (then the waves\n    scattered from all lattice points are in phase). Two sides of equal length $|\\mathbf k|=|\\mathbf k'|$ and the third side $\\mathbf G$: an\n    isosceles triangle. For the (210) plane: intercepts at $\\mathbf a_1/2$ and $\\mathbf a_2/1$, and $\\mathbf G_{210}=2\\mathbf b_1+\\mathbf b_2$ is perpendicular to\n    it, as reciprocal vectors always are to their planes.</p>"
        },
        {
         "prompt": "(d) Peaks.",
         "reveal": "One atom in the basis: no structure-factor extinctions. From the triangle $2k\\sin\\theta=|\\mathbf G_{hkl}|$, i.e. $\\sin\\theta=\\frac{\\lambda|\\mathbf G_{hkl}|}{4\\pi}$ (Bragg’s law, $2\\theta$ = angle between $\\mathbf k$ and $\\mathbf k^\\prime$): shorter $\\mathbf G$, smaller angle. With $|\\mathbf b_1|<|\\mathbf b_2|$ the official order is $(100),(010),(110),(200),(020)$. <b>Check with the figure’s numbers:</b> $|\\mathbf G|=13.4,\\ 18.5,\\ 22.8,\\ 26.7,\\ 37.0\\ \\mathrm{nm^{-1}}$ for these, but $(210)$ has $32.6\\ \\mathrm{nm^{-1}}$ and lies before $(020)$. With the real numbers of your sheet, sort by $|\\mathbf G|=2\\pi\\sqrt{h^2/d_1^2+k^2/d_2^2}$.",
+        "hints": [
+         "With one atom per cell, can the structure factor make any peak vanish?",
+         "From the isosceles triangle: $|\\vec G|=2k\\sin\\theta$. So the angle grows with $|\\vec G|$.",
+         "Compute $|\\vec G_{hk}|=2\\pi\\sqrt{h^2/d_1^2+k^2/d_2^2}$ for the small $(h,k)$ and sort."
+        ],
         "explain": "<p><b>From the triangle to Bragg.</b> In the isosceles triangle with apex angle $2\\theta$: $|\\mathbf G|=2k\\sin\\theta$. With $|\\mathbf G|=2\\pi/d$\n    and $k=2\\pi/\\lambda$ this is $2d\\sin\\theta=\\lambda$. Small $|\\mathbf G|$ means small angle, so the peaks come in order of increasing\n    $|\\mathbf G|$.</p>\n    <p><b>Missing peaks</b> come from the basis (atoms in the cell scattering in antiphase). With one atom per cell nothing cancels: every\n    $\\mathbf G$ gives a peak.</p>"
        }
       ],
@@ -346,26 +456,51 @@
        {
         "prompt": "(a) Structure factor.",
         "reveal": "Atoms at $\\mathbf r_0=(0,0,0)$ and $\\mathbf r_1=\\frac a2(\\hat{\\mathbf x}+\\hat{\\mathbf y}+\\hat{\\mathbf z})$; $\\mathbf q=\\frac{2\\pi}{a}(h\\hat{\\mathbf x}+k\\hat{\\mathbf y}+l\\hat{\\mathbf z})$. $F=f(hkl)\\left(1+e^{i\\pi(h+k+l)}\\right)$ (script eq. 1.23).",
+        "hints": [
+         "$F$ is a sum over the atoms in the cell you chose. Which atoms are in the conventional BCC cube, and where?",
+         "Corner $(0,0,0)$ and centre $\\frac a2(1,1,1)$; the peaks of the cubic description sit at $\\vec q=\\frac{2\\pi}a(h,k,l)$.",
+         "Compute $\\vec q\\cdot\\vec r_1$ for the centre atom: a multiple of $\\pi$."
+        ],
         "explain": "<p><b>What $F$ is.</b> Each atom in the cell sends out a wave with phase $e^{i\\mathbf q\\cdot\\mathbf r_j}$; $F$ adds them up. The peaks sit at\n    $\\mathbf q$ in the reciprocal lattice of the cube we chose, $\\mathbf q=\\frac{2\\pi}{a}(h,k,l)$.</p>\n    <p><b>The phase of the centre atom:</b> $\\mathbf q\\cdot\\mathbf r_1=\\frac{2\\pi}{a}\\frac a2(h+k+l)=\\pi(h+k+l)$, so $F=f\\,(1+e^{i\\pi(h+k+l)})=f\\,(1+(-1)^{h+k+l})$.</p>"
        },
        {
         "prompt": "(b) Missing peaks.",
         "reveal": "$F=2f$ for $h+k+l$ even, $F=0$ for $h+k+l$ odd. Reason: the conventional cube is not primitive. The planes through the body centres lie exactly halfway between the $(hkl)$ planes of the cube when $h+k+l$ is odd and scatter in antiphase. Equivalently: those $\\mathbf q$ are not reciprocal lattice vectors of the BCC lattice (its reciprocal lattice is FCC).",
+        "hints": [
+         "Evaluate $1+e^{i\\pi(h+k+l)}$ for even and odd $h+k+l$.",
+         "$e^{i\\pi m}=(-1)^m$. Why can a structure factor vanish at all? Think about how many lattice points the cube holds.",
+         "The cube is not primitive (2 points): its 'reciprocal lattice' has extra points that the structure factor removes. Which lattice is the true reciprocal of BCC?"
+        ],
         "explain": "<p>$(-1)^{h+k+l}=+1$ or $-1$: the two waves add ($F=2f$) or cancel ($F=0$).</p>\n    <p><b>Why some cancel.</b> We described BCC with a cube that is twice too big (two lattice points). Its \"reciprocal lattice\" has too many\n    points; the structure factor removes the fake ones. Picture: for odd $h+k+l$ the body-centre atoms form planes exactly halfway between\n    the corner-atom planes and scatter with a half-wavelength path difference.</p>"
        },
        {
         "prompt": "(c) Two form factors.",
         "reveal": "$F=f_1+f_2$ for $h+k+l$ even, $F=f_1-f_2$ for $h+k+l$ odd: the odd peaks reappear, weakly (CsCl structure: simple cubic with a basis).",
+        "hints": [
+         "Repeat (a) with $f_1$ at the corner and $f_2$ at the centre.",
+         "$F=f_1+f_2e^{i\\pi(h+k+l)}$.",
+         "Does the odd case still vanish? What is the lattice now (is the half-diagonal still a symmetry)?"
+        ],
         "explain": "<p>With two different form factors the cancellation is incomplete: $f_1+f_2$ or $f_1-f_2$. The \"forbidden\" peaks come back, weak,\n    because now the cube really is the primitive cell (simple cubic with a two-atom basis, CsCl).</p>"
        },
        {
         "prompt": "(d) Correct indexing.",
         "reveal": "Only $h+k+l$ even: from the lowest angle $(110),(200),(211),(220),(310)$. The student used the simple-cubic sequence $(100),(110),(111),(200),(210)$. Both have $\\sin^2\\theta\\propto h^2+k^2+l^2$ in the ratio $1:2:3:4:5$ for the first five peaks, so the ratios alone do not decide: knowing the structure is BCC does.",
+        "hints": [
+         "How does $\\sin^2\\theta$ depend on $(hkl)$ for a cubic crystal?",
+         "Bragg with $d=a/\\sqrt{h^2+k^2+l^2}$: $\\sin^2\\theta\\propto h^2+k^2+l^2$. List the allowed $(hkl)$ for BCC in order (only $h+k+l$ even).",
+         "Compare the student's simple-cubic labels with the BCC list peak by peak; do the ratios distinguish them?"
+        ],
         "explain": "<p><b>Indexing a powder pattern.</b> Bragg + cubic spacing: $\\sin^2\\theta=\\frac{\\lambda^2}{4a^2}(h^2+k^2+l^2)$, so the peaks are ordered by\n    $h^2+k^2+l^2$. Simple cubic allows 1, 2, 3, 4, 5, …; BCC only even $h+k+l$: 2, 4, 6, 8, 10, … i.e. (110), (200), (211), (220), (310).\n    The ratios 1:2:3:4:5 are the same for both, so the ratio test cannot tell them apart; knowing the structure does.</p>"
        },
        {
         "prompt": "(e) Lattice constant.",
         "reveal": "$d_{hkl}=\\frac{\\lambda}{2\\sin\\theta}$. The $(200)$ peak is at $2\\theta\\approx64^\\circ$, $\\theta=32^\\circ$: $d_{200}=\\frac{1.5406}{2\\sin32^\\circ}=1.45$ Å, and $a=d_{200}\\sqrt{4}=2d_{200}=0.29$ nm (literature: 2.88 Å).",
+        "hints": [
+         "Pick one well-identified peak and read off $2\\theta$. Which law gives $d$?",
+         "Bragg: $d=\\frac{\\lambda}{2\\sin\\theta}$ (careful: the plot shows $2\\theta$).",
+         "Then $a=d\\sqrt{h^2+k^2+l^2}$ with the correct (BCC) indices of that peak."
+        ],
         "explain": "<p><b>Read off one peak, use Bragg.</b> $2\\theta\\approx64^\\circ$ is the (200) peak (second BCC peak), so $\\theta=32^\\circ$ and\n    $d_{200}=\\lambda/(2\\sin\\theta)=1.45$ Å. For a cube $d_{hkl}=a/\\sqrt{h^2+k^2+l^2}$ (sheet 2 Q2), so $a=2d_{200}=2.9$ Å.</p>"
        }
       ],
@@ -404,16 +539,31 @@
        {
         "prompt": "(a) Sketch.",
         "reveal": "$U\\to+\\infty$ for $r\\to0$, $U(\\sigma)=0$, a minimum of depth $-\\epsilon$ just right of $\\sigma$, then $U\\to0^-$ like $-r^{-6}$. $F=-\\partial U/\\partial r$: repulsive ($F>0$) where $U$ falls ($r<r_0$), attractive where $U$ rises ($r>r_0$).",
+        "hints": [
+         "Which term wins at small $r$, which at large $r$? Where is $U=0$?",
+         "$r^{-12}$ dominates at small $r$, $-r^{-6}$ at large $r$; $U(\\sigma)=0$. The force is $F=-dU/dr$.",
+         "Repulsive where $U$ decreases with $r$ (left of the minimum), attractive where it increases."
+        ],
         "explain": "<p><b>Reading the formula.</b> The $r^{-12}$ term (Pauli repulsion of overlapping shells) wins at small $r$, the $-r^{-6}$ term (van\n    der Waals attraction) at large $r$. $U(\\sigma)=0$ because the bracket is $1-1$. The force is $F=-dU/dr$: where $U$ decreases with $r$ the\n    force pushes outward (repulsive), where $U$ increases it pulls inward.</p>"
        },
        {
         "prompt": "(b) Minimum.",
         "reveal": "$\\frac{\\partial U}{\\partial r}\\Big|_{r_0}=4\\epsilon\\left[-\\frac{12}{r_0}\\left(\\frac\\sigma{r_0}\\right)^{12}+\\frac{6}{r_0}\\left(\\frac\\sigma{r_0}\\right)^{6}\\right]=0\\Rightarrow\\left(\\frac{\\sigma}{r_0}\\right)^6=\\frac12$, $r_0=2^{1/6}\\sigma\\approx1.12\\,\\sigma$, and $U(r_0)=4\\epsilon\\left(\\frac14-\\frac12\\right)=-\\epsilon$.",
+        "hints": [
+         "Bond length = minimum of $U$. Which condition?",
+         "$dU/dr=0$; differentiate $(\\sigma/r)^n$ as $-\\frac nr(\\sigma/r)^n$ and divide by the common factor.",
+         "You get $(\\sigma/r_0)^6=\\frac12$; insert $(\\sigma/r_0)^6$ and $(\\sigma/r_0)^{12}$ back into $U$."
+        ],
         "explain": "<p><b>Minimum: set $dU/dr=0$.</b> $\\frac{d}{dr}(\\sigma/r)^{12}=-\\frac{12}{r}(\\sigma/r)^{12}$ and similarly for the 6. Dividing by\n    $\\frac{6}{r_0}(\\sigma/r_0)^6$ leaves $-2(\\sigma/r_0)^6+1=0$. Insert $(\\sigma/r_0)^6=\\frac12$ and $(\\sigma/r_0)^{12}=\\frac14$ into $U$:\n    $4\\epsilon(\\frac14-\\frac12)=-\\epsilon$. So $\\epsilon$ is the bond energy and $\\sigma$ sets the size.</p>"
        },
        {
         "prompt": "(c) Harmonic approximation.",
         "reveal": "$U(r)\\approx-\\epsilon+\\frac\\kappa2(r-r_0)^2$ (the linear term vanishes at the minimum) with $\\kappa=\\frac{\\partial^2U}{\\partial r^2}\\Big|_{r_0}=\\frac{4\\epsilon}{r_0^2}\\left[156\\left(\\frac\\sigma{r_0}\\right)^{12}-42\\left(\\frac\\sigma{r_0}\\right)^6\\right]=\\frac{4\\epsilon}{r_0^2}(39-21)=\\frac{72\\,\\epsilon}{2^{1/3}\\sigma^2}\\approx57\\,\\frac{\\epsilon}{\\sigma^2}$. This $\\kappa$ is the spring of the phonon chain of chapter 2.",
+        "hints": [
+         "Taylor-expand $U$ around $r_0$ to second order. Which term vanishes?",
+         "The linear term ($U'(r_0)=0$). The spring constant is $\\kappa=U''(r_0)$.",
+         "$\\frac{d^2}{dr^2}r^{-n}=n(n+1)r^{-n-2}$; at $r_0$ use $(\\sigma/r_0)^{12}=\\frac14$, $(\\sigma/r_0)^6=\\frac12$."
+        ],
         "explain": "<p><b>Why a Taylor expansion.</b> Near any minimum a potential looks like a parabola: $U(r_0)+U'(r_0)(r-r_0)+\\frac12U''(r_0)(r-r_0)^2$,\n    and $U'(r_0)=0$. A parabola is a spring, with spring constant $\\kappa=U''(r_0)$.</p>\n    <p><b>The second derivative:</b> $\\frac{d^2}{dr^2}r^{-12}=156\\,r^{-14}$, $\\frac{d^2}{dr^2}r^{-6}=42\\,r^{-8}$. At $r_0$: $156\\cdot\\frac14=39$ and\n    $42\\cdot\\frac12=21$, so $\\kappa=\\frac{4\\epsilon}{r_0^2}\\cdot18=\\frac{72\\epsilon}{r_0^2}$ with $r_0^2=2^{1/3}\\sigma^2$.</p>"
        }
       ],
@@ -451,16 +601,31 @@
        {
         "prompt": "(a) One delta well.",
         "reveal": "For $x\\ne x_1$: $-\\frac{\\hbar^2}{2m}\\psi^{\\prime\\prime}=E\\psi$ with $E<0$, so $\\psi_1(x)=\\sqrt\\kappa\\,e^{-\\kappa|x-x_1|}$, $\\kappa=\\sqrt{-2mE}/\\hbar$ (the prefactor from $\\int|\\psi|^2=1$). Integrating the Schrödinger equation across the delta gives the kink $\\psi^\\prime(x_1^+)-\\psi^\\prime(x_1^-)=-\\frac{2mV_0}{\\hbar^2}\\psi(x_1)$, i.e. $-2\\kappa=-\\frac{2mV_0}{\\hbar^2}$: $\\kappa=\\frac{mV_0}{\\hbar^2}$, $\\epsilon_0=-\\frac{\\hbar^2\\kappa^2}{2m}=-\\frac{mV_0^2}{2\\hbar^2}=-\\frac{V_0\\kappa}{2}$. $\\psi_2$: replace $x_1$ by $x_2$.",
+        "hints": [
+         "Away from $x_1$ the potential is zero. Which bound-state solution decays on both sides?",
+         "$\\psi_1=\\sqrt\\kappa\\,e^{-\\kappa|x-x_1|}$. Integrate the Schrödinger equation across $x_1$ to get the jump of $\\psi'$.",
+         "Jump $-2\\kappa\\psi(x_1)=-\\frac{2mV_0}{\\hbar^2}\\psi(x_1)$ gives $\\kappa$; then $\\epsilon_0=-\\hbar^2\\kappa^2/2m$."
+        ],
         "explain": "<p><b>Away from the delta</b> the potential is zero, and a bound state has $E<0$: $\\psi''=\\kappa^2\\psi$, solutions $e^{\\pm\\kappa x}$. Keeping\n    the ones that decay on each side gives $e^{-\\kappa|x-x_1|}$.</p>\n    <p><b>At the delta</b> integrate the Schrödinger equation over a tiny interval around $x_1$: $\\int\\psi''=\\psi'(x_1^+)-\\psi'(x_1^-)$, $\\int E\\psi\\to0$,\n    and the delta gives $-V_0\\psi(x_1)$. So the slope jumps: $-2\\kappa\\psi(x_1)=-\\frac{2mV_0}{\\hbar^2}\\psi(x_1)$, i.e. $\\kappa=mV_0/\\hbar^2$, and\n    $E=-\\hbar^2\\kappa^2/2m$. Normalisation: $\\int e^{-2\\kappa|x|}dx=1/\\kappa$, hence the $\\sqrt\\kappa$.</p>"
        },
        {
         "prompt": "(b) Matrix elements.",
         "reveal": "$E_0=\\langle1|\\hat K+\\hat V_1+\\hat V_2|1\\rangle=\\epsilon_0+\\langle1|\\hat V_2|1\\rangle=\\epsilon_0-V_0\\int\\psi_1^2\\,\\delta(x-x_2)\\,dx=\\epsilon_0-V_0\\kappa e^{-2\\kappa|x_2-x_1|}=-V_0\\kappa\\left(\\frac12+e^{-2\\kappa|x_2-x_1|}\\right)$. Hopping: $\\langle1|\\hat H|2\\rangle=\\langle1|\\hat V_1|2\\rangle+\\epsilon_0\\langle1|2\\rangle=\\langle1|\\hat V_1|2\\rangle=-V_0\\psi_1(x_1)\\psi_2(x_1)=-V_0\\kappa e^{-\\kappa|x_2-x_1|}$, so $t=V_0\\kappa e^{-\\kappa|x_2-x_1|}>0$. With $\\alpha=e^{-\\kappa|x_2-x_1|}$: $\\hat H=-V_0\\kappa\\begin{pmatrix}\\frac12+\\alpha^2&\\alpha\\\\\\alpha&\\frac12+\\alpha^2\\end{pmatrix}$.",
+        "hints": [
+         "Split $\\hat H=\\hat H_1+\\hat V_2$. What is $\\hat H_1|1\\rangle$?",
+         "$E_0=\\epsilon_0+\\langle1|\\hat V_2|1\\rangle$. A delta potential just samples the wave function: $\\int\\psi_1^2\\delta(x-x_2)dx=\\psi_1(x_2)^2$.",
+         "For the hopping write $\\hat H=\\hat H_2+\\hat V_1$ acting on $|2\\rangle$ and use $\\langle1|2\\rangle=0$: $\\langle1|\\hat V_1|2\\rangle=-V_0\\psi_1(x_1)\\psi_2(x_1)$."
+        ],
         "explain": "<p><b>Split $\\hat H$ cleverly.</b> $\\hat H=\\hat K+\\hat V_1+\\hat V_2=\\hat H_1+\\hat V_2$, and $\\hat H_1|1\\rangle=\\epsilon_0|1\\rangle$. So\n    $\\langle1|\\hat H|1\\rangle=\\epsilon_0+\\langle1|\\hat V_2|1\\rangle$: the atomic energy plus the pull of the <i>other</i> well on orbital 1.\n    A delta potential just samples the wave function: $\\langle1|\\hat V_2|1\\rangle=-V_0\\psi_1(x_2)^2=-V_0\\kappa e^{-2\\kappa|x_2-x_1|}$.</p>\n    <p><b>Hopping</b> the same way with $\\hat H=\\hat H_2+\\hat V_1$ acting on $|2\\rangle$: $\\epsilon_0\\langle1|2\\rangle$ (zero by assumption) plus\n    $\\langle1|\\hat V_1|2\\rangle=-V_0\\psi_1(x_1)\\psi_2(x_1)$. It shrinks like $e^{-\\kappa\\cdot\\text{distance}}$: the overlap of the two tails.</p>"
        },
        {
         "prompt": "(c) Eigenenergies.",
         "reveal": "$\\det(\\epsilon-\\hat H)=0$: $\\epsilon_\\pm=-V_0\\kappa\\left(\\frac12+\\alpha^2\\pm\\alpha\\right)=\\epsilon_0-V_0\\kappa(\\alpha^2\\pm\\alpha)$, eigenvectors $\\frac1{\\sqrt2}(1,\\pm1)$. Far apart, $\\alpha\\to0$ and $\\epsilon_\\pm\\to\\epsilon_0$. For $0<\\alpha<1$: $\\epsilon_+<\\epsilon_-$; the symmetric state is bonding with bonding energy $\\epsilon_+-\\epsilon_0=-V_0\\kappa(\\alpha^2+\\alpha)<0$; the antisymmetric one is antibonding, $\\epsilon_--\\epsilon_0=V_0\\kappa(\\alpha-\\alpha^2)>0$. The splitting is $2t$.",
+        "hints": [
+         "Your $2\\times2$ matrix has equal diagonal entries $A$ and off-diagonal $B$. What are its eigenvalues?",
+         "$A\\pm B$ with eigenvectors $\\frac1{\\sqrt2}(1,\\pm1)$.",
+         "$B<0$ here: which combination (symmetric or antisymmetric) has the lower energy? Look at $\\alpha\\to0$."
+        ],
         "explain": "<p><b>A 2×2 matrix with equal diagonal $A$ and off-diagonal $B$</b> always has eigenvalues $A\\pm B$ with eigenvectors $(1,\\pm1)/\\sqrt2$.\n    Here $A=-V_0\\kappa(\\frac12+\\alpha^2)$, $B=-V_0\\kappa\\alpha$.</p>\n    <p><b>Which is bonding?</b> $B<0$, so $A+B$ is the lower energy: the symmetric combination (no node between the atoms, electron density\n    piled up between them) is bonding; the antisymmetric one is antibonding. Their splitting is $2|B|=2t$: the more the orbitals overlap,\n    the stronger the bond.</p>"
        }
       ],
@@ -506,26 +671,51 @@
        {
         "prompt": "(a) Dispersion.",
         "reveal": "$M\\ddot u_n=\\sum_sC_s(u_{n+s}+u_{n-s}-2u_n)$. Ansatz: $-M\\omega^2=\\sum_sC_s(e^{iska}+e^{-iska}-2)$, so $\\omega^2=\\sum_s\\frac{2C_s}{M}[1-\\cos(ska)]=\\sum_s\\frac{4C_s}{M}\\sin^2\\frac{ska}{2}$.",
+        "hints": [
+         "Newton for one atom of plane $n$: mass × acceleration = sum of spring forces. Then insert the plane-wave ansatz.",
+         "$\\ddot u_n=-\\omega^2u_n$ and $u_{n\\pm s}=e^{\\pm iska}u_n$: every term is proportional to $u_n$.",
+         "Divide by $u_n$; $e^{i\\theta}+e^{-i\\theta}-2=2\\cos\\theta-2=-4\\sin^2\\frac\\theta2$."
+        ],
         "explain": "<p><b>Where the equation comes from.</b> Newton's second law for one atom of plane $n$: mass times acceleration equals the\n    total spring force. The plane $s$ steps to the right pulls with $C_s(u_{n+s}-u_n)$ (it only pulls if the two planes are displaced\n    <i>differently</i>), the one $s$ steps to the left with $C_s(u_{n-s}-u_n)$. So $M\\ddot u_n=\\sum_sC_s(u_{n+s}+u_{n-s}-2u_n)$.</p>\n    <p><b>Why the ansatz $u_n=Ae^{i(nka-\\omega t)}$.</b> Every plane is identical, so the chain looks the same after a shift by $a$.\n    For such a system the solutions are plane waves, exactly like $e^{i(kx-\\omega t)}$ for a string; the only difference is that the\n    wave is only \"looked at\" at the positions $x_n=na$ of the planes.</p>\n    <p><b>The algebra.</b> Insert it: $\\ddot u_n=-\\omega^2u_n$ and $u_{n\\pm s}=e^{\\pm iska}\\,u_n$ (moving $s$ planes along multiplies by\n    the phase $e^{\\pm iska}$). Every term is proportional to $u_n$; divide by it:\n    $$-M\\omega^2=\\sum_sC_s\\left(e^{iska}+e^{-iska}-2\\right)=\\sum_sC_s\\,(2\\cos ska-2).$$\n    The plane index $n$ dropped out: that is why the ansatz works for all planes at once. Finally $1-\\cos\\theta=2\\sin^2(\\theta/2)$\n    gives the $\\sin^2$ form.</p>"
        },
        {
         "prompt": "(b) Nearest neighbours.",
         "reveal": "$\\omega=\\sqrt{\\frac{4C}{M}}\\left|\\sin\\frac{ka}2\\right|$. $k\\to0$: $\\omega=\\sqrt{C/M}\\,ka$, slope = speed of sound $c=\\sqrt{Ca^2/M}$. $k\\to\\pm\\pi/a$: $u_n=A(-1)^ne^{-i\\omega t}$, neighbours in antiphase, a standing wave, $d\\omega/dk=0$ (group velocity zero). Periodic boundary: $e^{iNka}=1$, $k_p=\\frac{2\\pi}{Na}p$. $k^\\prime=k+2\\pi/a$ gives the same displacements, $e^{ink^\\prime a}=e^{inka}$: everything folds back into the first Brillouin zone. $-\\frac N2<p\\le\\frac N2$: exactly $N$ modes.<br><img class=\"fig\" src=\"content/solid-state/fig/s4q1-discrete-dispersion.png\" alt=\"Dispersion of the monatomic chain sampled at the allowed k values for N = 3, 10 and 30: the points fill the sine curve more and more densely\" style=\"max-width:300px\">",
+        "hints": [
+         "Keep only $s=1$. What does $\\omega(k)$ look like near $k=0$ and near $k=\\pi/a$?",
+         "Small $k$: $\\sin x\\approx x$, a straight line whose slope is the sound speed. At $k=\\pi/a$: $e^{in\\pi}=(-1)^n$.",
+         "Periodic boundary conditions $u_0=u_N$ give $e^{iNka}=1$. Show $k$ and $k+2\\pi/a$ give the same $u_n$; count the distinct $k$."
+        ],
         "explain": "<p><b>Nearest neighbours only</b> means keep $s=1$: $\\omega^2=\\frac{4C}{M}\\sin^2\\frac{ka}2$.</p>\n    <p><b>Small $k$.</b> $\\sin x\\approx x$, so $\\omega\\approx\\sqrt{C/M}\\,a|k|$: a straight line. A straight line $\\omega=ck$ is an\n    ordinary sound wave, and its slope $c=d\\omega/dk$ is the speed of sound.</p>\n    <p><b>Zone boundary $k=\\pi/a$.</b> Then $e^{in\\pi}=(-1)^n$: neighbouring planes move exactly opposite. The slope\n    $d\\omega/dk=a\\sqrt{C/M}\\cos(ka/2)$ is zero there, so the group velocity is zero: no energy moves, it is a standing wave (in Bragg\n    language: the wave is reflected back and forth by the lattice).</p>\n    <p><b>Allowed $k$.</b> $u_0=u_N$ means $e^{iNka}=1$, i.e. $Nka=2\\pi p$ with integer $p$.</p>\n    <p><b>Why nothing new above $\\pi/a$.</b> Only the positions $x_n=na$ exist. For $k'=k+2\\pi/a$:\n    $e^{ink'a}=e^{inka}\\,e^{i2\\pi n}=e^{inka}$, because $n$ is an integer. The atoms do exactly the same thing, so $k$ and $k'$ are the\n    same vibration (like a wagon wheel in a film that seems to turn slowly backwards). All different motions are already in\n    $-\\pi/a<k\\le\\pi/a$.</p>\n    <p><b>Counting.</b> In that range $p$ takes exactly $N$ values: $N$ modes for $N$ planes, one per degree of freedom, as it must be.\n    For the sketch: the same sine curve, but only $N$ dots on it.</p>"
        },
        {
         "prompt": "(c) Force constants from the dispersion.",
         "reveal": "$\\omega^2(k)$ is even and periodic with $2\\pi/a$: a Fourier cosine series. Multiply by $\\cos(nka)$ and integrate over the zone: $\\int_{-\\pi/a}^{\\pi/a}dk\\,\\omega^2(k)\\cos(nka)=-\\frac{2\\pi C_n}{Ma}$, hence $C_n=-\\frac{Ma}{2\\pi}\\int_{-\\pi/a}^{\\pi/a}dk\\,\\omega^2(k)\\cos(nka)$.",
+        "hints": [
+         "Write $\\omega^2(k)$ from (a) as a function of $ka$. What kind of series is it?",
+         "A Fourier cosine series: constant $+\\sum(-\\frac{2C_s}M)\\cos(ska)$.",
+         "Multiply by $\\cos(nka)$ and integrate over the zone: orthogonality picks out $C_n$."
+        ],
         "explain": "<p><b>The idea.</b> Look at the result of (a) with $x=ka$:\n    $$\\omega^2(k)=\\sum_s\\frac{2C_s}{M}-\\sum_s\\frac{2C_s}{M}\\cos(s\\,ka).$$\n    This <i>is</i> a Fourier series in the variable $ka$: a constant plus $\\cos(ka)$, $\\cos(2ka)$, … , and the coefficient of\n    $\\cos(s\\,ka)$ is $-2C_s/M$. So if you measure $\\omega(k)$ (e.g. by neutron scattering), the force constants are simply its\n    Fourier coefficients. The rest is the usual recipe for picking out one coefficient.</p>\n    <p><b>It is your $e^{-inx}$ recipe.</b> You know: $f(x)=\\sum_nc_ne^{inx}$ with $c_n=\\frac1{2\\pi}\\int_{-\\pi}^{\\pi}f(x)e^{-inx}dx$.\n    Here $x=ka$, so $dx=a\\,dk$ and $x\\in[-\\pi,\\pi]$ is $k$ in the first Brillouin zone $[-\\pi/a,\\pi/a]$. Now write\n    $e^{-inka}=\\cos(nka)-i\\sin(nka)$. The function $\\omega^2(k)$ is <i>even</i> ($\\omega^2(-k)=\\omega^2(k)$: a wave to the left has the\n    same frequency as one to the right), and $\\sin(nka)$ is odd, so their product is odd and integrates to zero over the symmetric\n    zone. Multiplying by $e^{-inka}$ and multiplying by $\\cos(nka)$ therefore give the <i>same</i> integral: the cosine is the familiar\n    recipe with the part that vanishes anyway left out. Nothing comes \"out of the blue\".</p>\n    <p><b>The integral.</b> For $n,s\\ge1$ the cosines are orthogonal on the zone:\n    $\\int_{-\\pi/a}^{\\pi/a}\\cos(ska)\\cos(nka)\\,dk=\\frac{\\pi}{a}\\delta_{sn}$, and $\\int_{-\\pi/a}^{\\pi/a}\\cos(nka)\\,dk=0$ (so the constant\n    term drops out). Hence\n    $$\\int_{-\\pi/a}^{\\pi/a}\\omega^2(k)\\cos(nka)\\,dk=-\\sum_s\\frac{2C_s}{M}\\frac{\\pi}{a}\\delta_{sn}=-\\frac{2\\pi C_n}{Ma}\n    \\quad\\Rightarrow\\quad C_n=-\\frac{Ma}{2\\pi}\\int_{-\\pi/a}^{\\pi/a}\\omega^2(k)\\cos(nka)\\,dk .$$</p>\n    <p><b>Check with exponentials.</b> Write $\\cos(ska)=\\frac12(e^{iska}+e^{-iska})$: the coefficient of $e^{inka}$ in $\\omega^2$ is\n    $c_n=-C_n/M$, and $c_n=\\frac{a}{2\\pi}\\int\\omega^2e^{-inka}dk$ gives the same $C_n$.</p>"
        },
        {
         "prompt": "(d) Continuum limit.",
         "reveal": "For $ka\\ll1/s$: $\\cos(ska)\\approx1-\\frac12(ska)^2$, $\\omega^2=k^2\\frac{a^2}{M}\\sum_sC_ss^2$. A plane wave $u=Ae^{i(kx-\\omega t)}$ has $\\partial_t^2u=-\\omega^2u$, $\\partial_x^2u=-k^2u$, so $\\frac1{c^2}\\partial_t^2u=\\partial_x^2u$ with $c^2=\\frac{a^2}{M}\\sum_sC_ss^2$. (Equivalently: Taylor-expand $u_{n\\pm s}=u(x_n\\pm sa)$ to second order in the equation of motion.) Continuum mechanics: $c=\\sqrt{E/\\rho}$, so $E=\\rho c^2=\\frac{\\rho a^2}{M}\\sum_sC_ss^2$.",
+        "hints": [
+         "Long wavelength: $ka\\ll1$. Expand $\\cos(ska)$ to second order.",
+         "$\\omega^2=k^2\\frac{a^2}M\\sum_sC_ss^2$: linear dispersion $\\omega=ck$. Which wave equation has plane-wave solutions with $\\omega=ck$?",
+         "$\\frac1{c^2}\\partial_t^2u=\\partial_x^2u$. For the modulus use $c=\\sqrt{E/\\rho}$."
+        ],
         "explain": "<p><b>Long wavelength</b> means the wave changes little from one plane to the next: $ka\\ll1$ (also for the further neighbours,\n    $ska\\ll1$). Then the Taylor expansion $\\cos y\\approx1-y^2/2$ is enough, and (a) gives\n    $\\omega^2=\\sum_s\\frac{2C_s}M\\cdot\\frac{(ska)^2}{2}=k^2\\,\\frac{a^2}{M}\\sum_sC_ss^2$. So $\\omega=ck$: frequency proportional to $k$, no\n    dispersion.</p>\n    <p><b>Why that is the wave equation.</b> Put a plane wave into $\\frac1{c^2}\\partial_t^2u=\\partial_x^2u$: the left side gives\n    $-\\frac{\\omega^2}{c^2}u$, the right side $-k^2u$. They are equal exactly when $\\omega=ck$. The lattice behaves like a continuous\n    elastic medium as soon as the wavelength is much longer than the plane spacing.</p>\n    <p><b>The same thing directly.</b> Think of $u_n$ as a smooth field $u(x)$ at $x=na$. Taylor: $u_{n+s}+u_{n-s}-2u_n\\approx(sa)^2\\partial_x^2u$\n    (the first-derivative terms cancel between $+s$ and $-s$). So $M\\partial_t^2u=\\left(a^2\\sum_sC_ss^2\\right)\\partial_x^2u$.</p>\n    <p><b>Elastic modulus.</b> A continuous rod obeys $\\rho\\,\\partial_t^2u=E\\,\\partial_x^2u$, so $c^2=E/\\rho$ and $E=\\rho c^2$: the stiffness\n    of the material is fixed by the springs between the planes.</p>"
        },
        {
         "prompt": "(e) GaAs.",
         "reveal": "$C_1=\\frac{Mc^2}{a^2}$. Zincblende: the spacing of equivalent (100) planes is half the lattice constant, $a=d/2=2.825$ Å, and $M=m_{\\rm Ga}+m_{\\rm As}=144.6\\,u=2.40\\times10^{-25}$ kg. $C_1=\\frac{2.40\\times10^{-25}\\cdot(4730)^2}{(2.825\\times10^{-10})^2}\\approx67\\ \\mathrm{N/m}$.",
+        "hints": [
+         "Use (d) with nearest neighbours only: $C_1=Mc^2/a^2$. What are $a$ and $M$ for GaAs along [100]?",
+         "The model needs identical repeating planes. Along [100] in zincblende the layers go Ga, As, Ga, As: after which distance does the pattern repeat?",
+         "$a=d/2$, and one 'plane' carries one Ga and one As: $M=m_{\\rm Ga}+m_{\\rm As}$ in kg."
+        ],
         "explain": "<p><b>Formula.</b> Nearest neighbours only: $c^2=\\frac{a^2C_1}{M}$ from (d), so $C_1=\\frac{Mc^2}{a^2}$.</p>\n    <p><b>Which $a$ and which $M$.</b> The model needs identical planes repeating with spacing $a$. Along [100] in zincblende the\n    atomic layers alternate Ga, As, Ga, As at $d/4$; the pattern repeats after a Ga layer plus an As layer, i.e. after $d/2$. So one\n    \"plane\" of the model is a Ga+As pair: $a=d/2=2.825$ Å and $M=m_{\\rm Ga}+m_{\\rm As}=(69.72+74.92)\\,u=144.6\\,u=2.40\\times10^{-25}$ kg.</p>\n    <p><b>Units.</b> $c=4.73\\times10^5$ cm/s $=4730$ m/s. Then $C_1=\\frac{2.40\\times10^{-25}\\,\\mathrm{kg}\\cdot(4730\\,\\mathrm{m/s})^2}{(2.825\\times10^{-10}\\,\\mathrm{m})^2}\\approx67$ N/m,\n    a typical bond stiffness (tens of N/m).</p>"
        }
       ],
@@ -564,21 +754,41 @@
        {
         "prompt": "Start from the script.",
         "reveal": "The energy recipe is script eq. 2.75, $U=\\int d\\varepsilon\\,\\mathcal N(\\varepsilon)\\,\\varepsilon\\left(n(\\varepsilon)+\\tfrac12\\right)$ ($n$: Bose occupation, eq. 2.60; the $\\frac12$ is the zero-point energy of each mode). <b>Einstein approximation</b> (eq. 2.74): all $3N$ modes have the same energy $\\hbar\\omega_E$, so the density of states is a single spike, $\\mathcal N(\\varepsilon)=3N\\,\\delta(\\varepsilon-\\hbar\\omega_E)$. The official solution writes the same in frequency, $Z(\\omega)=3N\\delta(\\omega-\\omega_E)$, and $k$ for $k_B$. The integral then simply picks out $\\varepsilon=\\hbar\\omega_E$.",
+        "hints": [
+         "Every heat-capacity problem uses the same energy integral. Which one, and what changes between models?",
+         "$U=\\int d\\varepsilon\\,\\mathcal N(\\varepsilon)\\,\\varepsilon\\,(n(\\varepsilon)+\\frac12)$; only the density of states changes. What is it for one single frequency?",
+         "All $3N$ modes at $\\hbar\\omega_E$: a delta function."
+        ],
         "explain": "<p><b>Why start here:</b> every heat-capacity question in chapter 2 is the same recipe, energy = (modes at each energy) × (energy) × (occupation). Einstein, Debye, 2D or anisotropic only change the density of states. Recognising which one you need is the first point in the exam.</p>"
        },
        {
         "prompt": "(a) Energy.",
         "reveal": "$U=\\sum_k\\hbar\\omega(k)\\left[n(k)+\\frac12\\right]=\\int d\\omega\\,Z(\\omega)\\,\\hbar\\omega\\left(\\frac12+\\frac{1}{e^{\\hbar\\omega/kT}-1}\\right)$ with $Z(\\omega)=3N\\delta(\\omega-\\omega_E)$: $U=3N\\hbar\\omega_E\\left(\\frac12+\\frac1{e^{\\hbar\\omega_E/kT}-1}\\right)$.",
+        "hints": [
+         "Insert the delta-function density of states into the energy integral.",
+         "The delta picks out $\\omega=\\omega_E$: $3N$ oscillators, each with mean energy $\\hbar\\omega_E(n+\\frac12)$.",
+         "$n=1/(e^{\\hbar\\omega_E/kT}-1)$ (Bose–Einstein)."
+        ],
         "explain": "<p><b>Counting oscillators.</b> $N$ cells with one atom each, 3 directions: $3N$ modes, all at $\\omega_E$ in this model (that is what\n    $Z(\\omega)=3N\\delta(\\omega-\\omega_E)$ says). Each is a quantum oscillator with energy $\\hbar\\omega(n+\\frac12)$, and at temperature $T$ its\n    mean occupation is the Bose–Einstein number $n=1/(e^{\\hbar\\omega/kT}-1)$. Multiply: $3N$ times the mean energy of one.</p>"
        },
        {
         "prompt": "(b) Specific heat.",
         "reveal": "$c(T)=\\frac1V\\frac{dU}{dT}=\\frac{3Nk}{V}\\left(\\frac{\\hbar\\omega_E}{kT}\\right)^2\\frac{e^{\\hbar\\omega_E/kT}}{\\left(e^{\\hbar\\omega_E/kT}-1\\right)^2}$.",
+        "hints": [
+         "Only one factor depends on $T$. Which?",
+         "Differentiate $\\frac1{e^x-1}$ with $x=\\hbar\\omega_E/kT$ by the chain rule; $dx/dT=-x/T$.",
+         "Collect into $3Nk\\frac{x^2e^x}{(e^x-1)^2}$ (divide by $V$ for the specific heat)."
+        ],
         "explain": "<p><b>The derivative.</b> Only the occupation depends on $T$. With $x=\\hbar\\omega_E/kT$: $\\frac{d}{dT}\\frac1{e^x-1}=\\frac{e^x}{(e^x-1)^2}\\cdot\\frac{x}{T}$\n    (chain rule, $dx/dT=-x/T$). Multiplying by $3N\\hbar\\omega_E=3NkTx$ gives $3Nk\\,\\frac{x^2e^x}{(e^x-1)^2}$.</p>"
        },
        {
         "prompt": "(c) Limits.",
         "reveal": "$T\\gg\\Theta_E$: with $x=\\hbar\\omega_E/kT\\to0$, $x^2e^x/(e^x-1)^2\\to1$: $c\\to\\frac{3Nk}{V}$, Dulong–Petit (every oscillator classical). $T\\ll\\Theta_E$: $c\\approx\\frac{3Nk}{V}\\left(\\frac{\\Theta_E}{T}\\right)^2e^{-\\Theta_E/T}$: exponentially frozen out, because the first excited level is a finite gap $\\hbar\\omega_E$ away. Real crystals show $T^3$ instead (acoustic phonons have no gap: Debye). Typical $\\Theta_E$: several hundred K; GaAs optical phonons $\\approx35$ meV, $\\Theta_E\\approx420$ K, a small contribution even at room temperature.",
+        "hints": [
+         "High $T$ means $x\\to0$, low $T$ means $x\\to\\infty$. Expand the Einstein function in both limits.",
+         "$x\\to0$: $e^x-1\\approx x$. $x\\gg1$: $e^x-1\\approx e^x$.",
+         "Interpret: classical equipartition at high $T$; at low $T$ an activation factor $e^{-\\Theta_E/T}$. Why do real crystals show $T^3$ instead?"
+        ],
         "explain": "<p><b>High $T$</b> ($x\\to0$): $e^x-1\\approx x$, so the fraction $\\to1$ and each mode gives $k$: the classical equipartition value\n    (Dulong–Petit, $3k$ per atom).</p>\n    <p><b>Low $T$</b> ($x\\gg1$): the fraction $\\approx x^2e^{-x}$. To excite an oscillator you need the whole quantum $\\hbar\\omega_E$, and the\n    Boltzmann factor for that is $e^{-\\hbar\\omega_E/kT}$: exponentially rare. Real crystals fall off only like $T^3$ because acoustic phonons\n    have arbitrarily small energies (Debye).</p>"
        }
       ],
@@ -615,16 +825,31 @@
        {
         "prompt": "(a) Frequencies.",
         "reveal": "$\\omega_{1,2}=\\sqrt{k/m_{1,2}}$ with $m_1=6u$, $m_2=7u$: $\\omega_1/\\omega_2=\\sqrt{7/6}=1.08$.",
+        "hints": [
+         "Each atom sits in a harmonic well with the same spring constant. What is its frequency?",
+         "$\\omega=\\sqrt{k/m}$ for each isotope.",
+         "Take the ratio: $k$ drops out."
+        ],
         "explain": "<p>Each atom sits in a harmonic well of the same stiffness $k$, so it oscillates at $\\omega=\\sqrt{k/m}$: the lighter isotope is faster.\n    The ratio $\\sqrt{7/6}$ does not need $k$.</p>"
        },
        {
         "prompt": "(b) Energies.",
         "reveal": "One atom is a 3D oscillator: $E_{1,2}=3\\left(n(\\omega_{1,2})+\\frac12\\right)\\hbar\\omega_{1,2}$, $n(\\omega)=\\frac1{e^{\\hbar\\omega/k_BT}-1}$. Total: $E=N_1E_1+N_2E_2=\\frac{3N\\hbar}{100}\\left[7.5\\left(n(\\omega_1)+\\frac12\\right)\\omega_1+92.5\\left(n(\\omega_2)+\\frac12\\right)\\omega_2\\right]$.",
+        "hints": [
+         "Treat the two isotopes as two separate Einstein solids. How many oscillators per atom?",
+         "3 (x, y, z), each with mean energy $\\hbar\\omega(n(\\omega)+\\frac12)$.",
+         "Total = $N_1E_1+N_2E_2$ with $N_1=0.075N$, $N_2=0.925N$."
+        ],
         "explain": "<p><b>Same logic as Q2</b>, done separately for the two populations: each atom is three oscillators (x, y, z), each with mean\n    energy $\\hbar\\omega(n+\\frac12)$. The total is the number of $^6$Li atoms times their energy plus the same for $^7$Li ($7.5\\%$ and $92.5\\%$\n    of $N$).</p>"
        },
        {
         "prompt": "(c) Heat capacity.",
         "reveal": "$C=\\frac{dE}{dT}=3Nk_B\\left[0.075\\,f\\!\\left(\\frac{\\hbar\\omega_1}{k_BT}\\right)+0.925\\,f\\!\\left(\\frac{\\hbar\\omega_2}{k_BT}\\right)\\right]$ with the Einstein function $f(x)=\\frac{x^2e^x}{(e^x-1)^2}$ (per volume: divide by $V$). An oscillator freezes into its ground state below its Einstein temperature. On cooling, the higher frequency ($^6$Li, $\\omega_1$) freezes first; all atoms are mostly in the ground state below the <b>lower</b> one, $T\\lesssim\\hbar\\omega_2/k_B$ ($^7$Li).",
+        "hints": [
+         "Differentiate (b) with respect to $T$: you get two Einstein functions. Weighted how?",
+         "$C=3Nk_B[0.075f(x_1)+0.925f(x_2)]$ with $f(x)=\\frac{x^2e^x}{(e^x-1)^2}$.",
+         "Each population freezes out below its own $\\hbar\\omega/k_B$. Which one is lower, and so decides when all atoms are in the ground state?"
+        ],
         "explain": "<p><b>Heat capacity</b> is the sum of two Einstein curves weighted by abundance. Each freezes out below its own Einstein temperature\n    $\\hbar\\omega/k_B$. The higher frequency ($^6$Li) freezes first on cooling; only when you are also below the lower one ($^7$Li) are nearly\n    all atoms in the ground state.</p>"
        }
       ],
@@ -668,26 +893,51 @@
        {
         "prompt": "What this exercise builds, in the script’s words.",
         "reveal": "The script’s density of states (§2.4.2, eqs. 2.65–2.67): $V\\nu(\\varepsilon)\\,d\\varepsilon$ = number of modes with energy in $[\\varepsilon,\\varepsilon+d\\varepsilon]$. The sheet counts the same in frequency: $g(\\omega)\\,d\\omega$ = number of modes with $\\omega$ in $[\\omega,\\omega+d\\omega]$ (so $g(\\omega)=\\hbar V\\nu(\\hbar\\omega)$). $p_d$ = number of polarisations (phonon branches) in $d$ dimensions: one longitudinal and $d-1$ transverse, so $p_d=d$. The one rule behind everything: with periodic boundary conditions the allowed wave vectors form a grid with spacing $2\\pi/L$, so you count grid points in a thin shell of $k$-space.",
+        "hints": [
+         "What does a 'density of states' count? Think of the allowed wave vectors of a finite crystal.",
+         "Periodic boundary conditions allow only $k=2\\pi m/L$: a grid. Each grid point is one mode per branch.",
+         "So: number of modes = ($k$-space volume) × (points per volume) × (number of branches $p_d$)."
+        ],
         "explain": "<p><b>Why count grid points:</b> a finite crystal of length $L$ with periodic boundary conditions allows only waves with $e^{ikL}=1$, i.e. $k=2\\pi m/L$. Each allowed $k$ is one mode per branch, so “number of modes” = “volume of $k$-space × points per volume”. Turning the $k$-integral into an $\\omega$-integral gives the density of states.</p>"
        },
        {
         "prompt": "(a) Dispersion.",
         "reveal": "$\\omega=v_s|\\mathbf k|$: the linear, low-$k$ part of the acoustic branches, used for all $k$.",
+        "hints": [
+         "Debye's simplification: which part of the acoustic branch is used, and for which $k$?",
+         "The straight-line start $\\omega=v_sk$, extended to all $k$ up to a cutoff.",
+         "Exact at small $k$, which is what matters at low $T$."
+        ],
         "explain": "<p><b>Debye's simplification:</b> take the straight-line start of the acoustic branches, $\\omega=v_s k$, and pretend it holds for every\n    $k$ up to a cutoff. It is exact at low $k$ (sound waves), which is all that matters at low temperature.</p>"
        },
        {
         "prompt": "(b) $k$-points.",
         "reveal": "$e^{ikL}=1$: spacing $2\\pi/L$. Densities $\\frac{L}{2\\pi}$, $\\frac{L^2}{(2\\pi)^2}$, $\\frac{L^3}{(2\\pi)^3}$.",
+        "hints": [
+         "Which $k$ satisfy $e^{ikL}=1$? How far apart are neighbouring ones?",
+         "$k=2\\pi m/L$, spacing $2\\pi/L$; density = 1/spacing per direction.",
+         "In $d$ dimensions multiply the three (or two) directions."
+        ],
         "explain": "<p><b>Periodic boundary conditions</b> $e^{ikL}=1$ allow $k=2\\pi m/L$: allowed points spaced $2\\pi/L$. One point per $2\\pi/L$ in each\n    direction gives densities $(L/2\\pi)^d$ in $d$ dimensions.</p><p><b>Why the density is 1/spacing:</b> density means points per unit length. Points a distance $\\Delta$ apart each own one stretch of\nlength $\\Delta$, so one unit of length holds $1/\\Delta$ of them (fence posts 2 m apart: half a post per metre). Here $\\Delta k=2\\pi/L$, so\n$L/2\\pi$ per unit of $k$; in 2D each point owns a square $(2\\pi/L)^2$, in 3D a cube $(2\\pi/L)^3$. Check: $L=10a$ gives exactly 10 points in the zone\n$[-\\pi/a,\\pi/a]$, one per unit cell. (There is no fixed symbol for this density; avoid plain $\\rho$, the script uses it for other things.)</p>"
        },
        {
         "prompt": "(c) Counting.",
         "reveal": "With $k_0=\\omega_0/v_s$: $N_{1D}=p_1\\frac{L}{2\\pi}\\int_0^{k_0}2\\,dk$ (the 2: $+k$ and $-k$), $N_{2D}=p_2\\left(\\frac{L}{2\\pi}\\right)^2\\int_0^{k_0}2\\pi k\\,dk$, $N_{3D}=p_3\\left(\\frac{L}{2\\pi}\\right)^3\\int_0^{k_0}4\\pi k^2\\,dk$.",
+        "hints": [
+         "All modes with $\\omega<\\omega_0$ have $|k|<k_0=\\omega_0/v_s$. What region of $k$-space is that in 1D, 2D, 3D?",
+         "1D: the interval $[-k_0,k_0]$; 2D: a disc; 3D: a ball. Write each as an integral over shells of constant $|k|$.",
+         "Shells: $2\\,dk$ (two points), $2\\pi k\\,dk$ (ring), $4\\pi k^2dk$ (sphere shell); multiply by the point density and $p_d$."
+        ],
         "explain": "<p><b>Counting states = volume in $k$-space × density of points.</b> All states with $\\omega<\\omega_0$ lie within $|k|<k_0$: in 1D the\n    two intervals $\\pm k$ (length $2k_0$), in 2D a disc (rings of area $2\\pi k\\,dk$), in 3D a ball (shells $4\\pi k^2dk$). Multiply by the\n    number of polarisations $p_d$.</p><p><b>Where the shapes come from:</b> the condition $\\omega<\\omega_0$ means $|\\mathbf k|<k_0=\\omega_0/v_s$, i.e. all vectors shorter\nthan $k_0$: an interval (1D), a disc (2D), a ball (3D). Write it as an integral by slicing it into <b>onion layers of equal $|\\mathbf k|$</b>\n(equal $\\omega$): the two points $\\pm k$ with $2\\,dk$ (1D), a ring $2\\pi k\\,dk$ (2D), a shell $4\\pi k^2dk$ (3D). Picture: graph paper with one dot\nper $2\\pi/L$, $p_d$ vibrations per dot, and you count the dots inside a circle of radius $\\omega_0/v_s$.</p>"
        },
        {
         "prompt": "(d) Density of states.",
         "reveal": "$k=\\omega/v_s$, $dk=d\\omega/v_s$: $g_{1D}(\\omega)=\\frac{p_1L}{\\pi v_s}$ (constant), $g_{2D}(\\omega)=\\frac{p_2L^2}{2\\pi v_s^2}\\,\\omega$, $g_{3D}(\\omega)=\\frac{p_3L^3}{2\\pi^2v_s^3}\\,\\omega^2$; integration from 0 to $\\omega_0$. In $d$ dimensions $g\\propto\\omega^{d-1}$.",
+        "hints": [
+         "Change the integration variable from $k$ to $\\omega$. What multiplies $d\\omega$?",
+         "$k=\\omega/v_s$, $dk=d\\omega/v_s$. Rewrite each integrand.",
+         "The factor in front of $d\\omega$ is $g(\\omega)$; check its power of $\\omega$ against $d-1$."
+        ],
         "explain": "<p><b>Density of states</b> $g(\\omega)$ is \"states per frequency interval\": write the integrand in terms of $\\omega$ with\n    $k=\\omega/v_s$, $dk=d\\omega/v_s$, and read off what multiplies $d\\omega$. Ring/shell area grows like $k^{d-1}$, hence $g\\propto\\omega^{d-1}$.</p>"
        }
       ],
@@ -726,26 +976,51 @@
        {
         "prompt": "Start from the script: the energy recipe.",
         "reveal": "Script eq. 2.75: $U=\\int d\\varepsilon\\,\\mathcal N(\\varepsilon)\\,\\varepsilon\\,n(\\varepsilon)$ with the Bose occupation $n(\\varepsilon)=\\frac1{e^{\\varepsilon/k_BT}-1}$ (eq. 2.60), where $\\mathcal N(\\varepsilon)\\,d\\varepsilon$ = number of phonon modes with energy in $[\\varepsilon,\\varepsilon+d\\varepsilon]$ (in the script $V\\nu(\\varepsilon)$). So the whole exercise is: find the 2D density of states, put it in, and look at the two limits.",
+        "hints": [
+         "Which integral gives the vibrational energy, whatever the dimension?",
+         "$U=\\int d\\varepsilon\\,\\mathcal N(\\varepsilon)\\,\\varepsilon\\,n(\\varepsilon)$ with the Bose occupation.",
+         "So the whole task is: 2D density of states, insert, look at the limits."
+        ],
         "explain": "<p><b>Why this recipe:</b> the solid’s vibrations are independent oscillators (the normal modes). Each mode of energy $\\varepsilon$\n    holds on average $n(\\varepsilon)$ phonons, so it contributes $\\varepsilon\\,n(\\varepsilon)$. Summing over modes means: count how many modes\n    have each energy (the density of states) and integrate. Every Debye/Einstein problem has exactly this shape; only $\\mathcal N(\\varepsilon)$ changes.</p><p><b>Analogy:</b> a class where you know how many students have each grade. The number of students is the sum of the counts; the sum\nof all grades is the sum of (count × grade). Same here: $N=\\int g\\,d\\omega$, and $E=\\int g(\\omega)\\,\\hbar\\omega\\,(n_B+\\frac12)\\,d\\omega$, each mode\nweighted by its energy. The upper limit is the Debye frequency $\\omega_D$, where the model stops.</p>"
        },
        {
         "prompt": "Density of states in 2D.",
         "reveal": "Same counting as the script (eqs. 2.65–2.67), with a circle instead of a sphere: in 2D each allowed $\\mathbf q$ takes the area $(2\\pi)^2/A$ of $q$-space, and the modes with $q$ in $[q,q+dq]$ fill a ring of area $2\\pi q\\,dq$. With $p_2$ branches (polarisations; $p_2=2$ in 2D) and the Debye dispersion $\\varepsilon=\\hbar vq$: $\\mathcal N(\\varepsilon)\\,d\\varepsilon=p_2\\frac{A}{(2\\pi)^2}2\\pi q\\,dq=\\frac{p_2A}{2\\pi\\hbar^2v^2}\\,\\varepsilon\\,d\\varepsilon$. Linear in $\\varepsilon$ (in 3D it is $\\propto\\varepsilon^2$, eq. 2.70), cut off at the Debye energy $\\hbar\\omega_D$ (eq. 2.71).",
+        "hints": [
+         "Same counting as in Q1 but in 2D. Which shape do modes of equal $|\\vec q|$ form?",
+         "A ring of area $2\\pi q\\,dq$; one mode per $(2\\pi)^2/A$; $p_2$ branches. Then $\\varepsilon=\\hbar vq$.",
+         "Replace $q\\,dq=\\varepsilon\\,d\\varepsilon/(\\hbar v)^2$: linear in $\\varepsilon$."
+        ],
         "explain": "<p><b>Where the formula comes from:</b> the allowed wave vectors form a grid with spacing $2\\pi/L$ (periodic boundary conditions), so\n    one mode per $(2\\pi/L)^2=(2\\pi)^2/A$ of $q$-space. Modes with $|\\mathbf q|$ between $q$ and $q+dq$ lie in a ring of area $2\\pi q\\,dq$:\n    number $=\\frac{A}{(2\\pi)^2}2\\pi q\\,dq$ per branch. Replace $q=\\varepsilon/\\hbar v$, $dq=d\\varepsilon/\\hbar v$. This is exercise 1 of the same sheet,\n    and the script’s eq. 2.67 with the sphere area $4\\pi q^2$ replaced by the circle length $2\\pi q$.</p>"
        },
        {
         "prompt": "(a) The energy as an integral.",
         "reveal": "$U=\\frac{p_2A}{2\\pi\\hbar^2v^2}\\int_0^{\\hbar\\omega_D}\\frac{\\varepsilon^2\\,d\\varepsilon}{e^{\\varepsilon/k_BT}-1}+U_0$ ($U_0$: zero-point energy, independent of $T$). Substitute $x=\\varepsilon/k_BT$, like the script’s $y$ in eq. 2.78: $\\varepsilon^2d\\varepsilon=(k_BT)^3x^2dx$, so $U=\\frac{p_2A\\,(k_BT)^3}{2\\pi\\hbar^2v^2}\\int_0^{x_D}\\frac{x^2}{e^x-1}dx+U_0$ with $x_D=\\frac{\\hbar\\omega_D}{k_BT}=\\frac{T_D}{T}$. (This is the official solution’s $E$ with $\\beta=1/k_BT$, $L^2=A$.)",
+        "hints": [
+         "Insert the density of states and the occupation. Which substitution makes the integral dimensionless?",
+         "$x=\\varepsilon/k_BT$: $\\varepsilon^2d\\varepsilon=(k_BT)^3x^2dx$, upper limit $T_D/T$.",
+         "All the $T$-dependence sits in the prefactor and in the upper limit."
+        ],
         "explain": "<p><b>Why substitute $x=\\varepsilon/k_BT$:</b> it makes the integrand dimensionless; all the $T$ dependence moves into the prefactor\n    ($\\varepsilon^2d\\varepsilon=(k_BT)^3x^2dx$) and into the upper limit $T_D/T$. The script does the same in eq. 2.78.</p><p><b>Careful with $d\\omega$:</b> $\\omega=\\frac{k_BT}{\\hbar}x$ gives $d\\omega=\\frac{k_BT}{\\hbar}dx$, so together with $\\omega^2$ three powers\nof $k_BT$ come out in front. The upper limit is the same $x$ at $\\omega_D$: $x_D=\\frac{\\hbar\\omega_D}{k_BT}=\\frac{T_D}{T}$, with $T_D:=\\hbar\\omega_D/k_B$\njust the Debye energy written as a temperature (a material constant). $x_D$ measures how cold you are compared with $T_D$, so it depends on\n$T$: that is why the integral is not a constant in general, and why the two limits differ.</p>"
        },
        {
         "prompt": "(b) High $T$.",
         "reveal": "$T\\gg T_D$: every $\\varepsilon\\le\\hbar\\omega_D\\ll k_BT$, so $n(\\varepsilon)\\approx\\frac{k_BT}{\\varepsilon}$ and each mode carries $\\varepsilon\\,n\\approx k_BT$. Then $U\\approx k_BT\\int_0^{\\hbar\\omega_D}\\mathcal N(\\varepsilon)d\\varepsilon=N_{\\rm modes}k_BT$ and $C_V=N_{\\rm modes}k_B=p_2N_{\\rm atoms}k_B$: $2k_B$ per atom in 2D (in 3D $3k_B$, Dulong–Petit). Only the number of modes depends on the dimension.",
+        "hints": [
+         "High $T$: every mode has $\\varepsilon\\ll k_BT$. What does $n(\\varepsilon)$ become?",
+         "$e^x-1\\approx x$, so $n\\approx k_BT/\\varepsilon$ and each mode carries $k_BT$.",
+         "Then $U=(\\text{number of modes})\\,k_BT$. How many modes per atom in 2D?"
+        ],
         "explain": "<p><b>High $T$:</b> every mode is classical, $n\\approx k_BT/\\varepsilon$, so each mode carries $k_BT$ whatever its frequency\n    (equipartition). Energy = (number of modes)·$k_BT$, $C$ = (number of modes)·$k_B$. In 2D there are 2 polarisations per atom, hence $2k_B$ per atom.</p>"
        },
        {
         "prompt": "(c) Low $T$.",
         "reveal": "$T\\ll T_D$: $x_D=T_D/T\\to\\infty$ (the high modes are frozen, so the cutoff no longer matters), and the integral is a number, $\\int_0^\\infty\\frac{x^2}{e^x-1}dx=2\\zeta(3)\\approx2.404$. So $U-U_0\\propto T^3$ and $C_V=\\frac{dU}{dT}=KT^2$: $n=2$, $K=\\frac{3p_2Ak_B^3}{2\\pi\\hbar^2v^2}\\int_0^\\infty\\frac{x^2}{e^x-1}dx$ ($=\\frac{3Ak_B^3}{\\pi\\hbar^2v^2}\\cdot2\\zeta(3)$ for $p_2=2$). Compare the script’s 3D result $C_V\\propto T^3$ (eq. 2.79): in $d$ dimensions $\\mathcal N\\propto\\varepsilon^{d-1}$ and $C_V\\propto T^d$.",
+        "hints": [
+         "Low $T$: $T_D/T\\to\\infty$. What happens to the upper limit, and what remains $T$-dependent?",
+         "The integral becomes a pure number; the prefactor goes like $T^3$.",
+         "$C=dU/dT$: read off $n$ and $K$ (the number $\\int_0^\\infty\\frac{x^2}{e^x-1}dx$ stays as it is)."
+        ],
         "explain": "<p><b>Low $T$:</b> modes with $\\varepsilon\\gg k_BT$ are empty, so it does not matter where the cutoff is: send $T_D/T\\to\\infty$ and the\n    integral becomes a pure number. What is left is the prefactor $\\propto T^3$, so $C_V\\propto T^2$. The power is the dimension, because\n    $\\mathcal N(\\varepsilon)\\propto\\varepsilon^{d-1}$ for linear dispersion.</p><p><b>Why $\\infty$ is allowed:</b> the integrand $x^2/(e^x-1)$ dies off exponentially: about 0.63 near $x=2$, 0.0045 at $x=10$,\n$10^{-6}$ at $x=20$. Almost the whole integral comes from $x\\lesssim10$, so stopping at $x_D=1000$ or at $\\infty$ makes no difference, and the\nintegral becomes a pure number, $2\\zeta(3)\\approx2.404$. Physically: $x\\gg1$ are modes with $\\hbar\\omega\\gg k_BT$, too expensive to excite at\nthis temperature (frozen). Only after this step may you treat the integral as a constant when you take $dE/dT$.</p>"
        }
       ],
@@ -783,21 +1058,41 @@
        {
         "prompt": "Start from the script.",
         "reveal": "Script eq. 2.62: $U=\\sum_{\\rm branches}\\frac{V}{(2\\pi)^3}\\int d^3q\\;\\hbar\\omega_{\\mathbf q}\\,n(\\hbar\\omega_{\\mathbf q})$ (plus the zero-point energy $E_0$). The official solution writes it as $p_3\\left(\\frac L{2\\pi}\\right)^3\\int d^3k\\ldots$: $p_3=3$ branches, $\\left(\\frac L{2\\pi}\\right)^3=\\frac{V}{(2\\pi)^3}$ = allowed $k$-points per unit $k$-volume, $\\beta=\\frac1{k_BT}$. New here: $\\omega$ depends on the direction, so the constant-$\\omega$ surfaces are ellipsoids, not spheres, and the sphere formula eq. 2.67 does not apply directly. Part (b) rescales the axes to turn the ellipsoid back into a sphere.",
+        "hints": [
+         "Translate the official solution's notation into the script's energy formula.",
+         "$p_3(L/2\\pi)^3\\int d^3k$ is $\\sum_{\\rm branches}\\frac V{(2\\pi)^3}\\int d^3q$.",
+         "What is new: $\\omega$ depends on the direction, so constant-$\\omega$ surfaces are ellipsoids."
+        ],
         "explain": "<p><b>Translating the notation</b> is half of this exercise: once you see that $p_3(L/2\\pi)^3\\int d^3k$ is the script’s $\\sum_{\\rm branches}\\frac V{(2\\pi)^3}\\int d^3q$, the rest is a change of variables.</p>"
        },
        {
         "prompt": "(a) Energy.",
         "reveal": "$E=p_3\\left(\\frac L{2\\pi}\\right)^3\\int\\frac{\\hbar\\omega(\\mathbf k)}{e^{\\beta\\hbar\\omega(\\mathbf k)}-1}dk_xdk_ydk_z+E_0$ (the polarisation does not change the dispersion here).",
+        "hints": [
+         "Write the energy as an integral over all of $k$-space, without assuming spherical symmetry.",
+         "$E=p_3(L/2\\pi)^3\\int\\hbar\\omega(\\vec k)\\,n(\\omega(\\vec k))\\,d^3k+E_0$.",
+         "Keep $\\omega(\\vec k)=\\sqrt{\\sum v_i^2k_i^2}$ inside."
+        ],
         "explain": "<p>Same recipe as Q2 but the frequency depends on the direction, so we cannot use spherical shells directly: write the sum over all\n    $k$-points as $(L/2\\pi)^3\\int d^3k$.</p>"
        },
        {
         "prompt": "(b) Substitution.",
         "reveal": "$\\kappa_i=v_ik_i$: $\\omega=|\\boldsymbol\\kappa|=\\kappa$ and $dk_xdk_ydk_z=\\frac{d^3\\kappa}{v_xv_yv_z}$. $E=p_3\\left(\\frac L{2\\pi}\\right)^3\\frac1{v_xv_yv_z}\\int_0^{\\kappa_D}\\frac{\\hbar\\kappa}{e^{\\beta\\hbar\\kappa}-1}4\\pi\\kappa^2d\\kappa+E_0=\\frac{p_3L^3}{2\\pi^2\\hbar^3\\beta^4}\\frac{1}{v_xv_yv_z}\\int_0^{\\beta\\hbar\\kappa_D}\\frac{x^3}{e^x-1}dx+E_0$ with $x=\\beta\\hbar\\kappa$.",
+        "hints": [
+         "Which change of variables turns the ellipsoids into spheres?",
+         "$\\kappa_i=v_ik_i$: then $\\omega=|\\boldsymbol\\kappa|$. What is the Jacobian $d^3k/d^3\\kappa$?",
+         "$d^3k=d^3\\kappa/(v_xv_yv_z)$; now use shells $4\\pi\\kappa^2d\\kappa$ and $x=\\beta\\hbar\\kappa$."
+        ],
         "explain": "<p><b>The substitution stretches $k$-space</b> so that the surfaces of equal $\\omega$ (ellipsoids) become spheres: with $\\kappa_i=v_ik_i$,\n    $\\omega=|\\boldsymbol\\kappa|$. Changing variables multiplies the volume element by the Jacobian $1/(v_xv_yv_z)$. After that it is the isotropic\n    integral with shells $4\\pi\\kappa^2d\\kappa$.</p>"
        },
        {
         "prompt": "(c) Heat capacity.",
         "reveal": "Low $T$: $\\beta\\hbar\\kappa_D\\to\\infty$, $\\int_0^\\infty\\frac{x^3}{e^x-1}dx=\\frac{\\pi^4}{15}$. $C=\\frac{dE}{dT}=\\frac{2p_3k_B^4L^3T^3}{\\pi^2\\hbar^3}\\frac1{v_xv_yv_z}\\int_0^\\infty\\frac{x^3}{e^x-1}dx$. Still $T^3$: the only change is $1/v^3\\to1/(v_xv_yv_z)$.",
+        "hints": [
+         "Low $T$: send the upper limit to infinity. What is left?",
+         "$\\int_0^\\infty\\frac{x^3}{e^x-1}dx=\\frac{\\pi^4}{15}$, so $E-E_0\\propto T^4$.",
+         "Differentiate; compare the prefactor with the isotropic $1/v^3$."
+        ],
         "explain": "<p><b>Low $T$:</b> send the cutoff to infinity as before; the integral is the pure number $\\pi^4/15$ and $E\\propto T^4$, $C\\propto T^3$.\n    The anisotropy only changes the prefactor: $1/v^3$ is replaced by the geometric mean $1/(v_xv_yv_z)$.</p>"
        }
       ],
@@ -835,16 +1130,31 @@
        {
         "prompt": "Start from the script.",
         "reveal": "At a Bragg peak the intensity is $I\\propto|F(\\mathbf K)|^2$ with the structure factor $F(\\mathbf K)=\\sum_jf_j\\,e^{i\\mathbf K\\cdot\\mathbf r_j}$ (script eqs. 1.29, 1.33), $\\mathbf K=\\vec G$ a reciprocal lattice vector. The sheet writes $S(\\vec G)$ for $F$ and $\\gamma_j$ for the form factors $f_j$. New: the atoms vibrate, $\\mathbf r_j\\to\\mathbf r_j+\\vec u(t)$, and the detector sees the time average (the bar). Every atom does the same kind of random motion, so the factor $e^{i\\vec G\\cdot\\vec u}$ averages on its own: $S=\\left(\\sum_j\\gamma_je^{i\\vec G\\cdot\\mathbf r_j}\\right)\\overline{e^{i\\vec G\\cdot\\vec u}}$. The vibrations multiply every peak by an average phase factor that is smaller than 1, because the random phases partly cancel.",
+        "hints": [
+         "Split $e^{i\\vec G\\cdot(\\vec r_j+\\vec u)}$ into two factors. Which one depends on time?",
+         "$e^{i\\vec G\\cdot\\vec r_j}e^{i\\vec G\\cdot\\vec u(t)}$; only the second.",
+         "If every atom moves with the same statistics, its time average is the same for all $j$ and can be pulled out."
+        ],
         "explain": "<p><b>Why the average factorises:</b> $e^{i\\vec G\\cdot(\\mathbf r_j+\\vec u)}=e^{i\\vec G\\cdot\\mathbf r_j}e^{i\\vec G\\cdot\\vec u}$, and only the second factor depends on time. If all atoms jiggle with the same statistics, its average is the same number for every $j$ and can be pulled out of the sum.</p>"
        },
        {
         "prompt": "(a) Derivation.",
         "reveal": "$\\overline{e^{i\\vec G\\cdot\\vec u}}\\approx1+i\\,\\overline{\\vec G\\cdot\\vec u}-\\frac12\\overline{(\\vec G\\cdot\\vec u)^2}$. Random, independent motion: $\\overline{\\vec G\\cdot\\vec u}=0$ and $\\overline{(\\vec G\\cdot\\vec u)^2}=|\\vec G|^2\\,\\overline{u^2}\\,\\overline{\\cos^2\\Theta}$ with $\\overline{\\cos^2\\Theta}=\\frac1{4\\pi}\\int_0^{\\pi}d\\Theta\\int_0^{2\\pi}d\\Phi\\cos^2\\Theta\\sin\\Theta=\\frac13$. So $\\overline{e^{i\\vec G\\cdot\\vec u}}=1-\\frac16|\\vec G|^2\\overline{u^2}\\approx e^{-\\frac16|\\vec G|^2\\overline{u^2}}$ (first two terms of the exponential; real and $<1$). $I\\propto|S|^2$: $I=I_0e^{-\\frac13|\\vec G|^2\\overline{u^2}}$. The peaks stay sharp and at the same place; they lose intensity, more at large $|\\vec G|$ and high $T$.",
+        "hints": [
+         "$\\vec G\\cdot\\vec u$ is small. Expand $e^{iy}$ to second order and average term by term.",
+         "$\\overline{\\vec G\\cdot\\vec u}=0$ (forward and backward equally often). For $\\overline{(\\vec G\\cdot\\vec u)^2}$ average $\\cos^2$ of the angle over all directions.",
+         "$\\overline{\\cos^2\\Theta}=\\frac13$. Rewrite $1-\\frac16G^2\\overline{u^2}$ as an exponential, then square for the intensity."
+        ],
         "explain": "<p><b>Why an average.</b> The X-ray sees each atom at a slightly shifted position $\\vec r_i+\\vec u$; over the measurement $\\vec u$ jiggles,\n    so we average the phase factor.</p>\n    <p><b>The expansion.</b> $e^{iy}\\approx1+iy-\\frac{y^2}{2}$ with $y=\\vec G\\cdot\\vec u$. The linear term averages to zero (the atom is equally often\n    displaced forwards and backwards). For the square, $\\vec G\\cdot\\vec u=|\\vec G||\\vec u|\\cos\\Theta$ and the direction of $\\vec u$ is random,\n    so we average $\\cos^2\\Theta$ over a sphere: $\\frac13$ (in 3D each of $x,y,z$ gets a third of $u^2$). Then $1-\\frac16G^2\\overline{u^2}\\approx e^{-G^2\\overline{u^2}/6}$,\n    and the intensity is the square: $e^{-G^2\\overline{u^2}/3}$.</p>"
        },
        {
         "prompt": "(b) Niobium at the melting point.",
         "reveal": "BCC nearest-neighbour distance $\\frac{\\sqrt3}{2}a$, so $\\sqrt{\\overline{u^2}}=0.2\\cdot\\frac{\\sqrt3}2a=\\frac{\\sqrt3}{10}a$, $\\overline{u^2}=\\frac{3a^2}{100}$. $|\\vec G|^2=\\frac{8\\pi^2}{a^2}$. $D=\\exp\\left[-\\frac13\\cdot\\frac{8\\pi^2}{a^2}\\cdot\\frac{3a^2}{100}\\right]=\\exp\\left[-\\frac{\\pi^2}{12.5}\\right]=e^{-0.79}=0.45$. Independent of $a$: valid for the (110) reflection of every BCC crystal.",
+        "hints": [
+         "Lindemann: RMS amplitude = 20% of the nearest-neighbour distance. What is that distance in BCC?",
+         "Half the body diagonal: $\\frac{\\sqrt3}2a$. And $|\\vec G|^2$ for $(1,1,0)$?",
+         "$|\\vec G|^2=2(2\\pi/a)^2$. Insert into $D=e^{-G^2\\overline{u^2}/3}$: does $a$ survive?"
+        ],
         "explain": "<p><b>Plug in.</b> BCC nearest neighbours are along the body diagonal at $\\frac{\\sqrt3}{2}a$; Lindemann says the RMS amplitude at\n    melting is 20% of that. $|\\vec G|^2=(2\\pi/a)^2(1^2+1^2)$. The $a$'s cancel, so the answer $D\\approx0.45$ holds for every BCC metal at its\n    melting point: thermal motion halves the (110) peak but does not blur it.</p>"
        }
       ],
@@ -890,16 +1200,31 @@
        {
         "prompt": "(a) 2D.",
         "reveal": "$N(E)=2\\frac{A}{(2\\pi)^2}\\int_0^{k(E)}2\\pi k\\,dk$; with $dE=\\frac{\\hbar^2}{m}k\\,dk$: $N(E)=\\frac{Am}{\\pi\\hbar^2}E$ and $D_{2D}(E)=\\frac1A\\frac{dN}{dE}=\\frac{m}{\\pi\\hbar^2}$: constant.",
+        "hints": [
+         "Recipe: count the states below $E$, then differentiate. In 2D, which region of $k$-space has energy below $E$?",
+         "A disc of radius $k(E)=\\sqrt{2mE}/\\hbar$; one state per $(2\\pi)^2/A$, times 2 for spin.",
+         "$N(E)\\propto\\pi k^2\\propto E$; $D=\\frac1A\\frac{dN}{dE}$."
+        ],
         "explain": "<p><b>The general recipe for a density of states:</b> (1) count all states below energy $E$, $N(E)$ = (area of the region in $k$-space with\n    energy $<E$) × (density of $k$-points $A/(2\\pi)^2$) × 2 for spin; (2) differentiate, $D=\\frac1A\\frac{dN}{dE}$.</p>\n    <p><b>2D:</b> the region is a disc of radius $k(E)=\\sqrt{2mE}/\\hbar$, area $\\pi k^2=\\pi\\cdot2mE/\\hbar^2$, linear in $E$. So $N\\propto E$ and its\n    derivative is a constant.</p>"
        },
        {
         "prompt": "(a) 1D and 0D.",
         "reveal": "$N(E)=2\\frac{L}{2\\pi}\\int_{-k(E)}^{k(E)}dk=\\frac{2L}{\\pi}\\sqrt{\\frac{2mE}{\\hbar^2}}$, $D_{1D}(E)=\\frac1L\\frac{dN}{dE}=\\frac1\\pi\\sqrt{\\frac{2m}{\\hbar^2}}\\frac1{\\sqrt E}$: diverges at the band bottom (van Hove). 0D: a single level, $D_{0D}(E)=2\\delta(E-E_0)$.<br><img class=\"fig\" src=\"content/solid-state/fig/s6q1-dos.png\" alt=\"Density of states against energy: 0D a spike, 1D falling as one over square root of E, 2D constant, 3D rising as square root of E\" style=\"max-width:380px\">",
+        "hints": [
+         "1D: the region is an interval $[-k,k]$. How does its length depend on $E$? And in 0D?",
+         "$N(E)=2\\cdot\\frac L{2\\pi}\\cdot2k(E)\\propto\\sqrt E$; differentiate.",
+         "0D: no free direction, only discrete levels, each with 2 spin states: delta peaks."
+        ],
         "explain": "<p><b>1D:</b> the \"region\" is the interval $[-k,k]$ of length $2k\\propto\\sqrt E$, so $N\\propto\\sqrt E$ and $D\\propto1/\\sqrt E$: many states\n    at the band bottom, where the dispersion is flat.</p>\n    <p><b>0D:</b> no free direction left, no $k$ at all: just discrete levels, each holding 2 electrons (spin), hence the delta peaks. The\n    sequence 0D spike, 1D $E^{-1/2}$, 2D constant, 3D $E^{1/2}$ comes from the $k$-space volume growing like $k^d\\propto E^{d/2}$.</p>"
        },
        {
         "prompt": "(b) Fermi wave vectors.",
         "reveal": "2D: $n_{2D}=\\frac{N(E_F)}{A}=\\frac{m}{\\pi\\hbar^2}\\frac{\\hbar^2k_F^2}{2m}=\\frac{k_F^2}{2\\pi}$, $k_F=\\sqrt{2\\pi n_{2D}}$. 1D: $n_{1D}=\\frac{2k_F}{\\pi}$, $k_F=\\frac\\pi2n_{1D}$. (3D for comparison: $k_F=(3\\pi^2n)^{1/3}$, script eq. 3.22.)",
+        "hints": [
+         "At $T=0$ all states up to $E_F$ are filled. How is the density $n$ related to $N(E_F)$?",
+         "$n=N(E_F)/A$ (2D) or $/L$ (1D). Write $E_F=\\hbar^2k_F^2/2m$.",
+         "2D: disc area $\\pi k_F^2$ × $\\frac{2}{(2\\pi)^2}$. 1D: length $2k_F$ × $\\frac2{2\\pi}$. Solve for $k_F$."
+        ],
         "explain": "<p><b>At $T=0$ all states up to $E_F$ are filled,</b> so the density equals the number of states below $E_F$ per area or length:\n    $n=N(E_F)/A$. Write $E_F=\\hbar^2k_F^2/2m$ and solve for $k_F$. In 2D: disc area $\\pi k_F^2$ × density $1/(2\\pi)^2$ × 2 spins\n    $=k_F^2/2\\pi$.</p>"
        }
       ],
@@ -937,21 +1262,41 @@
        {
         "prompt": "(a) Dispersion.",
         "reveal": "Two cones touching at $(\\mathbf k,\\epsilon)=(0,0)$ (a V and an inverted V in a cut along $k_x$). Photons ($\\omega=ck$) and low-energy acoustic phonons ($\\omega=v_sk$) are linear too; here $c$ plays the role of $\\hbar v_F$.",
+        "hints": [
+         "$\\epsilon=\\pm c|\\vec k|$ in 2D: what surface is that over the $(k_x,k_y)$ plane?",
+         "Two cones meeting at the origin. Which other waves have $\\omega\\propto k$?",
+         "Light and long-wavelength sound; $c$ plays the role of $\\hbar v_F$."
+        ],
         "explain": "<p>$\\epsilon=\\pm c|\\mathbf k|$ in two dimensions is a cone pointing up (conduction) and one pointing down (valence), meeting at a point.\n    Any dispersion that is linear in $|k|$ looks like this; light and sound are the familiar examples, which is why the counting below copies\n    the Debye phonon calculation.</p>"
        },
        {
         "prompt": "(b) Density of states.",
         "reveal": "As for the 2D Debye phonons (sheet 5 Q1) with degeneracy 4: $N=4\\left(\\frac L{2\\pi}\\right)^2\\int_0^{k_0}2\\pi k\\,dk=4\\left(\\frac L{2\\pi}\\right)^2\\int_0^{\\epsilon_0}2\\pi\\frac{\\epsilon}{c^2}d\\epsilon$, so $g(\\epsilon)=\\frac{2L^2}{\\pi c^2}\\epsilon$ for $\\epsilon>0$ and by symmetry $g(\\epsilon)=\\frac{2L^2}{\\pi c^2}|\\epsilon|$. It vanishes at the Fermi level.",
+        "hints": [
+         "Count as for 2D Debye phonons: states with energy below $\\epsilon$ fill which region?",
+         "A disc of radius $k=\\epsilon/c$; degeneracy 4 (spin × valley); density $L^2/(2\\pi)^2$.",
+         "$N\\propto\\epsilon^2$; differentiate. By symmetry the hole side gives $|\\epsilon|$."
+        ],
         "explain": "<p><b>Counting as in sheet 5 Q1:</b> states with energy below $\\epsilon$ fill a disc of radius $k=\\epsilon/c$. Number $=4\\cdot\\frac{L^2}{(2\\pi)^2}\\pi k^2$\n    (4 = 2 spins × 2 valleys) $=\\frac{L^2\\epsilon^2}{\\pi c^2}$; derivative: $g=\\frac{2L^2}{\\pi c^2}\\epsilon$. Linear in $|\\epsilon|$, and zero exactly at the\n    Fermi level: graphene has very few states to excite.</p>"
        },
        {
         "prompt": "(c) Excited electrons.",
         "reveal": "$g$ is linear and zero at $\\epsilon_F=0$, so the number of states between $-k_BT$ and $0$ is a triangle of base $k_BT$ and height $g(-k_BT)$: $n_{ex}=\\frac12g(-k_BT)k_BT=\\frac{L^2k_B^2T^2}{\\pi c^2}$. Each gains $\\sim k_BT$: $E(T)-E_0=n_{ex}k_BT=\\frac{L^2k_B^3T^3}{\\pi c^2}$.",
+        "hints": [
+         "Which states can be thermally excited? Look at $g$ between $-k_BT$ and $0$.",
+         "$g$ is a straight line through zero: the number of states there is the area of a triangle.",
+         "$n_{ex}=\\frac12\\,(k_BT)\\,g(-k_BT)$; each gains about $k_BT$."
+        ],
         "explain": "<p><b>Why a triangle.</b> Thermal excitation only affects states within about $k_BT$ of $\\epsilon_F$. The number of states there is the\n    area under $g$ between $-k_BT$ and 0; since $g$ is a straight line through zero, that area is a triangle, $\\frac12\\cdot$base·height.\n    Each excited electron gains about $k_BT$, so $\\Delta E\\approx n_{ex}k_BT\\propto T^3$.</p>"
        },
        {
         "prompt": "(d) Heat capacity.",
         "reveal": "$C_e=\\frac{\\partial E}{\\partial T}=\\frac{3L^2k_B^3T^2}{\\pi c^2}\\propto T^2$. Compare a metal: $g(\\epsilon_F)$ finite, $n_{ex}\\sim g(\\epsilon_F)k_BT$, $C\\propto T$. The $T^2$ is the 2D Debye law with $v\\to c/\\hbar$: same linear dispersion, same counting.",
+        "hints": [
+         "Differentiate $\\Delta E(T)$.",
+         "$\\Delta E\\propto T^3$, so $C\\propto T^2$.",
+         "Compare with a normal metal: why is it $C\\propto T$ there?"
+        ],
         "explain": "<p>$C=d(\\Delta E)/dT\\propto T^2$. Compare: an ordinary metal has a finite $g(\\epsilon_F)$, so $n_{ex}\\propto T$, $\\Delta E\\propto T^2$,\n    $C\\propto T$. The power changes because graphene's density of states vanishes at the Fermi level.</p>"
        }
       ],
@@ -989,11 +1334,21 @@
        {
         "prompt": "(a) Square lattice.",
         "reveal": "The reciprocal lattice is square with constant $2\\pi/a$; the zone is the square $|k_x|,|k_y|\\le\\pi/a$. Side centre: $k_0=\\frac\\pi a$. Corner: $k_1=\\sqrt2\\frac{\\pi}{a}=\\sqrt2k_0$. $E_1=\\frac{\\hbar^2k_1^2}{2m}=2\\frac{\\hbar^2k_0^2}{2m}=2E_0$.",
+        "hints": [
+         "Where is the first Brillouin zone of a square lattice, and where are a side centre and a corner?",
+         "The square $|k_x|,|k_y|\\le\\pi/a$. Side centre at distance $\\pi/a$, corner at $\\sqrt2\\pi/a$.",
+         "Free electrons: $E\\propto k^2$. Take the ratio."
+        ],
         "explain": "<p><b>Where the special points are.</b> The zone of a square lattice is the square $|k_x|,|k_y|\\le\\pi/a$. The middle of a side is at\n    distance $\\pi/a$ from the centre, the corner at $\\sqrt2\\pi/a$ (Pythagoras). Free-electron energy $\\propto k^2$, so the factor\n    $(\\sqrt2)^2=2$.</p>"
        },
        {
         "prompt": "(b) Simple cubic.",
         "reveal": "Face centre $k_0=\\frac\\pi a$, corner $k_1=\\sqrt3\\frac\\pi a$: $E_1=3E_0$. Why it matters: a divalent metal can only stay metallic if the gap at the face centre is smaller than this spread, so that states near the corners of the first zone remain empty while the second zone starts to fill.",
+        "hints": [
+         "Same in 3D: face centre and corner of the cube $|k_i|\\le\\pi/a$.",
+         "Face centre $\\pi/a$, corner along the space diagonal.",
+         "$(\\sqrt3)^2=3$."
+        ],
         "explain": "<p>Same in 3D: face centre at $\\pi/a$, corner at $\\sqrt{3}\\pi/a$ (space diagonal), energy ratio $3$. This spread of energies along the zone\n    surface is why the band gaps at the zone faces do not automatically make a divalent metal an insulator: the corners are so much\n    higher that electrons rather start filling the second zone.</p>"
        }
       ],
@@ -1037,16 +1392,31 @@
        {
         "prompt": "Electron density and $k_F$.",
         "reveal": "$n_e=\\frac{3}{a_1a_2}=\\frac{3}{2\\pi^2}$ Å$^{-2}$. Counting: $N_e=\\pi k_F^2\\cdot\\frac{A}{(2\\pi)^2}\\cdot2=\\frac{Ak_F^2}{2\\pi}$, so $k_F=\\sqrt{2\\pi n_e}=\\sqrt{3/\\pi}$ Å$^{-1}\\approx0.98$ Å$^{-1}$.",
+        "hints": [
+         "How many electrons per unit area? Then: which region of $k$-space do they fill at $T=0$?",
+         "$n_e=3/(a_1a_2)$. A disc of radius $k_F$; electrons = disc area × $\\frac{A}{(2\\pi)^2}$ × 2 spins.",
+         "Solve $n_e=k_F^2/2\\pi$ for $k_F$ (sheet 6 Q1)."
+        ],
         "explain": "<p><b>Electron density:</b> 3 electrons per atom, one atom per cell of area $a_1a_2$.</p>\n    <p><b>$k_F$:</b> at $T=0$ the electrons fill a disc in $k$-space. Number of electrons = disc area $\\pi k_F^2$ × density of $k$-points\n    $A/(2\\pi)^2$ × 2 spins. Solving gives $k_F=\\sqrt{2\\pi n_e}$ (the same as sheet 6 Q1).</p>"
        },
        {
         "prompt": "Reciprocal lattice and zones.",
         "reveal": "$b_1=\\frac{2\\pi}{a_1}=1$ Å$^{-1}$, $b_2=\\frac{2\\pi}{a_2}=2$ Å$^{-1}$. First zone: the rectangle $|k_1|\\le0.5$, $|k_2|\\le1$ Å$^{-1}$ (area 2 Å$^{-2}$ = room for 2 electrons per atom). Three electrons fill an area of 1.5 zones. The Fermi circle ($k_F=0.98$) crosses the two long zone edges at $k_1=\\pm0.5$ but does not reach $k_2=\\pm1$, and the corners (distance $\\sqrt{0.5^2+1^2}=1.12>k_F$) stay empty.",
+        "hints": [
+         "Reciprocal lattice of a rectangle: $b_i=2\\pi/a_i$. What does the first zone look like, and how many electrons fit in it?",
+         "The rectangle $|k_1|\\le b_1/2$, $|k_2|\\le b_2/2$; it holds 2 electrons per atom. 3 electrons need how much area?",
+         "Compare $k_F$ with the distances to the two edges and to the corner: which does the circle cross?"
+        ],
         "explain": "<p><b>Reciprocal lattice of a rectangle:</b> $b_i=2\\pi/a_i$; the first zone is the rectangle halfway to the neighbours. It contains as many\n    $k$-points as there are cells, so with spin it holds exactly 2 electrons per atom. Three electrons per atom therefore need 1.5 zones of\n    area, and the Fermi circle must stick out of the first zone.</p>\n    <p><b>Where it sticks out:</b> compare $k_F=0.98$ with the distances to the zone edges: $0.5$ (crossed), $1.0$ (not reached) and the corner\n    $1.12$ (not reached).</p>"
        },
        {
         "prompt": "Fold back.",
         "reveal": "<img class=\"fig\" src=\"content/solid-state/fig/s7q1-fermi-surface.png\" alt=\"Top: reciprocal lattice with the Fermi circle drawn over the first Brillouin zone (rectangle) and the second zone around it. Bottom: the occupied parts of band 1 and band 2 folded into the first zone\"><br>Band 1 (first zone): occupied except for the regions outside the circle near the four corners, i.e. the Fermi line consists of two arcs near the short edges. Band 2: the two circle segments that stick out beyond $k_1=\\pm0.5$, shifted by $\\mp b_1$ into the first zone, form two half-lenses attached to the opposite long edges. The circle does not reach the third zone. Two partly filled bands: a metal.",
+        "hints": [
+         "Reduced zone scheme: what do you do with the parts of the circle that lie outside the first zone?",
+         "Shift them back by a reciprocal lattice vector ($\\mp b_1$): they become a second band in the first zone.",
+         "Band 1: what is empty? Band 2: what is filled? Two partially filled bands: metal or insulator?"
+        ],
         "explain": "<p><b>Reduced zone scheme:</b> every $k$ outside the first zone is equivalent to one inside, shifted by a reciprocal lattice vector\n    (sheet 4 Q1). So the parts of the circle beyond $k_1=\\pm0.5$ are moved by $\\mp b_1$ back into the first zone, where they become a second\n    band. Band 1: everything inside the circle and the zone, i.e. full except the corners. Band 2: the two moved caps. Two bands partly\n    filled, so there are states right at $E_F$: a metal.</p>"
        }
       ],
@@ -1085,16 +1455,31 @@
        {
         "prompt": "(a) Phonon.",
         "reveal": "<img class=\"fig\" src=\"content/solid-state/fig/s7q2-bz-h-point.png\" alt=\"First Brillouin zone of the BCC lattice (rhombic dodecahedron) with the point H marked on the cube axis\" style=\"max-width:260px\"><br>The largest phonon wave vector is at the zone boundary. The reciprocal lattice is FCC with cube edge $4\\pi/a$ (sheet 2 Q1); the farthest point on a cube axis is H, at half the cube edge: $k_D=\\frac{2\\pi}{a}=1.49\\times10^{10}\\ \\mathrm{m^{-1}}$. Debye: $\\omega_D=k_Dv=1.49\\times10^{13}\\ \\mathrm{s^{-1}}$, $\\hbar\\omega_D\\approx9.8$ meV.",
+        "hints": [
+         "What is the largest wave vector a phonon can have? Where does it sit?",
+         "The zone boundary. Sodium is BCC, so its reciprocal lattice is FCC with cube edge $4\\pi/a$ (sheet 2 Q1).",
+         "Along a cube axis the boundary point is half the cube edge, $2\\pi/a$. Energy with the Debye line $\\hbar vk$."
+        ],
         "explain": "<p><b>Largest phonon wave vector</b> = farthest you can go before folding back = the zone boundary. BCC has an FCC reciprocal lattice of\n    edge $4\\pi/a$; along a cube axis the boundary point H is half of that, $2\\pi/a$.</p>\n    <p><b>Energy:</b> with the Debye straight line $\\omega=vk$ at $k=2\\pi/a$: $\\hbar\\omega\\approx10$ meV, small because sound is slow (1000 m/s).</p>"
        },
        {
         "prompt": "(b) Electron.",
         "reveal": "$n=\\frac{2\\cdot1}{a^3}$ (2 atoms per cube, one electron each) $=2.64\\times10^{28}\\ \\mathrm{m^{-3}}$. $k_F=(3\\pi^2n)^{1/3}=9.2\\times10^9\\ \\mathrm{m^{-1}}$ (script eq. 3.22), $E_F=\\frac{\\hbar^2k_F^2}{2m}\\approx3.2$ eV.",
+        "hints": [
+         "For electrons, the largest occupied wave vector is $k_F$. What density do you need?",
+         "$n$ = electrons per volume: 2 atoms per BCC cube, 1 electron each. $k_F=(3\\pi^2n)^{1/3}$.",
+         "$E_F=\\hbar^2k_F^2/2m$; compare with the phonon energy."
+        ],
         "explain": "<p><b>Electron:</b> the largest occupied wave vector is $k_F$, from the free-electron formula $k_F=(3\\pi^2n)^{1/3}$ with $n$ = electrons per\n    volume (2 atoms per BCC cube, 1 electron each). $E_F=\\hbar^2k_F^2/2m\\approx3$ eV. Comparable wave vector to the phonon, but three hundred\n    times more energy, because electrons move about a thousand times faster than sound.</p>"
        },
        {
         "prompt": "(c) Can a phonon do it?",
         "reveal": "The transition $\\Gamma_1\\to F_3$ needs a change of wave vector <b>and</b> of energy (an indirect transition). A phonon has plenty of wave vector ($k_D>k_F$) but only $\\sim10$ meV, more than two orders of magnitude below electronic energies of several eV: it changes the electron’s $\\mathbf k$ a lot and its energy hardly at all. So no. The energy has to come from a photon (which in turn carries almost no wave vector): in an indirect transition the photon supplies the energy and a phonon the momentum.",
+        "hints": [
+         "A transition needs the right change of $\\vec k$ and of energy. What can a phonon supply, what not?",
+         "Phonon: large $\\vec k$, tiny energy (~10 meV). How big is the energy difference $\\Gamma_1\\to F_3$?",
+         "Which particle supplies lots of energy but almost no wave vector? Combine the two."
+        ],
         "explain": "<p><b>The comparison decides it.</b> A transition needs both the right $\\Delta\\mathbf k$ and the right $\\Delta E$. A phonon supplies plenty of\n    $\\Delta\\mathbf k$ but only ~10 meV; the gap here is ~0.9 Ry ≈ 12 eV. A photon is the opposite: plenty of energy, almost no wave vector\n    ($k=E/\\hbar c$ is tiny). So an indirect transition needs both: the photon pays the energy, a phonon the momentum.</p>"
        }
       ],
@@ -1132,21 +1517,41 @@
        {
         "prompt": "(a) Size of $t^\\prime$.",
         "reveal": "As in script 3.2.3 and sheet 3 Q3: $-t=\\langle n|\\hat V_n|n+1\\rangle\\propto\\int e^{-|x-na|/d}\\delta(x-na)e^{-|x-(n+1)a|/d}dx=e^{-a/d}$ and $-t^\\prime\\propto e^{-2a/d}$. So $t^\\prime/t\\approx e^{-a/d}\\ll1$ when the orbitals are well localised ($d\\ll a$): $t^\\prime<t$, and hopping falls off exponentially with distance.",
+        "hints": [
+         "Hopping is the overlap of an orbital's tail with the neighbouring atom. How does $e^{-|x-na|/d}$ decay over $a$ and over $2a$?",
+         "With delta wells the matrix element samples the neighbour's orbital at the delta: $e^{-a/d}$ for $t$, $e^{-2a/d}$ for $t'$.",
+         "Take the ratio and decide when it is small."
+        ],
         "explain": "<p><b>Hopping = overlap of the tails.</b> The matrix element samples the neighbour's orbital at the delta, where it has decayed by\n    $e^{-a/d}$ for the nearest neighbour and $e^{-2a/d}$ for the next-nearest. Their ratio $e^{-a/d}$ is small when the orbitals are much\n    smaller than the spacing.</p>"
        },
        {
         "prompt": "(b) Equation of motion.",
         "reveal": "Project $\\hat H|\\Psi\\rangle=E|\\Psi\\rangle$ on $\\langle n|$ (orthonormal orbitals): $E\\phi_n=\\sum_m\\phi_m\\langle n|\\hat H|m\\rangle=E_0\\phi_n-t(\\phi_{n-1}+\\phi_{n+1})-t^\\prime(\\phi_{n-2}+\\phi_{n+2})$.",
+        "hints": [
+         "Insert $|\\Psi\\rangle=\\sum\\phi_m|m\\rangle$ into $\\hat H|\\Psi\\rangle=E|\\Psi\\rangle$ and project on $\\langle n|$.",
+         "Orthonormal orbitals: left side $E\\phi_n$. Right side: which $\\langle n|\\hat H|m\\rangle$ are non-zero?",
+         "$m=n$ ($E_0$), $m=n\\pm1$ ($-t$), $m=n\\pm2$ ($-t'$)."
+        ],
         "explain": "<p><b>Getting equations for the amplitudes:</b> insert $|\\Psi\\rangle=\\sum_m\\phi_m|m\\rangle$ into $\\hat H|\\Psi\\rangle=E|\\Psi\\rangle$ and take the overlap\n    with $\\langle n|$. Orthonormality leaves $E\\phi_n$ on the left; on the right only the matrix elements that are not zero survive:\n    on-site $E_0$, nearest $-t$, next-nearest $-t'$. This is the discrete version of the Schrödinger equation.</p>"
        },
        {
         "prompt": "(c) Dispersion.",
         "reveal": "$E(k)=E_0-2t\\cos(ka)-2t^\\prime\\cos(2ka)$.",
+        "hints": [
+         "Every site is equivalent: insert the plane wave $\\phi_n=e^{ikna}\\phi_0$.",
+         "$\\phi_{n\\pm s}=e^{\\pm iska}\\phi_n$; divide by $\\phi_n$.",
+         "$e^{i\\theta}+e^{-i\\theta}=2\\cos\\theta$."
+        ],
         "explain": "<p><b>Plane-wave ansatz again</b> (every site is equivalent, as in sheet 4 Q1): $\\phi_{n\\pm1}=e^{\\pm ika}\\phi_n$, $\\phi_{n\\pm2}=e^{\\pm2ika}\\phi_n$.\n    Divide by $\\phi_n$: $E=E_0-t(e^{ika}+e^{-ika})-t'(e^{2ika}+e^{-2ika})=E_0-2t\\cos ka-2t'\\cos2ka$.</p>"
        },
        {
         "prompt": "(d) Effective mass.",
         "reveal": "$\\frac{\\partial^2E}{\\partial k^2}=2a^2t\\cos(ka)+8a^2t^\\prime\\cos(2ka)$, so $m^*(k)=\\frac{\\hbar^2}{2a^2}\\frac{1}{t\\cos(ka)+4t^\\prime\\cos(2ka)}$. At $k=0$: $m^*=\\frac{\\hbar^2}{2a^2(t+4t^\\prime)}$, lighter than without $t^\\prime$; at the zone boundary $m^*=-\\frac{\\hbar^2}{2a^2(t-4t^\\prime)}$, negative for $t^\\prime<t/4$: a hole-like band top.",
+        "hints": [
+         "Effective mass = curvature of the band. Differentiate $E(k)$ twice.",
+         "$(\\cos ka)''=-a^2\\cos ka$, $(\\cos2ka)''=-4a^2\\cos2ka$.",
+         "Evaluate at $k=0$ and $k=\\pi/a$. What does a negative $m^*$ mean?"
+        ],
         "explain": "<p><b>Effective mass</b> measures the curvature of the band: near a minimum $E\\approx E_{\\min}+\\frac{\\hbar^2(k-k_0)^2}{2m^*}$, so\n    $\\frac{\\hbar^2}{m^*}=\\frac{d^2E}{dk^2}$. Differentiate twice: $(\\cos ka)''=-a^2\\cos ka$, $(\\cos2ka)''=-4a^2\\cos2ka$. At the band top\n    ($k=\\pi/a$) the curvature is negative, so $m^*<0$: electrons there respond to a force like positive charges (holes).</p>"
        }
       ],
@@ -1191,21 +1596,41 @@
        {
         "prompt": "(a) Perpendicular.",
         "reveal": "One $(hkl)$ plane cuts the axes at $\\mathbf a/h$, $\\mathbf b/k$, $\\mathbf c/l$. In-plane vectors: $\\mathbf v_1=\\mathbf a/h-\\mathbf b/k$, $\\mathbf v_2=\\mathbf a/h-\\mathbf c/l$. With $\\mathbf a^*\\cdot\\mathbf a=2\\pi$, $\\mathbf a^*\\cdot\\mathbf b=0$, ... (script eq. 1.8): $\\mathbf G\\cdot\\mathbf v_1=\\frac{h}{h}2\\pi-\\frac kk2\\pi=0$, likewise $\\mathbf G\\cdot\\mathbf v_2=0$. This holds for any lattice, not only cubic ones (compare sheet 2 Q2).",
+        "hints": [
+         "Two in-plane vectors from the intercepts, as in sheet 2 Q2. Which dot products are now simple?",
+         "Intercepts $\\vec a/h$, $\\vec b/k$, $\\vec c/l$. Use $\\vec a^*\\cdot\\vec a=2\\pi$, $\\vec a^*\\cdot\\vec b=\\vec a^*\\cdot\\vec c=0$, etc.",
+         "Compute $\\vec G\\cdot(\\vec a/h-\\vec b/k)$ and $\\vec G\\cdot(\\vec a/h-\\vec c/l)$."
+        ],
         "explain": "<p><b>Same idea as sheet 2 Q2</b> (two in-plane vectors from the intercepts), but with reciprocal vectors the dot products are clean\n    for every lattice: $\\mathbf a^*\\cdot\\mathbf a=2\\pi$ and $\\mathbf a^*\\cdot\\mathbf b=\\mathbf a^*\\cdot\\mathbf c=0$ by construction. So $\\mathbf G\\cdot(\\mathbf a/h-\\mathbf b/k)=2\\pi-2\\pi=0$:\n    no need for equal axes.</p>"
        },
        {
         "prompt": "(b) Spacing.",
         "reveal": "$\\hat{\\mathbf n}=\\mathbf G/|\\mathbf G|$. One plane goes through the origin, the next through $\\mathbf a/h$: $d=\\hat{\\mathbf n}\\cdot\\frac{\\mathbf a}{h}=\\frac{h\\,2\\pi}{h|\\mathbf G|}=\\frac{2\\pi}{|\\mathbf G|}$ (for $h,k,l$ without a common factor, which is $\\mathbf G_{\\min}$).",
+        "hints": [
+         "Distance between planes: project a connecting vector onto the unit normal. What is the unit normal?",
+         "$\\hat n=\\vec G/|\\vec G|$; connect the plane through the origin with the one through $\\vec a/h$.",
+         "$\\vec G\\cdot\\vec a/h=2\\pi$. Why must $\\vec G$ be the shortest one in that direction?"
+        ],
         "explain": "<p><b>Spacing = projection on the unit normal</b> of a vector from one plane to the next (one through the origin, the next through\n    $\\mathbf a/h$). With $\\hat n=\\mathbf G/|\\mathbf G|$: $\\mathbf G\\cdot\\mathbf a/h=2\\pi$, so $d=2\\pi/|\\mathbf G|$. The shortest $\\mathbf G$ in that direction gives the\n    actual neighbouring planes (a longer multiple would count every second plane only).</p>"
        },
        {
         "prompt": "(c) Densest planes of BCC.",
         "reveal": "$\\rho=d/V$ is largest for the largest $d$, i.e. the shortest $\\mathbf G$. All three primitive reciprocal vectors have the same length $\\frac{2\\pi}{a}\\sqrt2$, and no integer combination is shorter: $(hkl)=(\\pm1,0,0),(0,\\pm1,0),(0,0,\\pm1)$ with respect to the <b>primitive</b> BCC vectors. Then $d=\\frac{a}{\\sqrt2}$ and with $V=\\frac{a^3}{2}$: $\\rho=\\frac{\\sqrt2}{a^2}$. In the indices of the conventional cube these are the $\\{110\\}$ planes ($\\mathbf a^*\\parallel(0,1,1)$ and so on).",
+        "hints": [
+         "Why is the density of points in a plane $d/V$? Which $d$ is largest?",
+         "One point per primitive volume $V$; slicing into planes of spacing $d$. Large $d$ ⇔ short $\\vec G$.",
+         "Find the shortest reciprocal vectors of BCC: compare $|\\vec a^*|$ with short combinations like $\\vec a^*-\\vec b^*$."
+        ],
         "explain": "<p><b>Why $\\rho=d/V$.</b> Each primitive cell holds one lattice point; slicing space into planes of spacing $d$, each plane of area $A$\n    contains $A\\,d/V$ points. So the areal density of points in the plane is $d/V$: dense planes are widely spaced planes, i.e. the shortest\n    $\\mathbf G$. For BCC the shortest reciprocal vectors are the primitive ones, all of length $\\frac{2\\pi}{a}\\sqrt2$, so $d=a/\\sqrt2$.</p>"
        },
        {
         "prompt": "(d) Sketch.",
         "reveal": "<img class=\"fig\" src=\"content/solid-state/fig/s8q1-bcc-110.png\" alt=\"BCC cube with the diagonal (110) plane shaded: it contains four corner atoms and the body-centre atom\" style=\"max-width:240px\"><br>The normal points along $\\mathbf a^*$, $\\mathbf b^*$ or $\\mathbf c^*$, e.g. $(\\hat{\\mathbf x}+\\hat{\\mathbf y})$: the diagonal plane through two opposite cube edges, which also contains the body-centre atom. (Check: rectangle $a\\times\\sqrt2a$ with $4\\cdot\\frac14+1=2$ points, $\\rho=\\frac{2}{\\sqrt2a^2}=\\frac{\\sqrt2}{a^2}$.)",
+        "hints": [
+         "Translate the normal $\\vec a^*\\propto(0,1,1)$ into the cube picture. Which plane has that normal?",
+         "The diagonal plane through two opposite cube edges.",
+         "Check: count the lattice points on an $a\\times\\sqrt2a$ rectangle of that plane (corners and centre)."
+        ],
         "explain": "<p><b>Translate back to cube language:</b> $\\mathbf a^*\\propto(0,1,1)$ is the normal of the cube's $(011)$ plane, the diagonal plane through two\n    opposite edges; it contains the body centre too. The count $4\\cdot\\frac14+1=2$ points on a $a\\times\\sqrt2a$ rectangle reproduces\n    $\\rho=\\sqrt2/a^2$.</p>"
        }
       ],
@@ -1243,21 +1668,41 @@
        {
         "prompt": "(a) Spacing.",
         "reveal": "$r_0=\\frac a{\\sqrt2}\\approx3.712$ Å (corner to face centre).",
+        "hints": [
+         "In FCC, where is the nearest neighbour of a corner atom?",
+         "The centre of an adjacent face.",
+         "Half a face diagonal."
+        ],
         "explain": "<p>In FCC the nearest neighbour of a corner atom is the centre of an adjacent face: half a face diagonal, $\\frac{\\sqrt2a}{2}=a/\\sqrt2$.</p>"
        },
        {
         "prompt": "(b) $\\sigma$.",
         "reveal": "Equilibrium: $\\frac{d\\phi}{dr}\\Big|_{r_0}=0\\Rightarrow12\\left(\\frac{\\sigma}{r_0}\\right)^{11}-6\\left(\\frac\\sigma{r_0}\\right)^5=0$, $\\sigma=\\frac{r_0}{2^{1/6}}\\approx3.307$ Å. (This uses nearest neighbours only, as the official solution does.)",
+        "hints": [
+         "Assume each bond sits at the minimum of the pair potential. Where is the minimum of the LJ potential?",
+         "$d\\phi/dr=0$ (as in sheet 3 Q2): $r_0=2^{1/6}\\sigma$.",
+         "Solve for $\\sigma$ with $r_0$ from (a)."
+        ],
         "explain": "<p><b>Assumption:</b> each bond sits at the minimum of the pair potential (only nearest neighbours count). Same derivative as sheet 3\n    Q2: the minimum is at $r_0=2^{1/6}\\sigma$, so $\\sigma=r_0/2^{1/6}$.</p>"
        },
        {
         "prompt": "(c) Energy per atom.",
         "reveal": "<img class=\"fig\" src=\"content/solid-state/fig/s8q2-fcc-neighbours.png\" alt=\"FCC cube with the bonds from one atom to its nearest neighbours drawn\" style=\"max-width:180px\"><br>12 nearest neighbours, each bond shared by two atoms: $u=12\\cdot\\frac12\\cdot4U_0\\left[\\left(\\frac\\sigma r\\right)^{12}-\\left(\\frac\\sigma r\\right)^6\\right]=24U_0\\left[\\left(\\frac\\sigma r\\right)^{12}-\\left(\\frac\\sigma r\\right)^6\\right]$.",
+        "hints": [
+         "How many nearest neighbours in FCC? How many bonds belong to one atom?",
+         "12 neighbours; each bond is shared by two atoms.",
+         "$u=\\frac{12}2\\phi(r)$."
+        ],
         "explain": "<p><b>Counting bonds.</b> Each atom has 12 nearest neighbours, but each bond is shared by two atoms; per atom: 6 bonds, each worth\n    $\\phi(r)$. That is where $12\\cdot\\frac12$ comes from.</p>"
        },
        {
         "prompt": "(d) Bulk modulus.",
         "reveal": "Four atoms per cube: $\\Omega=\\frac{a^{\\prime3}}4$ with $a^\\prime=\\sqrt2r$, so $\\Omega=\\frac{r^3}{\\sqrt2}$, $r^6=2\\Omega^2$, $r^{12}=4\\Omega^4$: $u=24U_0\\left[\\frac{\\sigma^{12}}{4\\Omega^4}-\\frac{\\sigma^6}{2\\Omega^2}\\right]$. $\\frac{\\partial^2u}{\\partial\\Omega^2}=24U_0\\left[\\frac{5\\sigma^{12}}{\\Omega^6}-\\frac{3\\sigma^6}{\\Omega^4}\\right]$. At equilibrium $\\sigma^6=\\frac{r_0^6}{2}=\\Omega_0^2$: $K=24U_0\\left[\\frac{5}{\\Omega_0}-\\frac3{\\Omega_0}\\right]=\\frac{48U_0}{\\Omega_0}$. Numbers: $\\Omega_0=\\frac{a^3}{4}=3.62\\times10^{-29}\\ \\mathrm{m^3}$, $U_0=163\\,k_B=2.25\\times10^{-21}$ J: $K\\approx3.0\\times10^9$ Pa $=3.0$ GPa. (The official solution stops at the general expression; its last printed line has a typo in the second coefficient, the result above is checked numerically.)",
+        "hints": [
+         "$K$ is the curvature of $u$ against volume. Express $u$ through $\\Omega$ instead of $r$.",
+         "4 atoms per cube of edge $\\sqrt2r$: $\\Omega=r^3/\\sqrt2$, so $r^6=2\\Omega^2$, $r^{12}=4\\Omega^4$.",
+         "Differentiate twice in $\\Omega$, use $\\sigma^6=\\Omega_0^2$ at equilibrium, then insert numbers ($U_0=163k_B$, $\\Omega_0=a^3/4$)."
+        ],
         "explain": "<p><b>Why rewrite in $\\Omega$.</b> The bulk modulus is the curvature of energy against volume, so express $u$ through the volume per\n    atom: an FCC cube holds 4 atoms and has edge $\\sqrt2r$, so $\\Omega=(\\sqrt2r)^3/4=r^3/\\sqrt2$, i.e. $r^6=2\\Omega^2$.</p>\n    <p><b>Then</b> differentiate twice in $\\Omega$ ($\\Omega^{-4}\\to20\\Omega^{-6}$, $\\Omega^{-2}\\to6\\Omega^{-4}$) and use the equilibrium condition\n    $\\sigma^6=\\Omega_0^2$ to simplify. $K=48U_0/\\Omega_0$: stiffness = bond energy per volume, a few GPa for a van der Waals solid (steel:\n    ~160 GPa).</p>"
        }
       ],
@@ -1296,16 +1741,31 @@
        {
         "prompt": "(a) Density of states.",
         "reveal": "$N(k)=\\frac{2V}{(2\\pi)^3}\\frac43\\pi k^3$, with $k=\\frac{E}{\\hbar c}$: $N(E)=\\frac{2V}{(2\\pi)^3}\\frac{4\\pi E^3}{3c^3\\hbar^3}$ and $\\nu(E)=\\frac{dN}{dE}=\\frac{VE^2}{\\pi^2c^3\\hbar^3}$.",
+        "hints": [
+         "Count photon modes like phonon modes (sheet 5 Q1). How many polarisations?",
+         "States with $|\\vec k|<k$: a ball, $\\frac43\\pi k^3\\cdot\\frac V{(2\\pi)^3}\\cdot2$. Then $k=E/\\hbar c$.",
+         "$\\nu(E)=dN/dE$."
+        ],
         "explain": "<p><b>Photons are counted like phonons</b> (sheet 5 Q1): states with $|k|<k$ fill a ball, $\\frac{V}{(2\\pi)^3}\\frac43\\pi k^3$, times 2\n    polarisations. With $k=E/\\hbar c$ and a derivative in $E$: $\\nu(E)\\propto E^2$.</p>"
        },
        {
         "prompt": "(b) Energy.",
         "reveal": "$U=\\int_0^\\infty dE\\,E\\,\\nu(E)\\frac1{e^{E/k_BT}-1}=\\frac{Vk_B^4T^4}{\\pi^2c^3\\hbar^3}\\int_0^\\infty\\frac{y^3}{e^y-1}dy=\\frac{\\pi^2Vk_B^4T^4}{15c^3\\hbar^3}$ ($y=E/k_BT$, integral $=\\pi^4/15$). Unlike Debye there is no cutoff: the integral can be done at every $T$. This is the Stefan–Boltzmann law.",
+        "hints": [
+         "Energy = sum over modes of $E$ × mean photon number. Which substitution?",
+         "$U=\\int E\\,\\nu(E)\\frac1{e^{E/k_BT}-1}dE$; $y=E/k_BT$.",
+         "$\\int_0^\\infty\\frac{y^3}{e^y-1}dy=\\frac{\\pi^4}{15}$. Is there a cutoff for photons?"
+        ],
         "explain": "<p><b>Energy</b> = sum over states of $E$ × mean number of photons $1/(e^{E/k_BT}-1)$ (no ½: the zero-point energy is a constant and\n    is dropped). With $y=E/k_BT$ the integral is a pure number and the prefactor carries $T^4$: the Stefan–Boltzmann law.</p>\n    <p><b>Why no cutoff:</b> photon modes exist up to arbitrarily high $k$ (no lattice), unlike phonons which stop at the zone boundary.</p>"
        },
        {
         "prompt": "(c) Heat capacity.",
         "reveal": "$c_V=\\left(\\frac{\\partial U}{\\partial T}\\right)_V=\\frac{4\\pi^2Vk_B^4T^3}{15c^3\\hbar^3}\\propto T^3$ at all temperatures. Phonons obey the same law only for $T\\ll\\Theta_D$ (with $c\\to v_s$ and 3 polarisations instead of 2).",
+        "hints": [
+         "Differentiate $U(T)$.",
+         "$U\\propto T^4\\Rightarrow c_V\\propto T^3$.",
+         "Compare with Debye phonons: for which $T$ do they follow the same law, and why?"
+        ],
         "explain": "<p>$U\\propto T^4$ gives $c_V\\propto T^3$ at every temperature. Phonons follow the same $T^3$ only while $T\\ll\\Theta_D$, where the cutoff\n    does not matter yet.</p>"
        }
       ],
@@ -1351,21 +1811,41 @@
        {
         "prompt": "(a) Scattering time.",
         "reveal": "$n=\\frac{\\rho_mN_A}{M}=\\frac{8960\\cdot6.022\\times10^{23}}{0.06355}=8.49\\times10^{28}\\ \\mathrm{m^{-3}}$. From $\\sigma=\\frac{ne^2\\tau}{m}$ (script eq. 4.4): $\\tau=\\frac{m}{ne^2\\rho}=\\frac{9.11\\times10^{-31}}{8.49\\times10^{28}\\cdot(1.602\\times10^{-19})^2\\cdot1.68\\times10^{-8}}=2.47\\times10^{-14}$ s.",
+        "hints": [
+         "Which Drude formula contains $\\tau$, and which quantities do you know?",
+         "$\\sigma=ne^2\\tau/m$ (script eq. 4.4). You need $n$: one free electron per atom, so $n$ = atoms per volume.",
+         "$n=\\rho_mN_A/M$ (molar mass in kg/mol); then $\\tau=m/(ne^2\\rho)$."
+        ],
         "explain": "<p><b>Electron density</b> = atoms per volume (one free electron each): mass density / molar mass × Avogadro.</p>\n    <p><b>Drude</b> gives $\\sigma=ne^2\\tau/m$: the field accelerates each electron for a time $\\tau$ between collisions. Solve for $\\tau$; a\n    few times $10^{-14}$ s is typical for metals at room temperature.</p>"
        },
        {
         "prompt": "(b) Mean free path.",
         "reveal": "$v=\\sqrt{\\frac{3k_BT}{m}}=1.17\\times10^5$ m/s at 300 K, $\\lambda=v\\tau\\approx2.9$ nm: about ten lattice constants. (With the correct speed, $v_F=1.57\\times10^6$ m/s for copper, the same $\\tau$ gives $\\lambda\\approx39$ nm.)",
+        "hints": [
+         "Mean free path = speed × time between collisions. Which speed does Drude use?",
+         "The classical thermal speed $v=\\sqrt{3k_BT/m}$ at 300 K.",
+         "$\\lambda=v\\tau$; compare with the lattice constant. What if you used $v_F$ instead?"
+        ],
         "explain": "<p>Mean free path = speed × time between collisions. With the classical thermal speed you get ~3 nm. With the speed the conduction\n    electrons really have ($v_F$, the speed at the Fermi surface) it is ~40 nm, ten times more.</p>"
        },
        {
         "prompt": "(c) Temperature dependence.",
         "reveal": "$\\tau=\\lambda/v$, so $\\rho=\\frac{m}{ne^2\\tau}=\\frac{mv}{ne^2\\lambda}=\\frac{\\sqrt{3mk_BT}}{ne^2\\lambda}\\propto\\sqrt T$: the resistivity would grow like the square root of $T$.",
+        "hints": [
+         "If $\\lambda$ is fixed, how does $\\tau$ depend on $v$, and $v$ on $T$?",
+         "$\\tau=\\lambda/v$ with $v\\propto\\sqrt T$.",
+         "Insert into $\\rho=m/(ne^2\\tau)$."
+        ],
         "explain": "<p><b>Drude's chain of reasoning:</b> if the path length $\\lambda$ is fixed, the time between collisions is $\\lambda/v$, and $v\\propto\\sqrt T$\n    for a classical gas. So $\\tau\\propto T^{-1/2}$ and $\\rho\\propto1/\\tau\\propto\\sqrt T$.</p>"
        },
        {
         "prompt": "(d) Phonon scattering.",
         "reveal": "Measured: $\\rho\\propto T$ around and above room temperature, not $\\sqrt T$. Script 4.2.5: the electrons that carry current move with $v_F$, which does not depend on $T$; what changes is the number of phonons to scatter from. For $T\\gg T_D$: $n(\\hbar\\omega)\\approx k_BT/\\hbar\\omega\\propto T$, so $\\tau^{-1}\\propto T$ and $\\rho\\propto T$ (eq. 4.26). For $T\\ll T_D$: number of phonons $\\propto T^3$, and each collision transfers only a small momentum, which costs another $T^2$: $\\rho\\propto T^5$ (eq. 4.29), on top of a constant residual resistivity from defects (eq. 4.32). So Drude’s picture gets both ingredients wrong: the speed is $v_F$, and the mean free path is not constant, $\\lambda\\propto1/T$ at high $T$.",
+        "hints": [
+         "What is measured for metals near room temperature? Which two assumptions of Drude fail?",
+         "The current is carried at the Fermi surface ($v_F$, independent of $T$); the collisions are with phonons, whose number depends on $T$.",
+         "High $T$: phonon occupation $\\approx k_BT/\\hbar\\omega$. Low $T$: number $\\propto T^3$, and small-angle scattering costs another $T^2$ (script 4.2.5)."
+        ],
         "explain": "<p><b>Why this is wrong in reality.</b> (1) The current is carried by electrons at the Fermi surface, whose speed $v_F$ does not depend on\n    $T$. (2) The collisions are with phonons, and their number grows with $T$: at high $T$ the phonon occupation is $\\approx k_BT/\\hbar\\omega$, so\n    the collision rate $\\propto T$ and $\\rho\\propto T$. At low $T$ fewer phonons ($\\propto T^3$) and each only deflects by a small angle, which\n    adds another $T^2$: $\\rho\\propto T^5$ plus a constant from defects.</p>"
        }
       ],
@@ -1405,26 +1885,51 @@
        {
         "prompt": "(a) Current density.",
         "reveal": "$\\mathbf J=-en_e\\mathbf v_e+en_h\\mathbf v_h$.",
+        "hints": [
+         "Current density = charge × density × velocity, summed over carrier types.",
+         "Electrons carry $-e$, holes $+e$.",
+         "$\\vec J=-en_e\\vec v_e+en_h\\vec v_h$."
+        ],
         "explain": "<p>Current = charge × density × velocity, summed over carriers: electrons carry $-e$, holes $+e$.</p>"
        },
        {
         "prompt": "(b) Drift velocities.",
         "reveal": "Drude equation with the Lorentz force (script eq. 4.1), steady state $\\dot{\\mathbf v}=0$: electrons $\\frac{m_e\\mathbf v_e}{\\tau_e}=-e(\\mathbf E+\\mathbf v_e\\times\\mathbf B)$, holes $\\frac{m_h\\mathbf v_h}{\\tau_h}=+e(\\mathbf E+\\mathbf v_h\\times\\mathbf B)$. Hence the stated forms with the mobilities $\\mu_e=\\frac{e\\tau_e}{m_e}$, $\\mu_h=\\frac{e\\tau_h}{m_h}$ (both positive, script eq. 4.5).",
+        "hints": [
+         "Write the Drude equation with the Lorentz force for each carrier. What holds in a steady current?",
+         "$m\\dot{\\vec v}=q(\\vec E+\\vec v\\times\\vec B)-m\\vec v/\\tau$; steady state $\\dot{\\vec v}=0$.",
+         "Solve for $\\vec v$ and read off $\\mu=e\\tau/m$ (positive for both)."
+        ],
         "explain": "<p><b>Drude with a magnetic field:</b> $m\\dot{\\mathbf v}=q(\\mathbf E+\\mathbf v\\times\\mathbf B)-m\\mathbf v/\\tau$ (force minus friction from collisions). In a\n    steady current nothing accelerates, $\\dot{\\mathbf v}=0$, so $m\\mathbf v/\\tau=q(\\mathbf E+\\mathbf v\\times\\mathbf B)$. Dividing by $m/\\tau$ gives the stated forms; the\n    mobility $\\mu=e\\tau/m$ is \"drift speed per field\".</p>"
        },
        {
         "prompt": "(c) $J_x$.",
         "reveal": "$(\\mathbf v\\times\\mathbf B)_x=v_yB_z$. $v_{e,x}=-\\mu_e(E_x+v_{e,y}B_z)\\approx-\\mu_eE_x$, $v_{h,x}\\approx\\mu_hE_x$. $J_x=-en_ev_{e,x}+en_hv_{h,x}=eE_x(n_e\\mu_e+n_h\\mu_h)$. The carriers drift in opposite directions but carry opposite charge, so both currents point along $+x$: conductivities add, $\\sigma=e(n_e\\mu_e+n_h\\mu_h)$.",
+        "hints": [
+         "Take the $x$-component. What is $(\\vec v\\times\\vec B)_x$ for $\\vec B=B_z\\hat z$?",
+         "$v_yB_z$, which the assumption $E_x\\gg v_yB_z$ lets you drop.",
+         "$v_{e,x}\\approx-\\mu_eE_x$, $v_{h,x}\\approx\\mu_hE_x$; insert into $J_x$."
+        ],
         "explain": "<p><b>The $x$ component</b> of $\\mathbf v\\times\\mathbf B$ with $\\mathbf B=B_z\\hat z$ is $v_yB_z$. The assumption $E_x\\gg v_yB_z$ drops it, leaving $v_x=\\mp\\mu E_x$.\n    Electrons drift against the field, holes along it; both currents point along $+x$ because the charges have opposite signs. So the\n    conductivities simply add.</p>"
        },
        {
         "prompt": "(d) $J_y$.",
         "reveal": "$(\\mathbf v\\times\\mathbf B)_y=-v_xB_z$. $v_{e,y}=-\\mu_e(E_y-v_{e,x}B_z)=-\\mu_eE_y-\\mu_e^2E_xB_z$; $v_{h,y}=\\mu_h(E_y-v_{h,x}B_z)=\\mu_hE_y-\\mu_h^2E_xB_z$. Both kinds are deflected to the <b>same</b> side ($-y$). $J_y=-en_ev_{e,y}+en_hv_{h,y}=eE_y(n_e\\mu_e+n_h\\mu_h)+eB_zE_x(n_e\\mu_e^2-n_h\\mu_h^2)$. Boundary condition: $J_y=0$ (the individual $v_y$ are not zero: electrons and holes both flow to the same edge, where they recombine).",
+        "hints": [
+         "Now the $y$-component: $(\\vec v\\times\\vec B)_y=?$ Insert $v_x$ from (c).",
+         "$-v_xB_z$. So $v_{e,y}=-\\mu_e(E_y-v_{e,x}B_z)$, same for holes.",
+         "Insert into $J_y$. What must $J_y$ be for a sample with edges, in steady state?"
+        ],
         "explain": "<p><b>The $y$ component</b> of $\\mathbf v\\times\\mathbf B$ is $-v_xB_z$. Insert $v_x$ from (c): the magnetic force on electrons and on holes points the same\n    way (both kinds are pushed to the same edge), which is why their contributions to $J_y$ come with opposite signs in charge but add up\n    with $\\mu^2$.</p>\n    <p><b>Boundary condition:</b> the sample has edges, no current can leave in $y$, so in steady state $J_y=0$. A transverse field $E_y$ (the\n    Hall field) builds up until it cancels the magnetic push.</p>"
        },
        {
         "prompt": "(e) Hall field and coefficient.",
         "reveal": "$J_y=0$: $E_y=E_xB_z\\frac{n_h\\mu_h^2-n_e\\mu_e^2}{n_e\\mu_e+n_h\\mu_h}$; insert $E_x=\\frac{J_x}{e(n_e\\mu_e+n_h\\mu_h)}$: $E_y=J_xB_z\\frac{n_h\\mu_h^2-n_e\\mu_e^2}{e(n_h\\mu_h+n_e\\mu_e)^2}$, so $R_H=\\frac{n_h\\mu_h^2-n_e\\mu_e^2}{e(n_h\\mu_h+n_e\\mu_e)^2}$. Checks: $n_h=0$ gives $-\\frac1{n_ee}$ (script eq. 4.9), $n_e=0$ gives $+\\frac1{n_he}$. The sign is set by $n\\mu^2$, not by $n$ alone: a few very mobile carriers can outweigh many slow ones, and for $n_h\\mu_h^2=n_e\\mu_e^2$ the Hall voltage vanishes although current flows.",
+        "hints": [
+         "Set $J_y=0$ and solve for $E_y$. How do you get rid of $E_x$?",
+         "From (c): $E_x=J_x/[e(n_e\\mu_e+n_h\\mu_h)]$.",
+         "$R_H=E_y/(J_xB_z)$. Check the limits $n_h=0$ and $n_e=0$; which combination decides the sign?"
+        ],
         "explain": "<p><b>Algebra:</b> set $J_y=0$ in (d), solve for $E_y$, and replace $E_x$ by $J_x/\\sigma$ from (c). $R_H=E_y/(J_xB_z)$.</p>\n    <p><b>Sign:</b> each carrier type contributes with weight $n\\mu^2$: electrons negative, holes positive. One type only gives the familiar\n    $\\mp1/(ne)$. With both, a small number of very mobile carriers can decide the sign, so the sign of $R_H$ alone does not tell you which\n    carriers are in the majority.</p>"
        }
       ],
@@ -1469,19 +1974,43 @@
       "steps": [
        {
         "prompt": "(a) Electron at the valence-band top.",
-        "reveal": "$\\frac1{m^*}=\\frac1{\\hbar^2}\\frac{d^2E}{dk^2}<0$: <b>negative</b> effective mass. $E$ <b>decreases</b> as $k$ grows from 0. $v=\\frac1\\hbar\\frac{dE}{dk}=-\\frac{\\hbar k}{|m^*|}<0$ for $k>0$: a <b>negative</b> group velocity, opposite to $k$."
+        "reveal": "$\\frac1{m^*}=\\frac1{\\hbar^2}\\frac{d^2E}{dk^2}<0$: <b>negative</b> effective mass. $E$ <b>decreases</b> as $k$ grows from 0. $v=\\frac1\\hbar\\frac{dE}{dk}=-\\frac{\\hbar k}{|m^*|}<0$ for $k>0$: a <b>negative</b> group velocity, opposite to $k$.",
+        "hints": [
+         "The effective mass is set by the curvature: $\\frac1{m^*}=\\frac1{\\hbar^2}\\frac{d^2E}{dk^2}$. Which way does the valence band curve at its top?",
+         "Downward, so $m^*<0$. Then look at $E(k)$ for growing $k$ and at $v=\\frac1\\hbar\\frac{dE}{dk}$.",
+         "$\\frac{dE}{dk}=-\\frac{\\hbar^2k}{|m^*|}$: sign for $k>0$?"
+        ],
+        "explain": "<p><b>Effective mass = curvature.</b> Near an extremum, $E(k)\\approx E_0+\\frac{\\hbar^2k^2}{2m^*}$, so $\\frac1{m^*}=\\frac1{\\hbar^2}\\frac{d^2E}{dk^2}$. The valence band at its top\n    curves <i>down</i>: $\\frac{d^2E}{dk^2}=-\\frac{\\hbar^2}{|m^*|}<0$, a negative effective mass. It is not a mass in the gravitational sense: it says how the electron\n    accelerates under a force, $\\hbar\\dot k=F$ with $v=\\frac1\\hbar\\frac{dE}{dk}$, so $\\dot v=\\frac{F}{m^*}$, i.e. it accelerates <i>against</i> the push.</p>\n    <p><b>Velocity:</b> group velocity $v=\\frac1\\hbar\\frac{dE}{dk}=-\\frac{\\hbar k}{|m^*|}$, negative for $k>0$: the wave packet moves opposite to its $k$.</p>"
        },
        {
         "prompt": "(b) Hole in the valence band.",
-        "reveal": "A hole with wave vector $k$ is the missing electron at $-k$ (script eq. 3.69), with energy measured downwards, $\\tilde\\varepsilon(k)=E_V-E(-k)=\\frac{\\hbar^2k^2}{2|m^*|}$: the inverted dispersion. So the hole has a <b>positive</b> effective mass $m_h=|m^*|$, its energy <b>increases</b> with $k$, and $v_h=\\frac1\\hbar\\frac{d\\tilde\\varepsilon}{dk}=\\frac{\\hbar k}{m_h}>0$ for $k>0$: <b>positive</b>. Check: it equals the velocity of the missing electron, $v(-k)=+\\hbar k/|m^*|$. Its charge is $+e$."
+        "reveal": "A hole with wave vector $k$ is the missing electron at $-k$ (script eq. 3.69), with energy measured downwards, $\\tilde\\varepsilon(k)=E_V-E(-k)=\\frac{\\hbar^2k^2}{2|m^*|}$: the inverted dispersion. So the hole has a <b>positive</b> effective mass $m_h=|m^*|$, its energy <b>increases</b> with $k$, and $v_h=\\frac1\\hbar\\frac{d\\tilde\\varepsilon}{dk}=\\frac{\\hbar k}{m_h}>0$ for $k>0$: <b>positive</b>. Check: it equals the velocity of the missing electron, $v(-k)=+\\hbar k/|m^*|$. Its charge is $+e$.",
+        "hints": [
+         "A hole at $k$ is the missing electron at $-k$ (script eq. 3.69). How is its energy measured?",
+         "Downwards from the band top: $\\tilde\\varepsilon(k)=E_V-E(-k)$, an upward parabola.",
+         "Read off the sign of $m_h$ and of $v_h=\\frac1\\hbar\\frac{d\\tilde\\varepsilon}{dk}$; compare with the velocity of the missing electron."
+        ],
+        "explain": "<p><b>What a hole is</b> (script eq. 3.69): a nearly full band is easier described by its few empty states. An empty state at $-k$ is a &ldquo;hole&rdquo; with wave vector $+k$\n    (the full band has total $k=0$, so removing $-k$ leaves $+k$), charge $+e$ and energy counted <i>downwards</i>, since removing an electron from deeper in the band\n    costs more: $\\tilde\\varepsilon(k)=E_V-E(-k)=\\frac{\\hbar^2k^2}{2|m^*|}$, an upward parabola.</p>\n    <p>So $m_h=+|m^*|$, $\\tilde\\varepsilon$ grows with $k$, and $v_h=\\hbar k/m_h>0$. Consistency check: the hole moves with the velocity of the missing electron,\n    $v(-k)=-\\frac{\\hbar(-k)}{|m^*|}=+\\frac{\\hbar k}{|m^*|}$. Electron picture and hole picture describe the same physics.</p>"
        },
        {
         "prompt": "(c) Electron in $B\\hat z$.",
-        "reveal": "$\\hbar\\dot{\\mathbf k}=-e\\,\\mathbf v\\times\\mathbf B$ with $\\mathbf v=\\hbar\\mathbf k/m_e^*$, so $m_e^*\\dot{\\mathbf v}=-e\\,\\mathbf v\\times\\mathbf B$: $\\dot v_x=-\\omega_cv_y$, $\\dot v_y=\\omega_cv_x$. Uniform <b>circular</b> motion in the $xy$ plane (in real space and in $k$ space) with $\\omega_c=\\frac{eB}{m_e^*}$, counterclockwise seen from $+z$. The force is perpendicular to $\\mathbf v\\propto\\nabla_kE$: it does no work, so $E$ is constant and $\\mathbf k$ runs along a constant-energy circle."
+        "reveal": "$\\hbar\\dot{\\mathbf k}=-e\\,\\mathbf v\\times\\mathbf B$ with $\\mathbf v=\\hbar\\mathbf k/m_e^*$, so $m_e^*\\dot{\\mathbf v}=-e\\,\\mathbf v\\times\\mathbf B$: $\\dot v_x=-\\omega_cv_y$, $\\dot v_y=\\omega_cv_x$. Uniform <b>circular</b> motion in the $xy$ plane (in real space and in $k$ space) with $\\omega_c=\\frac{eB}{m_e^*}$, counterclockwise seen from $+z$. The force is perpendicular to $\\mathbf v\\propto\\nabla_kE$: it does no work, so $E$ is constant and $\\mathbf k$ runs along a constant-energy circle.",
+        "hints": [
+         "Semiclassical equation of motion: $\\hbar\\dot{\\vec k}=$ force. Which force acts here?",
+         "$\\hbar\\dot{\\vec k}=-e\\,\\vec v\\times\\vec B$ with $\\vec v=\\hbar\\vec k/m_e^*$. Write the $x$ and $y$ components.",
+         "$\\dot v_x=-\\omega_cv_y$, $\\dot v_y=\\omega_cv_x$: what motion is that? Is $\\vec F$ parallel or perpendicular to $\\nabla_kE$?"
+        ],
+        "explain": "<p><b>Semiclassical dynamics:</b> the crystal momentum obeys $\\hbar\\dot{\\vec k}=\\vec F$ with the external force only (the lattice is already in $E(\\vec k)$), here the Lorentz force\n    $-e\\,\\vec v\\times\\vec B$, and $\\vec v=\\frac1\\hbar\\nabla_kE=\\hbar\\vec k/m_e^*$ for the parabolic band.</p>\n    <p><b>Components</b> with $\\vec B=B\\hat z$: $\\vec v\\times\\vec B=(v_yB,-v_xB,0)$, so $m_e^*\\dot v_x=-ev_yB$, $m_e^*\\dot v_y=+ev_xB$. Differentiate once more: $\\ddot v_x=-\\omega_c^2v_x$,\n    a harmonic oscillation in each component, $90^\\circ$ out of phase: a circle with $\\omega_c=eB/m_e^*$ (the effective mass, not the free one: cyclotron resonance measures $m^*$).\n    Since $\\vec F\\perp\\vec v\\propto\\nabla_kE$, the force does no work: $E$ stays constant and $\\vec k$ moves on a constant-energy line.</p>"
        },
        {
         "prompt": "(d) Chirality.",
-        "reveal": "The sense of rotation follows from $m\\dot{\\mathbf v}=q\\,\\mathbf v\\times\\mathbf B$: it depends on the sign of $q/m$. A hole near the conduction-band <i>bottom</i> has $q=+e$ but the inverted, downward dispersion, so $m<0$: $q/m$ has the same sign as for the electron ($-e$, $m>0$): the <b>same</b> chirality (counterclockwise). Near the valence-band <i>top</i> both descriptions give $q/m>0$: the electron has $-e$ and $m<0$, the hole $+e$ and $m>0$: the motion is <b>clockwise</b>, the chirality changes. The rotation is set by the curvature of the band, not by whether we describe it with electrons or holes: the two pictures always agree."
+        "reveal": "The sense of rotation follows from $m\\dot{\\mathbf v}=q\\,\\mathbf v\\times\\mathbf B$: it depends on the sign of $q/m$. A hole near the conduction-band <i>bottom</i> has $q=+e$ but the inverted, downward dispersion, so $m<0$: $q/m$ has the same sign as for the electron ($-e$, $m>0$): the <b>same</b> chirality (counterclockwise). Near the valence-band <i>top</i> both descriptions give $q/m>0$: the electron has $-e$ and $m<0$, the hole $+e$ and $m>0$: the motion is <b>clockwise</b>, the chirality changes. The rotation is set by the curvature of the band, not by whether we describe it with electrons or holes: the two pictures always agree.",
+        "hints": [
+         "From $m\\dot{\\vec v}=q\\,\\vec v\\times\\vec B$: what decides the sense of rotation?",
+         "Only the sign of $q/m$. List $q$ and the sign of $m$ for each case (electron/hole, conduction bottom/valence top).",
+         "Electron and hole descriptions of the same band give the same $q/m$ sign; which band property changes it?"
+        ],
+        "explain": "<p><b>Sense of rotation:</b> $m\\dot{\\vec v}=q\\,\\vec v\\times\\vec B$ depends only on the sign of $q/m$; flipping it reverses the circle.</p>\n    <ul><li>Electron at the conduction bottom: $q=-e$, $m>0$, $q/m<0$.</li>\n    <li>A hole in that band (inverted dispersion): $q=+e$, $m<0$, again $q/m<0$: same chirality.</li>\n    <li>Valence top: electron $q=-e$, $m<0$; hole $q=+e$, $m>0$: both $q/m>0$, opposite chirality.</li></ul>\n    <p>The rotation is fixed by the curvature of the band; the electron and hole descriptions of the same band always agree. This is why cyclotron resonance can tell\n    electron-like from hole-like orbits.</p>"
        }
       ],
       "keyPoints": [
@@ -1518,11 +2047,23 @@
       "steps": [
        {
         "prompt": "(a) Sign for holes.",
-        "reveal": "Current $J_x>0$, $B$ along $+z$. Holes ($+e$) drift along $+x$: force $e\\,\\mathbf v\\times\\mathbf B=ev_xB(\\hat x\\times\\hat z)=-ev_xB\\,\\hat y$, they pile up at the $-y$ edge. Electrons drift along $-x$ and are pushed to the <b>same</b> $-y$ edge (both sign changes cancel). What differs is the charge that piles up: positive for holes, so $E_y>0$ and $R_H=\\frac{E_y}{J_xB_z}=+\\frac1{n_he}>0$; negative for electrons, $E_y<0$, $R_H=-\\frac1{n_ee}$ (script eq. 4.9). The Hall sign measures the sign of the carriers."
+        "reveal": "Current $J_x>0$, $B$ along $+z$. Holes ($+e$) drift along $+x$: force $e\\,\\mathbf v\\times\\mathbf B=ev_xB(\\hat x\\times\\hat z)=-ev_xB\\,\\hat y$, they pile up at the $-y$ edge. Electrons drift along $-x$ and are pushed to the <b>same</b> $-y$ edge (both sign changes cancel). What differs is the charge that piles up: positive for holes, so $E_y>0$ and $R_H=\\frac{E_y}{J_xB_z}=+\\frac1{n_he}>0$; negative for electrons, $E_y<0$, $R_H=-\\frac1{n_ee}$ (script eq. 4.9). The Hall sign measures the sign of the carriers.",
+        "hints": [
+         "Current along $+x$, $B$ along $+z$. Which way do holes drift, and which way does the Lorentz force push them?",
+         "Holes: $\\vec v\\parallel+x$, force $e\\vec v\\times\\vec B\\parallel-y$. Electrons: $\\vec v\\parallel-x$, charge $-e$: which edge?",
+         "Both pile up at the same edge; what differs is the sign of the charge that accumulates, hence of $E_y$."
+        ],
+        "explain": "<p><b>Follow the force.</b> For a carrier with charge $q$ drifting along the current, $\\vec F=q\\vec v\\times\\vec B$. Holes ($q=+e$) drift along $+x$; electrons ($q=-e$)\n    drift along $-x$. Both sign changes cancel, so both kinds are pushed to the same edge ($-y$ for $\\vec B\\parallel+z$).</p>\n    <p><b>What differs is the charge that piles up:</b> positive for holes, negative for electrons. The accumulated charge builds a field $E_y$ that stops further sideways flow;\n    its sign is the sign of the carriers. Hence $R_H=E_y/(J_xB_z)=+\\frac1{n_he}$ for holes and $-\\frac1{n_ee}$ for electrons (script eq. 4.9): the Hall sign measures the carrier sign.</p>"
        },
        {
         "prompt": "(b) Equal $n$ and $\\mu$.",
-        "reveal": "$n_h=n_e$, $\\mu_h=\\mu_e$: the numerator $n_h\\mu_h^2-n_e\\mu_e^2=0$, so $R_H=0$: no Hall voltage. Both kinds of carriers reach the $-y$ edge at the same rate, carrying equal and opposite charge: no net charge builds up, so no transverse field is needed to stop them. (They still both flow sideways, so such a compensated sample shows magnetoresistance instead.)"
+        "reveal": "$n_h=n_e$, $\\mu_h=\\mu_e$: the numerator $n_h\\mu_h^2-n_e\\mu_e^2=0$, so $R_H=0$: no Hall voltage. Both kinds of carriers reach the $-y$ edge at the same rate, carrying equal and opposite charge: no net charge builds up, so no transverse field is needed to stop them. (They still both flow sideways, so such a compensated sample shows magnetoresistance instead.)",
+        "hints": [
+         "Insert $n_h=n_e$, $\\mu_h=\\mu_e$ into $R_H$. What happens to the numerator?",
+         "$n_h\\mu_h^2-n_e\\mu_e^2=0$.",
+         "Picture: both carriers reach the same edge at the same rate with opposite charges. Does net charge build up?"
+        ],
+        "explain": "<p><b>Formula:</b> the numerator $n_h\\mu_h^2-n_e\\mu_e^2$ vanishes for equal $n$ and $\\mu$, so $R_H=0$.</p>\n    <p><b>Picture:</b> both carriers are deflected to the same edge at the same rate (equal $n\\mu$ for the current and equal $\\mu$ for the deflection), with opposite charges. No net\n    charge builds up, so no Hall field is needed. The carriers still move sideways and recombine at the edge: the sample shows a larger resistance in the field\n    (magnetoresistance), which a single carrier type in this simple model does not.</p>"
        }
       ],
       "keyPoints": [

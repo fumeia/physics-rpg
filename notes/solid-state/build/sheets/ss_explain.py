@@ -459,3 +459,37 @@ _add((5, 2), 4, r"""<p><b>Why $\infty$ is allowed:</b> the integrand $x^2/(e^x-1
 $10^{-6}$ at $x=20$. Almost the whole integral comes from $x\lesssim10$, so stopping at $x_D=1000$ or at $\infty$ makes no difference, and the
 integral becomes a pure number, $2\zeta(3)\approx2.404$. Physically: $x\gg1$ are modes with $\hbar\omega\gg k_BT$, too expensive to excite at
 this temperature (frozen). Only after this step may you treat the integral as a constant when you take $dE/dT$.</p>""")
+
+# Sheet 10 (no official solution set yet): explanations written from script 3.3-3.4 (effective mass, holes) and 4.1 (Drude, Hall)
+EXPLAIN[(10, 1)] = [
+    r"""<p><b>Effective mass = curvature.</b> Near an extremum, $E(k)\approx E_0+\frac{\hbar^2k^2}{2m^*}$, so $\frac1{m^*}=\frac1{\hbar^2}\frac{d^2E}{dk^2}$. The valence band at its top
+    curves <i>down</i>: $\frac{d^2E}{dk^2}=-\frac{\hbar^2}{|m^*|}<0$, a negative effective mass. It is not a mass in the gravitational sense: it says how the electron
+    accelerates under a force, $\hbar\dot k=F$ with $v=\frac1\hbar\frac{dE}{dk}$, so $\dot v=\frac{F}{m^*}$, i.e. it accelerates <i>against</i> the push.</p>
+    <p><b>Velocity:</b> group velocity $v=\frac1\hbar\frac{dE}{dk}=-\frac{\hbar k}{|m^*|}$, negative for $k>0$: the wave packet moves opposite to its $k$.</p>""",
+    r"""<p><b>What a hole is</b> (script eq. 3.69): a nearly full band is easier described by its few empty states. An empty state at $-k$ is a &ldquo;hole&rdquo; with wave vector $+k$
+    (the full band has total $k=0$, so removing $-k$ leaves $+k$), charge $+e$ and energy counted <i>downwards</i>, since removing an electron from deeper in the band
+    costs more: $\tilde\varepsilon(k)=E_V-E(-k)=\frac{\hbar^2k^2}{2|m^*|}$, an upward parabola.</p>
+    <p>So $m_h=+|m^*|$, $\tilde\varepsilon$ grows with $k$, and $v_h=\hbar k/m_h>0$. Consistency check: the hole moves with the velocity of the missing electron,
+    $v(-k)=-\frac{\hbar(-k)}{|m^*|}=+\frac{\hbar k}{|m^*|}$. Electron picture and hole picture describe the same physics.</p>""",
+    r"""<p><b>Semiclassical dynamics:</b> the crystal momentum obeys $\hbar\dot{\vec k}=\vec F$ with the external force only (the lattice is already in $E(\vec k)$), here the Lorentz force
+    $-e\,\vec v\times\vec B$, and $\vec v=\frac1\hbar\nabla_kE=\hbar\vec k/m_e^*$ for the parabolic band.</p>
+    <p><b>Components</b> with $\vec B=B\hat z$: $\vec v\times\vec B=(v_yB,-v_xB,0)$, so $m_e^*\dot v_x=-ev_yB$, $m_e^*\dot v_y=+ev_xB$. Differentiate once more: $\ddot v_x=-\omega_c^2v_x$,
+    a harmonic oscillation in each component, $90^\circ$ out of phase: a circle with $\omega_c=eB/m_e^*$ (the effective mass, not the free one: cyclotron resonance measures $m^*$).
+    Since $\vec F\perp\vec v\propto\nabla_kE$, the force does no work: $E$ stays constant and $\vec k$ moves on a constant-energy line.</p>""",
+    r"""<p><b>Sense of rotation:</b> $m\dot{\vec v}=q\,\vec v\times\vec B$ depends only on the sign of $q/m$; flipping it reverses the circle.</p>
+    <ul><li>Electron at the conduction bottom: $q=-e$, $m>0$, $q/m<0$.</li>
+    <li>A hole in that band (inverted dispersion): $q=+e$, $m<0$, again $q/m<0$: same chirality.</li>
+    <li>Valence top: electron $q=-e$, $m<0$; hole $q=+e$, $m>0$: both $q/m>0$, opposite chirality.</li></ul>
+    <p>The rotation is fixed by the curvature of the band; the electron and hole descriptions of the same band always agree. This is why cyclotron resonance can tell
+    electron-like from hole-like orbits.</p>""",
+]
+EXPLAIN[(10, 2)] = [
+    r"""<p><b>Follow the force.</b> For a carrier with charge $q$ drifting along the current, $\vec F=q\vec v\times\vec B$. Holes ($q=+e$) drift along $+x$; electrons ($q=-e$)
+    drift along $-x$. Both sign changes cancel, so both kinds are pushed to the same edge ($-y$ for $\vec B\parallel+z$).</p>
+    <p><b>What differs is the charge that piles up:</b> positive for holes, negative for electrons. The accumulated charge builds a field $E_y$ that stops further sideways flow;
+    its sign is the sign of the carriers. Hence $R_H=E_y/(J_xB_z)=+\frac1{n_he}$ for holes and $-\frac1{n_ee}$ for electrons (script eq. 4.9): the Hall sign measures the carrier sign.</p>""",
+    r"""<p><b>Formula:</b> the numerator $n_h\mu_h^2-n_e\mu_e^2$ vanishes for equal $n$ and $\mu$, so $R_H=0$.</p>
+    <p><b>Picture:</b> both carriers are deflected to the same edge at the same rate (equal $n\mu$ for the current and equal $\mu$ for the deflection), with opposite charges. No net
+    charge builds up, so no Hall field is needed. The carriers still move sideways and recombine at the edge: the sample shows a larger resistance in the field
+    (magnetoresistance), which a single carrier type in this simple model does not.</p>""",
+]

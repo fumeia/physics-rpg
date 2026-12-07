@@ -2361,26 +2361,51 @@
        {
         "prompt": "(i) Three 1D oscillators.",
         "reveal": "$E=\\hbar\\omega(N+\\frac32)$, degeneracy $\\frac{(N+1)(N+2)}2$ (sheet VII Q3).",
+        "hints": [
+         "In Cartesian coordinates, what does $H$ split into?",
+         "Three independent 1D oscillators: $E=\\hbar\\omega(n_x+n_y+n_z+\\frac32)$.",
+         "Count the triples with $n_x+n_y+n_z=N$ (sheet 7 Q3)."
+        ],
         "explain": "<p>In Cartesian coordinates the 3D oscillator is three independent 1D oscillators: $E=\\hbar\\omega(n_x+n_y+n_z+\\frac32)$, and the degeneracy is the\n    number of ways to split $N$ into three, $\\frac{(N+1)(N+2)}{2}$ (sheet 7 Q3). This is the answer the spherical calculation must reproduce.</p>"
        },
        {
         "prompt": "(ii) Asymptotics.",
         "reveal": "$r\\to0$: $u^{\\prime\\prime}\\approx\\frac{\\ell(\\ell+1)}{r^2}u$, $u=r^{\\ell+1}$ or $r^{-\\ell}$; the second is not square integrable (or, for $\\ell=0$, would need a $\\delta$ potential). $r\\to\\infty$: $u=e^S$, $S^{\\prime2}\\approx\\alpha^2r^2$, $S=-\\alpha r^2/2$ ($\\alpha=m\\omega/\\hbar$). Hydrogen decays only like $e^{-\\kappa r}$; here the confining $r^2$ potential gives a Gaussian and no scattering states: the whole spectrum is discrete.",
+        "hints": [
+         "Near $r=0$, which term of the radial equation dominates? And for $r\\to\\infty$?",
+         "$r\\to0$: keep only $\\frac{\\ell(\\ell+1)}{r^2}u$ and try $u=r^s$. $r\\to\\infty$: keep only $\\alpha^2r^2u$ ($\\alpha=m\\omega/\\hbar$) and try $u=e^{S}$.",
+         "$s(s-1)=\\ell(\\ell+1)$ gives $s=\\ell+1$ or $-\\ell$: which is square integrable? $S'^2\\approx\\alpha^2r^2$ gives $S=\\pm\\alpha r^2/2$: pick the decaying sign."
+        ],
         "explain": "<p><b>Asymptotic analysis:</b> near $r=0$ the centrifugal term $\\ell(\\ell+1)/r^2$ dominates everything else, so solve only\n    $u''=\\frac{\\ell(\\ell+1)}{r^2}u$: powers $r^{\\ell+1}$ and $r^{-\\ell}$; only the first is acceptable. For $r\\to\\infty$ the $r^2$ term dominates; try $u=e^S$:\n    $S'^2\\approx\\alpha^2r^2$ gives a Gaussian. A confining potential that grows forever has no scattering states.</p>"
        },
        {
         "prompt": "(iii) Recursion.",
         "reveal": "Insert $u=e^{-\\alpha r^2/2}f$: $-f^{\\prime\\prime}+\\frac{\\ell(\\ell+1)}{r^2}f+2\\alpha rf^\\prime+(\\alpha-\\varepsilon)f=0$; equate powers of $r$: the stated recursion. Starting from $c_{\\ell+1}$ in steps of 2, all $c_k$ with $k-\\ell$ even vanish; only $c_{\\ell+1}$ is free (normalisation).",
+        "hints": [
+         "Peel off the Gaussian: insert $u=e^{-\\alpha r^2/2}f$. Which equation does $f$ satisfy?",
+         "$-f''+\\frac{\\ell(\\ell+1)}{r^2}f+2\\alpha rf'+(\\alpha-\\varepsilon)f=0$. Insert $f=\\sum c_kr^k$ and collect the coefficient of $r^k$.",
+         "Shift indices so that $c_{k+2}$ (from $f''$ and the $1/r^2$ term) is balanced against $c_k$. Steps of 2 from $c_{\\ell+1}$: which $c_k$ never appear?"
+        ],
         "explain": "<p><b>Peel off the known behaviour</b> ($u=e^{-\\alpha r^2/2}f$) and expand the rest in powers of $r$. Inserting and collecting the coefficient of each\n    power gives a two-step recursion: $c_{k+2}$ from $c_k$. Starting at $c_{\\ell+1}$ only every second power appears, so one free constant.</p>"
        },
        {
         "prompt": "(iv) Quantisation.",
         "reveal": "If the series does not stop, $c_{k+2}/c_k\\to2\\alpha/k$ and $f\\sim e^{\\alpha r^2}$: not normalisable. It stops at $k_{\\max}=\\ell+1+2n_r$ iff $\\varepsilon=\\alpha(2k_{\\max}+1)$, i.e. $E=\\hbar\\omega\\left(2n_r+\\ell+\\frac32\\right)$. In the $(\\ell,E)$ plane: at $E=\\hbar\\omega(N+\\frac32)$ the allowed $\\ell=N,N-2,\\dots,1$ or 0.",
+        "hints": [
+         "What does the series behave like for large $k$ if it does not stop?",
+         "$c_{k+2}/c_k\\to2\\alpha/k$, like the series of $e^{\\alpha r^2}$: then $u\\sim e^{+\\alpha r^2/2}$. So the series must terminate.",
+         "It stops when the numerator vanishes: $\\varepsilon=\\alpha(2k_{\\max}+1)$. Write $k_{\\max}=\\ell+1+2n_r$ and convert $\\varepsilon$ to $E$."
+        ],
         "explain": "<p><b>The series must stop.</b> For large $k$ the ratio $c_{k+2}/c_k\\approx2\\alpha/k$ is that of $e^{\\alpha r^2}$, which would overwhelm the Gaussian\n    and make $u$ blow up. It stops only if the numerator vanishes at some $k_{\\max}$: $\\varepsilon=\\alpha(2k_{\\max}+1)$, which is the quantisation of $E$.\n    Writing $k_{\\max}=\\ell+1+2n_r$ ($n_r$ = number of radial nodes) gives $E=\\hbar\\omega(2n_r+\\ell+\\frac32)$.</p>"
        },
        {
         "prompt": "(v) Degeneracy.",
         "reveal": "$\\sum_{\\ell=N,N-2,\\dots}(2\\ell+1)=\\frac{(N+1)(N+2)}{2}$: agrees with (i). Same $N$ for different $\\ell$: an accidental degeneracy, explained by the hidden su(3) (sheet IX Q4).",
+        "hints": [
+         "At fixed $N=2n_r+\\ell$, which $\\ell$ are allowed, and how many states does each $\\ell$ carry?",
+         "$\\ell=N,N-2,\\dots$ down to 1 or 0; each has $2\\ell+1$ values of $m$.",
+         "Sum $(2\\ell+1)$ over those $\\ell$ (try $N=2$: $\\ell=2,0$) and compare with (i)."
+        ],
         "explain": "<p>At $N=2n_r+\\ell$ the allowed $\\ell$ are $N,N-2,\\dots$; each $\\ell$ has $2\\ell+1$ values of $m$. Summing $(2\\ell+1)$ over these $\\ell$ gives back\n    $\\frac{(N+1)(N+2)}{2}$. Different $\\ell$ having the same energy is not explained by rotations alone: it is the hidden su(3) of sheet 9 Q4.</p>"
        }
       ],
@@ -2420,21 +2445,41 @@
        {
         "prompt": "(i) Check the 16 products.",
         "reveal": "Products with $\\mathrm{id}$ are trivial ($c_2=+1$). Squares: $\\gamma(g)^2=\\gamma(h)^2=\\mathbb 1$ but $\\gamma(gh)^2=-\\mathbb 1$, so $c_2(gh,gh)=-1$. Mixed: $\\gamma(h)\\gamma(g)=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}=+\\gamma(gh)$, while $\\gamma(g)\\gamma(h)=\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}=-\\gamma(gh)$; likewise $\\gamma(g)\\gamma(gh)=-\\gamma(h)$, $\\gamma(gh)\\gamma(h)=-\\gamma(g)$, $\\gamma(h)\\gamma(gh)=+\\gamma(g)$, $\\gamma(gh)\\gamma(g)=+\\gamma(h)$. The four minus signs are exactly $(g,h),(g,gh),(gh,h),(gh,gh)$: the pairs with $a\\notin\\{\\mathrm{id},h\\}$ and $b\\notin\\{\\mathrm{id},g\\}$, as stated.",
+        "hints": [
+         "For each pair $(a,b)$, multiply the two matrices and compare with $\\gamma(ab)$. Which products are trivial?",
+         "Products with $\\mathrm{id}$ give $c_2=1$. Then do the squares, then the mixed pairs, using $g\\cdot h=gh$, $g\\cdot gh=h$, $h\\cdot gh=g$.",
+         "Note $\\gamma(g)\\gamma(h)=-\\gamma(h)\\gamma(g)$: one of the two orders must carry $-1$."
+        ],
         "explain": "<p><b>What to check:</b> for every pair $(a,b)$ multiply the two matrices and compare with $\\gamma(ab)$; the sign that appears is $c_2(a,b)$.\n    Products with the identity are trivial. The interesting fact: $\\gamma(g)\\gamma(h)=-\\gamma(h)\\gamma(g)$, the matrices anticommute although $g$ and $h$\n    commute in the group, so one order must carry a $-1$.</p>"
        },
        {
         "prompt": "(ii) A phase no rephasing can kill.",
         "reveal": "Since $G$ is abelian, $gh=hg$, so $\\frac{\\hat c_2(g,h)}{\\hat c_2(h,g)}=\\frac{c_2(g,h)}{c_2(h,g)}\\cdot\\frac{c_1(g)c_1(h)/c_1(gh)}{c_1(h)c_1(g)/c_1(hg)}=\\frac{c_2(g,h)}{c_2(h,g)}=\\frac{-1}{+1}=-1$ for any $c_1$. Both cannot be $+1$. Physically: $\\gamma(g)$ and $\\gamma(h)$ anticommute, and rescaling matrices by phases never turns anticommuting into commuting, whereas an honest rep of an abelian group has commuting images.",
+        "hints": [
+         "Rephasing $\\gamma(a)\\to c_1(a)\\gamma(a)$ changes $c_2$. Is there a combination of $c_2$'s that it cannot change?",
+         "Look at $c_2(g,h)/c_2(h,g)$. Since $gh=hg$ the $c_1$ factors are identical in both.",
+         "The ratio is $-1$ before and after rephasing, so not both can become $+1$."
+        ],
         "explain": "<p><b>Why no rephasing helps:</b> look at the ratio $c_2(g,h)/c_2(h,g)$. Rephasing $\\gamma(a)\\to c_1(a)\\gamma(a)$ changes $c_2(g,h)$ and $c_2(h,g)$ by the\n    same factor (because $gh=hg$), so the ratio is invariant, and it equals $-1$. Matrices that anticommute stay anticommuting after\n    multiplying them by numbers; an honest representation of an abelian group would need commuting matrices.</p>"
        },
        {
         "prompt": "(iii) The covering group.",
         "reveal": "Closure is clear; identity $(1,\\mathrm{id})$; inverse of $(x,a)$ is $(x\\,c_2(a,a),a)$ since $a^{-1}=a$ and $c_2=\\pm1$. Associativity needs the cocycle condition $c_2(a,b)c_2(ab,c)=c_2(b,c)c_2(a,bc)$, which follows from $(\\gamma(a)\\gamma(b))\\gamma(c)=\\gamma(a)(\\gamma(b)\\gamma(c))$ and invertibility of $\\gamma(abc)$. Homomorphism: $\\hat\\gamma(x,a)\\hat\\gamma(y,b)=xy\\,\\gamma(a)\\gamma(b)=xy\\,c_2(a,b)\\gamma(ab)=\\hat\\gamma\\big((x,a)(y,b)\\big)$. The 8 matrices $\\pm\\gamma(a)$ are distinct, so $\\hat\\gamma$ is faithful and $E\\cong\\{\\pm\\mathbb 1,\\pm\\gamma(g),\\pm\\gamma(h),\\pm\\gamma(gh)\\}$: $\\gamma(gh)$ is the rotation by $90^\\circ$ (order 4), $\\gamma(g)$ a reflection, together the symmetry group of a square, $D_4$ (order 8, non-abelian).",
+        "hints": [
+         "Check the group axioms for the twisted product. Which one is non-trivial?",
+         "Associativity. Compute $((x,a)(y,b))(z,c)$ and $(x,a)((y,b)(z,c))$: you need $c_2(a,b)c_2(ab,c)=c_2(b,c)c_2(a,bc)$.",
+         "That cocycle condition follows from associativity of matrix products $\\gamma(a)\\gamma(b)\\gamma(c)$. For $D_4$: what are the orders of $\\gamma(gh)$ and $\\gamma(g)$?"
+        ],
         "explain": "<p><b>The fix:</b> make the sign part of the group element. Pairs (sign, group element) with the product rule twisted by $c_2$ form a bigger\n    group $E$ of 8 elements, and $\\pm\\gamma(a)$ represent it honestly. Associativity of $E$ is inherited from associativity of matrix\n    multiplication (the cocycle condition). The 8 matrices are the symmetries of a square: $D_4$.</p>"
        },
        {
         "prompt": "(iv) General construction.",
         "reveal": "Identical proof: $U$ is an abelian group of phases, so closure holds; the identity is $(1,e)$ with $c_2(e,g)=c_2(g,e)=1$ (choose $\\rho(e)=\\mathbb 1$); the inverse of $(u,g)$ is $(u^{-1}c_2(g,g^{-1})^{-1},g^{-1})$; associativity is again the cocycle condition from associativity of $\\rho$. $\\hat\\rho(u_1,g)\\hat\\rho(u_2,h)=u_1u_2\\rho(g)\\rho(h)=u_1u_2c_2(g,h)\\rho(gh)=\\hat\\rho\\big((u_1,g)(u_2,h)\\big)$. For SO(3) the phases of the spin-$\\frac12$ rep are $\\pm1$ ($R(2\\pi)=-\\mathbb 1$), so $U=\\mathbb Z_2$ and $E$ is the double cover SU(2).",
+        "hints": [
+         "Repeat (iii) with an arbitrary group of phases $U$. What changes?",
+         "Nothing structural: closure (phases multiply in $U$), identity $(1,e)$, inverse, and associativity from the cocycle condition.",
+         "Then check $\\hat\\rho(u_1,g)\\hat\\rho(u_2,h)=\\hat\\rho((u_1,g)(u_2,h))$ in one line. Example: spin $\\frac12$ and SO(3)."
+        ],
         "explain": "<p>The same construction works for any group: collect all phases that appear into an abelian group $U$, and let the pairs $(u,g)$ multiply\n    with the twist. This is how spin $\\frac12$ works: SO(3) has only a projective representation on spinors (a $2\\pi$ rotation gives $-1$),\n    and the \"bigger group\" is SU(2), the double cover.</p>"
        }
       ],
@@ -2480,21 +2525,41 @@
        {
         "prompt": "(i) Highest weight.",
         "reveal": "$S_+\\pm$ and $D_+$ combinations: $S_+|\\psi\\rangle=D_+|\\psi\\rangle=0\\Leftrightarrow L_+|\\psi\\rangle=0$ and $J_+|\\psi\\rangle=0$. $L_+|\\psi\\rangle=0$ means $m=l$ in each $l$ component: $|\\psi\\rangle=\\sum_lc_l|n,l,l\\rangle$.",
+        "hints": [
+         "$S_+$ and $D_+$ are combinations of $L_+$ and $J_+$. What do you get by adding and subtracting the conditions?",
+         "$S_+\\psi=D_+\\psi=0\\iff L_+\\psi=0$ and $J_+\\psi=0$ (for $a\\ne0$).",
+         "Expand $\\psi$ in $|n,l,m\\rangle$: $L_+$ kills a component only if $m=l$."
+        ],
         "explain": "<p>$S$ and $D$ are combinations of $L$ and $J$, so \"killed by $S_+$ and $D_+$\" is equivalent to \"killed by $L_+$ and $J_+$\" (add and subtract).\n    A state killed by $L_+$ has the maximal $m=l$ in each angular-momentum component, so it is a sum of states $|n,l,l\\rangle$.</p>"
        },
        {
         "prompt": "(ii) Commutators.",
         "reveal": "From $[L_j,J_k]=i\\hbar\\varepsilon_{jkl}J_l$: $[L_+,J_+]=0$, $[L_3,J_+]=\\hbar J_+$, $[L_-,J_+]=-2\\hbar J_3$. So $J_+|n,l,l\\rangle$ has $L_3=\\hbar(l+1)$ and is killed by $L_+$: it is a highest weight of spin $l+1$, $\\propto|n,l+1,l+1\\rangle$. Then $J_+|\\psi\\rangle=0$ forces $c_l=0$ unless $l$ is maximal: $|\\psi\\rangle=|n,n-1,n-1\\rangle$.",
+        "hints": [
+         "$\\vec J$ is a vector operator: $[L_j,J_k]=i\\hbar\\varepsilon_{jkl}J_l$. Compute $[L_3,J_+]$, $[L_+,J_+]$.",
+         "$[L_3,J_+]=\\hbar J_+$ (raises $m$ by 1), $[L_+,J_+]=0$. So $J_+|n,l,l\\rangle$ is killed by $L_+$ and has $m=l+1$.",
+         "A state killed by $L_+$ with $L_3=\\hbar(l+1)$ is the top state of spin $l+1$. Apply $J_+$ to $\\sum c_l|n,l,l\\rangle$: which term can survive being killed?"
+        ],
         "explain": "<p><b>$J$ is a vector operator:</b> $[L_j,J_k]=i\\hbar\\varepsilon_{jkl}J_l$, so $J_+$ behaves like a \"raising\" vector: it adds $\\hbar$ to $L_3$ and commutes with\n    $L_+$. Applied to $|n,l,l\\rangle$ it therefore gives a state with $m=l+1$ still killed by $L_+$, i.e. $\\propto|n,l+1,l+1\\rangle$. If $J_+$ must kill the\n    whole sum, each term must be killed, which only happens at the top value $l=n-1$ (there is no $l=n$).</p>"
        },
        {
         "prompt": "(iii) Explicit check.",
         "reveal": "For $l=n-1$, $u_{n,n-1}\\propto r^ne^{-r/na_0}$ (no radial nodes) and $Y_{n-1,n-1}\\propto\\sin^{n-1}\\theta e^{i(n-1)\\varphi}$, giving the stated $\\psi$ with $\\frac{m\\kappa}{\\hbar^2}=\\frac1{a_0}$. With $J_+=\\frac im(p_3L_+-\\hbar p_+-p_+L_3)-\\kappa\\sin\\theta e^{i\\varphi}$ and the given $p_+$, $L_+\\psi=0$, $L_3\\psi=\\hbar(n-1)\\psi$, the remaining terms cancel: $J_+\\psi=0$.",
+        "hints": [
+         "Which radial function has $l=n-1$ (no radial nodes)? Which $Y_{lm}$ has $m=l$?",
+         "$u_{n,n-1}\\propto r^ne^{-r/na_0}$, $Y_{ll}\\propto\\sin^l\\theta e^{il\\varphi}$. Assemble $\\psi=\\frac ur Y$.",
+         "Apply the explicit $J_+$: use $L_+\\psi=0$, $L_3\\psi=\\hbar(n-1)\\psi$ to drop terms, then compute the $p_+$ term with $\\frac{m\\kappa}{\\hbar^2}=\\frac1{a_0}$."
+        ],
         "explain": "<p><b>Explicit check:</b> the state with $l=n-1$, $m=n-1$ has no radial nodes and the angular part $\\sin^{n-1}\\theta\\,e^{i(n-1)\\varphi}$ (the top spherical\n    harmonic). Acting with the explicit $J_+$ operator, the terms cancel. This confirms the algebraic argument.</p>"
        },
        {
         "prompt": "(v) The multiplet.",
         "reveal": "$|\\psi\\rangle$ has $S_3=D_3=\\frac{n-1}2$: spin $j=\\frac{n-1}2$ for both su(2)s. The eigenspace is spanned by $S_-^aD_-^b|\\psi\\rangle$, $0\\le a,b\\le n-1$: dimension $(2j+1)^2=n^2$.",
+        "hints": [
+         "What are $S_3$ and $D_3$ on the highest weight vector?",
+         "$S_3,D_3=\\frac12(L_3\\pm aJ_3)$. $J_3$ is parity-odd, so it changes $l$ by $\\pm1$ but keeps $m=n-1$: no such state exists in level $n$, hence $J_3\\psi=0$ and $S_3=D_3=\\frac{n-1}2$.",
+         "Lower independently with $S_-$ and $D_-$: $(2j+1)^2$ states."
+        ],
         "explain": "<p><b>Counting:</b> $|\\psi\\rangle$ is the top state of two spins, each with $j=\\frac{n-1}{2}$. Lowering independently with $S_-$ and $D_-$ gives\n    $(2j+1)\\times(2j+1)=n^2$ states: the full degeneracy of the hydrogen level $n$, explained by symmetry.</p>"
        }
       ],
@@ -2532,11 +2597,21 @@
        {
         "prompt": "(i) State.",
         "reveal": "With $\\vec e=(\\sin\\theta\\cos\\varphi,\\sin\\theta\\sin\\varphi,\\cos\\theta)$: $|\\chi\\rangle=\\binom{\\cos\\frac\\theta2}{e^{i\\varphi}\\sin\\frac\\theta2}$ (up to a phase), the $+1$ eigenvector of $\\vec e\\cdot\\vec\\sigma$; check $\\langle\\sigma_3\\rangle=\\cos^2\\frac\\theta2-\\sin^2\\frac\\theta2=\\cos\\theta$.",
+        "hints": [
+         "Which operator has your state as an eigenvector with eigenvalue $+1$?",
+         "$\\vec e\\cdot\\vec\\sigma$ with $\\vec e$ in spherical angles: write the $2\\times2$ matrix $\\begin{pmatrix}\\cos\\theta&\\sin\\theta e^{-i\\varphi}\\\\\\sin\\theta e^{i\\varphi}&-\\cos\\theta\\end{pmatrix}$.",
+         "Solve for the $+1$ eigenvector; half-angle formulas $1+\\cos\\theta=2\\cos^2\\frac\\theta2$, $\\sin\\theta=2\\sin\\frac\\theta2\\cos\\frac\\theta2$ simplify it."
+        ],
         "explain": "<p><b>A spin-½ state \"points\" somewhere:</b> the state with $\\langle\\vec\\sigma\\rangle=\\vec e$ is the $+1$ eigenvector of $\\vec e\\cdot\\vec\\sigma$ (spin up along $\\vec e$). Solving the\n    $2\\times2$ eigenproblem with $\\vec e$ in spherical angles gives $(\\cos\\frac\\theta2,e^{i\\varphi}\\sin\\frac\\theta2)$. Half angles again: the Bloch sphere\n    angle $\\theta$ is twice the \"mixing angle\" in Hilbert space.</p>"
        },
        {
         "prompt": "(ii) Probability.",
         "reveal": "$P(S_z=+\\frac\\hbar2)=\\cos^2\\frac\\theta2=\\frac{1+e_z}{2}$.",
+        "hints": [
+         "Probability of $+\\hbar/2$ along $z$: project on $|\\uparrow\\rangle$.",
+         "$P=|\\langle\\uparrow|\\chi\\rangle|^2$: the first component squared.",
+         "Express $\\cos^2\\frac\\theta2$ through $e_z=\\cos\\theta$ and check the poles and the equator."
+        ],
         "explain": "<p>$P(\\uparrow_z)=|\\langle\\uparrow|\\chi\\rangle|^2=\\cos^2\\frac\\theta2=\\frac{1+\\cos\\theta}{2}$. Checks: along $+z$ certainty, along $-z$ zero, in the equator 50/50.</p>"
        }
       ],
@@ -2572,6 +2647,11 @@
        {
         "prompt": "Count and decompose.",
         "reveal": "Dimension $2\\times3=6$; total $m$ ranges over $\\pm\\frac32,\\pm\\frac12$ with multiplicities $1,2$: $D_{1/2}\\otimes D_1=D_{3/2}\\oplus D_{1/2}$ ($4+2=6$), as the Clebsch-Gordan series $|j_1-j_2|\\le j\\le j_1+j_2$ says.",
+        "hints": [
+         "How many states does $D_{1/2}\\otimes D_1$ have? List the possible total $m=m_1+m_2$ with multiplicities.",
+         "$m_1=\\pm\\frac12$, $m_2\\in\\{1,0,-1\\}$: the totals are $\\pm\\frac32$ once each, $\\pm\\frac12$ twice each.",
+         "The top $m=\\frac32$ starts a $j=\\frac32$ multiplet; remove its 4 states. What is the top $m$ of what is left?"
+        ],
         "explain": "<p><b>Counting method:</b> list the possible total $m=m_1+m_2$ with their multiplicities. The largest, $\\frac32$, occurs once and must start a\n    $j=\\frac32$ multiplet (4 states). Remove those; what remains has top $m=\\frac12$, so a $j=\\frac12$ multiplet. $4+2=6$ states, all accounted for.\n    General rule: $j$ runs from $|j_1-j_2|$ to $j_1+j_2$ in steps of 1.</p>"
        }
       ],
@@ -2613,11 +2693,21 @@
        {
         "prompt": "(i) Two spins.",
         "reveal": "$D_{1/2}\\otimes D_{1/2}=D_1\\oplus D_0$; the deflection measures total $m$: three spots $m=+1,0,-1$, intensities $1:2:1$ for unpolarised molecules (the middle spot holds $m=0$ of the triplet and the singlet).",
+        "hints": [
+         "Which quantity does the inhomogeneous magnet measure? List the total $m$ of the $2\\times2=4$ product states.",
+         "$\\uparrow\\uparrow:+1$, $\\uparrow\\downarrow$ and $\\downarrow\\uparrow:0$, $\\downarrow\\downarrow:-1$. Decompose: $D_{1/2}\\otimes D_{1/2}=?$",
+         "Unpolarised beam: every product state equally likely. Count how many land on each spot."
+        ],
         "explain": "<p><b>What the magnet measures:</b> the deflection is proportional to the total $m$ of the molecule. Two spins ½ combine into a triplet\n    ($m=1,0,-1$) and a singlet ($m=0$). Unpolarised: each of the 4 product states is equally likely; $m=0$ occurs twice ($\\uparrow\\downarrow,\\downarrow\\uparrow$),\n    so the middle spot gets twice the intensity.</p>"
        },
        {
         "prompt": "(ii) Three spins.",
         "reveal": "$D_{1/2}^{\\otimes3}=D_{3/2}\\oplus2D_{1/2}$: four spots $m=\\pm\\frac32,\\pm\\frac12$ with intensities $1:3:3:1$ (an even number of spots: half-integer total spin).",
+        "hints": [
+         "Same idea with $2^3=8$ product states: count by total $m$.",
+         "$m=\\frac32$ needs all up; $m=\\frac12$ needs exactly one down (how many ways?).",
+         "Binomial coefficients give the intensities; even or odd number of spots?"
+        ],
         "explain": "<p>Three spins: count the $2^3=8$ product states by $m$: $m=\\frac32$ once, $\\frac12$ three times, $-\\frac12$ three times, $-\\frac32$ once. Four spots\n    with $1:3:3:1$ (binomial coefficients).</p>"
        }
       ],
@@ -2652,21 +2742,41 @@
        {
         "prompt": "(i) Spin 1.",
         "reveal": "$(M_j)_{kl}=-i\\varepsilon_{jkl}$; $M_3$ has eigenvalues $-1,0,1$ and $\\vec M^2=2=1(1+1)$: the 3-dimensional irrep $D_1$.",
+        "hints": [
+         "A rotation about axis $j$ by a small angle: which $3\\times3$ matrix generates it?",
+         "$\\frac d{d\\varphi}R_j(\\varphi)|_0$ has entries $-\\varepsilon_{jkl}$; so $(M_j)_{kl}=-i\\varepsilon_{jkl}$. Compute $\\vec M^2$ and the eigenvalues of $M_3$.",
+         "$\\vec M^2=\\ell(\\ell+1)I$ with which $\\ell$? Eigenvalues of $M_3$: $-1,0,1$."
+        ],
         "explain": "<p>The generators of rotations of 3-vectors are $3\\times3$ matrices with entries $\\pm1$ from $\\varepsilon$. Computing $\\vec M^2$ gives $2\\cdot I=1(1+1)$, and $M_3$\n    has eigenvalues $-1,0,1$: by definition this is spin 1. \"A vector is spin 1.\"</p>"
        },
        {
         "prompt": "(ii) $x$, $p$.",
         "reveal": "$[L_j,x_k]=i\\hbar\\varepsilon_{jkl}x_l$, $[L_j,p_k]=i\\hbar\\varepsilon_{jkl}p_l$: exactly the action of $M_j$ (up to the factor $i$ convention): vector operators.",
+        "hints": [
+         "Compute $[L_j,x_k]$ with $L_j=\\varepsilon_{jab}x_ap_b$. Which basic commutator is used?",
+         "$[L_j,x_k]=\\varepsilon_{jab}x_a[p_b,x_k]=-i\\hbar\\varepsilon_{jak}x_a$. Rename indices.",
+         "Same for $p_k$ with $[x_a,p_k]$. Compare with the action of $M_j$."
+        ],
         "explain": "<p><b>Vector operator</b> means: commuting with $L_j$ rotates its components exactly like a vector, $[L_j,V_k]=i\\hbar\\varepsilon_{jkl}V_l$. For $\\vec x$ and $\\vec p$\n    this follows from $[x,p]=i\\hbar$ and $\\vec L=\\vec x\\times\\vec p$.</p>"
        },
        {
         "prompt": "(iii) Spherical basis.",
         "reveal": "$J_{\\pm1}=\\mp\\frac1{\\sqrt2}(J_1\\pm iJ_2)$, $J_0=J_3$: $J_{+1}$ is highest weight ($[L_+,J_{+1}]=0$), $J_{-1}$ lowest.",
+        "hints": [
+         "Which combinations of $V_1,V_2,V_3$ behave like $|1,1\\rangle,|1,0\\rangle,|1,-1\\rangle$?",
+         "Try $V_1\\pm iV_2$ and $V_3$; check $[L_3,V_1\\pm iV_2]=\\pm\\hbar(V_1\\pm iV_2)$.",
+         "Highest weight: $[L_+,V_{+1}]=0$. The normalisation $\\mp\\frac1{\\sqrt2}$ is the standard convention."
+        ],
         "explain": "<p>The spherical components $V_{\\pm1}=\\mp\\frac{1}{\\sqrt2}(V_1\\pm iV_2)$, $V_0=V_3$ are the analogue of $|1,\\pm1\\rangle$, $|1,0\\rangle$. $V_{+1}$ is \"highest\": raising it\n    further gives zero.</p>"
        },
        {
         "prompt": "(iv)-(v) Symmetric square.",
         "reveal": "$S^2D_1$ has dimension 6 $=D_2\\oplus D_0$ (a tensor and a scalar; the antisymmetric part would be $D_1$). Scalar $S=\\vec J\\cdot\\vec K$; tensor $T_{ij}=\\frac12(J_iK_j+J_jK_i)-\\frac13\\delta_{ij}\\vec J\\cdot\\vec K$ (symmetric, traceless: 5 components).",
+        "hints": [
+         "How many independent symmetric products $J_iK_j+J_jK_i$ are there? Which combination is rotation invariant?",
+         "6 components. The trace part $\\vec J\\cdot\\vec K$ is a scalar ($D_0$). Subtract it to get a traceless symmetric tensor.",
+         "Traceless symmetric $3\\times3$: 5 components $=2\\cdot2+1$, i.e. $D_2$. So $S^2D_1=D_2\\oplus D_0$."
+        ],
         "explain": "<p><b>Dimension count:</b> symmetric products of two 3-vectors: $3\\cdot4/2=6$ components. A scalar (the dot product, 1 component) can always be\n    split off; the rest is a symmetric traceless tensor with 5 components, i.e. spin 2. So $6=5+1$. (The antisymmetric part, the cross\n    product, would be the remaining spin 1.)</p>"
        }
       ],
@@ -2705,11 +2815,21 @@
        {
         "prompt": "(i) Highest state and recursion.",
         "reveal": "$|l+\\frac12,l+\\frac12\\rangle=|l,\\uparrow\\rangle$ (coefficient 1). Apply $J_-=L_-+S_-$ repeatedly; the recursion relates neighbouring coefficients, $\\frac{c(m-1)}{c(m)}=\\sqrt{\\frac{l+m-\\frac12}{l+m+\\frac12}}$ for the $\\uparrow$ part, which telescopes to $\\sqrt{\\frac{l+m+\\frac12}{2l+1}}$; normalisation (or the other recursion) gives the $\\downarrow$ coefficient $\\sqrt{\\frac{l-m+\\frac12}{2l+1}}$.",
+        "hints": [
+         "Start at the top: which product state is $|l+\\frac12,l+\\frac12\\rangle$?",
+         "Only $|l,\\uparrow\\rangle$ has $m=l+\\frac12$. Apply $J_-=L_-+S_-$ to both sides and use $J_-|j,m\\rangle=\\hbar\\sqrt{j(j+1)-m(m-1)}|j,m-1\\rangle$.",
+         "You get a recursion between the coefficients at $m$ and $m-1$; take the ratio and multiply the ratios down (telescope). Normalisation gives the other one."
+        ],
         "explain": "<p><b>Start at the top</b>, where there is only one way: $|j=l+\\frac12,m=l+\\frac12\\rangle=|l,\\uparrow\\rangle$. Apply $J_-=L_-+S_-$ to both sides: the left\n    gives the next $|j,m\\rangle$ with a known factor, the right gives a combination of $|l-1,\\uparrow\\rangle$ and $|l,\\downarrow\\rangle$ with known factors.\n    Repeating gives a recursion between neighbouring coefficients; the ratios telescope (multiply out) to the closed formula.</p>"
        },
        {
         "prompt": "(ii) $l=1$.",
         "reveal": "$|\\frac32,\\frac32\\rangle=|1,\\uparrow\\rangle$, $|\\frac32,\\frac12\\rangle=\\sqrt{\\frac23}|0,\\uparrow\\rangle+\\sqrt{\\frac13}|1,\\downarrow\\rangle$, $|\\frac32,-\\frac12\\rangle=\\sqrt{\\frac13}|-1,\\uparrow\\rangle+\\sqrt{\\frac23}|0,\\downarrow\\rangle$, $|\\frac32,-\\frac32\\rangle=|-1,\\downarrow\\rangle$ (the $j=\\frac12$ states are the orthogonal combinations).",
+        "hints": [
+         "Use your formula with $l=1$, $m=\\pm\\frac12$. Which basis states can appear for each $j_z$?",
+         "For $j_z=\\frac12$: $|0,\\uparrow\\rangle$ and $|1,\\downarrow\\rangle$ (with $m+s=\\frac12$). Insert into the square roots.",
+         "The top and bottom states have only one term. The $j=\\frac12$ states are orthogonal to these."
+        ],
         "explain": "<p>For $l=1$ just apply the formula with $m=\\frac12$ and $m=-\\frac12$, or lower once from the top by hand. The $j=\\frac12$ states are the orthogonal\n    combinations of the same two basis states.</p>"
        }
       ],
@@ -2752,11 +2872,21 @@
        {
         "prompt": "(i) Expand both sides.",
         "reveal": "$\\langle\\psi|e^{-iHt/\\hbar}|\\psi\\rangle=1-\\frac{it}\\hbar\\langle H\\rangle-\\frac{t^2}{2\\hbar^2}\\langle H^2\\rangle+O(t^3)$; the exponential gives the same with $\\langle H^2\\rangle=(\\Delta H)^2+\\langle H\\rangle^2$.",
+        "hints": [
+         "How do you approximate $e^{-iHt/\\hbar}$ for small $t$?",
+         "Taylor to second order: $1-\\frac{it}\\hbar H-\\frac{t^2}{2\\hbar^2}H^2$; sandwich in $|\\psi\\rangle$. Expand the claimed exponential to second order too.",
+         "Compare the $t^2$ terms using $\\langle H^2\\rangle=(\\Delta H)^2+\\langle H\\rangle^2$."
+        ],
         "explain": "<p><b>Expand both sides to second order in $t$.</b> Left: the exponential $e^{-iHt/\\hbar}$ to second order, sandwiched in $|\\psi\\rangle$, gives\n    $1-\\frac{it}{\\hbar}\\langle H\\rangle-\\frac{t^2}{2\\hbar^2}\\langle H^2\\rangle$. Right: expand the claimed exponential; its $t^2$ term has\n    $(\\Delta H)^2+\\langle H\\rangle^2=\\langle H^2\\rangle$. Same to order $t^2$.</p>"
        },
        {
         "prompt": "(ii)-(iii) Survival probability.",
         "reveal": "$|\\langle\\psi|\\psi(t)\\rangle|^2$: the phase drops out, $e^{-(\\Delta H)^2t^2/\\hbar^2}$: the decay time is $\\sim\\hbar/\\Delta H$. For an eigenstate $P=1$ for all $t$, consistent since $\\Delta H=0$.",
+        "hints": [
+         "The probability is $|\\langle\\psi|\\psi(t)\\rangle|^2$. What happens to the $-\\frac{it}\\hbar\\langle H\\rangle$ term in the modulus?",
+         "It is a pure phase: $|e^{i\\phi}|=1$. Square the Gaussian factor.",
+         "For an eigenstate, what is $\\Delta H$?"
+        ],
         "explain": "<p>The probability is the modulus squared: the first term is a pure phase and drops out, the Gaussian factor squares. So the state starts to\n    change on the time scale $\\hbar/\\Delta H$: a large energy spread means fast change. An energy eigenstate has $\\Delta H=0$ and never changes\n    (apart from a phase).</p>"
        }
       ],
@@ -2790,11 +2920,21 @@
        {
         "prompt": "(i) Projectors.",
         "reveal": "Each $P\\,U\\,P=|\\phi\\rangle\\langle\\phi|U|\\phi\\rangle\\langle\\phi|$: $n$ numbers $\\langle\\phi|U_{t/n}|\\phi\\rangle$ times $P$.",
+        "hints": [
+         "Write one block $PU_{t/n}P$ with $P=|\\phi\\rangle\\langle\\phi|$. What is in the middle?",
+         "$|\\phi\\rangle\\langle\\phi|U|\\phi\\rangle\\langle\\phi|$: the middle is a number. Then $P^2=P$.",
+         "$n$ blocks give that number to the $n$-th power, times $P$."
+        ],
         "explain": "<p>Between measurements the state evolves with $U$; each measurement projects back onto $|\\phi\\rangle$. In $PUP=|\\phi\\rangle\\langle\\phi|U|\\phi\\rangle\\langle\\phi|$ the middle is just a\n    number. A chain of $n$ such blocks is that number to the power $n$, times $P$.</p>"
        },
        {
         "prompt": "(ii)-(iii) Limit.",
         "reveal": "By Q1, $\\langle\\phi|U_{t/n}|\\phi\\rangle=e^{-i\\langle H\\rangle t/n\\hbar}(1+O(t^2/n^2))$; to the power $n$: $(1+O(t^2/n^2))^n=1+O(t^2/n)\\to1$. So the limit is $e^{-i\\langle H\\rangle t/\\hbar}P$: continuous measurement freezes the state (watched pot).",
+        "hints": [
+         "Use Q1 for the short time $\\tau=t/n$. To which order in $\\tau$ does the amplitude differ from a pure phase?",
+         "$\\langle\\phi|U_\\tau|\\phi\\rangle=e^{-i\\langle H\\rangle\\tau/\\hbar}(1+O(\\tau^2))$. Raise to the power $n$.",
+         "$(1+O(t^2/n^2))^n=1+O(t^2/n)\\to1$. Interpret: what does frequent measurement do to the state?"
+        ],
         "explain": "<p><b>Why the limit freezes the state.</b> By Q1 the survival amplitude over a short time $\\tau$ deviates from a phase only at order $\\tau^2$.\n    With $\\tau=t/n$, $n$ factors of $(1-O(t^2/n^2))$ give $1-O(t^2/n)\\to1$. The loss per step is quadratic, but the number of steps only linear,\n    so frequent enough measurement stops the evolution: the quantum Zeno effect.</p>"
        }
       ],
@@ -2830,16 +2970,31 @@
        {
         "prompt": "(i) Rewrite.",
         "reveal": "$|\\pm\\rangle$ in terms of $|\\pm\\hat n\\rangle$: $|\\psi\\rangle=\\frac{1}{\\sqrt6}\\left[|+\\hat n\\rangle(2|+\\rangle+|-\\rangle)-|-\\hat n\\rangle|-\\rangle\\right]$.",
+        "hints": [
+         "Express Alice's $|+\\rangle$ and $|-\\rangle$ through $|\\pm\\hat n\\rangle$.",
+         "$|\\pm\\rangle=\\frac1{\\sqrt2}(|+\\hat n\\rangle\\pm|-\\hat n\\rangle)$. Insert into the three terms of $|\\psi\\rangle$.",
+         "Collect everything multiplying $|+\\hat n\\rangle$ and everything multiplying $|-\\hat n\\rangle$."
+        ],
         "explain": "<p>Express $|+\\rangle$ and $|-\\rangle$ for Alice through $|\\pm\\hat n\\rangle$: $|\\pm\\rangle=\\frac1{\\sqrt2}(|+\\hat n\\rangle\\pm|-\\hat n\\rangle)$. Insert, collect the terms with $|+\\hat n\\rangle$ and\n    with $|-\\hat n\\rangle$. Writing a state \"in the basis of the measurement\" shows directly what the other side is left with after each result.</p>"
        },
        {
         "prompt": "(ii) Three zeros.",
         "reveal": "$a_0=+1$ leaves $|++\\rangle$: $b_0=+1$ surely. $a_1=-1$ leaves $|-\\hat n\\rangle|-\\rangle$: $b_0=-1$ surely. $a_1=+1$ leaves $|+\\hat n\\rangle\\propto|+\\hat n\\rangle|+\\hat m\\rangle$: $b_1=+1$ surely.",
+        "hints": [
+         "After a given result on one side, which state is the other side left in? Read it off the right form of $|\\psi\\rangle$.",
+         "$a_0=+1$: only the $|++\\rangle$ term. $a_1=\\pm1$: use (i). For $a_1=+1$ compare Bob's state with $|+\\hat m\\rangle$.",
+         "Each conditional state is an eigenstate of Bob's measured observable: the result is certain."
+        ],
         "explain": "<p>Read off from the different ways of writing $|\\psi\\rangle$: after each specified result of one side, the other side is left in a definite state, so its\n    result is certain. E.g. $a_0=+1$: only the $|++\\rangle$ term has Alice $+$, so Bob's $b_0$ is $+1$. These certain correlations are the three\n    \"zeros\".</p>"
        },
        {
         "prompt": "(iii)-(iv) The contradiction.",
         "reveal": "Classically $a_0\\le b_0\\le a_1\\le b_1$ always, so $a_0\\le b_1$. Quantum: $a_0=+1$ (probability $\\frac13$) leaves $|+\\rangle$ for Bob, and $|\\langle-\\hat m|+\\rangle|^2=\\frac15$: $P[a_0>b_1]=\\frac1{15}>0$. The values of non-commuting observables cannot all exist at once (no joint distribution).",
+        "hints": [
+         "Classically, if all four values exist: chain the three certainties. What do they forbid?",
+         "$a_0=+1\\Rightarrow b_0=+1\\Rightarrow a_1=+1\\Rightarrow b_1=+1$. Quantum: compute $P[a_0=+1]$ and Bob's state after it.",
+         "$P=\\frac13\\cdot|\\langle-\\hat m|+\\rangle|^2$."
+        ],
         "explain": "<p><b>The paradox:</b> if all four values existed simultaneously, the three certainties would chain together and forbid $a_0=+1$, $b_1=-1$.\n    Quantum mechanically: $a_0=+1$ with probability $\\frac13$, then Bob has $|+\\rangle$, and $|\\langle-\\hat m|+\\rangle|^2=\\frac15$. So the \"impossible\"\n    event happens with probability $\\frac1{15}$: the values of incompatible observables do not exist before measurement.</p>"
        }
       ],
@@ -2884,21 +3039,41 @@
        {
         "prompt": "(i) Ladder operators.",
         "reveal": "$x/x_0=(a+a^\\dagger)/\\sqrt2$: $H=\\hbar\\omega(a^\\dagger a+\\frac12)+\\frac\\lambda4(a+a^\\dagger)^4$.",
+        "hints": [
+         "Express $x$ through $a,a^\\dagger$ (script 6.1).",
+         "$x=x_0\\frac{a+a^\\dagger}{\\sqrt2}$ with $x_0=\\sqrt{\\hbar/m\\omega}$.",
+         "So $(x/x_0)^4=\\frac14(a+a^\\dagger)^4$."
+        ],
         "explain": "<p>Express $x$ with ladder operators, $x=x_0\\frac{a+a^\\dagger}{\\sqrt2}$; then $(x/x_0)^4=\\frac14(a+a^\\dagger)^4$. Everything is now in the language\n    where matrix elements are easy.</p>"
        },
        {
         "prompt": "(ii) First order.",
         "reveal": "Non-zero: $\\langle n\\pm4|$, $\\langle n\\pm2|$, $\\langle n|$. Normal ordering gives $\\langle n|(a+a^\\dagger)^4|n\\rangle=6n^2+6n+3$: $E^{(1)}_n=\\frac{3\\lambda}4(2n^2+2n+1)$.",
+        "hints": [
+         "Each factor $a$ or $a^\\dagger$ changes $n$ by $\\mp1$. Which $\\langle n'|(a+a^\\dagger)^4|n\\rangle$ can be non-zero?",
+         "$n'-n\\in\\{0,\\pm2,\\pm4\\}$. First order needs $\\langle n|\\cdot|n\\rangle$: the 6 orderings with two $a$ and two $a^\\dagger$.",
+         "Evaluate each ordering on $|n\\rangle$ (e.g. $aa^\\dagger aa^\\dagger|n\\rangle=(n+1)^2|n\\rangle$) and add: $6n^2+6n+3$."
+        ],
         "explain": "<p><b>Which elements survive:</b> $(a+a^\\dagger)^4$ is a sum of 16 products of four ladder operators, each changing $n$ by $\\pm1$, so the net change is\n    $0,\\pm2,\\pm4$. First order needs only the diagonal one: count the products with two $a$ and two $a^\\dagger$ and evaluate them on $|n\\rangle$; they\n    add up to $6n^2+6n+3$.</p>"
        },
        {
         "prompt": "(iii) Second order.",
         "reveal": "$E_n^{(2)}=\\sum_{k=\\pm2,\\pm4}\\frac{|\\langle n+k|H_a|n\\rangle|^2}{-k\\hbar\\omega}=-\\frac{\\lambda^2}{8\\hbar\\omega}(34n^3+51n^2+59n+21)$; ground state $E_0=\\hbar\\omega\\left[\\frac12+\\frac34\\frac{\\lambda}{\\hbar\\omega}-\\frac{21}8\\left(\\frac{\\lambda}{\\hbar\\omega}\\right)^2\\right]$.",
+        "hints": [
+         "Second-order formula (script 11.1): $E^{(2)}_n=\\sum_{k\\ne n}\\frac{|\\langle k|H_a|n\\rangle|^2}{E_n-E_k}$. Which $k$ contribute?",
+         "$k=n\\pm2,n\\pm4$ with $E_n-E_k=\\mp2\\hbar\\omega,\\mp4\\hbar\\omega$. Compute the four off-diagonal elements.",
+         "$\\langle n+4|(a^\\dagger)^4|n\\rangle=\\sqrt{(n+1)(n+2)(n+3)(n+4)}$; the $\\pm2$ elements get contributions from 4 orderings each. For $n=0$ only $k=2,4$."
+        ],
         "explain": "<p><b>Second order formula</b> $E^{(2)}_n=\\sum_{k\\ne n}\\frac{|\\langle k|H_a|n\\rangle|^2}{E_n-E_k}$: here $k=n\\pm2,n\\pm4$ with denominators $\\mp2\\hbar\\omega,\\mp4\\hbar\\omega$. The\n    ground state has only $k=2,4$ (no levels below), both making the energy lower: second order always lowers the ground state.</p>"
        },
        {
         "prompt": "(iv) Large $n$.",
         "reveal": "$E^{(1)}_n/E^{(0)}_n\\sim\\frac{3\\lambda n}{\\hbar\\omega}$ grows: at large amplitudes $x^4$ dominates $x^2$, so it is no longer a small perturbation (and the series is only asymptotic: for $\\lambda<0$ the potential is unbounded).",
+        "hints": [
+         "Perturbation theory needs the correction small compared with what?",
+         "Compare $E^{(1)}_n\\sim\\frac32\\lambda n^2$ with the level spacing $\\hbar\\omega$ or with $E^{(0)}_n\\sim\\hbar\\omega n$.",
+         "The ratio grows with $n$: large amplitudes, where $x^4$ beats $x^2$."
+        ],
         "explain": "<p><b>Small compared to what?</b> The correction must be small compared with the level spacing $\\hbar\\omega$. But $E^{(1)}_n$ grows like $n^2$: for large $n$\n    the particle swings far out where $x^4$ beats $x^2$, and the \"perturbation\" dominates. Perturbation theory is a small-amplitude expansion.</p>"
        }
       ],
@@ -2936,16 +3111,31 @@
        {
         "prompt": "Selection rules.",
         "reveal": "Take $\\vec E=E\\hat z$, $\\Delta H=-eEz$. $z$ is odd (parity) and commutes with $L_z$: only $\\langle200|z|210\\rangle$ survives in the 4-dimensional $n=2$ space.",
+        "hints": [
+         "The $n=2$ level is 4-fold degenerate. Before computing, which matrix elements of $z$ vanish by symmetry?",
+         "Parity: $z$ is odd, so it connects only opposite parity ($\\ell$ even ↔ odd). $[L_z,z]=0$: it does not change $m$.",
+         "Only $2s\\leftrightarrow2p_{m=0}$ survives."
+        ],
         "explain": "<p><b>Before computing, use symmetry.</b> $z$ is odd under parity, so it connects only states of opposite parity ($\\ell$ even ↔ odd), and it does not\n    change $m$ (it commutes with $L_z$). In the $n=2$ space ($2s$; $2p$ with $m=-1,0,1$) the only pair with opposite parity and equal $m$ is\n    $2s\\leftrightarrow2p_{m=0}$.</p>"
        },
        {
         "prompt": "Matrix element.",
         "reveal": "$\\langle200|z|210\\rangle=-3a_0$ (radial integral with the given $\\Psi_{2,0,0}$, $\\Psi_{2,1,0}$).",
+        "hints": [
+         "Split $\\langle200|z|210\\rangle$ into an angular and a radial integral.",
+         "$z=r\\cos\\theta$. Angular: $\\int Y_{00}^*\\cos\\theta Y_{10}d\\Omega=\\frac1{\\sqrt3}$. Radial: $\\int_0^\\infty R_{20}R_{21}r^3dr$.",
+         "With the hydrogen $R_{20},R_{21}$ the radial integral is an elementary $\\int r^ne^{-r/a_0}dr=n!a_0^{n+1}$ type."
+        ],
         "explain": "<p>The angular integral of $\\cos\\theta$ between the $\\ell=0$ and $\\ell=1,m=0$ harmonics gives $1/\\sqrt3$; the radial integral of $r\\cdot R_{20}R_{21}r^2$ gives the rest.\n    Together $-3a_0$: the size of the effect is set by the Bohr radius.</p>"
        },
        {
         "prompt": "Diagonalise.",
         "reveal": "The $2\\times2$ block $\\begin{pmatrix}0&3eEa_0\\\\3eEa_0&0\\end{pmatrix}$: $\\Delta E=\\pm3|e|Ea_0$ for $\\frac1{\\sqrt2}(|200\\rangle\\mp|210\\rangle)$ (signs depend on the convention for $e$); $|21\\pm1\\rangle$ unshifted. A linear Stark effect, because of the $\\ell$ degeneracy of hydrogen.",
+        "hints": [
+         "Degenerate perturbation theory (script 11.2): diagonalise $\\Delta H$ inside the degenerate space.",
+         "The $2\\times2$ block on $\\{|200\\rangle,|210\\rangle\\}$ has zeros on the diagonal; the other two states are untouched.",
+         "Eigenvalues of $\\begin{pmatrix}0&b\\\\b&0\\end{pmatrix}$ are $\\pm b$, eigenvectors $(1,\\pm1)/\\sqrt2$."
+        ],
         "explain": "<p><b>Degenerate perturbation theory:</b> inside a degenerate level, diagonalise the perturbation matrix. A $2\\times2$ block with zeros on the\n    diagonal has eigenvalues $\\pm$(off-diagonal), with eigenvectors $(1,\\pm1)/\\sqrt2$. The mixed $s$–$p$ states have a permanent dipole\n    moment, hence a shift linear in $E$; this only happens because $2s$ and $2p$ have the same energy in hydrogen.</p>"
        }
       ],
@@ -2984,16 +3174,31 @@
        {
         "prompt": "(i) Strong field.",
         "reveal": "Basis $|n\\ell mm_s\\rangle$: $E=\\mu_BB_z(m+2m_s)+\\xi_{n\\ell}\\hbar^2mm_s$, with $\\xi_{n\\ell}=\\frac{e^2}{2m_e^2c^2}\\langle r^{-3}\\rangle$ and $\\langle r^{-3}\\rangle=\\frac{1}{a_0^3n^3\\ell(\\ell+\\frac12)(\\ell+1)}$ (only $L_zS_z$ of $\\vec L\\cdot\\vec S$ has diagonal elements). Valid when $\\mu_BB\\gg$ fine-structure splitting $\\sim\\alpha^2\\mathrm{Ry}/n^3$: of order a tesla or more.",
+        "hints": [
+         "In a strong field, which term is diagonal in $|n\\ell mm_s\\rangle$, and which is the perturbation?",
+         "$H_Z$ is diagonal there; treat $H_{SO}$ at first order. Write $\\vec L\\cdot\\vec S=L_zS_z+\\frac12(L_+S_-+L_-S_+)$.",
+         "Only $L_zS_z$ has diagonal elements. For the validity, compare $\\mu_BB$ with the fine-structure splitting."
+        ],
         "explain": "<p><b>Strong field:</b> the Zeeman term is the big one, and it is diagonal in $|n\\ell mm_s\\rangle$. Treat spin-orbit as the perturbation: first order needs\n    its diagonal elements. $\\vec L\\cdot\\vec S=L_zS_z+\\frac12(L_+S_-+L_-S_+)$ and the $\\pm$ terms change $m$ and $m_s$, so only $L_zS_z$ survives on the diagonal:\n    $\\hbar^2mm_s$. Valid when the Zeeman splitting exceeds the fine structure.</p>"
        },
        {
         "prompt": "(ii) Blocks.",
         "reveal": "$[\\vec L^2,\\Delta H]=[L_z+S_z,\\Delta H]=0$: for fixed $\\ell$ and $m_j=m+m_s$ only $|m_j-\\frac12,\\uparrow\\rangle$, $|m_j+\\frac12,\\downarrow\\rangle$ mix; diagonalising each $2\\times2$ block gives the Breit-Rabi type formulas interpolating between weak and strong field.",
+        "hints": [
+         "Which operators commute with $\\Delta H$? They tell you which states can mix.",
+         "$\\vec L^2$ and $J_z=L_z+S_z$. At fixed $\\ell$, $m_j$: which product states have $m+m_s=m_j$?",
+         "At most two: $|m_j-\\frac12,\\uparrow\\rangle$, $|m_j+\\frac12,\\downarrow\\rangle$. Write the $2\\times2$ matrix and diagonalise it exactly."
+        ],
         "explain": "<p><b>Which states mix:</b> $\\Delta H$ commutes with $\\vec L^2$ and with $J_z=L_z+S_z$, so it only mixes states with the same $\\ell$ and the same $m_j$. For given\n    $m_j$ there are at most two: $|m_j-\\frac12,\\uparrow\\rangle$ and $|m_j+\\frac12,\\downarrow\\rangle$. Diagonalise each $2\\times2$ block exactly; this covers all field\n    strengths at once.</p>"
        },
        {
         "prompt": "(iii) Weak field.",
         "reveal": "$B=0$: $\\vec L\\cdot\\vec S=\\frac{\\hbar^2}2[j(j+1)-\\ell(\\ell+1)-\\frac34]$. First order in $B$: $\\langle L_z+2S_z\\rangle=\\hbar m_j\\left(1+\\frac{\\langle\\vec S\\cdot\\vec J\\rangle}{\\hbar^2j(j+1)}\\right)$ (projection theorem), giving $g=\\frac{2\\ell+2}{2\\ell+1}$ for $j=\\ell+\\frac12$ and $\\frac{2\\ell}{2\\ell+1}$ for $j=\\ell-\\frac12$.",
+        "hints": [
+         "At $B=0$, in which basis is $\\vec L\\cdot\\vec S$ diagonal?",
+         "$|j,m_j\\rangle$: $\\vec L\\cdot\\vec S=\\frac12(\\vec J^2-\\vec L^2-\\vec S^2)$. For small $B$ you need $\\langle L_z+2S_z\\rangle=\\langle J_z+S_z\\rangle$ in that basis.",
+         "Projection theorem: $\\langle S_z\\rangle=\\frac{\\langle\\vec S\\cdot\\vec J\\rangle}{\\hbar^2j(j+1)}\\hbar m_j$, with $\\vec S\\cdot\\vec J=\\frac12(\\vec J^2+\\vec S^2-\\vec L^2)$. Insert $j=\\ell\\pm\\frac12$."
+        ],
         "explain": "<p><b>Weak field:</b> start from spin-orbit eigenstates $|j,m_j\\rangle$, where $\\vec L\\cdot\\vec S=\\frac12(\\vec J^2-\\vec L^2-\\vec S^2)$ is diagonal. Zeeman at first\n    order needs $\\langle L_z+2S_z\\rangle=\\langle J_z+S_z\\rangle$; by the projection theorem $\\vec S$ averages to its component along $\\vec J$. This gives the Landé factor:\n    each $j$ level splits into $2j+1$ equally spaced lines.</p>"
        }
       ],

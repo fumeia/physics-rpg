@@ -440,3 +440,164 @@ HINTS[(9, 4)] = [
      r"Count with sheet 7 Q3: $\frac{(N+1)(N+2)}2$. Which state cannot be raised further?",
      r"$(a_1^\dagger)^N|0\rangle$ has weight $(N,0)$; the irrep with that highest weight has exactly that dimension."],
 ]
+
+# Sheet 10 (official solution: Solutions_10; script 6.1, 7.6, 8.2)
+HINTS[(10, 1)] = [
+    [r"In Cartesian coordinates, what does $H$ split into?",
+     r"Three independent 1D oscillators: $E=\hbar\omega(n_x+n_y+n_z+\frac32)$.",
+     r"Count the triples with $n_x+n_y+n_z=N$ (sheet 7 Q3)."],
+    [r"Near $r=0$, which term of the radial equation dominates? And for $r\to\infty$?",
+     r"$r\to0$: keep only $\frac{\ell(\ell+1)}{r^2}u$ and try $u=r^s$. $r\to\infty$: keep only $\alpha^2r^2u$ ($\alpha=m\omega/\hbar$) and try $u=e^{S}$.",
+     r"$s(s-1)=\ell(\ell+1)$ gives $s=\ell+1$ or $-\ell$: which is square integrable? $S'^2\approx\alpha^2r^2$ gives $S=\pm\alpha r^2/2$: pick the decaying sign."],
+    [r"Peel off the Gaussian: insert $u=e^{-\alpha r^2/2}f$. Which equation does $f$ satisfy?",
+     r"$-f''+\frac{\ell(\ell+1)}{r^2}f+2\alpha rf'+(\alpha-\varepsilon)f=0$. Insert $f=\sum c_kr^k$ and collect the coefficient of $r^k$.",
+     r"Shift indices so that $c_{k+2}$ (from $f''$ and the $1/r^2$ term) is balanced against $c_k$. Steps of 2 from $c_{\ell+1}$: which $c_k$ never appear?"],
+    [r"What does the series behave like for large $k$ if it does not stop?",
+     r"$c_{k+2}/c_k\to2\alpha/k$, like the series of $e^{\alpha r^2}$: then $u\sim e^{+\alpha r^2/2}$. So the series must terminate.",
+     r"It stops when the numerator vanishes: $\varepsilon=\alpha(2k_{\max}+1)$. Write $k_{\max}=\ell+1+2n_r$ and convert $\varepsilon$ to $E$."],
+    [r"At fixed $N=2n_r+\ell$, which $\ell$ are allowed, and how many states does each $\ell$ carry?",
+     r"$\ell=N,N-2,\dots$ down to 1 or 0; each has $2\ell+1$ values of $m$.",
+     r"Sum $(2\ell+1)$ over those $\ell$ (try $N=2$: $\ell=2,0$) and compare with (i)."],
+]
+HINTS[(10, 2)] = [
+    [r"For each pair $(a,b)$, multiply the two matrices and compare with $\gamma(ab)$. Which products are trivial?",
+     r"Products with $\mathrm{id}$ give $c_2=1$. Then do the squares, then the mixed pairs, using $g\cdot h=gh$, $g\cdot gh=h$, $h\cdot gh=g$.",
+     r"Note $\gamma(g)\gamma(h)=-\gamma(h)\gamma(g)$: one of the two orders must carry $-1$."],
+    [r"Rephasing $\gamma(a)\to c_1(a)\gamma(a)$ changes $c_2$. Is there a combination of $c_2$'s that it cannot change?",
+     r"Look at $c_2(g,h)/c_2(h,g)$. Since $gh=hg$ the $c_1$ factors are identical in both.",
+     r"The ratio is $-1$ before and after rephasing, so not both can become $+1$."],
+    [r"Check the group axioms for the twisted product. Which one is non-trivial?",
+     r"Associativity. Compute $((x,a)(y,b))(z,c)$ and $(x,a)((y,b)(z,c))$: you need $c_2(a,b)c_2(ab,c)=c_2(b,c)c_2(a,bc)$.",
+     r"That cocycle condition follows from associativity of matrix products $\gamma(a)\gamma(b)\gamma(c)$. For $D_4$: what are the orders of $\gamma(gh)$ and $\gamma(g)$?"],
+    [r"Repeat (iii) with an arbitrary group of phases $U$. What changes?",
+     r"Nothing structural: closure (phases multiply in $U$), identity $(1,e)$, inverse, and associativity from the cocycle condition.",
+     r"Then check $\hat\rho(u_1,g)\hat\rho(u_2,h)=\hat\rho((u_1,g)(u_2,h))$ in one line. Example: spin $\frac12$ and SO(3)."],
+]
+
+# Sheet 11 (official solution: Solutions_11; script 7.7, 8.3, 9.1–9.3)
+HINTS[(11, 1)] = [
+    [r"$S_+$ and $D_+$ are combinations of $L_+$ and $J_+$. What do you get by adding and subtracting the conditions?",
+     r"$S_+\psi=D_+\psi=0\iff L_+\psi=0$ and $J_+\psi=0$ (for $a\ne0$).",
+     r"Expand $\psi$ in $|n,l,m\rangle$: $L_+$ kills a component only if $m=l$."],
+    [r"$\vec J$ is a vector operator: $[L_j,J_k]=i\hbar\varepsilon_{jkl}J_l$. Compute $[L_3,J_+]$, $[L_+,J_+]$.",
+     r"$[L_3,J_+]=\hbar J_+$ (raises $m$ by 1), $[L_+,J_+]=0$. So $J_+|n,l,l\rangle$ is killed by $L_+$ and has $m=l+1$.",
+     r"A state killed by $L_+$ with $L_3=\hbar(l+1)$ is the top state of spin $l+1$. Apply $J_+$ to $\sum c_l|n,l,l\rangle$: which term can survive being killed?"],
+    [r"Which radial function has $l=n-1$ (no radial nodes)? Which $Y_{lm}$ has $m=l$?",
+     r"$u_{n,n-1}\propto r^ne^{-r/na_0}$, $Y_{ll}\propto\sin^l\theta e^{il\varphi}$. Assemble $\psi=\frac ur Y$.",
+     r"Apply the explicit $J_+$: use $L_+\psi=0$, $L_3\psi=\hbar(n-1)\psi$ to drop terms, then compute the $p_+$ term with $\frac{m\kappa}{\hbar^2}=\frac1{a_0}$."],
+    [r"What are $S_3$ and $D_3$ on the highest weight vector?",
+     r"$S_3,D_3=\frac12(L_3\pm aJ_3)$. $J_3$ is parity-odd, so it changes $l$ by $\pm1$ but keeps $m=n-1$: no such state exists in level $n$, hence $J_3\psi=0$ and $S_3=D_3=\frac{n-1}2$.",
+     r"Lower independently with $S_-$ and $D_-$: $(2j+1)^2$ states."],
+]
+HINTS[(11, 2)] = [
+    [r"Which operator has your state as an eigenvector with eigenvalue $+1$?",
+     r"$\vec e\cdot\vec\sigma$ with $\vec e$ in spherical angles: write the $2\times2$ matrix $\begin{pmatrix}\cos\theta&\sin\theta e^{-i\varphi}\\\sin\theta e^{i\varphi}&-\cos\theta\end{pmatrix}$.",
+     r"Solve for the $+1$ eigenvector; half-angle formulas $1+\cos\theta=2\cos^2\frac\theta2$, $\sin\theta=2\sin\frac\theta2\cos\frac\theta2$ simplify it."],
+    [r"Probability of $+\hbar/2$ along $z$: project on $|\uparrow\rangle$.",
+     r"$P=|\langle\uparrow|\chi\rangle|^2$: the first component squared.",
+     r"Express $\cos^2\frac\theta2$ through $e_z=\cos\theta$ and check the poles and the equator."],
+]
+HINTS[(11, 3)] = [
+    [r"How many states does $D_{1/2}\otimes D_1$ have? List the possible total $m=m_1+m_2$ with multiplicities.",
+     r"$m_1=\pm\frac12$, $m_2\in\{1,0,-1\}$: the totals are $\pm\frac32$ once each, $\pm\frac12$ twice each.",
+     r"The top $m=\frac32$ starts a $j=\frac32$ multiplet; remove its 4 states. What is the top $m$ of what is left?"],
+]
+
+# Sheet 12 (official solution: Solutions_12; script 9.1–9.6)
+HINTS[(12, 1)] = [
+    [r"Which quantity does the inhomogeneous magnet measure? List the total $m$ of the $2\times2=4$ product states.",
+     r"$\uparrow\uparrow:+1$, $\uparrow\downarrow$ and $\downarrow\uparrow:0$, $\downarrow\downarrow:-1$. Decompose: $D_{1/2}\otimes D_{1/2}=?$",
+     r"Unpolarised beam: every product state equally likely. Count how many land on each spot."],
+    [r"Same idea with $2^3=8$ product states: count by total $m$.",
+     r"$m=\frac32$ needs all up; $m=\frac12$ needs exactly one down (how many ways?).",
+     r"Binomial coefficients give the intensities; even or odd number of spots?"],
+]
+HINTS[(12, 2)] = [
+    [r"A rotation about axis $j$ by a small angle: which $3\times3$ matrix generates it?",
+     r"$\frac d{d\varphi}R_j(\varphi)|_0$ has entries $-\varepsilon_{jkl}$; so $(M_j)_{kl}=-i\varepsilon_{jkl}$. Compute $\vec M^2$ and the eigenvalues of $M_3$.",
+     r"$\vec M^2=\ell(\ell+1)I$ with which $\ell$? Eigenvalues of $M_3$: $-1,0,1$."],
+    [r"Compute $[L_j,x_k]$ with $L_j=\varepsilon_{jab}x_ap_b$. Which basic commutator is used?",
+     r"$[L_j,x_k]=\varepsilon_{jab}x_a[p_b,x_k]=-i\hbar\varepsilon_{jak}x_a$. Rename indices.",
+     r"Same for $p_k$ with $[x_a,p_k]$. Compare with the action of $M_j$."],
+    [r"Which combinations of $V_1,V_2,V_3$ behave like $|1,1\rangle,|1,0\rangle,|1,-1\rangle$?",
+     r"Try $V_1\pm iV_2$ and $V_3$; check $[L_3,V_1\pm iV_2]=\pm\hbar(V_1\pm iV_2)$.",
+     r"Highest weight: $[L_+,V_{+1}]=0$. The normalisation $\mp\frac1{\sqrt2}$ is the standard convention."],
+    [r"How many independent symmetric products $J_iK_j+J_jK_i$ are there? Which combination is rotation invariant?",
+     r"6 components. The trace part $\vec J\cdot\vec K$ is a scalar ($D_0$). Subtract it to get a traceless symmetric tensor.",
+     r"Traceless symmetric $3\times3$: 5 components $=2\cdot2+1$, i.e. $D_2$. So $S^2D_1=D_2\oplus D_0$."],
+]
+HINTS[(12, 3)] = [
+    [r"Start at the top: which product state is $|l+\frac12,l+\frac12\rangle$?",
+     r"Only $|l,\uparrow\rangle$ has $m=l+\frac12$. Apply $J_-=L_-+S_-$ to both sides and use $J_-|j,m\rangle=\hbar\sqrt{j(j+1)-m(m-1)}|j,m-1\rangle$.",
+     r"You get a recursion between the coefficients at $m$ and $m-1$; take the ratio and multiply the ratios down (telescope). Normalisation gives the other one."],
+    [r"Use your formula with $l=1$, $m=\pm\frac12$. Which basis states can appear for each $j_z$?",
+     r"For $j_z=\frac12$: $|0,\uparrow\rangle$ and $|1,\downarrow\rangle$ (with $m+s=\frac12$). Insert into the square roots.",
+     r"The top and bottom states have only one term. The $j=\frac12$ states are orthogonal to these."],
+]
+
+# Sheet 13 (official solution: Solutions_13; script 2.6, 4.5, 10.1–10.2)
+HINTS[(13, 1)] = [
+    [r"How do you approximate $e^{-iHt/\hbar}$ for small $t$?",
+     r"Taylor to second order: $1-\frac{it}\hbar H-\frac{t^2}{2\hbar^2}H^2$; sandwich in $|\psi\rangle$. Expand the claimed exponential to second order too.",
+     r"Compare the $t^2$ terms using $\langle H^2\rangle=(\Delta H)^2+\langle H\rangle^2$."],
+    [r"The probability is $|\langle\psi|\psi(t)\rangle|^2$. What happens to the $-\frac{it}\hbar\langle H\rangle$ term in the modulus?",
+     r"It is a pure phase: $|e^{i\phi}|=1$. Square the Gaussian factor.",
+     r"For an eigenstate, what is $\Delta H$?"],
+]
+HINTS[(13, 2)] = [
+    [r"Write one block $PU_{t/n}P$ with $P=|\phi\rangle\langle\phi|$. What is in the middle?",
+     r"$|\phi\rangle\langle\phi|U|\phi\rangle\langle\phi|$: the middle is a number. Then $P^2=P$.",
+     r"$n$ blocks give that number to the $n$-th power, times $P$."],
+    [r"Use Q1 for the short time $\tau=t/n$. To which order in $\tau$ does the amplitude differ from a pure phase?",
+     r"$\langle\phi|U_\tau|\phi\rangle=e^{-i\langle H\rangle\tau/\hbar}(1+O(\tau^2))$. Raise to the power $n$.",
+     r"$(1+O(t^2/n^2))^n=1+O(t^2/n)\to1$. Interpret: what does frequent measurement do to the state?"],
+]
+HINTS[(13, 3)] = [
+    [r"Express Alice's $|+\rangle$ and $|-\rangle$ through $|\pm\hat n\rangle$.",
+     r"$|\pm\rangle=\frac1{\sqrt2}(|+\hat n\rangle\pm|-\hat n\rangle)$. Insert into the three terms of $|\psi\rangle$.",
+     r"Collect everything multiplying $|+\hat n\rangle$ and everything multiplying $|-\hat n\rangle$."],
+    [r"After a given result on one side, which state is the other side left in? Read it off the right form of $|\psi\rangle$.",
+     r"$a_0=+1$: only the $|++\rangle$ term. $a_1=\pm1$: use (i). For $a_1=+1$ compare Bob's state with $|+\hat m\rangle$.",
+     r"Each conditional state is an eigenstate of Bob's measured observable: the result is certain."],
+    [r"Classically, if all four values exist: chain the three certainties. What do they forbid?",
+     r"$a_0=+1\Rightarrow b_0=+1\Rightarrow a_1=+1\Rightarrow b_1=+1$. Quantum: compute $P[a_0=+1]$ and Bob's state after it.",
+     r"$P=\frac13\cdot|\langle-\hat m|+\rangle|^2$."],
+]
+
+# Sheet 14 (official solution: Solutions_14; script 11.1–11.2, 9.7)
+HINTS[(14, 1)] = [
+    [r"Express $x$ through $a,a^\dagger$ (script 6.1).",
+     r"$x=x_0\frac{a+a^\dagger}{\sqrt2}$ with $x_0=\sqrt{\hbar/m\omega}$.",
+     r"So $(x/x_0)^4=\frac14(a+a^\dagger)^4$."],
+    [r"Each factor $a$ or $a^\dagger$ changes $n$ by $\mp1$. Which $\langle n'|(a+a^\dagger)^4|n\rangle$ can be non-zero?",
+     r"$n'-n\in\{0,\pm2,\pm4\}$. First order needs $\langle n|\cdot|n\rangle$: the 6 orderings with two $a$ and two $a^\dagger$.",
+     r"Evaluate each ordering on $|n\rangle$ (e.g. $aa^\dagger aa^\dagger|n\rangle=(n+1)^2|n\rangle$) and add: $6n^2+6n+3$."],
+    [r"Second-order formula (script 11.1): $E^{(2)}_n=\sum_{k\ne n}\frac{|\langle k|H_a|n\rangle|^2}{E_n-E_k}$. Which $k$ contribute?",
+     r"$k=n\pm2,n\pm4$ with $E_n-E_k=\mp2\hbar\omega,\mp4\hbar\omega$. Compute the four off-diagonal elements.",
+     r"$\langle n+4|(a^\dagger)^4|n\rangle=\sqrt{(n+1)(n+2)(n+3)(n+4)}$; the $\pm2$ elements get contributions from 4 orderings each. For $n=0$ only $k=2,4$."],
+    [r"Perturbation theory needs the correction small compared with what?",
+     r"Compare $E^{(1)}_n\sim\frac32\lambda n^2$ with the level spacing $\hbar\omega$ or with $E^{(0)}_n\sim\hbar\omega n$.",
+     r"The ratio grows with $n$: large amplitudes, where $x^4$ beats $x^2$."],
+]
+HINTS[(14, 2)] = [
+    [r"The $n=2$ level is 4-fold degenerate. Before computing, which matrix elements of $z$ vanish by symmetry?",
+     r"Parity: $z$ is odd, so it connects only opposite parity ($\ell$ even ↔ odd). $[L_z,z]=0$: it does not change $m$.",
+     r"Only $2s\leftrightarrow2p_{m=0}$ survives."],
+    [r"Split $\langle200|z|210\rangle$ into an angular and a radial integral.",
+     r"$z=r\cos\theta$. Angular: $\int Y_{00}^*\cos\theta Y_{10}d\Omega=\frac1{\sqrt3}$. Radial: $\int_0^\infty R_{20}R_{21}r^3dr$.",
+     r"With the hydrogen $R_{20},R_{21}$ the radial integral is an elementary $\int r^ne^{-r/a_0}dr=n!a_0^{n+1}$ type."],
+    [r"Degenerate perturbation theory (script 11.2): diagonalise $\Delta H$ inside the degenerate space.",
+     r"The $2\times2$ block on $\{|200\rangle,|210\rangle\}$ has zeros on the diagonal; the other two states are untouched.",
+     r"Eigenvalues of $\begin{pmatrix}0&b\\b&0\end{pmatrix}$ are $\pm b$, eigenvectors $(1,\pm1)/\sqrt2$."],
+]
+HINTS[(14, 3)] = [
+    [r"In a strong field, which term is diagonal in $|n\ell mm_s\rangle$, and which is the perturbation?",
+     r"$H_Z$ is diagonal there; treat $H_{SO}$ at first order. Write $\vec L\cdot\vec S=L_zS_z+\frac12(L_+S_-+L_-S_+)$.",
+     r"Only $L_zS_z$ has diagonal elements. For the validity, compare $\mu_BB$ with the fine-structure splitting."],
+    [r"Which operators commute with $\Delta H$? They tell you which states can mix.",
+     r"$\vec L^2$ and $J_z=L_z+S_z$. At fixed $\ell$, $m_j$: which product states have $m+m_s=m_j$?",
+     r"At most two: $|m_j-\frac12,\uparrow\rangle$, $|m_j+\frac12,\downarrow\rangle$. Write the $2\times2$ matrix and diagonalise it exactly."],
+    [r"At $B=0$, in which basis is $\vec L\cdot\vec S$ diagonal?",
+     r"$|j,m_j\rangle$: $\vec L\cdot\vec S=\frac12(\vec J^2-\vec L^2-\vec S^2)$. For small $B$ you need $\langle L_z+2S_z\rangle=\langle J_z+S_z\rangle$ in that basis.",
+     r"Projection theorem: $\langle S_z\rangle=\frac{\langle\vec S\cdot\vec J\rangle}{\hbar^2j(j+1)}\hbar m_j$, with $\vec S\cdot\vec J=\frac12(\vec J^2+\vec S^2-\vec L^2)$. Insert $j=\ell\pm\frac12$."],
+]

@@ -486,3 +486,114 @@ EXPLAIN[(14, 3)] = [
     order needs $\langle L_z+2S_z\rangle=\langle J_z+S_z\rangle$; by the projection theorem $\vec S$ averages to its component along $\vec J$. This gives the Landé factor:
     each $j$ level splits into $2j+1$ equally spaced lines.</p>""",
 ]
+
+# HS26 sheet 2 Q4 (new this year): probability current of two right-moving waves (quantum backflow)
+EXPLAIN[(2, 4)] = [
+    r"""<p><b>Where it comes from.</b> The current is the one from the continuity equation (script 2.2): $\partial_t|\Psi|^2+\partial_xj=0$ with
+    $j=\frac{\hbar}{2mi}(\Psi^*\Psi'-\Psi\Psi^{*\prime})$. The second term is the complex conjugate of the first, so $j=\frac\hbar m\,\mathrm{Im}(\Psi^*\Psi')$: only the imaginary part counts.</p>
+    <p><b>The algebra.</b> $\Psi^*\Psi'=\frac i\hbar\left(\bar Ae^{-ik_1x/\hbar}+\bar Be^{-ik_2x/\hbar}\right)\left(k_1Ae^{ik_1x/\hbar}+k_2Be^{ik_2x/\hbar}\right)$. The diagonal products give
+    $\frac i\hbar(k_1|A|^2+k_2|B|^2)$. The cross products are $\frac i\hbar\left(k_2\bar AB\,e^{-i\Delta}+k_1A\bar B\,e^{i\Delta}\right)$ with $\Delta=(k_1-k_2)x/\hbar$; their imaginary part
+    (the real part of the bracket) is $(k_1+k_2)\,\mathrm{Re}(A\bar Be^{i\Delta})$, because $\bar AB e^{-i\Delta}$ is the conjugate of $A\bar Be^{i\Delta}$.</p>
+    <p><b>Compare with Q3:</b> there $k_2=-k_1$, so $k_1+k_2=0$ and the cross terms dropped out. Here they do not: the interference of the two waves enters the current.</p>""",
+    r"""<p><b>Why a matrix.</b> At $x=0$ the current is a quadratic expression in the amplitudes $A,B$. Every such expression
+    $\alpha|A|^2+\beta|B|^2+\gamma\,\mathrm{Re}(A\bar B)$ can be written as $(\bar A\ \bar B)\,M\binom AB$ with a hermitian $M$: the diagonal holds $\alpha,\beta$ and each off-diagonal entry is $\gamma/2$,
+    since $\mathrm{Re}(A\bar B)=\frac12(A\bar B+\bar AB)$.</p>
+    <p>That turns the question &ldquo;can $j(0)$ be negative?&rdquo; into linear algebra: a hermitian form takes negative values exactly when $M$ has a negative eigenvalue
+    (choose $(A,B)$ along that eigenvector).</p>""",
+    r"""<p><b>The test.</b> For a $2\times2$ matrix, $\det M=\lambda_1\lambda_2$. Here $\det\propto4k_1k_2-(k_1+k_2)^2=-(k_1-k_2)^2<0$ whenever $k_1\neq k_2$, so the eigenvalues have opposite signs:
+    $M$ is indefinite and some $(A,B)$ give $j(0)<0$.</p>
+    <p><b>Concrete check:</b> $A=2$, $B=-1$: $j(0)=\frac1m(4k_1+k_2-2(k_1+k_2))=\frac{2k_1-k_2}m$, negative if $k_2>2k_1$.</p>
+    <p><b>The physics:</b> quantum backflow. Every momentum component moves right, yet locally and for a while probability flows left. It is not a contradiction: averaged over
+    $x$ the oscillating cross term vanishes and $\int j\,dx\propto k_1|A|^2+k_2|B|^2>0$, i.e. $\langle p\rangle/m>0$.</p>""",
+]
+
+# HS26 sheet 7 Q1 (game q=4): free electron in a magnetic field (Landau levels)
+EXPLAIN[(7, 4)] = [
+    r"""<p><b>Why the Landau gauge helps.</b> $\vec A=(0,Bx)$ gives $\nabla\times\vec A=B\hat z$, and $H=\frac1{2m}\left(p_x^2+(p_y+\frac{eB}cx)^2\right)$ contains $x$ but not $y$.
+    A coordinate that does not appear means its momentum commutes with $H$: $[p_y,H]=0$. So we can diagonalise both together and take $p_y$-eigenstates
+    $e^{ik_yy}$ (sheet 5 Q3: momentum generates translations, and $H$ is translation-invariant in $y$).</p>
+    <p><b>The algebra.</b> On $\chi(x)e^{ik_yy}$, $p_y\to\hbar k_y$. Pull out $\frac{eB}c=m\omega_c$: $(\hbar k_y+m\omega_cx)^2=m^2\omega_c^2(x+\frac{\hbar k_y}{m\omega_c})^2$, and $\frac\hbar{m\omega_c}=\ell^2$.
+    Divided by $2m$ this is $\frac m2\omega_c^2(x+k_y\ell^2)^2$: a parabola in $x$.</p>""",
+    r"""<p><b>Recognise the oscillator.</b> $-\frac{\hbar^2}{2m}\chi''+\frac m2\omega_c^2(x-x_0)^2\chi=E\chi$ is the 1D harmonic oscillator (script 6.1) with frequency $\omega_c$, shifted to
+    $x_0=-k_y\ell^2$. Shifting the coordinate does not change the spectrum, so $E_n=\hbar\omega_c(n+\frac12)$ and $\chi=\chi_n(x-x_0)$.</p>
+    <p><b>Degeneracy.</b> $k_y$ only decides where the orbit centre $x_0$ sits, not its energy. All $k_y$ give the same $E_n$: each Landau level is hugely degenerate
+    (in a finite sample of size $L_x\times L_y$, $k_y=2\pi j/L_y$ and $x_0$ must lie in the sample: $\frac{L_xL_y}{2\pi\ell^2}$ states per level).</p>""",
+    r"""<p><b>Potential energy</b> of charge $-e$ in $\phi=-\mathcal Ex$: $(-e)\phi=+e\mathcal Ex$, linear in $x$. Still no $y$, so the same ansatz works.</p>
+    <p><b>Completing the square</b> (as for $\frac12kx^2+Fx=\frac12k(x+F/k)^2-F^2/2k$): with $u=x+k_y\ell^2$, $\frac m2\omega_c^2u^2+e\mathcal E(u-k_y\ell^2)$ becomes
+    $\frac m2\omega_c^2(u+\frac{e\mathcal E}{m\omega_c^2})^2-\frac{e^2\mathcal E^2}{2m\omega_c^2}-e\mathcal Ek_y\ell^2$. With $\omega_c=eB/mc$: $\frac{e^2\mathcal E^2}{2m\omega_c^2}=\frac m2\frac{\mathcal E^2c^2}{B^2}$ and
+    $e\mathcal E\ell^2=\hbar\frac{\mathcal Ec}B$.</p>
+    <p><b>Reading the result.</b> The shifted oscillator keeps the spacing $\hbar\omega_c$; the constant now depends on $k_y$, i.e. on where the orbit sits in the
+    potential slope: the degeneracy is lifted. $v_d=\mathcal Ec/B$ is the classical $\vec E\times\vec B$ drift velocity; indeed $\partial E/\partial(\hbar k_y)=-v_d$ is the group velocity along $y$.</p>""",
+]
+
+# HS26 sheet 9 Q2 (game q=5): partner potentials (supersymmetric QM)
+EXPLAIN[(9, 5)] = [
+    r"""<p><b>The idea</b> is the oscillator trick of script 6.1 and Q1: write $H$ as $a^\dagger a$, because then positivity and ladder relations come for free.
+    For the oscillator ($q=x$), $a=x+\frac d{dx}$ and $a^\dagger a=-\frac{d^2}{dx^2}+x^2-1$.</p>
+    <p><b>Check in general:</b> $a^\dagger a\psi=(q-\frac d{dx})(q\psi+\psi')=q^2\psi+q\psi'-(q\psi)'-\psi''=-\psi''+q^2\psi-q'\psi$. The other order gives $+q'$. So $H_-=a^\dagger a$,
+    $H_+=aa^\dagger$, and $[a,a^\dagger]=H_+-H_-=2q'$. ($a^\dagger$ is the adjoint because $\frac d{dx}$ is anti-hermitian and $q$ real.)</p>""",
+    r"""<p>$\langle\psi|a^\dagger a|\psi\rangle=\langle a\psi|a\psi\rangle$ is the definition of the adjoint read backwards; a squared norm is never negative. Same for $aa^\dagger$ with
+    $a^\dagger\psi$. (This is what Q1 used to show $\epsilon\ge-1$.)</p>""",
+    r"""<p><b>Intertwining.</b> The key identity is $aH_-=a(a^\dagger a)=(aa^\dagger)a=H_+a$: $a$ carries eigenvectors of $H_-$ to eigenvectors of $H_+$ with the same eigenvalue,
+    and $a^\dagger$ carries them back ($a^\dagger H_+=H_-a^\dagger$).</p>
+    <p><b>The catch</b> is that $a\psi$ might be zero. Its norm is $\|a\psi\|^2=\langle\psi|H_-|\psi\rangle=\lambda\|\psi\|^2$, nonzero exactly when $\lambda\ne0$. The maps are injective on each
+    eigenspace and go both ways, so multiplicities agree too. Only $\lambda=0$ can be unpaired.</p>""",
+    r"""<p><b>Zero modes</b> solve a first-order equation: $H_-\psi=0\Leftrightarrow\|a\psi\|=0\Leftrightarrow\psi'=-q\psi$, so $\psi_-=e^{-Q}$, $Q=\int q$. For $H_+$: $\psi_+=e^{+Q}$.</p>
+    <p><b>At most one:</b> $e^{-Q}\cdot e^{Q}=1$, so if both were in $L^2$, Cauchy–Schwarz would give $\int1\,dx\le\|\psi_-\|\|\psi_+\|<\infty$, a contradiction.
+    $e^{-Q}\in L^2$ needs $Q\to+\infty$ at both ends ($q>0$ far right, $q<0$ far left, like the oscillator $q=x$); $e^{Q}\in L^2$ needs the opposite signs.</p>
+    <p><b>Topological:</b> changing $q$ on a bounded interval changes $Q$ outside it only by a constant; normalisability depends only on the signs of $q$ at $\pm\infty$.</p>""",
+    r"""<p><b>The potentials</b> $x^2(1+gx)^2\pm(1+2gx)$: the first term is a symmetric double well with zeros at $x=0$ and $x=-1/g$, mirror-symmetric about $x_0=-\frac1{2g}$
+    (check: $x\to-x-\frac1g$ maps $x(1+gx)$ to itself). The term $\pm q'=\pm(1+2gx)$ is odd about $x_0$ and tilts the double well; $H_+$ and $H_-$ are tilted opposite ways.</p>
+    <p><b>Unitary equivalence:</b> the reflection $U$ about $x_0$ is unitary, leaves $-\frac{d^2}{dx^2}$ and $q^2$ unchanged and flips $q'$, so $U^*H_+U=H_-$: the spectra are identical,
+    including $\lambda=0$. By (c) both have it or neither, and at most one can: neither. Consistent: $q\sim gx^2$ has the same sign at both ends.</p>
+    <p><b>$g\to0$:</b> the second well runs off to $-\infty$, the signs of $q$ at $-\infty$ change, and $H_-$ gains the oscillator zero mode $e^{-x^2/2}$. A level appears &ldquo;from
+    infinity&rdquo;: the zero-mode count jumps only when the asymptotics change.</p>""",
+]
+
+# HS26 sheet 9 Q3 (game q=6): stability of hydrogen
+EXPLAIN[(9, 6)] = [
+    r"""<p><b>What the heuristic claims.</b> Uncertainty ties $\langle\vec p^2\rangle$ to $\langle\vec x^2\rangle$, so a tight state should cost kinetic energy. But the Coulomb term needs $\langle1/r\rangle$, which
+    is a different moment of the distribution. The counterexample exploits exactly that difference.</p>
+    <p><b>Disjoint supports:</b> if $\psi_+$ and $\psi_-$ never overlap, $|\psi|^2=\frac12(|\psi_+|^2+|\psi_-|^2)$ pointwise (no cross term), so every position average is the mean of the two.
+    Positive integrands: dropping one piece gives a lower bound. $\langle\vec x^2\rangle\ge\frac12a_0^2$ from the far piece, $\langle1/r\rangle\ge\frac1{2\varepsilon a_0}$ from the near piece.</p>""",
+    r"""<p><b>Insert:</b> the lower bound $\frac{3\hbar^2}{8m\langle\vec x^2\rangle}-e^2\langle1/r\rangle$ gets smaller when $\langle\vec x^2\rangle$ grows and when $\langle1/r\rangle$ grows, so it is at most
+    $\frac{3\hbar^2}{4ma_0^2}-\frac{e^2}{2\varepsilon a_0}$. With $a_0=\frac{\hbar^2}{me^2}$, $\frac{\hbar^2}{ma_0^2}=\frac{e^2}{a_0}$, so it is $\frac{e^2}{a_0}(\frac34-\frac1{2\varepsilon})\to-\infty$.</p>
+    <p><b>Lesson:</b> the true $\langle H\rangle$ of this state is fine (the near piece has huge kinetic energy), but the inequality chain threw that information away: the global $\langle\vec x^2\rangle$
+    cannot see a small, sharp piece near the nucleus.</p>""",
+    r"""<p><b>Why Hardy works:</b> it compares $\vec p^2$ with $1/r^2$ in the same state, locally, so a sharp piece near $r=0$ is charged its kinetic cost.</p>
+    <p><b>The algebra:</b> $\frac{\vec p^2}{2m}=\frac{\hbar^2}{2m}\frac{\vec p^2}{\hbar^2}=\frac{e^2a_0}2\frac{\vec p^2}{\hbar^2}$ (using $\frac{\hbar^2}m=e^2a_0$), so $H=\frac{e^2}{a_0}\left(\frac{a_0^2}2\frac{\vec p^2}{\hbar^2}-s\right)$ with $s=a_0/r$.
+    Hardy: $\frac{a_0^2}2\langle\frac{\vec p^2}{\hbar^2}\rangle\ge\frac{a_0^2}8\langle\frac1{r^2}\rangle=\frac18\langle s^2\rangle$. Then $\frac18(s^2-8s)=\frac18((s-4)^2-16)\ge-2$ pointwise, so $\langle H\rangle\ge-\frac{2e^2}{a_0}$.</p>
+    <p>The true ground energy is $-\frac{e^2}{2a_0}$: the bound is four times too low, but finite, and finiteness is all stability needs.</p>""",
+]
+
+# HS26 sheet 9 Q5 (game q=7): Galilean boost as a unitary operator (hbar = 1)
+EXPLAIN[(9, 7)] = [
+    r"""<p>A unitary is $e^{-iK}$ with $K$ hermitian (script 4.4 / 7.1): $(e^{-iK})^\dagger=e^{iK^\dagger}=e^{iK}$, the inverse. Here $K=v(\hat Pt-m\hat X)$ is a real combination of hermitian
+    operators, hence hermitian.</p>""",
+    r"""<p><b>Why a formula is needed:</b> $e^{A+B}\ne e^Ae^B$ when $A,B$ do not commute. When $[A,B]$ is a number (commutes with everything), BCH stops after one term:
+    $e^Ae^B=e^{A+B+\frac12[A,B]}$.</p>
+    <p><b>Here:</b> $A=-iv\hat Pt$, $B=ivm\hat X$, $[A,B]=(-iv t)(ivm)[\hat P,\hat X]=v^2tm\,(-i)$. So the product equals $U_m$ times the phase $e^{-\frac i2v^2tm}$. Operators that differ by a
+    phase act identically on rays (sheet 5 Q2), but as operators they are different.</p>""",
+    r"""<p><b>Translations:</b> $e^{-ia\hat P}$ shifts positions by $a$ (sheet 5 Q3: momentum generates translations). Check in momentum space: $\langle p|e^{-ia\hat P}|x\rangle=e^{-ipa}\langle p|x\rangle=e^{-ip(x+a)}/\sqrt{2\pi}=\langle p|x+a\rangle$.</p>
+    <p><b>Order matters:</b> write $U_m$ with $e^{ivm\hat X}$ on the right when acting on $|x\rangle$ (it is then just the number $e^{ivmx}$), and on the left of the translation when acting on
+    $|p\rangle$; by the symmetric argument $e^{ivm\hat X}$ shifts momenta by $mv$. The phases come from (ii).</p>""",
+    r"""<p><b>Conjugation</b> by $U_m$ moves an operator's eigenstates: from (iii), $U_m|x\rangle\langle x|U_m^\dagger=|x+vt\rangle\langle x+vt|$ (the phase and its conjugate cancel). Then
+    $U_m\hat XU_m^\dagger=\int x\,|x+vt\rangle\langle x+vt|\,dx=\int(y-vt)|y\rangle\langle y|\,dy=\hat X-vt$. Same for $\hat P$.</p>
+    <p><b>Meaning:</b> position shifted by $vt$, momentum by $mv$: a Galilean boost to a frame moving with $v$, the operator version of the phase in sheet 1 Q3.</p>""",
+]
+
+# HS26 sheet 9 Q6 (game q=8): Aharonov-Bohm
+EXPLAIN[(9, 8)] = [
+    r"""<p><b>Gauge freedom:</b> $\vec A\to\vec A+\nabla\chi$ leaves $\vec B$ unchanged, and the Schrödinger equation keeps its form if $\psi\to e^{-ie\chi/\hbar c}\psi$ (for charge $-e$).
+    Check the sign: $(-i\hbar\nabla+\frac ec\vec A')(e^{-ie\chi/\hbar c}\psi)=e^{-ie\chi/\hbar c}(-i\hbar\nabla+\frac ec\vec A)\psi$ needs $\vec A'=\vec A+\nabla\chi$.</p>
+    <p><b>In $G$</b>, $\nabla\times\vec A=0$ and $G$ is simply connected, so line integrals are path independent and $\Lambda(\vec x)=\int_{\vec x_0}^{\vec x}\vec A\cdot d\vec s$ is a well-defined function with
+    $\nabla\Lambda=\vec A$. Gauge with $\chi=-\Lambda$: the new $\vec A$ is zero, the new wave function $e^{ie\Lambda/\hbar c}\psi_B$ solves the field-free equation with the same initial and boundary
+    data (since $\Lambda(\vec x_0)=0$ and the data are given there) as $\psi_0$. Uniqueness: they are equal.</p>""",
+    r"""<p><b>Why not one gauge for both slits:</b> the region around the coil is not simply connected; $\oint\vec A\cdot d\vec s=\Phi_B\ne0$ around it, so no single $\Lambda$ exists. But a neighbourhood
+    of each path alone is simply connected, so (i) applies to each partial wave separately, with its own line integral.</p>
+    <p><b>Stokes:</b> $\int_1-\int_2$ is a closed loop around the coil: $\oint\vec A\cdot d\vec s=\int(\nabla\times\vec A)\cdot d\vec S=\Phi_B$. Factor out the path-2 phase.</p>""",
+    r"""<p>$|\psi_B|^2$: the common phase has modulus 1 and drops out; the interference term picks up $e^{-ie\Phi_B/\hbar c}$, which shifts the fringes. It returns to itself when
+    $\frac{e\Phi_B}{\hbar c}=2\pi n$, i.e. period $\Phi_0=\frac{hc}e$.</p>
+    <p><b>Why this matters:</b> the electrons only travel where $\vec B=0$, so classically nothing happens. In QM the gauge-invariant loop integral of $\vec A$ is measurable: the potentials, not
+    only the fields, carry physics.</p>""",
+]

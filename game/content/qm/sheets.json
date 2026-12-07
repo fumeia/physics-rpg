@@ -32,16 +32,31 @@
        {
         "prompt": "(i) Classical motion.",
         "reveal": "With $\\vec k\\parallel\\hat e_3$ the motion is transverse: $\\vec x(t)=-\\frac{eE_0}{m\\omega^2}\\vec\\varepsilon(1-\\cos\\omega t)$. The electron oscillates at $\\omega$ and radiates as a dipole at the same frequency $\\omega$: no frequency shift classically.",
+        "hints": [
+         "How far does the electron move compared with the wavelength of the light? What does that let you do with $\\cos(kx-\\omega t)$?",
+         "Set $x\\approx0$ in the cosine: Newton's equation becomes $\\ddot{\\vec x}=-\\frac{eE_0}m\\vec\\varepsilon\\cos\\omega t$, a driven equation with a known right side.",
+         "Integrate twice with $\\vec x(0)=\\dot{\\vec x}(0)=0$; then ask at which frequency an oscillating charge radiates."
+        ],
         "explain": "<p><b>Why the field is just $\\cos\\omega t$.</b> The electron moves very little compared with the wavelength, so in $\\cos(kx-\\omega t)$\n    we can set $x\\approx0$: the electron feels a uniform field oscillating in time. Then $\\ddot{\\vec x}=-\\frac{eE_0}{m}\\vec\\varepsilon\\cos\\omega t$;\n    integrate twice with $\\vec x(0)=\\dot{\\vec x}(0)=0$.</p>\n    <p><b>The physics:</b> a charge shaken at $\\omega$ radiates at $\\omega$. Classical light is re-emitted at the same colour, whatever the angle.</p>"
        },
        {
         "prompt": "(ii) Four-momentum conservation.",
         "reveal": "$(cp_1,\\vec p_1)+(mc^2,0)=(cp_2,\\vec p_2)+(\\sqrt{m^2c^4+p^2c^2},\\vec p)$. Eliminate the electron: $p^2=p_1^2-2p_1p_2\\cos\\theta+p_2^2$ (momentum), and from the energy $(p_1-p_2+mc)^2=m^2c^2+p^2$. Together $2p_1p_2(1-\\cos\\theta)=2mc(p_1-p_2)$; divide by $p_1p_2$ and use $\\lambda=h/p$.",
+        "hints": [
+         "Which two quantities are conserved in an elastic collision, and which particle do you not care about afterwards?",
+         "Write the four-momenta (photon $E=cp$, electron $E=\\sqrt{m^2c^4+p^2c^2}$). Momentum: $\\vec p=\\vec p_1-\\vec p_2$, square it with the law of cosines.",
+         "Isolate the square root in the energy equation and square it; subtract the momentum equation so $p^2$ drops out, divide by $p_1p_2$, use $\\lambda=h/p$."
+        ],
         "explain": "<p><b>Strategy:</b> two conservation laws (energy, momentum), and we do not care about the electron afterwards, so eliminate it.\n    Momentum: $\\vec p=\\vec p_1-\\vec p_2$, square it (law of cosines): $p^2=p_1^2+p_2^2-2p_1p_2\\cos\\theta$. Energy:\n    $cp_1+mc^2=cp_2+\\sqrt{m^2c^4+p^2c^2}$; isolate the root and square: $(p_1-p_2+mc)^2=m^2c^2+p^2$.</p>\n    <p><b>Combine:</b> expanding the left side, $p_1^2$, $p_2^2$ and $m^2c^2$ cancel against the right side, leaving\n    $2mc(p_1-p_2)=2p_1p_2(1-\\cos\\theta)$. Divide by $p_1p_2\\,mc$: $\\frac1{p_2}-\\frac1{p_1}=\\frac{1-\\cos\\theta}{mc}$, and $\\lambda=h/p$ turns this\n    into the shift.</p>"
        },
        {
         "prompt": "(iii) Limits.",
         "reveal": "The shift is at most $2h/mc$ with $\\lambda_C=h/mc=2.42\\times10^{-12}$ m. For $\\lambda\\gg\\lambda_C$ (visible light, $10^{-7}$ m) the relative change is negligible: Thomson. Only hard X-rays and $\\gamma$-rays show it.",
+        "hints": [
+         "How big can the shift $\\lambda_2-\\lambda_1$ get at most? Compare that number with typical wavelengths.",
+         "The maximum is at $\\theta=\\pi$: $2h/mc$. Compute $\\lambda_C=h/mc$ numerically and compare with visible light and X-rays.",
+         "Thomson is the limit where the relative change $\\Delta\\lambda/\\lambda\\to0$, i.e. $\\lambda\\gg\\lambda_C$."
+        ],
         "explain": "<p><b>Compare scales.</b> The shift is at most $2\\lambda_C\\approx5\\times10^{-12}$ m whatever the light. Relative to visible light\n    ($\\sim5\\times10^{-7}$ m) that is $10^{-5}$: invisible, and the photon picture reduces to the classical one. Only when $\\lambda$ is itself\n    of order picometres (X-rays, gamma rays) is the change noticeable.</p>"
        }
       ],
@@ -77,16 +92,31 @@
        {
         "prompt": "(i) Standing wave.",
         "reveal": "$\\frac{\\lambda}{r_n}=\\frac{h}{mv_nr_n}=\\frac{2\\pi\\hbar}{n\\hbar}=\\frac{2\\pi}n$: $n$ wavelengths fit on the circumference.",
+        "hints": [
+         "Insert de Broglie's $\\lambda=h/p$ with $p=mv_n$. What combination appears in the denominator?",
+         "$\\lambda/r_n=h/(mv_nr_n)$; Bohr's rule gives $mv_nr_n$ directly.",
+         "Use $h=2\\pi\\hbar$ and interpret $2\\pi r_n=n\\lambda$."
+        ],
         "explain": "<p>Insert de Broglie $\\lambda=h/(mv_n)$ and divide by $r_n$: the denominator is $mv_nr_n$, which Bohr's rule sets to $n\\hbar$. With $h=2\\pi\\hbar$:\n    $\\lambda=2\\pi r_n/n$, i.e. the circumference holds exactly $n$ wavelengths. Bohr's mysterious rule is a standing-wave condition.</p>"
        },
        {
         "prompt": "(ii) Speed.",
         "reveal": "$v_n=\\frac{n\\hbar}{mr_n}=\\frac{e^2}{n\\hbar}\\le v_1=\\alpha c=2.19\\times10^6$ m/s $\\ll c$ ($\\alpha\\approx1/137$).",
+        "hints": [
+         "Solve Bohr's rule for $v_n$ and insert $r_n$. Which $n$ is fastest?",
+         "$v_n=n\\hbar/(mr_n)=e^2/(n\\hbar)$. Write $e^2/\\hbar$ in terms of $c$ (Gaussian units).",
+         "$e^2/(\\hbar c)=\\alpha\\approx1/137$, so $v_1=\\alpha c$."
+        ],
         "explain": "<p>From $mv_nr_n=n\\hbar$: $v_n=n\\hbar/(mr_n)$; insert $r_n$: $v_n=e^2/(n\\hbar)$. The largest is $n=1$, and $e^2/\\hbar=\\alpha c$ with\n    $\\alpha\\approx1/137$: under 1% of the speed of light, so non-relativistic QM is fine for hydrogen.</p>"
        },
        {
         "prompt": "(iii) Wavelength vs size.",
         "reveal": "$E_n=-13.6\\ \\mathrm{eV}/n^2$, $\\lambda_{nm}=\\frac{hc}{E_n-E_m}\\ge\\lambda_{\\infty1}=\\frac{hc}{13.6\\ \\mathrm{eV}}\\approx91$ nm $\\gg a_0=0.053$ nm: the atom is tiny compared with its light (dipole approximation).",
+        "hints": [
+         "Which transition gives the shortest wavelength? Find its photon energy first.",
+         "$E_n=-13.6\\ \\mathrm{eV}/n^2$; the largest jump is $\\infty\\to1$, $13.6$ eV. Then $\\lambda=hc/\\Delta E$ (with $hc\\approx1240$ eV nm).",
+         "Compare the result with $a_0=0.053$ nm: what does the ratio mean for the field across the atom?"
+        ],
         "explain": "<p>The shortest emitted wavelength belongs to the largest energy jump, $n=\\infty\\to1$, i.e. $13.6$ eV: $\\lambda=hc/13.6\\,\\mathrm{eV}\\approx91$ nm.\n    That is a thousand times the atom's size. So the light's field is practically uniform across the atom; this is why the dipole\n    approximation works.</p>"
        }
       ],
@@ -120,11 +150,21 @@
        {
         "prompt": "Time derivative.",
         "reveal": "$i\\hbar\\partial_t\\Psi_u=\\left[i\\hbar\\partial_t\\Psi-i\\hbar u\\,\\partial_x\\Psi+\\frac m2u^2\\Psi\\right]e^{imu(x-ut/2)/\\hbar}$ (arguments $x-ut,t$), and $i\\hbar\\partial_t\\Psi=-\\frac{\\hbar^2}{2m}\\partial_x^2\\Psi$.",
+        "hints": [
+         "$\\Psi_u$ is a product of $\\Psi(x-ut,t)$ and a phase. Where does $t$ appear?",
+         "Chain rule: $t$ appears in the first argument $x-ut$ (gives $-u\\partial_x\\Psi$), in the second argument, and in the phase. Multiply by $i\\hbar$.",
+         "Replace $i\\hbar\\partial_t\\Psi$ with $-\\frac{\\hbar^2}{2m}\\partial_x^2\\Psi$, because $\\Psi$ itself solves the free equation (at the shifted argument)."
+        ],
         "explain": "<p><b>What is being checked:</b> moving with velocity $u$ (a Galilean boost) must map solutions to solutions. Physically a boosted\n    particle is shifted by $ut$ and has extra momentum $mu$; the phase $e^{imux/\\hbar}$ supplies that momentum.</p>\n    <p><b>The time derivative</b> hits three places: $\\Psi$ through its first argument $x-ut$ (gives $-u\\partial_x\\Psi$), through its second\n    argument $t$, and the phase (gives $-\\frac{imu^2}{2\\hbar}$). Multiply by $i\\hbar$.</p>"
        },
        {
         "prompt": "Space derivatives.",
         "reveal": "$-\\frac{\\hbar^2}{2m}\\partial_x^2\\Psi_u=\\left[-\\frac{\\hbar^2}{2m}\\partial_x^2\\Psi-i\\hbar u\\,\\partial_x\\Psi+\\frac m2u^2\\Psi\\right]e^{imu(x-ut/2)/\\hbar}$: identical. The phase $e^{imux/\\hbar}$ is the boost of the momentum by $mu$.",
+        "hints": [
+         "Now compute $\\partial_x^2\\Psi_u$ with the product rule. How many terms do you expect?",
+         "Each $\\partial_x$ on the phase brings down $\\frac{imu}\\hbar$: you get $\\partial_x^2\\Psi$, a cross term $2\\frac{imu}\\hbar\\partial_x\\Psi$ and $\\left(\\frac{imu}\\hbar\\right)^2\\Psi$.",
+         "Multiply by $-\\frac{\\hbar^2}{2m}$ and compare term by term with the time side of the previous step."
+        ],
         "explain": "<p><b>Two $x$-derivatives</b> of a product (product rule twice): $\\partial_x^2\\Psi$, a cross term $2\\cdot\\frac{imu}{\\hbar}\\partial_x\\Psi$ and\n    $\\left(\\frac{imu}{\\hbar}\\right)^2\\Psi$. Multiplying by $-\\frac{\\hbar^2}{2m}$ gives exactly the same three terms as the time side; the\n    $\\partial_x^2\\Psi$ and $i\\hbar\\partial_t\\Psi$ terms match because $\\Psi$ itself solves the equation.</p>"
        }
       ],
@@ -168,16 +208,31 @@
        {
         "prompt": "First derivative.",
         "reveal": "With the Schrödinger equation, $\\frac{d}{dt}\\langle x\\rangle=\\frac{i\\hbar}{2m}\\int x\\,\\partial_x(\\Psi^*\\partial_x\\Psi-\\Psi\\partial_x\\Psi^*)dx=-\\frac{i\\hbar}{2m}\\int(\\Psi^*\\partial_x\\Psi-\\Psi\\partial_x\\Psi^*)dx=\\frac{\\langle p\\rangle}{m}$ (integration by parts, no boundary terms).",
+        "hints": [
+         "Write $\\frac{d}{dt}\\langle x\\rangle=\\int x\\,\\partial_t|\\Psi|^2dx$. What does the Schrödinger equation say about $\\partial_t|\\Psi|^2$? (script 2.2)",
+         "The continuity equation: $\\partial_t|\\Psi|^2=-\\partial_xj$ with $j=\\frac\\hbar{2mi}(\\Psi^*\\partial_x\\Psi-\\Psi\\partial_x\\Psi^*)$.",
+         "Integrate $-\\int x\\,\\partial_xj\\,dx$ by parts (boundary terms vanish) and recognise $\\int j\\,dx=\\langle p\\rangle/m$."
+        ],
         "explain": "<p><b>Where it comes from.</b> $\\frac{d}{dt}\\langle x\\rangle=\\int x\\,\\partial_t|\\Psi|^2dx$, and the Schrödinger equation turns $\\partial_t|\\Psi|^2$\n    into $-\\partial_xj$ (probability flows). One integration by parts moves the derivative off the current onto $x$ ($\\partial_xx=1$);\n    the boundary terms vanish for a normalisable $\\Psi$. What remains, $\\int j\\,dx$, is $\\langle p\\rangle/m$.</p>"
        },
        {
         "prompt": "Second derivative.",
         "reveal": "$\\frac{d^2}{dt^2}\\langle x\\rangle=\\frac1m\\int\\left[(H\\Psi)^*\\partial_x\\Psi+\\partial_x\\Psi^*(H\\Psi)\\right]dx$; the kinetic terms cancel by parts, the potential terms give $\\int\\left[\\Psi^*V\\partial_x\\Psi+\\partial_x\\Psi^*V\\Psi\\right]=-\\int\\Psi^*(\\partial_xV)\\Psi$.",
+        "hints": [
+         "Differentiate $\\langle p\\rangle$ in time. Replace every $\\partial_t\\Psi$ using the Schrödinger equation.",
+         "$\\partial_t\\Psi=\\frac1{i\\hbar}H\\Psi$, $\\partial_t\\Psi^*=-\\frac1{i\\hbar}(H\\Psi)^*$. Treat the kinetic part and the potential part of $H$ separately.",
+         "The kinetic terms combine into a total derivative (integrate to 0). The potential terms give $\\int V\\,\\partial_x|\\Psi|^2$; integrate by parts once more."
+        ],
         "explain": "<p><b>Differentiate again:</b> $\\frac{d}{dt}\\langle p\\rangle$ with $\\partial_t\\Psi=\\frac{1}{i\\hbar}H\\Psi$. The kinetic part of $H$ gives terms like\n    $\\Psi''^*\\Psi'$, which integrate to zero by parts (they are total derivatives). The potential part gives\n    $\\int(\\Psi^*V\\Psi'+\\Psi'^*V\\Psi)=\\int V\\,\\partial_x|\\Psi|^2$; by parts this is $-\\int V'|\\Psi|^2$.</p>"
        },
        {
         "prompt": "Result.",
         "reveal": "$m\\frac{d^2}{dt^2}\\langle x\\rangle=-\\langle\\partial_xV\\rangle$: Newton for averages. Not $-V^\\prime(\\langle x\\rangle)$, except for at most quadratic $V$.",
+        "hints": [
+         "Combine the two results. What is $m\\frac{d^2}{dt^2}\\langle x\\rangle$?",
+         "It is $-\\langle V'(x)\\rangle$, the average force. Compare with $-V'(\\langle x\\rangle)$: when are they equal?",
+         "Expand $V'$ around $\\langle x\\rangle$: they agree when $V''' =0$, i.e. at most quadratic potentials."
+        ],
         "explain": "<p><b>Reading the result:</b> mass times the acceleration of the <i>centre</i> of the wave packet equals the <i>average</i> force. It is\n    Newton's law for $\\langle x\\rangle$ only if $\\langle V'(x)\\rangle=V'(\\langle x\\rangle)$, which holds when $V'$ is linear, i.e. for free particles,\n    constant forces and the harmonic oscillator.</p>"
        }
       ],
@@ -213,11 +268,21 @@
        {
         "prompt": "Write both.",
         "reveal": "$\\langle H\\rangle=-\\frac{\\hbar^2}{2m}\\int\\Psi^*\\Psi^{\\prime\\prime}+\\langle V\\rangle$, $\\langle H\\rangle^*=-\\frac{\\hbar^2}{2m}\\int\\Psi^{*\\prime\\prime}\\Psi+\\langle V\\rangle$ ($V$ real).",
+        "hints": [
+         "Write $\\langle H\\rangle=\\int\\Psi^*H\\Psi\\,dx$ and take the complex conjugate. Which part can differ?",
+         "$V$ is real, so the potential part is the same. Only the kinetic part changes: $\\int\\Psi^*\\Psi''$ becomes $\\int\\Psi^{*\\prime\\prime}\\Psi$.",
+         "So you must show $\\int\\Psi^*\\Psi''dx=\\int\\Psi^{*\\prime\\prime}\\Psi\\,dx$."
+        ],
         "explain": "<p><b>Take the complex conjugate</b> of $\\langle H\\rangle=\\int\\Psi^*H\\Psi$: $\\Psi^*\\leftrightarrow\\Psi$ swap, and $V$ is real so $\\langle V\\rangle$ is\n    unchanged. Only the kinetic term could differ: $\\int\\Psi^*\\Psi''$ versus $\\int\\Psi^{*\\prime\\prime}\\Psi$.</p>"
        },
        {
         "prompt": "Difference.",
         "reveal": "$\\int(\\Psi^*\\Psi^{\\prime\\prime}-\\Psi^{*\\prime\\prime}\\Psi)=\\int(-\\Psi^{*\\prime}\\Psi^\\prime+\\Psi^{*\\prime}\\Psi^\\prime)=0$ by parts: $H$ is hermitian on normalisable states.",
+        "hints": [
+         "How do you move a derivative from one function to the other inside an integral?",
+         "Integrate by parts once in each integral; for normalisable $\\Psi$ the boundary terms vanish.",
+         "Both become $-\\int\\Psi^{*\\prime}\\Psi'dx$: the difference is zero."
+        ],
         "explain": "<p><b>Integrate by parts once in each:</b> both become $-\\int\\Psi^{*\\prime}\\Psi'$ (boundary terms vanish because $\\Psi\\to0$). Equal, so the\n    difference is zero and $\\langle H\\rangle$ is real. This is the statement \"$H$ is hermitian\", and it is why energies are real.</p>"
        }
       ],
@@ -253,11 +318,21 @@
        {
         "prompt": "Solution.",
         "reveal": "Each $e^{\\pm ikx/\\hbar}e^{-iE_kt/\\hbar}$ solves it ($i\\hbar\\cdot(-iE_k/\\hbar)=\\frac{k^2}{2m}$), the time factor is even in $k$, and the equation is linear.",
+        "hints": [
+         "Check one plane wave first. What do $\\partial_x^2$ and $i\\hbar\\partial_t$ bring down? (Careful: $k$ is a momentum here, $e^{ikx/\\hbar}$.)",
+         "$-\\frac{\\hbar^2}{2m}\\partial_x^2e^{ikx/\\hbar}=\\frac{k^2}{2m}e^{ikx/\\hbar}$ and $i\\hbar\\partial_te^{-iE_kt/\\hbar}=E_ke^{-iE_kt/\\hbar}$.",
+         "$E_k$ depends on $k^2$, so both waves share one time factor; the equation is linear, so the sum solves it."
+        ],
         "explain": "<p>Here $k$ is a momentum (it is divided by $\\hbar$). Check one plane wave: $\\partial_x^2$ brings down $-k^2/\\hbar^2$, so\n    $-\\frac{\\hbar^2}{2m}\\partial_x^2\\to\\frac{k^2}{2m}$; $i\\hbar\\partial_t$ brings down $E_k$. Equal by definition of $E_k$. Both waves have the same $E_k$\n    (it depends on $k^2$), so their sum, with one common time factor, still solves the linear equation.</p>"
        },
        {
         "prompt": "Current.",
         "reveal": "$j=\\frac{\\hbar}{2mi}(\\Psi^*\\partial_x\\Psi-\\Psi\\partial_x\\Psi^*)$: the cross terms $AB^*$ cancel, leaving $\\frac km(|A|^2-|B|^2)$: right-movers minus left-movers, each with velocity $k/m$ ($k$ is the momentum here).",
+        "hints": [
+         "Write the current $j=\\frac{\\hbar}{2mi}(\\Psi^*\\partial_x\\Psi-\\Psi\\partial_x\\Psi^*)$ and compute $\\partial_x\\Psi$. (The time factor drops out of $j$.)",
+         "$\\partial_x$ multiplies the $A$ wave by $\\frac{ik}\\hbar$ and the $B$ wave by $-\\frac{ik}\\hbar$. Multiply out and sort into $|A|^2$, $|B|^2$ and mixed terms.",
+         "The mixed terms $AB^*e^{2ikx/\\hbar}$ and its conjugate appear with opposite signs in the two products and cancel."
+        ],
         "explain": "<p><b>Insert into $j$:</b> $\\partial_x\\Psi$ multiplies $A$ by $\\frac{ik}\\hbar$ and $B$ by $-\\frac{ik}\\hbar$. In $\\Psi^*\\partial_x\\Psi-\\Psi\\partial_x\\Psi^*$ the mixed\n    terms $AB^*$ and $A^*B$ appear twice with opposite signs and cancel; the pure terms give $\\frac{2ik}{\\hbar}(|A|^2-|B|^2)$. So the current is\n    (velocity $k/m$) × (right-moving density minus left-moving density).</p>"
        }
       ],
@@ -292,15 +367,33 @@
       "steps": [
        {
         "prompt": "Derivative and cross terms.",
-        "reveal": "$\\Psi^\\prime=\\frac i\\hbar\\left(k_1Ae^{ik_1x/\\hbar}+k_2Be^{ik_2x/\\hbar}\\right)$. In $j=\\frac{\\hbar}{2mi}(\\Psi^*\\Psi^\\prime-\\Psi\\Psi^{*\\prime})$ the diagonal terms now <b>add</b> (unlike $k_2=-k_1$ in Q3) and the cross terms carry $(k_1+k_2)$: $j(x)=\\frac1m\\left[k_1|A|^2+k_2|B|^2+(k_1+k_2)\\,\\mathrm{Re}\\!\\left(AB^*e^{i(k_1-k_2)x/\\hbar}\\right)\\right]$."
+        "reveal": "$\\Psi^\\prime=\\frac i\\hbar\\left(k_1Ae^{ik_1x/\\hbar}+k_2Be^{ik_2x/\\hbar}\\right)$. In $j=\\frac{\\hbar}{2mi}(\\Psi^*\\Psi^\\prime-\\Psi\\Psi^{*\\prime})$ the diagonal terms now <b>add</b> (unlike $k_2=-k_1$ in Q3) and the cross terms carry $(k_1+k_2)$: $j(x)=\\frac1m\\left[k_1|A|^2+k_2|B|^2+(k_1+k_2)\\,\\mathrm{Re}\\!\\left(AB^*e^{i(k_1-k_2)x/\\hbar}\\right)\\right]$.",
+        "hints": [
+         "Same current formula as Q3, but now both waves move right: $k_1,k_2>0$. Compute $\\Psi'$ first.",
+         "$\\Psi'=\\frac i\\hbar(k_1Ae^{ik_1x/\\hbar}+k_2Be^{ik_2x/\\hbar})$. In $\\Psi^*\\Psi'-\\Psi\\Psi^{*\\prime}=2i\\,\\mathrm{Im}(\\Psi^*\\Psi')$, so $j=\\frac\\hbar m\\mathrm{Im}(\\Psi^*\\Psi')$.",
+         "Multiply out $\\Psi^*\\Psi'$: diagonal terms $\\frac i\\hbar k_1|A|^2$, $\\frac i\\hbar k_2|B|^2$; the two cross terms together give $(k_1+k_2)\\,\\mathrm{Re}(AB^*e^{i(k_1-k_2)x/\\hbar})$."
+        ],
+        "explain": "<p><b>Where it comes from.</b> The current is the one from the continuity equation (script 2.2): $\\partial_t|\\Psi|^2+\\partial_xj=0$ with\n    $j=\\frac{\\hbar}{2mi}(\\Psi^*\\Psi'-\\Psi\\Psi^{*\\prime})$. The second term is the complex conjugate of the first, so $j=\\frac\\hbar m\\,\\mathrm{Im}(\\Psi^*\\Psi')$: only the imaginary part counts.</p>\n    <p><b>The algebra.</b> $\\Psi^*\\Psi'=\\frac i\\hbar\\left(\\bar Ae^{-ik_1x/\\hbar}+\\bar Be^{-ik_2x/\\hbar}\\right)\\left(k_1Ae^{ik_1x/\\hbar}+k_2Be^{ik_2x/\\hbar}\\right)$. The diagonal products give\n    $\\frac i\\hbar(k_1|A|^2+k_2|B|^2)$. The cross products are $\\frac i\\hbar\\left(k_2\\bar AB\\,e^{-i\\Delta}+k_1A\\bar B\\,e^{i\\Delta}\\right)$ with $\\Delta=(k_1-k_2)x/\\hbar$; their imaginary part\n    (the real part of the bracket) is $(k_1+k_2)\\,\\mathrm{Re}(A\\bar Be^{i\\Delta})$, because $\\bar AB e^{-i\\Delta}$ is the conjugate of $A\\bar Be^{i\\Delta}$.</p>\n    <p><b>Compare with Q3:</b> there $k_2=-k_1$, so $k_1+k_2=0$ and the cross terms dropped out. Here they do not: the interference of the two waves enters the current.</p>"
        },
        {
         "prompt": "At $x=0$.",
-        "reveal": "$j(0)=\\frac1m\\left[k_1|A|^2+k_2|B|^2+(k_1+k_2)\\,\\mathrm{Re}(AB^*)\\right]=\\frac1{2m}\\begin{pmatrix}A^*&B^*\\end{pmatrix}\\begin{pmatrix}2k_1&k_1+k_2\\\\k_1+k_2&2k_2\\end{pmatrix}\\begin{pmatrix}A\\\\B\\end{pmatrix}$, a hermitian quadratic form."
+        "reveal": "$j(0)=\\frac1m\\left[k_1|A|^2+k_2|B|^2+(k_1+k_2)\\,\\mathrm{Re}(AB^*)\\right]=\\frac1{2m}\\begin{pmatrix}A^*&B^*\\end{pmatrix}\\begin{pmatrix}2k_1&k_1+k_2\\\\k_1+k_2&2k_2\\end{pmatrix}\\begin{pmatrix}A\\\\B\\end{pmatrix}$, a hermitian quadratic form.",
+        "hints": [
+         "Set $x=0$. The result is quadratic in $(A,B)$: can you write it as a $2\\times2$ matrix sandwiched between $(A^*,B^*)$ and $(A,B)^T$?",
+         "Diagonal entries come from $|A|^2,|B|^2$; the off-diagonal entries from $\\mathrm{Re}(AB^*)=\\frac12(AB^*+A^*B)$.",
+         "Matrix $\\frac1{2m}\\begin{pmatrix}2k_1&k_1+k_2\\\\k_1+k_2&2k_2\\end{pmatrix}$: real symmetric, so a hermitian form."
+        ],
+        "explain": "<p><b>Why a matrix.</b> At $x=0$ the current is a quadratic expression in the amplitudes $A,B$. Every such expression\n    $\\alpha|A|^2+\\beta|B|^2+\\gamma\\,\\mathrm{Re}(A\\bar B)$ can be written as $(\\bar A\\ \\bar B)\\,M\\binom AB$ with a hermitian $M$: the diagonal holds $\\alpha,\\beta$ and each off-diagonal entry is $\\gamma/2$,\n    since $\\mathrm{Re}(A\\bar B)=\\frac12(A\\bar B+\\bar AB)$.</p>\n    <p>That turns the question &ldquo;can $j(0)$ be negative?&rdquo; into linear algebra: a hermitian form takes negative values exactly when $M$ has a negative eigenvalue\n    (choose $(A,B)$ along that eigenvector).</p>"
        },
        {
         "prompt": "Sign.",
-        "reveal": "Its determinant is $4k_1k_2-(k_1+k_2)^2=-(k_1-k_2)^2<0$ and its trace $2(k_1+k_2)>0$: one positive and one negative eigenvalue. Choosing $(A,B)$ along the negative eigenvector gives $j(0)<0$: <b>yes</b>, the current can flow to the left although both waves move right. Example: $A=2$, $B=-1$ gives $j(0)=\\frac{2k_1-k_2}m<0$ for $k_2>2k_1$. (This is quantum backflow; the current is only positive on average over $x$.)"
+        "reveal": "Its determinant is $4k_1k_2-(k_1+k_2)^2=-(k_1-k_2)^2<0$ and its trace $2(k_1+k_2)>0$: one positive and one negative eigenvalue. Choosing $(A,B)$ along the negative eigenvector gives $j(0)<0$: <b>yes</b>, the current can flow to the left although both waves move right. Example: $A=2$, $B=-1$ gives $j(0)=\\frac{2k_1-k_2}m<0$ for $k_2>2k_1$. (This is quantum backflow; the current is only positive on average over $x$.)",
+        "hints": [
+         "A quadratic form can be negative only if the matrix has a negative eigenvalue. How do you check that quickly for $2\\times2$?",
+         "The determinant is the product of the eigenvalues. Compute it: $4k_1k_2-(k_1+k_2)^2$.",
+         "It is $-(k_1-k_2)^2<0$: eigenvalues of opposite sign. Try a simple pair like $A=2$, $B=-1$ with $k_2>2k_1$."
+        ],
+        "explain": "<p><b>The test.</b> For a $2\\times2$ matrix, $\\det M=\\lambda_1\\lambda_2$. Here $\\det\\propto4k_1k_2-(k_1+k_2)^2=-(k_1-k_2)^2<0$ whenever $k_1\\neq k_2$, so the eigenvalues have opposite signs:\n    $M$ is indefinite and some $(A,B)$ give $j(0)<0$.</p>\n    <p><b>Concrete check:</b> $A=2$, $B=-1$: $j(0)=\\frac1m(4k_1+k_2-2(k_1+k_2))=\\frac{2k_1-k_2}m$, negative if $k_2>2k_1$.</p>\n    <p><b>The physics:</b> quantum backflow. Every momentum component moves right, yet locally and for a while probability flows left. It is not a contradiction: averaged over\n    $x$ the oscillating cross term vanishes and $\\int j\\,dx\\propto k_1|A|^2+k_2|B|^2>0$, i.e. $\\langle p\\rangle/m>0$.</p>"
        }
       ],
       "keyPoints": [
@@ -344,21 +437,41 @@
        {
         "prompt": "(i) Normalisation.",
         "reveal": "$\\int|A|^2e^{-\\lambda x^2}dx=|A|^2\\sqrt{\\pi/\\lambda}=1$: $A=(\\lambda/\\pi)^{1/4}$ (up to a phase).",
+        "hints": [
+         "Normalised means $\\int|\\Psi|^2dx=1$. Which standard integral do you need?",
+         "$\\int_{-\\infty}^\\infty e^{-\\lambda x^2}dx=\\sqrt{\\pi/\\lambda}$ (note $|\\Psi|^2$ has $e^{-\\lambda x^2}$, not $e^{-\\lambda x^2/2}$).",
+         "$|A|^2\\sqrt{\\pi/\\lambda}=1$; the phase of $A$ is free."
+        ],
         "explain": "<p>Use the Gaussian integral $\\int e^{-\\lambda x^2}dx=\\sqrt{\\pi/\\lambda}$ (worth knowing by heart). Setting $|A|^2\\sqrt{\\pi/\\lambda}=1$ fixes $|A|$;\n    the phase of $A$ is free because it is unobservable.</p>"
        },
        {
         "prompt": "(ii) Potential.",
         "reveal": "$\\Psi^{\\prime\\prime}=(\\lambda^2x^2-\\lambda)\\Psi$, so $V=\\frac{\\hbar^2\\lambda^2}{2m}x^2$ and $E=\\frac{\\hbar^2\\lambda}{2m}$: the harmonic oscillator ground state ($\\lambda=m\\omega/\\hbar$, $E=\\hbar\\omega/2$). Larger $\\lambda$: narrower bell.",
+        "hints": [
+         "Use the time-independent Schrödinger equation backwards: you know $\\Psi$, you want $V$ and $E$ (script 2.5).",
+         "Compute $\\Psi''$, insert into $-\\frac{\\hbar^2}{2m}\\Psi''+V\\Psi=E\\Psi$ and divide by $\\Psi$.",
+         "Match the $x^2$ part to $V$ and the constant to $E$ (using $V(0)=0$). Compare with $\\frac12m\\omega^2x^2$."
+        ],
         "explain": "<p><b>Run the Schrödinger equation backwards:</b> differentiate $\\Psi$ twice, $\\Psi''=(\\lambda^2x^2-\\lambda)\\Psi$, insert into\n    $-\\frac{\\hbar^2}{2m}\\Psi''+V\\Psi=E\\Psi$ and divide by $\\Psi$. The $x^2$ part must be $V$, the constant part $E$ (with $V(0)=0$). A Gaussian is the\n    ground state of a parabola, with $\\lambda=m\\omega/\\hbar$.</p>"
        },
        {
         "prompt": "(iii) Uncertainties.",
         "reveal": "$\\langle x\\rangle=\\langle p\\rangle=0$, $\\langle x^2\\rangle=\\frac1{2\\lambda}$ (differentiate $\\int e^{-\\lambda x^2}$ w.r.t. $\\lambda$), $\\langle p^2\\rangle=\\frac{\\hbar^2\\lambda}2$: $\\Delta x\\Delta p=\\frac\\hbar2$, the minimum.",
+        "hints": [
+         "Which expectation values vanish by symmetry? Then you only need $\\langle x^2\\rangle$ and $\\langle p^2\\rangle$.",
+         "$\\langle x\\rangle=0$ (odd integrand), $\\langle p\\rangle=0$ (real $\\Psi$). For $\\langle x^2\\rangle$: $\\int x^2e^{-\\lambda x^2}dx=-\\frac d{d\\lambda}\\int e^{-\\lambda x^2}dx$.",
+         "$\\langle p^2\\rangle=\\hbar^2\\int|\\Psi'|^2dx$ (by parts); $\\Psi'=-\\lambda x\\Psi$ reduces it to $\\langle x^2\\rangle$."
+        ],
         "explain": "<p><b>Symmetry</b> gives $\\langle x\\rangle=0$ (even $|\\Psi|^2$ times odd $x$) and $\\langle p\\rangle=0$ (real $\\Psi$).</p>\n    <p><b>The trick for $\\langle x^2\\rangle$:</b> $\\int x^2e^{-\\lambda x^2}dx=-\\frac{d}{d\\lambda}\\int e^{-\\lambda x^2}dx$, which gives $\\frac{1}{2\\lambda}$ after\n    normalising. <b>$\\langle p^2\\rangle$</b>$=\\hbar^2\\int|\\Psi'|^2dx=\\hbar^2\\lambda^2\\langle x^2\\rangle$. The product $\\frac{\\hbar}{2}$ is the smallest Heisenberg allows:\n    Gaussians are the minimum-uncertainty states.</p>"
        },
        {
         "prompt": "(iv) Localising.",
         "reveal": "Large $\\lambda$ (steep trap) gives small $\\Delta x$, but $\\Delta p=\\hbar\\sqrt{\\lambda/2}$ and $E=\\hbar^2\\lambda/2m$ diverge: $\\Delta x\\to0$ costs infinite energy.",
+        "hints": [
+         "How do $\\Delta x$, $\\Delta p$ and $E$ depend on $\\lambda$?",
+         "$\\Delta x\\propto\\lambda^{-1/2}$, $\\Delta p\\propto\\lambda^{1/2}$, $E\\propto\\lambda$. What happens for $\\lambda\\to\\infty$?",
+         "Localising means a steeper trap: $\\Delta x\\to0$ needs $\\lambda\\to\\infty$, so $\\Delta p$ and $E$ diverge."
+        ],
         "explain": "<p>$\\Delta x=1/\\sqrt{2\\lambda}$ shrinks as $\\lambda$ grows, but $\\Delta p\\propto\\sqrt\\lambda$ and $E\\propto\\lambda$ grow. Squeezing a particle into a point\n    needs an infinitely steep trap and infinite energy: localisation always costs kinetic energy.</p>"
        }
       ],
@@ -394,11 +507,21 @@
        {
         "prompt": "(i) Overlap.",
         "reveal": "$p_n=\\left|\\int_0^a\\sqrt{\\frac2a}\\sin\\frac{n\\pi x}{a}\\frac{1}{\\sqrt a}dx\\right|^2=\\frac{2}{n^2\\pi^2}(1-(-1)^n)^2=\\frac{8}{n^2\\pi^2}$ for odd $n$, 0 for even $n$.",
+        "hints": [
+         "Measurement rule (script 2.7): the probability of $E_n$ is $|c_n|^2$. How do you get $c_n$?",
+         "$c_n=\\int_0^a\\psi_n^*(x)\\Psi(x,0)dx$ with $\\psi_n=\\sqrt{2/a}\\sin\\frac{n\\pi x}a$ and $\\Psi=1/\\sqrt a$.",
+         "$\\int_0^a\\sin\\frac{n\\pi x}adx=\\frac a{n\\pi}(1-\\cos n\\pi)$ and $\\cos n\\pi=(-1)^n$."
+        ],
         "explain": "<p><b>Measurement rule:</b> expand the state in energy eigenstates; the probability of $E_n$ is $|c_n|^2$ with $c_n=\\langle\\psi_n|\\Psi\\rangle$. The\n    integral of $\\sin\\frac{n\\pi x}{a}$ over the box is $\\frac{a}{n\\pi}(1-\\cos n\\pi)=\\frac{a}{n\\pi}(1-(-1)^n)$: zero for even $n$ (the sine is\n    antisymmetric about the middle, the constant state symmetric).</p>"
        },
        {
         "prompt": "(ii) Sums.",
         "reveal": "$\\sum p_n=1\\Rightarrow\\sum_{\\rm odd}\\frac1{n^2}=\\frac{\\pi^2}8$. Then $\\zeta(2)=\\frac{\\zeta(2)}4+\\frac{\\pi^2}8$, so $\\zeta(2)=\\frac{\\pi^2}6$.",
+        "hints": [
+         "What do all probabilities add up to?",
+         "$\\sum_np_n=1$ with only odd $n$ contributing gives the odd sum directly.",
+         "Split $\\zeta(2)=\\sum_n\\frac1{n^2}$ into even $n=2m$ (gives $\\frac14\\zeta(2)$) and odd $n$; solve for $\\zeta(2)$."
+        ],
         "explain": "<p><b>Probabilities sum to 1.</b> $\\sum_{n\\ \\rm odd}\\frac{8}{n^2\\pi^2}=1$ gives the odd sum. For all $n$: split $\\zeta(2)$ into even terms\n    $\\sum\\frac1{(2m)^2}=\\frac14\\zeta(2)$ and odd terms $\\frac{\\pi^2}8$, and solve. Physics producing a famous maths identity.</p>"
        }
       ],
@@ -433,16 +556,31 @@
        {
         "prompt": "Mean.",
         "reveal": "$\\langle x\\rangle=\\int_0^a\\frac{x}{a}\\left(1-\\cos\\frac{2\\pi nx}a\\right)dx=\\frac a2$ (the cosine term integrates to 0 by parts).",
+        "hints": [
+         "Write $|\\psi_n|^2$ in a form that is easy to integrate against $x$.",
+         "$\\sin^2u=\\frac12(1-\\cos2u)$: $|\\psi_n|^2=\\frac1a\\left(1-\\cos\\frac{2n\\pi x}a\\right)$.",
+         "The constant gives $a/2$; the cosine term against $x$ vanishes (by parts or symmetry about $a/2$)."
+        ],
         "explain": "<p>$|\\psi_n|^2=\\frac2a\\sin^2\\frac{n\\pi x}a=\\frac1a\\left(1-\\cos\\frac{2n\\pi x}a\\right)$ (double-angle formula). The constant part alone gives $a/2$; the\n    cosine part integrates to zero against $x$ (by parts, or by symmetry about $a/2$). The probability density is symmetric about the\n    middle, so the mean is the middle.</p>"
        },
        {
         "prompt": "Variance.",
         "reveal": "$\\langle x^2\\rangle=\\frac{a^2}3-\\frac{a^2}{2\\pi^2n^2}$ (two integrations by parts), so $(\\Delta x)^2=\\frac{a^2}{12}-\\frac{a^2}{2\\pi^2n^2}$.",
+        "hints": [
+         "$(\\Delta x)^2=\\langle x^2\\rangle-\\langle x\\rangle^2$. Again split $|\\psi_n|^2$ into constant and cosine.",
+         "Constant part: $\\frac1a\\int_0^ax^2dx=\\frac{a^2}3$. Cosine part: integrate $x^2\\cos\\frac{2n\\pi x}a$ by parts twice.",
+         "Only the boundary term of the second integration survives: $-\\frac{a^2}{2\\pi^2n^2}$."
+        ],
         "explain": "<p>$\\langle x^2\\rangle$: the constant part gives $a^2/3$; the cosine part needs two integrations by parts and gives $-\\frac{a^2}{2\\pi^2n^2}$.\n    Then $(\\Delta x)^2=\\langle x^2\\rangle-\\langle x\\rangle^2$.</p>"
        },
        {
         "prompt": "Classical limit.",
         "reveal": "A classical particle is uniform on $[0,a]$: $\\langle x\\rangle=a/2$, $(\\Delta x)^2=a^2/12$, reached for $n\\to\\infty$ (correspondence principle).",
+        "hints": [
+         "Classically, where is a ball bouncing between two walls most likely found?",
+         "Constant speed means equal time everywhere: a uniform distribution on $[0,a]$. Compute its mean and variance.",
+         "Uniform: mean $a/2$, variance $a^2/12$. Which term of the quantum result disappears for $n\\to\\infty$?"
+        ],
         "explain": "<p><b>Classical comparison:</b> a ball bouncing between walls spends equal time everywhere, so its position is uniformly distributed:\n    mean $a/2$, variance $a^2/12$ (the variance of a uniform distribution). The quantum correction $\\propto1/n^2$ disappears for highly excited\n    states: correspondence principle.</p>"
        }
       ],
@@ -478,16 +616,31 @@
        {
         "prompt": "Expansion.",
         "reveal": "$c_n=\\frac{\\sqrt2}{a}\\int_0^a\\sin\\frac{\\pi x}a\\sin\\frac{n\\pi x}{2a}dx$; with $2\\sin\\sin=\\cos-\\cos$: $c_2=\\frac1{\\sqrt2}$, and for $n\\ne2$: $c_n=\\frac{\\sin\\pi(1-n/2)}{\\sqrt2\\pi(1-n/2)}-\\frac{\\sin\\pi(1+n/2)}{\\sqrt2\\pi(1+n/2)}$, zero for even $n>2$.",
+        "hints": [
+         "In a sudden change, what has no time to change: the wave function or the Hamiltonian?",
+         "Expand the old ground state in the eigenfunctions $\\frac1{\\sqrt a}\\sin\\frac{n\\pi x}{2a}$ of the new box; integrate only over $[0,a]$.",
+         "$\\sin A\\sin B=\\frac12[\\cos(A-B)-\\cos(A+B)]$. Treat $n=2$ separately (the two sines coincide there)."
+        ],
         "explain": "<p><b>Sudden change:</b> the wave function has no time to change, only the Hamiltonian does. So expand the <i>old</i> state in the\n    eigenfunctions of the <i>new</i> box ($\\frac1{\\sqrt a}\\sin\\frac{n\\pi x}{2a}$ on $[0,2a]$), integrating only over $[0,a]$ where the old state lives.</p>\n    <p><b>The integral:</b> $\\sin A\\sin B=\\frac12[\\cos(A-B)-\\cos(A+B)]$ turns it into cosine integrals. For $n=2$ the two sines are the same function:\n    $c_2=\\frac{\\sqrt2}{a}\\cdot\\frac a2$. For even $n>2$ both terms contain $\\sin(\\text{integer}\\cdot\\pi)=0$.</p>"
        },
        {
         "prompt": "Time evolution and the probability.",
         "reveal": "$\\Psi(x,t)=\\sum c_n\\psi_n(x)e^{-iE_nt/\\hbar}$. $E_2$ of the new box equals the old ground energy: probability $|c_2|^2=\\frac12$ (odd $n$: $P_n=\\frac{32}{\\pi^2(4-n^2)^2}$).",
+        "hints": [
+         "Each new eigenstate evolves with its own phase. Which new level has the old energy?",
+         "New energies $E_n=\\frac{n^2\\pi^2\\hbar^2}{8ma^2}$; compare with the old ground energy $\\frac{\\pi^2\\hbar^2}{2ma^2}$.",
+         "$n=2$ matches; its probability is $|c_2|^2$."
+        ],
         "explain": "<p>Each new eigenstate evolves with its own phase $e^{-iE_nt/\\hbar}$. The new $n=2$ level has $E_2=\\frac{4\\pi^2\\hbar^2}{8ma^2}$, exactly the old ground\n    energy (twice the box, twice the wavelength fits as the second harmonic). So \"energy unchanged\" means \"found in $n=2$\", probability\n    $|c_2|^2=\\frac12$.</p>"
        },
        {
         "prompt": "Classical picture.",
         "reveal": "The particle bounces freely; moving a wall instantly (not touching it) does not change its kinetic energy. Quantum mechanically the mean energy is conserved too ($\\langle H\\rangle$ of the unchanged state), but individual outcomes spread.",
+        "hints": [
+         "Classically: does the particle notice when the far wall jumps away?",
+         "Nothing touches the particle, so its kinetic energy is unchanged. Quantum: is $\\langle H\\rangle$ changed?",
+         "$\\langle H\\rangle$ of the unchanged state is the same (inside $[0,a]$ the new $H$ acts the same way), but single measurements spread over levels."
+        ],
         "explain": "<p><b>Classically</b> nothing touches the particle when the wall jumps away, so its energy cannot change. Quantum mechanically the\n    <i>average</i> energy is unchanged too (same state, and $H$ inside $[0,a]$ is the same), but a single measurement can give other levels.</p>"
        }
       ],
@@ -530,16 +683,31 @@
        {
         "prompt": "Jump condition.",
         "reveal": "Integrate from $-\\epsilon$ to $\\epsilon$: $\\psi$ continuous, $\\frac{\\hbar^2}{2m}(\\psi^\\prime(0^+)-\\psi^\\prime(0^-))=V\\psi(0)$.",
+        "hints": [
+         "At $x=0$ the potential is infinite. Which of $\\psi$, $\\psi'$ can still be continuous there?",
+         "Integrate the Schrödinger equation over $[-\\epsilon,\\epsilon]$ and let $\\epsilon\\to0$: which integrals survive?",
+         "$\\int\\psi''=\\psi'(0^+)-\\psi'(0^-)$, $\\int E\\psi\\to0$, $\\int V\\delta(x)\\psi=V\\psi(0)$. $\\psi$ itself stays continuous."
+        ],
         "explain": "<p><b>Why integrate across the delta.</b> At $x=0$ the potential is infinite, so $\\psi''$ has a delta there too, i.e. $\\psi'$ jumps. Integrate the\n    Schrödinger equation from $-\\epsilon$ to $\\epsilon$: $\\int\\psi''=\\psi'(0^+)-\\psi'(0^-)$, $\\int E\\psi\\to0$, $\\int V\\delta\\psi=V\\psi(0)$. $\\psi$ itself stays\n    continuous (a jump in $\\psi$ would need a $\\delta'$).</p>"
        },
        {
         "prompt": "Solve.",
         "reveal": "$1+R=T$ and $\\frac{\\hbar^2}{2m}\\frac{ik}{\\hbar}(T-1+R)=VT$ give $R=\\frac{-imV}{\\hbar k+imV}$, $T=\\frac{\\hbar k}{\\hbar k+imV}$.",
+        "hints": [
+         "You have two unknowns, $R$ and $T$. Which two conditions do you have?",
+         "Continuity: $1+R=T$. Jump: compute $\\psi'(0^\\pm)$ from the plane waves on each side and insert.",
+         "Substitute $T=1+R$ into the jump condition, solve the linear equation for $R$."
+        ],
         "explain": "<p><b>Two conditions, two unknowns.</b> Continuity: $1+R=T$. Jump: with $\\psi'=\\frac{ik}\\hbar(\\dots)$ on both sides,\n    $\\frac{\\hbar^2}{2m}\\frac{ik}{\\hbar}(T-1+R)=VT$. Insert $T=1+R$ and solve for $R$; then $T=1+R$.</p>"
        },
        {
         "prompt": "Conservation.",
         "reveal": "$|R|^2+|T|^2=\\frac{m^2V^2+\\hbar^2k^2}{\\hbar^2k^2+m^2V^2}=1$. High energies transmit, the sign of $V$ does not matter for $|T|$.",
+        "hints": [
+         "Compute $|R|^2$ and $|T|^2$ from your formulas. What should their sum be, and why?",
+         "Both have the denominator $|\\hbar k+imV|^2=\\hbar^2k^2+m^2V^2$.",
+         "Add the numerators. Then look at $k\\to\\infty$ and at $V\\to-V$."
+        ],
         "explain": "<p>$|R|^2=\\frac{m^2V^2}{\\hbar^2k^2+m^2V^2}$, $|T|^2=\\frac{\\hbar^2k^2}{\\hbar^2k^2+m^2V^2}$: they add to 1 (particles are neither created nor lost, sheet 4 Q3).\n    Fast particles ($k$ large) barely notice the spike. $V$ enters only as $V^2$: a delta wall and a delta well reflect equally.</p>"
        }
       ],
@@ -574,16 +742,31 @@
        {
         "prompt": "Even ansatz.",
         "reveal": "$\\psi=b\\cos kx$ inside, $e^{-\\kappa|x|}$ outside, $k=\\sqrt{2m(E+V_0)}/\\hbar$, $\\kappa=\\sqrt{-2mE}/\\hbar$; matching: $e^{-\\kappa a}=b\\cos ka$, $\\kappa e^{-\\kappa a}=bk\\sin ka$.",
+        "hints": [
+         "The ground state has no node. Is it even or odd? Which functions inside and outside?",
+         "Inside $\\cos kx$ with $k=\\sqrt{2m(E+V_0)}/\\hbar$, outside $e^{-\\kappa|x|}$ with $\\kappa=\\sqrt{-2mE}/\\hbar$.",
+         "Match $\\psi$ and $\\psi'$ at $x=a$; by symmetry $x=-a$ gives the same."
+        ],
         "explain": "<p><b>Ground state is even</b> (no node), so inside take $\\cos kx$ and outside the decaying exponential. Match $\\psi$ and $\\psi'$ at\n    $x=a$ (the other side follows by symmetry).</p>"
        },
        {
         "prompt": "Limit.",
         "reveal": "$ka\\to0$ (since $k\\sim\\sqrt{V_0}$, $a\\sim1/V_0$): $b=1$, $\\kappa=k^2a\\to\\frac{2mV_0a}{\\hbar^2}$, so $E_0=-\\frac{\\hbar^2\\kappa^2}{2m}=-\\frac{2m(V_0a)^2}{\\hbar^2}$, finite.",
+        "hints": [
+         "Divide the two matching equations. How do $k$ and $a$ scale when $V_0\\to\\infty$ with $V_0a$ fixed?",
+         "$\\kappa=k\\tan ka$. $k\\sim\\sqrt{V_0}$ and $a\\sim1/V_0$, so $ka\\to0$: expand $\\tan ka\\approx ka$.",
+         "$\\kappa\\approx k^2a\\approx\\frac{2mV_0a}{\\hbar^2}$ (with $E\\ll V_0$); then $E=-\\hbar^2\\kappa^2/2m$."
+        ],
         "explain": "<p><b>The limit.</b> Divide the two matching equations: $\\kappa=k\\tan ka$. As $V_0\\to\\infty$ with $V_0a$ fixed, $k\\approx\\sqrt{2mV_0}/\\hbar$ grows\n    like $\\sqrt{V_0}$ but $a$ shrinks like $1/V_0$, so $ka\\to0$ and $\\tan ka\\approx ka$: $\\kappa=k^2a=\\frac{2mV_0a}{\\hbar^2}$, finite. The\n    energy $-\\hbar^2\\kappa^2/2m$ is finite and negative.</p>"
        },
        {
         "prompt": "Slicker.",
         "reveal": "The well becomes $-2V_0a\\,\\delta(x)$; with the jump condition of Q1, $\\psi=e^{-\\kappa|x|}$ gives the same $\\kappa$. Exactly one bound state.",
+        "hints": [
+         "What is the area $\\int V\\,dx$ of the well, and what object has a fixed area but zero width?",
+         "The well tends to $-2V_0a\\,\\delta(x)$. Use the jump condition of Q1 with that strength.",
+         "With $\\psi=e^{-\\kappa|x|}$, $\\psi'$ jumps by $-2\\kappa$: solve for $\\kappa$."
+        ],
         "explain": "<p><b>Why this is a delta.</b> A deep narrow well with fixed area $\\int V\\,dx=-2V_0a$ is what a delta function is. Using the jump\n    condition of Q1 with strength $-2V_0a$ gives the same $\\kappa$ in one line. One bound state, as for every attractive delta.</p>"
        }
       ],
@@ -619,11 +802,21 @@
        {
         "prompt": "(i) Constant current.",
         "reveal": "$\\partial_xj=-\\partial_t|\\psi|^2=0$ for stationary states. Left: $j=\\frac{\\hbar k}m(1-|A|^2)$, right: $\\frac{\\hbar k}m|B|^2$: equal, so $|A|^2+|B|^2=1$: every particle is reflected or transmitted.",
+        "hints": [
+         "For a stationary state, does $|\\psi|^2$ depend on time? What does the continuity equation then say? (script 2.2)",
+         "$\\partial_t|\\psi|^2=0$ gives $\\partial_xj=0$: $j$ is the same everywhere. Evaluate it far left and far right.",
+         "Use the result of sheet 2 Q3: left $j\\propto1-|A|^2$, right $j\\propto|B|^2$; set equal."
+        ],
         "explain": "<p><b>Continuity equation:</b> $\\partial_t|\\psi|^2+\\partial_xj=0$. A stationary state has $|\\psi|^2$ independent of time, so $\\partial_xj=0$: the\n    current is the same everywhere. Evaluate it far left (incoming minus reflected, sheet 2 Q3) and far right (transmitted) and set them\n    equal: reflection plus transmission probability is 1.</p>"
        },
        {
         "prompt": "(ii) Positive kinetic energy.",
         "reveal": "$\\langle T\\rangle=\\frac{\\hbar^2}{2m}\\int|\\partial_x\\psi|^2\\ge0$ (by parts), strictly $>0$ for a normalisable state. Hence $\\langle H\\rangle\\ge V_{\\min}+\\langle T\\rangle>V_{\\min}$.",
+        "hints": [
+         "Write $\\langle T\\rangle=-\\frac{\\hbar^2}{2m}\\int\\psi^*\\psi''dx$. How can you make it manifestly non-negative?",
+         "Integrate by parts once: $\\langle T\\rangle=\\frac{\\hbar^2}{2m}\\int|\\psi'|^2dx$. When could it be zero?",
+         "Zero only for constant $\\psi$, not normalisable. Combine with $\\langle V\\rangle\\ge V_{\\min}$ for the ground state."
+        ],
         "explain": "<p><b>Kinetic energy is positive:</b> $\\langle T\\rangle=-\\frac{\\hbar^2}{2m}\\int\\psi^*\\psi''$, and one integration by parts gives $\\frac{\\hbar^2}{2m}\\int|\\psi'|^2\\ge0$;\n    zero only for a constant, which is not normalisable. Since $\\langle V\\rangle\\ge V_{\\min}$, every state, the ground state included, has energy\n    strictly above the bottom of the well: the particle can never just sit at the minimum.</p>"
        }
       ],
@@ -658,16 +851,31 @@
        {
         "prompt": "Radial equation.",
         "reveal": "$-\\frac{\\hbar^2}{2m}\\chi^{\\prime\\prime}+V(r)\\chi=E\\chi$ with $\\chi(0)=0$: the 1D well, but only odd solutions.",
+        "hints": [
+         "For a spherically symmetric $\\psi(r)$, how does the Laplacian look? Try $\\chi=r\\psi$.",
+         "$\\nabla^2\\psi=\\frac1r\\frac{d^2}{dr^2}(r\\psi)$: the equation for $\\chi$ is the 1D Schrödinger equation on $r>0$.",
+         "$\\psi$ finite at $r=0$ forces $\\chi(0)=0$: like a 1D well with a wall at the centre, only odd solutions."
+        ],
         "explain": "<p><b>Why $\\chi=r\\psi$.</b> For a spherically symmetric $\\psi(r)$, $\\nabla^2\\psi=\\frac1r\\frac{d^2}{dr^2}(r\\psi)$. So with $\\chi=r\\psi$ the 3D equation\n    becomes the 1D Schrödinger equation for $\\chi$ on $r>0$. And $\\psi$ must stay finite at the origin, so $\\chi(0)=0$: like a 1D well with a\n    hard wall at the centre, i.e. only the odd 1D solutions survive.</p>"
        },
        {
         "prompt": "Matching.",
         "reveal": "$\\chi=\\sin kr$ inside, $e^{-\\kappa r}$ outside; with $\\xi=ka$, $\\eta=\\kappa a$: $\\eta=-\\xi\\cot\\xi$ and $\\xi^2+\\eta^2=\\frac{2ma^2V}{\\hbar^2}$.",
+        "hints": [
+         "Which solutions inside ($\\chi(0)=0$) and outside (decaying)?",
+         "$\\sin kr$ inside, $e^{-\\kappa r}$ outside. Match the logarithmic derivative $\\chi'/\\chi$ at $r=a$.",
+         "Go dimensionless: $\\xi=ka$, $\\eta=\\kappa a$. Then $k^2+\\kappa^2$ is fixed by $V$: a circle."
+        ],
         "explain": "<p>Inside: $\\chi=\\sin kr$ (vanishes at 0). Outside: $e^{-\\kappa r}$. Matching $\\chi'/\\chi$ at $r=a$: $k\\cot ka=-\\kappa$. In dimensionless form\n    $\\eta=-\\xi\\cot\\xi$, and $\\xi^2+\\eta^2$ is fixed by the depth ($k^2+\\kappa^2=2mV/\\hbar^2$): a circle in the $(\\xi,\\eta)$ plane.</p>"
        },
        {
         "prompt": "Existence.",
         "reveal": "$-\\xi\\cot\\xi<0$ for $\\xi<\\pi/2$, so a solution needs $\\frac{2ma^2V}{\\hbar^2}>\\frac{\\pi^2}4$: unlike 1D, a 3D well needs a minimum depth $V>\\frac{\\pi^2\\hbar^2}{8ma^2}$. The deuteron is barely bound.",
+        "hints": [
+         "Draw $\\eta=-\\xi\\cot\\xi$ and the circle in the first quadrant. Where does the curve start being positive?",
+         "$-\\xi\\cot\\xi<0$ for $\\xi<\\pi/2$: no intersection with $\\eta>0$ there. What radius does the circle need?",
+         "Radius $>\\pi/2$: $\\frac{2ma^2V}{\\hbar^2}>\\frac{\\pi^2}4$. Compare with 1D, where the even state always exists."
+        ],
         "explain": "<p><b>Graphical solution:</b> we need $\\eta>0$, but $-\\xi\\cot\\xi$ is negative until $\\xi=\\pi/2$. So the circle must have radius $>\\pi/2$:\n    a minimum depth. In 1D an even ground state exists for any depth; in 3D the wall at $r=0$ (the odd condition) removes it. The deuteron\n    is just above this threshold, so it has a single, weakly bound state.</p>"
        }
       ],
@@ -711,21 +919,41 @@
        {
         "prompt": "(i) Step.",
         "reveal": "Continuity of $\\psi,\\psi^\\prime$: $A_L+B_L=A_R+B_R$, $k(A_L-B_L)=q(A_R-B_R)$, so $M=\\frac12\\begin{pmatrix}1+\\eta&1-\\eta\\\\1-\\eta&1+\\eta\\end{pmatrix}$, $\\eta=q/k$.",
+        "hints": [
+         "In each region the solution is $Ae^{ikx}+Be^{-ikx}$: two numbers. What links the left pair to the right pair at the step?",
+         "Continuity of $\\psi$ and $\\psi'$ at $x=0$: $A_L+B_L=A_R+B_R$ and $k(A_L-B_L)=q(A_R-B_R)$.",
+         "Add and subtract the two equations to isolate $A_L$ and $B_L$; read off $M$ with $\\eta=q/k$."
+        ],
         "explain": "<p><b>Idea of transfer matrices:</b> in each region with constant $V$ the solution is $Ae^{ikx}+Be^{-ikx}$, i.e. just two numbers. At a step,\n    continuity of $\\psi$ and $\\psi'$ gives two linear equations linking the left pair $(A_L,B_L)$ to the right pair $(A_R,B_R)$: a $2\\times2$ matrix.\n    Add and subtract the two equations to solve for $A_L$ and $B_L$.</p>"
        },
        {
         "prompt": "(ii)-(iii) Propagation and chain.",
         "reveal": "$N=\\mathrm{diag}(e^{-ik\\ell},e^{ik\\ell})$, $\\ell=x_2-x_1$. In general $\\binom{A_L}{B_L}=M_{n+1,n}N_nM_{n,n-1}\\cdots N_1M_{1,0}\\binom{A_R}{B_R}$.",
+        "hints": [
+         "What happens to $e^{\\pm ikx}$ if you move the reference point by $\\ell$?",
+         "Each wave picks up $e^{\\pm ik\\ell}$: a diagonal matrix $N$. A general potential = steps and flat regions alternating.",
+         "Multiply the matrices in order from right to left (from the right region to the left one)."
+        ],
         "explain": "<p><b>Propagation:</b> moving the reference point by $\\ell$ multiplies $e^{\\pm ikx}$ by $e^{\\pm ik\\ell}$: a diagonal matrix. Any potential built\n    from steps is then a product of step and propagation matrices, read from right to left, like optics with lenses.</p>"
        },
        {
         "prompt": "(iv) Well.",
         "reveal": "$M_{\\rm full}=M^{-1}NM$ with $q=\\sqrt{2m(E+V)}/\\hbar$. $N=I$ iff $q\\ell=2\\pi n$: the wave fits into the well, $M_{\\rm full}=I$, perfect transmission (resonance).",
+        "hints": [
+         "The well is step in, propagate, step out. How are the two step matrices related?",
+         "Stepping out is the inverse of stepping in: $M_{\\rm full}=M^{-1}NM$. When is $N$ the identity?",
+         "$N=I$ when $q\\ell=2\\pi n$: then $M_{\\rm full}=I$, i.e. $A_R=1$, $B_L=0$."
+        ],
         "explain": "<p><b>Resonance:</b> if $q\\ell$ is a multiple of $2\\pi$, the wave inside comes out with the same phase it went in, $N=I$, and the two step\n    matrices cancel ($M^{-1}M=I$): the well becomes invisible, transmission is perfect. Same physics as a Fabry–Pérot interferometer or the\n    Ramsauer effect.</p>"
        },
        {
         "prompt": "(v) Barrier.",
         "reveal": "$q=i\\kappa$, $\\alpha=k/\\kappa$: $1=A_R(\\cosh\\kappa\\ell+\\frac i2\\frac{1-\\alpha^2}{\\alpha}\\sinh\\kappa\\ell)$, $B_L=A_R\\frac i2\\frac{1+\\alpha^2}\\alpha\\sinh\\kappa\\ell$; squaring gives $|A_R|^2+|B_L|^2=1$ and $T=|A_R|^2=\\left[1+\\frac{V^2}{4E(V-E)}\\sinh^2\\kappa\\ell\\right]^{-1}$. Classically $T=0$.",
+        "hints": [
+         "Below a barrier the inside wave number becomes imaginary. What do $e^{\\pm iqx}$ turn into?",
+         "Set $q=i\\kappa$: cos and sin become cosh and sinh. Use $\\alpha=k/\\kappa$.",
+         "Compute $|A_R|^2$, use $\\cosh^2-\\sinh^2=1$, and express $\\alpha$ through $E$ and $V$."
+        ],
         "explain": "<p><b>Below the barrier</b> the inside wave number is imaginary, $q=i\\kappa$, and $e^{\\pm iq x}$ become growing and decaying exponentials;\n    cosh and sinh appear instead of cos and sin. Square $|A_R|$ to get $T$. For a thick barrier $\\sinh\\kappa\\ell\\approx\\frac12e^{\\kappa\\ell}$, so\n    $T\\propto e^{-2\\kappa\\ell}$: tunnelling.</p>"
        }
       ],
@@ -761,16 +989,31 @@
        {
         "prompt": "(i) Rays.",
         "reveal": "All probabilities $\\frac{|\\langle\\Phi|\\Psi\\rangle|^2}{\\langle\\Phi|\\Phi\\rangle\\langle\\Psi|\\Psi\\rangle}$ are unchanged by $\\mu$: physical states are rays.",
+        "hints": [
+         "Write the probability of finding $|\\Phi\\rangle$ in $|\\Psi\\rangle$ for non-normalised vectors. What happens if you replace $|\\Psi\\rangle\\to\\mu|\\Psi\\rangle$?",
+         "$P=\\frac{|\\langle\\Phi|\\Psi\\rangle|^2}{\\langle\\Phi|\\Phi\\rangle\\langle\\Psi|\\Psi\\rangle}$: both numerator and denominator get $|\\mu|^2$.",
+         "So $\\mu|\\Psi\\rangle$ and $|\\Psi\\rangle$ give identical predictions: a state is a ray."
+        ],
         "explain": "<p><b>Every probability formula is homogeneous:</b> numerator and denominator both contain $|\\mu|^2$. So $\\mu|\\Psi\\rangle$ predicts exactly the same\n    as $|\\Psi\\rangle$: a physical state is a whole line (ray) of vectors, not one vector.</p>"
        },
        {
         "prompt": "(ii)-(iii) Coordinates.",
         "reveal": "$a|1\\rangle+b|2\\rangle\\sim|1\\rangle+\\frac ba|2\\rangle$ if $a\\ne0$; distinct $z$ are distinct rays. Only $|2\\rangle$ is missing, and it is the limit $|z|\\to\\infty$.",
+        "hints": [
+         "Take $a|1\\rangle+b|2\\rangle$. Which multiple of it has coefficient 1 in front of $|1\\rangle$?",
+         "Divide by $a$ (if $a\\neq0$): $|1\\rangle+\\frac ba|2\\rangle$. Is $z=b/a$ unique for a given ray?",
+         "The case $a=0$ is the one missed; it is $|2\\rangle$. Compare $\\frac1z(|1\\rangle+z|2\\rangle)$ as $|z|\\to\\infty$."
+        ],
         "explain": "<p><b>Choosing a representative:</b> if $a\\ne0$, divide by $a$: every ray with $a\\ne0$ contains exactly one vector of the form $|1\\rangle+z|2\\rangle$, and\n    $z=b/a$ labels it uniquely. The only ray missed has $a=0$: $|2\\rangle$, reached as $z\\to\\infty$.</p>"
        },
        {
         "prompt": "(iv) The sphere.",
         "reveal": "$\\mathbb C\\cup\\{\\infty\\}$ is the Riemann sphere $S^2$ (stereographic projection): the Bloch sphere of a spin-$\\frac12$/qubit, $\\mathbb{CP}^1\\cong S^2$.",
+        "hints": [
+         "The states are labelled by $z\\in\\mathbb C$ plus one extra point. What shape is a plane plus a point at infinity?",
+         "Stereographic projection maps a sphere minus its north pole onto the plane; the north pole is $\\infty$.",
+         "So the state space is $S^2$: the Bloch sphere of a two-level system."
+        ],
         "explain": "<p>The complex plane plus one point at infinity is a sphere (stereographic projection). So the states of any two-level system form a\n    sphere: the Bloch sphere, with $|1\\rangle$ and $|2\\rangle$ at the poles.</p>"
        }
       ],
@@ -805,16 +1048,31 @@
        {
         "prompt": "(i) Adjoint.",
         "reveal": "$\\langle f|iABg\\rangle=\\langle-iB^\\dagger A^\\dagger f|g\\rangle$ for all $f,g$. Then $(i[A,B])^\\dagger=-iBA+iAB=i[A,B]$.",
+        "hints": [
+         "Use the definition $\\langle f|Ag\\rangle=\\langle A^\\dagger f|g\\rangle$ and move the operators across one at a time.",
+         "$\\langle f|iABg\\rangle=i\\langle A^\\dagger f|Bg\\rangle=i\\langle B^\\dagger A^\\dagger f|g\\rangle$; pulling $i$ into the bra makes it $-i$.",
+         "For $i[A,B]$ use $A^\\dagger=A$, $B^\\dagger=B$ and compare."
+        ],
         "explain": "<p><b>Adjoint of a product:</b> move operators to the other side of the scalar product one by one, reversing the order; the $i$ becomes $-i$.\n    For the commutator, $(i[A,B])^\\dagger=-i(B^\\dagger A^\\dagger-A^\\dagger B^\\dagger)=-i(BA-AB)=i[A,B]$: hermitian. That is why $[x,p]=i\\hbar$ needs the $i$.</p>"
        },
        {
         "prompt": "(ii) Translation.",
         "reveal": "$p^nx=xp^n-ni\\hbar p^{n-1}$, so $e^{iap/\\hbar}x=(x+a)e^{iap/\\hbar}$; multiply by $e^{-iap/\\hbar}$ from the right ($e^{iap/\\hbar}e^{-iap/\\hbar}=I$).",
+        "hints": [
+         "How does $x$ commute past $p^n$?",
+         "Induction: $p^nx=xp^n-ni\\hbar p^{n-1}$. Insert into the series $e^{iap/\\hbar}=\\sum\\frac1{n!}\\left(\\frac{iap}\\hbar\\right)^n$.",
+         "The extra terms rebuild $a\\,e^{iap/\\hbar}$: $e^{iap/\\hbar}x=(x+a)e^{iap/\\hbar}$; multiply by $e^{-iap/\\hbar}$ on the right."
+        ],
         "explain": "<p><b>Move $x$ through powers of $p$:</b> $[p,x]=-i\\hbar$, so each time $x$ passes one $p$ it leaves $-i\\hbar$ behind; for $p^n$ that happens $n$ times.\n    In the exponential series this produces $x\\,e^{iap/\\hbar}+a\\,e^{iap/\\hbar}$. So $e^{iap/\\hbar}$ shifts $x$ by $a$: momentum generates translations.</p>"
        },
        {
         "prompt": "(iii) Functions and Weyl.",
         "reveal": "Conjugation is multiplicative, so $x^n\\to(x+a)^n$ and $f(x)\\to f(x+a)$. With $f=e^{ibx/\\hbar}$: $e^{iap/\\hbar}e^{ibx/\\hbar}=e^{ib(x+a)/\\hbar}e^{iap/\\hbar}$, the Weyl form.",
+        "hints": [
+         "If $UxU^{-1}=x+a$, what is $Ux^2U^{-1}$? (Insert $U^{-1}U$ in the middle.)",
+         "Conjugation is multiplicative, so every power and every power series in $x$ gets shifted: $f(x)\\to f(x+a)$.",
+         "Take $f=e^{ibx/\\hbar}$ and multiply the identity by $e^{iap/\\hbar}$ from the right."
+        ],
         "explain": "<p><b>Conjugation respects products:</b> $Ux^2U^{-1}=(UxU^{-1})(UxU^{-1})$. So every power and every power series in $x$ is shifted:\n    $f(x)\\to f(x+a)$. Taking $f=e^{ibx/\\hbar}$ gives an extra phase $e^{iba/\\hbar}$ when the two exponentials are swapped: Weyl's form of $[x,p]=i\\hbar$.</p>"
        }
       ],
@@ -857,21 +1115,41 @@
        {
         "prompt": "(i) Position space.",
         "reveal": "$\\psi=Ae^{-\\kappa|x|}$, jump $\\frac{\\hbar^2}{2m}(\\psi^\\prime(0^+)-\\psi^\\prime(0^-))=-\\alpha\\psi(0)$ gives $\\kappa=\\frac{m\\alpha}{\\hbar^2}$, one bound state $E=-\\frac{m\\alpha^2}{2\\hbar^2}$.",
+        "hints": [
+         "Away from $x=0$ the potential is zero. Which bound-state solution decays on both sides?",
+         "$\\psi=Ae^{-\\kappa|x|}$; the delta fixes the jump of $\\psi'$ at 0 (sheet 4 Q1 with strength $-\\alpha$).",
+         "$\\psi'(0^+)-\\psi'(0^-)=-2\\kappa A$; set it equal to $-\\frac{2m\\alpha}{\\hbar^2}A$."
+        ],
         "explain": "<p>Same as sheet 4 Q1/Q2: away from 0 the solution decays like $e^{-\\kappa|x|}$; the jump in $\\psi'$ is $-2\\kappa\\psi(0)$, and the delta\n    demands $-\\frac{2m\\alpha}{\\hbar^2}\\psi(0)$. So $\\kappa=m\\alpha/\\hbar^2$ and one bound state.</p>"
        },
        {
         "prompt": "(ii)-(iii) Momentum space.",
         "reveal": "Fourier transforming, $V\\psi$ becomes a convolution; $\\tilde V=-\\frac{\\alpha}{\\sqrt{2\\pi\\hbar}}$ is constant, so the integral term is $-\\frac{\\alpha C}{2\\pi\\hbar}$ and $\\left(\\frac{p^2}{2m}-E\\right)\\tilde\\psi=\\frac{\\alpha C}{2\\pi\\hbar}$: $\\tilde\\psi(p)=\\frac{\\alpha C}{2\\pi\\hbar}\\,\\frac{1}{p^2/2m-E}$, with $C=\\sqrt{2\\pi\\hbar}\\,\\psi(0)$.",
+        "hints": [
+         "Fourier transform the Schrödinger equation. What does a product $V(x)\\psi(x)$ become?",
+         "A convolution of $\\tilde V$ and $\\tilde\\psi$. For $V=-\\alpha\\delta(x)$, $\\tilde V$ is a constant, so the integral is that constant times $\\int\\tilde\\psi\\,dp=C$.",
+         "The equation becomes algebraic: $(p^2/2m-E)\\tilde\\psi=\\text{const}\\cdot C$. Divide."
+        ],
         "explain": "<p><b>Fourier transforming the equation:</b> $p^2/2m$ becomes multiplication, and a product $V(x)\\psi(x)$ becomes a convolution of the\n    transforms. A delta in $x$ has a constant transform, so the convolution is just a constant times $\\int\\tilde\\psi\\,dp=C$. Then the equation is\n    algebraic: $(p^2/2m-E)\\tilde\\psi=$ const, solved by division.</p>"
        },
        {
         "prompt": "(iv)-(v) Consistency.",
         "reveal": "Integrating both sides: $C=\\frac{m\\alpha C}{\\hbar\\sqrt{-2mE}}$, so $\\hbar\\sqrt{-2mE}=m\\alpha$: the same $E$. The transform of $e^{-\\kappa|x|}$ is a Lorentzian $\\propto\\frac{2\\kappa}{\\kappa^2+p^2/\\hbar^2}$: the same function.",
+        "hints": [
+         "$C$ is defined as $\\int\\tilde\\psi\\,dp$, and your $\\tilde\\psi$ contains $C$. What do you get by integrating it?",
+         "Integrate both sides over $p$: $\\int\\frac{dp}{p^2/2m+|E|}$ is elementary (arctan). $C$ cancels.",
+         "Solve for $E$ and compare with (i); then Fourier transform $e^{-\\kappa|x|}$ and compare the shapes."
+        ],
         "explain": "<p><b>Self-consistency:</b> $C$ is defined as $\\int\\tilde\\psi\\,dp$, and $\\tilde\\psi$ contains $C$. Integrate the solution over $p$\n    ($\\int\\frac{dp}{p^2+2m|E|}=\\frac{\\pi}{\\sqrt{2m|E|}}$): $C$ cancels and an equation for $E$ remains, the same $E$ as in position space. The\n    shape $\\frac1{p^2+\\hbar^2\\kappa^2}$ (a Lorentzian) is indeed the Fourier transform of $e^{-\\kappa|x|}$.</p>"
        },
        {
         "prompt": "(vi) Failures.",
         "reveal": "$E>0$: poles at $p=\\pm\\sqrt{2mE}$, $C$ diverges (scattering states are not normalisable). Barrier $+\\alpha^\\prime\\delta$: $-m\\alpha^\\prime=\\hbar\\sqrt{-2mE}>0$ is impossible: no bound state.",
+        "hints": [
+         "For $E>0$, where does $p^2/2m-E$ vanish? For a barrier, what sign would the condition need?",
+         "$E>0$: poles on the real axis make $\\int\\tilde\\psi$ diverge (not normalisable). Barrier: replace $\\alpha\\to-\\alpha'$ in the condition.",
+         "The condition becomes $\\hbar\\sqrt{-2mE}=-m\\alpha'<0$, impossible for a square root."
+        ],
         "explain": "<p>For $E>0$ the denominator $p^2/2m-E$ vanishes at real $p$ and the integral diverges: scattering states are not normalisable, so there\n    is no bound state there. For a repulsive delta the condition would need $\\sqrt{-2mE}<0$, which is impossible: a barrier binds nothing.</p>"
        }
       ],
@@ -908,11 +1186,21 @@
        {
         "prompt": "Momentum.",
         "reveal": "$\\langle p\\rangle=0$ (the integrand $\\sin\\cos$ is odd about $a/2$), $\\langle p^2\\rangle=\\left(\\frac{n\\pi\\hbar}a\\right)^2$ (also $=2mE_n$), so $\\Delta p=\\frac{n\\pi\\hbar}a$.",
+        "hints": [
+         "Is the box eigenstate real? What does that imply for $\\langle p\\rangle$?",
+         "$\\langle p\\rangle=-i\\hbar\\int\\psi\\psi'dx$ is purely imaginary for real $\\psi$ but must be real, so 0. For $\\langle p^2\\rangle$ think energy.",
+         "Inside the box $V=0$: $\\langle p^2\\rangle=2m\\langle H\\rangle=2mE_n$."
+        ],
         "explain": "<p>$\\langle p\\rangle=-i\\hbar\\int\\psi\\psi'$: the integrand $\\sin\\cos$ is antisymmetric about the middle, so 0 (a real stationary state does\n    not move). $\\langle p^2\\rangle=2m\\langle T\\rangle=2mE_n$ since inside the box $V=0$: $\\left(\\frac{n\\pi\\hbar}{a}\\right)^2$.</p>"
        },
        {
         "prompt": "Product.",
         "reveal": "$\\Delta x\\Delta p=\\frac\\hbar2\\sqrt{\\frac{n^2\\pi^2}3-2}\\ge\\frac\\hbar2\\times1.13$ for $n=1$, growing with $n$: Heisenberg holds, not saturated.",
+        "hints": [
+         "Multiply $\\Delta x$ from sheet 3 Q3 with $\\Delta p$. Simplify the product.",
+         "$\\Delta x\\Delta p=\\frac{n\\pi\\hbar}a\\cdot\\frac a{\\sqrt{12}}\\sqrt{1-\\frac6{n^2\\pi^2}}$; pull out $\\frac\\hbar2$.",
+         "Evaluate the root for $n=1$: is it larger than 1?"
+        ],
         "explain": "<p>Multiply $\\Delta x$ from sheet 3 Q3 with $\\Delta p$: $\\frac\\hbar2\\sqrt{\\frac{n^2\\pi^2}{3}-2}$. Already for $n=1$ the root is $1.13>1$, so Heisenberg\n    holds but is not saturated (the box state is not a Gaussian).</p>"
        }
       ],
@@ -947,11 +1235,21 @@
        {
         "prompt": "Energy.",
         "reveal": "$\\langle E\\rangle=\\frac{(\\Delta p)^2+\\langle p\\rangle^2}{2m}+\\frac k2\\left((\\Delta x)^2+\\langle x\\rangle^2\\right)\\ge\\frac{(\\Delta p)^2}{2m}+\\frac k2(\\Delta x)^2$.",
+        "hints": [
+         "Write $\\langle E\\rangle=\\frac{\\langle p^2\\rangle}{2m}+\\frac k2\\langle x^2\\rangle$. How do $\\langle p^2\\rangle$ and $(\\Delta p)^2$ differ?",
+         "$\\langle p^2\\rangle=(\\Delta p)^2+\\langle p\\rangle^2$, same for $x$ (definition of the variance).",
+         "Dropping $\\langle p\\rangle^2$ and $\\langle x\\rangle^2$ can only lower the value: that gives the inequality."
+        ],
         "explain": "<p><b>Rewrite with variances:</b> $\\langle p^2\\rangle=(\\Delta p)^2+\\langle p\\rangle^2$ (definition of variance), the same for $x$. Dropping the squares\n    of the means can only lower the value, hence \"$\\ge$\".</p>"
        },
        {
         "prompt": "Bound.",
         "reveal": "Complete the square: $\\ge\\sqrt{k/m}\\,\\Delta x\\Delta p\\ge\\frac\\hbar2\\sqrt{k/m}=\\frac{\\hbar\\omega}2$ (or minimise $\\frac{\\mu}{2m}+\\frac{k\\hbar^2}{8\\mu}$ over $\\mu=(\\Delta p)^2$). The zero-point energy is forced by uncertainty, and it is exactly the true ground state.",
+        "hints": [
+         "You have a sum $u+v$ of two positive terms whose product is fixed by uncertainty. Which inequality helps?",
+         "AM–GM: $u+v\\ge2\\sqrt{uv}$ with $u=\\frac{(\\Delta p)^2}{2m}$, $v=\\frac k2(\\Delta x)^2$.",
+         "$2\\sqrt{uv}=\\sqrt{k/m}\\,\\Delta x\\Delta p$; now insert $\\Delta x\\Delta p\\ge\\hbar/2$."
+        ],
         "explain": "<p><b>AM–GM inequality</b> $u+v\\ge2\\sqrt{uv}$ with $u=\\frac{(\\Delta p)^2}{2m}$, $v=\\frac k2(\\Delta x)^2$: $\\ge\\sqrt{k/m}\\,\\Delta x\\Delta p$, then Heisenberg.\n    Small $\\Delta x$ forces large $\\Delta p$ and vice versa; the best compromise costs $\\frac12\\hbar\\omega$. The oscillator ground state\n    saturates every step, so this bound is the exact ground energy.</p>"
        }
       ],
@@ -998,7 +1296,8 @@
          "Look at $H$ in the Landau gauge: which coordinate does not appear? What does that mean for the corresponding momentum?",
          "$y$ is absent, so $[p_y,H]=0$: make the ansatz $\\psi=\\chi(x)e^{ik_yy}$ and replace $p_y\\to\\hbar k_y$.",
          "Factor $\\left(\\hbar k_y+\\frac{eB}cx\\right)^2=\\left(\\frac{eB}c\\right)^2(x+\\dots)^2$ and write $\\frac{eB}c=m\\omega_c$, $\\hbar=m\\omega_c\\ell^2$."
-        ]
+        ],
+        "explain": "<p><b>Why the Landau gauge helps.</b> $\\vec A=(0,Bx)$ gives $\\nabla\\times\\vec A=B\\hat z$, and $H=\\frac1{2m}\\left(p_x^2+(p_y+\\frac{eB}cx)^2\\right)$ contains $x$ but not $y$.\n    A coordinate that does not appear means its momentum commutes with $H$: $[p_y,H]=0$. So we can diagonalise both together and take $p_y$-eigenstates\n    $e^{ik_yy}$ (sheet 5 Q3: momentum generates translations, and $H$ is translation-invariant in $y$).</p>\n    <p><b>The algebra.</b> On $\\chi(x)e^{ik_yy}$, $p_y\\to\\hbar k_y$. Pull out $\\frac{eB}c=m\\omega_c$: $(\\hbar k_y+m\\omega_cx)^2=m^2\\omega_c^2(x+\\frac{\\hbar k_y}{m\\omega_c})^2$, and $\\frac\\hbar{m\\omega_c}=\\ell^2$.\n    Divided by $2m$ this is $\\frac m2\\omega_c^2(x+k_y\\ell^2)^2$: a parabola in $x$.</p>"
        },
        {
         "prompt": "(i) Landau levels.",
@@ -1007,7 +1306,8 @@
          "The $x$ equation you got is a familiar problem, only shifted. Which one?",
          "$-\\frac{\\hbar^2}{2m}\\chi''+\\frac m2\\omega_c^2(x-x_0)^2\\chi=E\\chi$: a 1D oscillator with frequency $\\omega_c$ centred at $x_0$; read off $x_0$.",
          "Take the oscillator spectrum and eigenfunctions $\\chi_n$, shifted by $x_0$. Does $E$ depend on $k_y$? What does that mean for the degeneracy?"
-        ]
+        ],
+        "explain": "<p><b>Recognise the oscillator.</b> $-\\frac{\\hbar^2}{2m}\\chi''+\\frac m2\\omega_c^2(x-x_0)^2\\chi=E\\chi$ is the 1D harmonic oscillator (script 6.1) with frequency $\\omega_c$, shifted to\n    $x_0=-k_y\\ell^2$. Shifting the coordinate does not change the spectrum, so $E_n=\\hbar\\omega_c(n+\\frac12)$ and $\\chi=\\chi_n(x-x_0)$.</p>\n    <p><b>Degeneracy.</b> $k_y$ only decides where the orbit centre $x_0$ sits, not its energy. All $k_y$ give the same $E_n$: each Landau level is hugely degenerate\n    (in a finite sample of size $L_x\\times L_y$, $k_y=2\\pi j/L_y$ and $x_0$ must lie in the sample: $\\frac{L_xL_y}{2\\pi\\ell^2}$ states per level).</p>"
        },
        {
         "prompt": "(ii) Electric field.",
@@ -1016,7 +1316,8 @@
          "What potential energy does a charge $-e$ have in $\\phi=-\\mathcal Ex$? Does $y$ appear in $H$ now?",
          "The extra term is linear in $x$: add it to the oscillator potential and complete the square, as you would for $\\frac12kx^2+Fx$.",
          "The square gives a new centre; the leftover constant depends on $k_y$. Read off $E_{n,k_y}$: what happens to the spacing and to the degeneracy?"
-        ]
+        ],
+        "explain": "<p><b>Potential energy</b> of charge $-e$ in $\\phi=-\\mathcal Ex$: $(-e)\\phi=+e\\mathcal Ex$, linear in $x$. Still no $y$, so the same ansatz works.</p>\n    <p><b>Completing the square</b> (as for $\\frac12kx^2+Fx=\\frac12k(x+F/k)^2-F^2/2k$): with $u=x+k_y\\ell^2$, $\\frac m2\\omega_c^2u^2+e\\mathcal E(u-k_y\\ell^2)$ becomes\n    $\\frac m2\\omega_c^2(u+\\frac{e\\mathcal E}{m\\omega_c^2})^2-\\frac{e^2\\mathcal E^2}{2m\\omega_c^2}-e\\mathcal Ek_y\\ell^2$. With $\\omega_c=eB/mc$: $\\frac{e^2\\mathcal E^2}{2m\\omega_c^2}=\\frac m2\\frac{\\mathcal E^2c^2}{B^2}$ and\n    $e\\mathcal E\\ell^2=\\hbar\\frac{\\mathcal Ec}B$.</p>\n    <p><b>Reading the result.</b> The shifted oscillator keeps the spacing $\\hbar\\omega_c$; the constant now depends on $k_y$, i.e. on where the orbit sits in the\n    potential slope: the degeneracy is lifted. $v_d=\\mathcal Ec/B$ is the classical $\\vec E\\times\\vec B$ drift velocity; indeed $\\partial E/\\partial(\\hbar k_y)=-v_d$ is the group velocity along $y$.</p>"
        }
       ],
       "keyPoints": [
@@ -1300,21 +1601,41 @@
        {
         "prompt": "(i) The algebra.",
         "reveal": "$[L_i,L_j]=\\varepsilon_{ikl}\\varepsilon_{jmn}[r_kp_l,r_mp_n]=i\\hbar(-\\varepsilon_{ikl}\\varepsilon_{jln}r_kp_n+\\varepsilon_{ikl}\\varepsilon_{jmk}r_mp_l)$; with $\\varepsilon\\varepsilon=\\delta\\delta-\\delta\\delta$ this is $i\\hbar(r_ip_j-r_jp_i)=i\\hbar\\varepsilon_{ijk}L_k$, since $\\varepsilon_{ijk}L_k=r_ip_j-r_jp_i$.",
+        "hints": [
+         "Write $L_i=\\varepsilon_{ikl}r_kp_l$ and $L_j=\\varepsilon_{jmn}r_mp_n$. Which basic commutator is non-zero?",
+         "Only $[r_k,p_n]=i\\hbar\\delta_{kn}$. Expand $[r_kp_l,r_mp_n]=r_k[p_l,r_m]p_n+r_m[r_k,p_n]p_l$.",
+         "Contract the two $\\varepsilon$'s with $\\varepsilon_{ikl}\\varepsilon_{imn}=\\delta_{km}\\delta_{ln}-\\delta_{kn}\\delta_{lm}$ and recognise $r_ip_j-r_jp_i=\\varepsilon_{ijk}L_k$."
+        ],
         "explain": "<p><b>Strategy:</b> write both $L$'s with $\\varepsilon$ and use $[AB,CD]$-rules: the only non-zero basic commutator is $[r_k,p_n]=i\\hbar\\delta_{kn}$,\n    so $[r_kp_l,r_mp_n]=r_k[p_l,r_m]p_n+r_m[r_k,p_n]p_l$, each term giving one Kronecker delta. Then contract two $\\varepsilon$'s with\n    $\\varepsilon_{ikl}\\varepsilon_{imn}=\\delta_{km}\\delta_{ln}-\\delta_{kn}\\delta_{lm}$ and recognise $r_ip_j-r_jp_i=\\varepsilon_{ijk}L_k$.</p>"
        },
        {
         "prompt": "$[L_3,\\vec L^2]$.",
         "reveal": "$[L_3,L_1^2+L_2^2]=[L_3,L_1]L_1+L_1[L_3,L_1]+[L_3,L_2]L_2+L_2[L_3,L_2]=i\\hbar(L_2L_1+L_1L_2-L_1L_2-L_2L_1)=0$.",
+        "hints": [
+         "Split $\\vec L^2=L_1^2+L_2^2+L_3^2$. Which part obviously commutes with $L_3$?",
+         "Product rule $[A,BC]=[A,B]C+B[A,C]$ on $L_1^2$ and $L_2^2$, with $[L_3,L_1]=i\\hbar L_2$, $[L_3,L_2]=-i\\hbar L_1$.",
+         "Write out the four terms: they cancel in pairs."
+        ],
         "explain": "<p><b>Product rule for commutators:</b> $[A,BC]=[A,B]C+B[A,C]$. Apply it to $L_1^2$ and $L_2^2$ and insert $[L_3,L_1]=i\\hbar L_2$,\n    $[L_3,L_2]=-i\\hbar L_1$: the four terms cancel in pairs. ($[L_3,L_3^2]=0$ trivially.) So $\\vec L^2$ and $L_3$ can be diagonalised together.</p>"
        },
        {
         "prompt": "(ii) The hint.",
         "reveal": "$A|\\psi\\rangle=a|\\psi\\rangle$ with $a$ real: $\\langle\\psi|AB-BA|\\psi\\rangle=(a-a)\\langle\\psi|B|\\psi\\rangle=0$.",
+        "hints": [
+         "Let $A$ act on the ket in one term and on the bra in the other.",
+         "$\\langle\\psi|AB|\\psi\\rangle$: $A$ acts to the left (self-adjoint, eigenvalue real). $\\langle\\psi|BA|\\psi\\rangle$: $A$ acts to the right.",
+         "Both give $a\\langle\\psi|B|\\psi\\rangle$."
+        ],
         "explain": "<p><b>The hint in one line:</b> $\\langle\\psi|AB|\\psi\\rangle=a\\langle\\psi|B|\\psi\\rangle$ (A acts to the left on the bra, allowed because $A$ is self-adjoint and\n    $a$ real) and $\\langle\\psi|BA|\\psi\\rangle=a\\langle\\psi|B|\\psi\\rangle$ (A acts to the right). The difference vanishes.</p>"
        },
        {
         "prompt": "(ii) The expectation values.",
         "reveal": "$[L_3,L_1L_2+L_2L_1]=2i\\hbar(L_2^2-L_1^2)$, so in $|l,m\\rangle$: $\\langle L_1^2\\rangle=\\langle L_2^2\\rangle$. With $L_1^2+L_2^2=\\vec L^2-L_3^2$: each is $\\frac{\\hbar^2}2[l(l+1)-m^2]$ (and $\\langle L_{1,2}\\rangle=0$, so these are the variances).",
+        "hints": [
+         "Compute $[L_3,L_1L_2+L_2L_1]$ with the product rule. What do you get?",
+         "The result is $2i\\hbar(L_2^2-L_1^2)$. Take its expectation in $|l,m\\rangle$, an eigenstate of $L_3$, and use the hint.",
+         "So $\\langle L_1^2\\rangle=\\langle L_2^2\\rangle$; their sum is $\\langle\\vec L^2-L_3^2\\rangle=\\hbar^2[l(l+1)-m^2]$."
+        ],
         "explain": "<p><b>Use the hint with $A=L_3$:</b> the commutator $[L_3,L_1L_2+L_2L_1]$ works out to $2i\\hbar(L_2^2-L_1^2)$, and its expectation in an $L_3$\n    eigenstate is zero. So $\\langle L_1^2\\rangle=\\langle L_2^2\\rangle$. Their sum is $\\langle\\vec L^2-L_3^2\\rangle=\\hbar^2[l(l+1)-m^2]$; each gets half. Even with\n    $m=l$ this is not zero: the angular momentum can never point exactly along $z$.</p>"
        }
       ],
@@ -1353,16 +1674,31 @@
        {
         "prompt": "(i) Antisymmetric matrices.",
         "reveal": "$\\gamma^T\\gamma=I$ gives $\\dot\\gamma(0)^T+\\dot\\gamma(0)=0$; conversely $e^{tM}$ for antisymmetric $M$ is in SO(4). So so(4) = real antisymmetric $4\\times4$ matrices, 6-dimensional.",
+        "hints": [
+         "A tangent vector at the identity is $\\dot\\gamma(0)$ for a path $\\gamma(t)$ in SO(4) with $\\gamma(0)=I$. Which condition defines SO(4)?",
+         "Differentiate $\\gamma(t)^T\\gamma(t)=I$ at $t=0$.",
+         "You get $\\dot\\gamma^T+\\dot\\gamma=0$: antisymmetric. Count the free entries of a $4\\times4$ antisymmetric matrix; check the converse with $e^{tM}$."
+        ],
         "explain": "<p><b>Lie algebra = velocities at the identity.</b> Differentiate $\\gamma(t)^T\\gamma(t)=I$ at $t=0$ (where $\\gamma=I$): $\\dot\\gamma^T+\\dot\\gamma=0$, so the\n    tangent vectors are antisymmetric. Conversely every antisymmetric $M$ gives the path $e^{tM}$ in SO(4). A $4\\times4$ antisymmetric\n    matrix has $\\binom42=6$ free entries: one rotation per plane of coordinates.</p>"
        },
        {
         "prompt": "(ii) Basis.",
         "reveal": "$A_i$: rotations in the 3D block $(1,2,3)$, $(A_i)_{jk}=-\\varepsilon_{ijk}$ ($A_1$ rotates in the 2-3 plane, etc.); $B_i$: the \"boosts\" mixing coordinate $i$ with the 4th, $(B_i)_{4i}=1$, $(B_i)_{i4}=-1$. Compute $[A_1,A_2]=A_3$, $[B_1,B_2]=A_3$, $[A_1,B_2]=B_3$, $[A_1,B_3]=-B_2$, $[A_1,B_1]=0$; the rest follows by cyclic permutation of $1,2,3$.",
+        "hints": [
+         "There are 6 coordinate planes in 4D. How would you split them into 3 + 3?",
+         "$A_i$: rotations inside the first three coordinates, $(A_i)_{jk}=-\\varepsilon_{ijk}$. $B_i$: rotations mixing coordinate $i$ with the 4th.",
+         "Multiply out a few $4\\times4$ commutators explicitly ($[A_1,A_2]$, $[B_1,B_2]$, $[A_1,B_2]$); get the rest by cycling 1→2→3."
+        ],
         "explain": "<p><b>Split the 6 planes:</b> three planes inside the first three coordinates (ordinary rotations $A_i$, which satisfy the so(3) relations)\n    and three planes mixing coordinate $i$ with the fourth ($B_i$). Compute the matrix commutators explicitly for a few pairs; the others\n    follow by relabelling 1→2→3.</p>"
        },
        {
         "prompt": "(iii) Two commuting su(2).",
         "reveal": "$X_i=\\frac12(A_i+B_i)$, $Y_i=\\frac12(A_i-B_i)$: $[X_i,X_j]=\\varepsilon_{ijk}X_k$, $[Y_i,Y_j]=\\varepsilon_{ijk}Y_k$, $[X_i,Y_j]=0$. In hydrogen these are $\\frac12(\\vec L\\pm\\vec D)$ built from $\\vec L$ and the Runge-Lenz vector: the origin of the $n^2$ degeneracy.",
+        "hints": [
+         "$A$ and $B$ do not decouple. Try sums and differences.",
+         "Define $X_i=\\frac12(A_i+B_i)$, $Y_i=\\frac12(A_i-B_i)$ and compute their commutators using (ii).",
+         "$[X_i,Y_j]$ contains $[A_i,A_j]-[B_i,B_j]$ and $[B_i,A_j]-[A_i,B_j]$: both cancel."
+        ],
         "explain": "<p><b>Decouple:</b> the combinations $X=\\frac12(A+B)$ and $Y=\\frac12(A-B)$ each close on themselves and commute with each other: two\n    independent copies of su(2). In hydrogen $\\vec L$ and the Runge–Lenz vector play the roles of $A$ and $B$, so the symmetry is two\n    commuting \"spins\", and that is what produces the $n^2$ degeneracy (sheet 11).</p>"
        }
       ],
@@ -1401,21 +1737,41 @@
        {
         "prompt": "(i) Commutators.",
         "reveal": "Using $[a,a^\\dagger]=1$ and that $a$’s commute with $b$’s: $2[J_3,J_+]=a^\\dagger b+a^\\dagger b$, $2[J_3,J_-]=-2b^\\dagger a$, $[J_+,J_-]=a^\\dagger(1+b^\\dagger b)a-b^\\dagger(1+a^\\dagger a)b=a^\\dagger a-b^\\dagger b=2J_3$.",
+        "hints": [
+         "Each $J$ is quadratic in ladder operators. What do you need besides $[a,a^\\dagger]=[b,b^\\dagger]=1$?",
+         "$a$'s commute with $b$'s. Use $[N_a,a^\\dagger]=a^\\dagger$, $[N_b,b]=-b$ for $[J_3,J_\\pm]$.",
+         "For $[J_+,J_-]=a^\\dagger bb^\\dagger a-b^\\dagger aa^\\dagger b$ replace $bb^\\dagger=1+N_b$, $aa^\\dagger=1+N_a$; the quartic terms cancel."
+        ],
         "explain": "<p><b>Tools:</b> $[a,a^\\dagger]=1$, $[b,b^\\dagger]=1$, everything with $a$ commutes with everything with $b$. Each $J$ is quadratic, so each\n    commutator reduces to one use of $[a,a^\\dagger]=1$ or $[b,b^\\dagger]=1$. For $[J_+,J_-]$: $a^\\dagger bb^\\dagger a-b^\\dagger aa^\\dagger b$; use $bb^\\dagger=1+b^\\dagger b$ and\n    $aa^\\dagger=1+a^\\dagger a$; the quartic terms cancel, leaving $a^\\dagger a-b^\\dagger b=2J_3$.</p>"
        },
        {
         "prompt": "(ii) $\\vec J^2$.",
         "reveal": "$\\vec J^2=\\frac14(N_a-N_b)^2+\\frac12\\left(N_a(1+N_b)+N_b(1+N_a)\\right)=\\frac14(N_a+N_b)^2+\\frac12(N_a+N_b)=\\frac N2\\left(\\frac N2+1\\right)$.",
+        "hints": [
+         "Write $\\vec J^2$ with $J_\\pm$: $\\vec J^2=J_3^2+\\frac12(J_+J_-+J_-J_+)$.",
+         "Express $J_+J_-=a^\\dagger bb^\\dagger a$ and $J_-J_+$ through $N_a$, $N_b$.",
+         "Collect: $\\frac14(N_a-N_b)^2+\\frac12(N_a+N_b+2N_aN_b)=\\frac14(N_a+N_b)^2+\\frac12(N_a+N_b)$."
+        ],
         "explain": "<p>$\\vec J^2=J_3^2+\\frac12(J_+J_-+J_-J_+)$. Express everything with number operators $N_a=a^\\dagger a$, $N_b=b^\\dagger b$ (again using\n    $aa^\\dagger=N_a+1$); it simplifies to $\\frac N2(\\frac N2+1)$, i.e. $j(j+1)$ with $j=N/2$.</p>"
        },
        {
         "prompt": "(iii)-(iv) Action and relabelling.",
         "reveal": "$J_+|n_a,n_b\\rangle=\\sqrt{n_b(n_a+1)}|n_a+1,n_b-1\\rangle$, $J_-|n_a,n_b\\rangle=\\sqrt{n_a(n_b+1)}|n_a-1,n_b+1\\rangle$, $J_3=\\frac12(n_a-n_b)$. With $n_a=j+m$, $n_b=j-m$: $J_\\pm|j,m\\rangle=\\sqrt{j(j+1)-m(m\\pm1)}|j,m\\pm1\\rangle$, $J_3|j,m\\rangle=m|j,m\\rangle$: the spin-$j$ representation (Schwinger representation).",
+        "hints": [
+         "What do $a^\\dagger$ and $b$ do to $|n_a,n_b\\rangle$ (square-root factors)?",
+         "$J_+=a^\\dagger b$: $b$ lowers $n_b$ ($\\sqrt{n_b}$), $a^\\dagger$ raises $n_a$ ($\\sqrt{n_a+1}$).",
+         "Substitute $n_a=j+m$, $n_b=j-m$ and rewrite $(j-m)(j+m+1)=j(j+1)-m(m+1)$."
+        ],
         "explain": "<p><b>Action on number states:</b> $J_+=a^\\dagger b$ moves one quantum from $b$ to $a$ with the usual square-root factors. Relabel\n    $n_a=j+m$, $n_b=j-m$: the factor $\\sqrt{n_b(n_a+1)}=\\sqrt{(j-m)(j+m+1)}=\\sqrt{j(j+1)-m(m+1)}$, the standard spin formula. Two oscillators\n    \"are\" a spin: Schwinger's trick.</p>"
        },
        {
         "prompt": "(v) Hidden symmetry.",
         "reveal": "$[J_+,N_a+N_b]=[a^\\dagger,N_a]b+a^\\dagger[b,N_b]=-a^\\dagger b+a^\\dagger b=0$, same for $J_-$, $J_3$. The level $E=\\hbar\\omega(N+1)$ is the spin $j=N/2$ multiplet: dimension $N+1$, exactly its degeneracy.",
+        "hints": [
+         "Does $J_+=a^\\dagger b$ change the total number of quanta?",
+         "Compute $[J_+,N_a+N_b]$ with $[a^\\dagger,N_a]=-a^\\dagger$, $[b,N_b]=b$.",
+         "So the $J$'s commute with $H=\\hbar\\omega(N+1)$: level $N$ is the spin $j=N/2$ multiplet. Its dimension?"
+        ],
         "explain": "<p>$J_+$ moves a quantum but does not create or destroy one, so $N=N_a+N_b$ is unchanged: the $J$'s commute with $N$, hence with $H$. Each\n    energy level $N$ is the spin-$N/2$ multiplet, dimension $N+1$, which explains the degeneracy found in sheet 7.</p>"
        }
       ],
@@ -1459,16 +1815,31 @@
        {
         "prompt": "(i) Sketch.",
         "reveal": "Symmetric well with minimum $-\\hbar^2/m$ at $x=0$, going to 0 at $\\pm\\infty$. Ground state: even, no node, localised in the well, decaying outside.",
+        "hints": [
+         "What does $\\mathrm{sech}^2x=1/\\cosh^2x$ look like? Value at 0, behaviour for large $|x|$?",
+         "A bell of height 1 at $x=0$, decaying like $4e^{-2|x|}$: $V$ is a smooth symmetric well of depth $\\hbar^2/m$.",
+         "Ground state: even, no node, peaked at 0, decaying exponentially outside."
+        ],
         "explain": "<p>$\\mathrm{sech}^2x=1/\\cosh^2x$ is a bell: 1 at $x=0$, decaying like $4e^{-2|x|}$. So $V$ is a smooth well of depth $\\hbar^2/m$. A ground state\n    is even, without nodes, and decays outside.</p>"
        },
        {
         "prompt": "(ii) Factorisation.",
         "reveal": "$A^\\dagger=-\\partial_x+\\tanh x$, $A^\\dagger A\\psi=-\\psi^{\\prime\\prime}+(\\tanh^2x-\\tanh^\\prime x)\\psi=-\\psi^{\\prime\\prime}+(1-2\\,\\mathrm{sech}^2x)\\psi=\\frac{2m}{\\hbar^2}H\\psi+\\psi=(\\epsilon+1)\\psi$.",
+        "hints": [
+         "Find $A^\\dagger$ first (what is the adjoint of $\\partial_x$?), then apply $A^\\dagger A$ to a test function $\\psi$.",
+         "$A^\\dagger=-\\partial_x+\\tanh x$. Multiply out: the terms $\\pm\\tanh x\\,\\psi'$ cancel; you are left with $-\\psi''-\\tanh'\\psi+\\tanh^2\\psi$.",
+         "Use $\\tanh'=\\mathrm{sech}^2$ and $\\tanh^2=1-\\mathrm{sech}^2$, then compare with $\\frac{2m}{\\hbar^2}H$."
+        ],
         "explain": "<p><b>Factorisation method:</b> write $H$ (up to a constant) as $A^\\dagger A$. Compute $(-\\partial_x+\\tanh)(\\partial_x+\\tanh)\\psi=-\\psi''-\\tanh'\\psi+\\tanh^2\\psi$\n    (the cross terms $\\pm\\tanh\\,\\psi'$ cancel). With $\\tanh'=\\mathrm{sech}^2$ and $\\tanh^2=1-\\mathrm{sech}^2$: $-\\psi''+(1-2\\mathrm{sech}^2x)\\psi$, which is\n    $\\frac{2m}{\\hbar^2}H\\psi+\\psi$.</p>"
        },
        {
         "prompt": "(iii) Bound and ground state.",
         "reveal": "$\\langle\\chi|A^\\dagger A|\\chi\\rangle=\\|A\\chi\\|^2\\ge0$ gives $\\epsilon\\ge-1$, saturated when $A\\psi_0=0$: $\\psi_0^\\prime=-\\tanh x\\,\\psi_0$, $\\psi_0=\\frac{1}{\\sqrt2\\cosh x}$, $E_0=-\\frac{\\hbar^2}{2m}$.",
+        "hints": [
+         "Why is $\\langle\\chi|A^\\dagger A|\\chi\\rangle\\ge0$ for every $\\chi$?",
+         "It equals $\\|A\\chi\\|^2$. So $\\epsilon+1\\ge0$, with equality iff $A\\psi_0=0$ (as $a|0\\rangle=0$ for the oscillator).",
+         "$A\\psi_0=0$ is $\\psi_0'=-\\tanh x\\,\\psi_0$: integrate ($\\int\\tanh=\\ln\\cosh$) and normalise."
+        ],
         "explain": "<p><b>Why $A^\\dagger A\\ge0$:</b> $\\langle\\chi|A^\\dagger A|\\chi\\rangle=\\langle A\\chi|A\\chi\\rangle=\\|A\\chi\\|^2$. So $\\epsilon+1\\ge0$ for every eigenvalue, with equality\n    exactly when $A\\psi=0$, a first-order equation: $\\psi'=-\\tanh x\\,\\psi$, solved by $1/\\cosh x$. This is the same trick as $a|0\\rangle=0$ for the\n    oscillator.</p>"
        }
       ],
@@ -1505,23 +1876,53 @@
       "steps": [
        {
         "prompt": "Factorisation.",
-        "reveal": "$q=x$ gives the oscillator $H_\\pm=-\\frac{d^2}{dx^2}+x^2\\pm1$. In general set $a=q+\\frac d{dx}$, $a^\\dagger=q-\\frac d{dx}$: $[a,a^\\dagger]=2q^\\prime$, and $a^\\dagger a=-\\frac{d^2}{dx^2}+q^2-q^\\prime=H_-$, $aa^\\dagger=H_+$."
+        "reveal": "$q=x$ gives the oscillator $H_\\pm=-\\frac{d^2}{dx^2}+x^2\\pm1$. In general set $a=q+\\frac d{dx}$, $a^\\dagger=q-\\frac d{dx}$: $[a,a^\\dagger]=2q^\\prime$, and $a^\\dagger a=-\\frac{d^2}{dx^2}+q^2-q^\\prime=H_-$, $aa^\\dagger=H_+$.",
+        "hints": [
+         "Compare with Q1 and with the oscillator: can you write $H_\\pm$ as a product of two first-order operators?",
+         "Try $a=q+\\frac d{dx}$, $a^\\dagger=q-\\frac d{dx}$ and compute $a^\\dagger a\\psi$ and $aa^\\dagger\\psi$ on a test function.",
+         "The cross terms give $\\mp q'$: $a^\\dagger a=H_-$, $aa^\\dagger=H_+$."
+        ],
+        "explain": "<p><b>The idea</b> is the oscillator trick of script 6.1 and Q1: write $H$ as $a^\\dagger a$, because then positivity and ladder relations come for free.\n    For the oscillator ($q=x$), $a=x+\\frac d{dx}$ and $a^\\dagger a=-\\frac{d^2}{dx^2}+x^2-1$.</p>\n    <p><b>Check in general:</b> $a^\\dagger a\\psi=(q-\\frac d{dx})(q\\psi+\\psi')=q^2\\psi+q\\psi'-(q\\psi)'-\\psi''=-\\psi''+q^2\\psi-q'\\psi$. The other order gives $+q'$. So $H_-=a^\\dagger a$,\n    $H_+=aa^\\dagger$, and $[a,a^\\dagger]=H_+-H_-=2q'$. ($a^\\dagger$ is the adjoint because $\\frac d{dx}$ is anti-hermitian and $q$ real.)</p>"
        },
        {
         "prompt": "(a) Positivity.",
-        "reveal": "$\\langle\\psi|H_-|\\psi\\rangle=\\|a\\psi\\|^2\\ge0$, $\\langle\\psi|H_+|\\psi\\rangle=\\|a^\\dagger\\psi\\|^2\\ge0$."
+        "reveal": "$\\langle\\psi|H_-|\\psi\\rangle=\\|a\\psi\\|^2\\ge0$, $\\langle\\psi|H_+|\\psi\\rangle=\\|a^\\dagger\\psi\\|^2\\ge0$.",
+        "hints": [
+         "Write $\\langle\\psi|a^\\dagger a|\\psi\\rangle$ as a norm.",
+         "$\\langle\\psi|a^\\dagger a\\psi\\rangle=\\langle a\\psi|a\\psi\\rangle$; same with $a\\leftrightarrow a^\\dagger$ for $H_+$.",
+         "A norm squared is $\\ge0$."
+        ],
+        "explain": "<p>$\\langle\\psi|a^\\dagger a|\\psi\\rangle=\\langle a\\psi|a\\psi\\rangle$ is the definition of the adjoint read backwards; a squared norm is never negative. Same for $aa^\\dagger$ with\n    $a^\\dagger\\psi$. (This is what Q1 used to show $\\epsilon\\ge-1$.)</p>"
        },
        {
         "prompt": "(b) Same spectrum.",
-        "reveal": "If $H_-\\psi=\\lambda\\psi$ then $H_+(a\\psi)=aa^\\dagger a\\psi=\\lambda\\,a\\psi$ with $\\|a\\psi\\|^2=\\lambda\\|\\psi\\|^2$: for $\\lambda\\ne0$, $a\\psi\\ne0$ is an eigenvector of $H_+$. Likewise $a^\\dagger$ maps eigenvectors of $H_+$ to $H_-$. So the nonzero eigenvalues agree, with equal multiplicities."
+        "reveal": "If $H_-\\psi=\\lambda\\psi$ then $H_+(a\\psi)=aa^\\dagger a\\psi=\\lambda\\,a\\psi$ with $\\|a\\psi\\|^2=\\lambda\\|\\psi\\|^2$: for $\\lambda\\ne0$, $a\\psi\\ne0$ is an eigenvector of $H_+$. Likewise $a^\\dagger$ maps eigenvectors of $H_+$ to $H_-$. So the nonzero eigenvalues agree, with equal multiplicities.",
+        "hints": [
+         "If $H_-\\psi=\\lambda\\psi$, apply $a$ to both sides. What is $H_+(a\\psi)$?",
+         "$H_+a\\psi=aa^\\dagger a\\psi=aH_-\\psi=\\lambda a\\psi$. But is $a\\psi\\ne0$? Compute $\\|a\\psi\\|^2$.",
+         "$\\|a\\psi\\|^2=\\langle\\psi|H_-|\\psi\\rangle=\\lambda\\|\\psi\\|^2\\neq0$ for $\\lambda\\neq0$. The reverse map is $a^\\dagger$."
+        ],
+        "explain": "<p><b>Intertwining.</b> The key identity is $aH_-=a(a^\\dagger a)=(aa^\\dagger)a=H_+a$: $a$ carries eigenvectors of $H_-$ to eigenvectors of $H_+$ with the same eigenvalue,\n    and $a^\\dagger$ carries them back ($a^\\dagger H_+=H_-a^\\dagger$).</p>\n    <p><b>The catch</b> is that $a\\psi$ might be zero. Its norm is $\\|a\\psi\\|^2=\\langle\\psi|H_-|\\psi\\rangle=\\lambda\\|\\psi\\|^2$, nonzero exactly when $\\lambda\\ne0$. The maps are injective on each\n    eigenspace and go both ways, so multiplicities agree too. Only $\\lambda=0$ can be unpaired.</p>"
        },
        {
         "prompt": "(c) Zero modes.",
-        "reveal": "$H_-\\psi=0\\iff a\\psi=0$: $\\psi^\\prime+q\\psi=0$, $\\psi_-=e^{-Q}$ with $Q^\\prime=q$. $H_+\\psi=0\\iff a^\\dagger\\psi=0$: $\\psi_+=e^{+Q}$. Both normalisable is impossible: $\\langle\\psi_-|\\psi_+\\rangle=\\int e^{-Q}e^{Q}dx=\\infty$. So $\\lambda=0$ belongs to $H_-$ iff $e^{-Q}\\in L^2$ ($Q\\to+\\infty$ at both ends, e.g. $q>0$ far right, $q<0$ far left: the oscillator), to $H_+$ iff $e^{+Q}\\in L^2$. Changing $q$ on a bounded interval only changes $Q$ by constants outside it: the answer depends only on the asymptotics."
+        "reveal": "$H_-\\psi=0\\iff a\\psi=0$: $\\psi^\\prime+q\\psi=0$, $\\psi_-=e^{-Q}$ with $Q^\\prime=q$. $H_+\\psi=0\\iff a^\\dagger\\psi=0$: $\\psi_+=e^{+Q}$. Both normalisable is impossible: $\\langle\\psi_-|\\psi_+\\rangle=\\int e^{-Q}e^{Q}dx=\\infty$. So $\\lambda=0$ belongs to $H_-$ iff $e^{-Q}\\in L^2$ ($Q\\to+\\infty$ at both ends, e.g. $q>0$ far right, $q<0$ far left: the oscillator), to $H_+$ iff $e^{+Q}\\in L^2$. Changing $q$ on a bounded interval only changes $Q$ by constants outside it: the answer depends only on the asymptotics.",
+        "hints": [
+         "$H_-\\psi=0$ means $\\|a\\psi\\|=0$. Which first-order equation is that?",
+         "$a\\psi=0$: $\\psi'=-q\\psi$, so $\\psi_-=e^{-Q}$ with $Q'=q$. Likewise $a^\\dagger\\psi=0$ gives $\\psi_+=e^{+Q}$.",
+         "Can $e^{-Q}$ and $e^{Q}$ both be square integrable? Look at $\\int e^{-Q}e^Qdx$. Which asymptotics of $Q$ make $e^{-Q}$ normalisable?"
+        ],
+        "explain": "<p><b>Zero modes</b> solve a first-order equation: $H_-\\psi=0\\Leftrightarrow\\|a\\psi\\|=0\\Leftrightarrow\\psi'=-q\\psi$, so $\\psi_-=e^{-Q}$, $Q=\\int q$. For $H_+$: $\\psi_+=e^{+Q}$.</p>\n    <p><b>At most one:</b> $e^{-Q}\\cdot e^{Q}=1$, so if both were in $L^2$, Cauchy–Schwarz would give $\\int1\\,dx\\le\\|\\psi_-\\|\\|\\psi_+\\|<\\infty$, a contradiction.\n    $e^{-Q}\\in L^2$ needs $Q\\to+\\infty$ at both ends ($q>0$ far right, $q<0$ far left, like the oscillator $q=x$); $e^{Q}\\in L^2$ needs the opposite signs.</p>\n    <p><b>Topological:</b> changing $q$ on a bounded interval changes $Q$ outside it only by a constant; normalisability depends only on the signs of $q$ at $\\pm\\infty$.</p>"
        },
        {
         "prompt": "(ii) $q=x+gx^2$.",
-        "reveal": "$q^2\\pm q^\\prime=x^2(1+gx)^2\\pm(1+2gx)$: double wells with minima near $x=0$ and $x=-1/g$; the sign $\\pm$ decides which is deeper. The reflection $(U\\psi)(x)=\\psi(-x-1/g)$ about $x_0=-\\frac1{2g}$ maps $x^2(1+gx)^2$ to itself and $1+2gx\\to-(1+2gx)$: $U^*H_+U=H_-$. So $\\lambda=0$ is an eigenvalue of both or neither; by (c) neither: $Q=\\frac{x^2}2+\\frac{gx^3}3\\to\\pm\\infty$ for $x\\to\\pm\\infty$, so $e^{\\pm Q}$ is never normalisable. For $g\\to0$ one well escapes to $-\\infty$; at $g=0$ the oscillator remains, $Q\\to+\\infty$ at both ends and $H_-$ has the zero mode $e^{-x^2/2}$."
+        "reveal": "$q^2\\pm q^\\prime=x^2(1+gx)^2\\pm(1+2gx)$: double wells with minima near $x=0$ and $x=-1/g$; the sign $\\pm$ decides which is deeper. The reflection $(U\\psi)(x)=\\psi(-x-1/g)$ about $x_0=-\\frac1{2g}$ maps $x^2(1+gx)^2$ to itself and $1+2gx\\to-(1+2gx)$: $U^*H_+U=H_-$. So $\\lambda=0$ is an eigenvalue of both or neither; by (c) neither: $Q=\\frac{x^2}2+\\frac{gx^3}3\\to\\pm\\infty$ for $x\\to\\pm\\infty$, so $e^{\\pm Q}$ is never normalisable. For $g\\to0$ one well escapes to $-\\infty$; at $g=0$ the oscillator remains, $Q\\to+\\infty$ at both ends and $H_-$ has the zero mode $e^{-x^2/2}$.",
+        "hints": [
+         "Write $q^2\\pm q'$ for $q=x+gx^2$. Where are the minima of $x^2(1+gx)^2$?",
+         "Minima at $x=0$ and $x=-1/g$, symmetric about $x_0=-1/2g$. What does the reflection $x\\to-x-1/g$ do to $q^2$ and to $q'=1+2gx$?",
+         "$q^2$ is invariant, $q'\\to-q'$: the reflection maps $H_+$ to $H_-$. Then use (c): $Q=\\frac{x^2}2+\\frac{gx^3}3$ goes to $\\pm\\infty$ at the two ends."
+        ],
+        "explain": "<p><b>The potentials</b> $x^2(1+gx)^2\\pm(1+2gx)$: the first term is a symmetric double well with zeros at $x=0$ and $x=-1/g$, mirror-symmetric about $x_0=-\\frac1{2g}$\n    (check: $x\\to-x-\\frac1g$ maps $x(1+gx)$ to itself). The term $\\pm q'=\\pm(1+2gx)$ is odd about $x_0$ and tilts the double well; $H_+$ and $H_-$ are tilted opposite ways.</p>\n    <p><b>Unitary equivalence:</b> the reflection $U$ about $x_0$ is unitary, leaves $-\\frac{d^2}{dx^2}$ and $q^2$ unchanged and flips $q'$, so $U^*H_+U=H_-$: the spectra are identical,\n    including $\\lambda=0$. By (c) both have it or neither, and at most one can: neither. Consistent: $q\\sim gx^2$ has the same sign at both ends.</p>\n    <p><b>$g\\to0$:</b> the second well runs off to $-\\infty$, the signs of $q$ at $-\\infty$ change, and $H_-$ gains the oscillator zero mode $e^{-x^2/2}$. A level appears &ldquo;from\n    infinity&rdquo;: the zero-mode count jumps only when the asymptotics change.</p>"
        }
       ],
       "keyPoints": [
@@ -1559,15 +1960,33 @@
       "steps": [
        {
         "prompt": "(i) Two disjoint pieces.",
-        "reveal": "$\\psi=\\frac1{\\sqrt2}(\\psi_++\\psi_-)$, normalised pieces with $\\mathrm{supp}\\,\\psi_+\\subset\\{|\\vec x|>a_0\\}$, $\\mathrm{supp}\\,\\psi_-\\subset\\{|\\vec x|<\\varepsilon a_0\\}$. Disjoint supports: $\\langle f\\rangle_\\psi=\\frac12(\\langle f\\rangle_++\\langle f\\rangle_-)$ for every $f(\\vec x)$. So $\\langle\\vec x^2\\rangle\\ge\\frac{a_0^2}2$ (from the far piece) and $\\left\\langle\\frac1{|\\vec x|}\\right\\rangle\\ge\\frac1{2\\varepsilon a_0}$ (from the near piece)."
+        "reveal": "$\\psi=\\frac1{\\sqrt2}(\\psi_++\\psi_-)$, normalised pieces with $\\mathrm{supp}\\,\\psi_+\\subset\\{|\\vec x|>a_0\\}$, $\\mathrm{supp}\\,\\psi_-\\subset\\{|\\vec x|<\\varepsilon a_0\\}$. Disjoint supports: $\\langle f\\rangle_\\psi=\\frac12(\\langle f\\rangle_++\\langle f\\rangle_-)$ for every $f(\\vec x)$. So $\\langle\\vec x^2\\rangle\\ge\\frac{a_0^2}2$ (from the far piece) and $\\left\\langle\\frac1{|\\vec x|}\\right\\rangle\\ge\\frac1{2\\varepsilon a_0}$ (from the near piece).",
+        "hints": [
+         "Follow the hint: one piece far out, one piece very close to the nucleus. Why do disjoint supports help?",
+         "With disjoint supports, cross terms vanish: $\\langle f(\\vec x)\\rangle_\\psi=\\frac12(\\langle f\\rangle_++\\langle f\\rangle_-)$.",
+         "Bound $\\langle\\vec x^2\\rangle$ from below by the far piece only, and $\\langle1/|\\vec x|\\rangle$ from below by the near piece only."
+        ],
+        "explain": "<p><b>What the heuristic claims.</b> Uncertainty ties $\\langle\\vec p^2\\rangle$ to $\\langle\\vec x^2\\rangle$, so a tight state should cost kinetic energy. But the Coulomb term needs $\\langle1/r\\rangle$, which\n    is a different moment of the distribution. The counterexample exploits exactly that difference.</p>\n    <p><b>Disjoint supports:</b> if $\\psi_+$ and $\\psi_-$ never overlap, $|\\psi|^2=\\frac12(|\\psi_+|^2+|\\psi_-|^2)$ pointwise (no cross term), so every position average is the mean of the two.\n    Positive integrands: dropping one piece gives a lower bound. $\\langle\\vec x^2\\rangle\\ge\\frac12a_0^2$ from the far piece, $\\langle1/r\\rangle\\ge\\frac1{2\\varepsilon a_0}$ from the near piece.</p>"
        },
        {
         "prompt": "(i) The bound fails.",
-        "reveal": "The lower bound is at most $\\frac{3\\hbar^2}{8m}\\frac2{a_0^2}-\\frac{e^2}{2\\varepsilon a_0}=\\frac{e^2}{a_0}\\left(\\frac34-\\frac1{2\\varepsilon}\\right)\\to-\\infty$ for $\\varepsilon\\to0$ (using $\\frac{\\hbar^2}{ma_0^2}=\\frac{e^2}{a_0}$). The heuristic fails because $\\langle\\vec x^2\\rangle$ can be kept large by a far piece while a near piece makes $\\langle1/r\\rangle$ huge."
+        "reveal": "The lower bound is at most $\\frac{3\\hbar^2}{8m}\\frac2{a_0^2}-\\frac{e^2}{2\\varepsilon a_0}=\\frac{e^2}{a_0}\\left(\\frac34-\\frac1{2\\varepsilon}\\right)\\to-\\infty$ for $\\varepsilon\\to0$ (using $\\frac{\\hbar^2}{ma_0^2}=\\frac{e^2}{a_0}$). The heuristic fails because $\\langle\\vec x^2\\rangle$ can be kept large by a far piece while a near piece makes $\\langle1/r\\rangle$ huge.",
+        "hints": [
+         "Insert those two estimates into the lower bound. What happens as $\\varepsilon\\to0$?",
+         "Use $\\frac{\\hbar^2}{ma_0^2}=\\frac{e^2}{a_0}$ to put both terms in units of $e^2/a_0$.",
+         "The first term stays $\\sim\\frac34$, the second $\\sim-\\frac1{2\\varepsilon}$: the bound goes to $-\\infty$. Which quantity did the heuristic not control?"
+        ],
+        "explain": "<p><b>Insert:</b> the lower bound $\\frac{3\\hbar^2}{8m\\langle\\vec x^2\\rangle}-e^2\\langle1/r\\rangle$ gets smaller when $\\langle\\vec x^2\\rangle$ grows and when $\\langle1/r\\rangle$ grows, so it is at most\n    $\\frac{3\\hbar^2}{4ma_0^2}-\\frac{e^2}{2\\varepsilon a_0}$. With $a_0=\\frac{\\hbar^2}{me^2}$, $\\frac{\\hbar^2}{ma_0^2}=\\frac{e^2}{a_0}$, so it is $\\frac{e^2}{a_0}(\\frac34-\\frac1{2\\varepsilon})\\to-\\infty$.</p>\n    <p><b>Lesson:</b> the true $\\langle H\\rangle$ of this state is fine (the near piece has huge kinetic energy), but the inequality chain threw that information away: the global $\\langle\\vec x^2\\rangle$\n    cannot see a small, sharp piece near the nucleus.</p>"
        },
        {
         "prompt": "(ii) Hardy.",
-        "reveal": "$H=\\frac{e^2}{a_0}\\left(\\frac{a_0^2}2\\frac{\\vec p^2}{\\hbar^2}-\\frac{a_0}{|\\vec x|}\\right)$, so with Hardy $\\langle H\\rangle\\ge\\frac{e^2}{8a_0}\\left\\langle s^2-8s\\right\\rangle$ with $s=\\frac{a_0}{|\\vec x|}$. Since $s^2-8s=(s-4)^2-16\\ge-16$: $\\langle H\\rangle\\ge-\\frac{2e^2}{a_0}$, so $C=\\frac{2e^2}{a_0}$ (four times the true binding $\\frac{e^2}{2a_0}=13.6$ eV). Hardy works because it bounds $\\langle1/r^2\\rangle$ by the kinetic energy <i>locally</i>, not through $\\langle r^2\\rangle$."
+        "reveal": "$H=\\frac{e^2}{a_0}\\left(\\frac{a_0^2}2\\frac{\\vec p^2}{\\hbar^2}-\\frac{a_0}{|\\vec x|}\\right)$, so with Hardy $\\langle H\\rangle\\ge\\frac{e^2}{8a_0}\\left\\langle s^2-8s\\right\\rangle$ with $s=\\frac{a_0}{|\\vec x|}$. Since $s^2-8s=(s-4)^2-16\\ge-16$: $\\langle H\\rangle\\ge-\\frac{2e^2}{a_0}$, so $C=\\frac{2e^2}{a_0}$ (four times the true binding $\\frac{e^2}{2a_0}=13.6$ eV). Hardy works because it bounds $\\langle1/r^2\\rangle$ by the kinetic energy <i>locally</i>, not through $\\langle r^2\\rangle$.",
+        "hints": [
+         "Write $H$ in units of $e^2/a_0$ with the dimensionless $s=a_0/|\\vec x|$. Then apply Hardy to the kinetic term.",
+         "Hardy: $\\langle\\vec p^2/\\hbar^2\\rangle\\ge\\langle1/4\\vec x^2\\rangle$, so the kinetic term is $\\ge\\frac{e^2}{8a_0}\\langle s^2\\rangle$.",
+         "You get $\\frac{e^2}{8a_0}\\langle s^2-8s\\rangle$. Complete the square."
+        ],
+        "explain": "<p><b>Why Hardy works:</b> it compares $\\vec p^2$ with $1/r^2$ in the same state, locally, so a sharp piece near $r=0$ is charged its kinetic cost.</p>\n    <p><b>The algebra:</b> $\\frac{\\vec p^2}{2m}=\\frac{\\hbar^2}{2m}\\frac{\\vec p^2}{\\hbar^2}=\\frac{e^2a_0}2\\frac{\\vec p^2}{\\hbar^2}$ (using $\\frac{\\hbar^2}m=e^2a_0$), so $H=\\frac{e^2}{a_0}\\left(\\frac{a_0^2}2\\frac{\\vec p^2}{\\hbar^2}-s\\right)$ with $s=a_0/r$.\n    Hardy: $\\frac{a_0^2}2\\langle\\frac{\\vec p^2}{\\hbar^2}\\rangle\\ge\\frac{a_0^2}8\\langle\\frac1{r^2}\\rangle=\\frac18\\langle s^2\\rangle$. Then $\\frac18(s^2-8s)=\\frac18((s-4)^2-16)\\ge-2$ pointwise, so $\\langle H\\rangle\\ge-\\frac{2e^2}{a_0}$.</p>\n    <p>The true ground energy is $-\\frac{e^2}{2a_0}$: the bound is four times too low, but finite, and finiteness is all stability needs.</p>"
        }
       ],
       "keyPoints": [
@@ -1603,16 +2022,31 @@
        {
         "prompt": "(i) Why finite means discrete.",
         "reveal": "A continuum would be summed over a continuum of values with infinite weight: e.g. $V=0$ gives $\\int d^dp\\,e^{-\\beta p^2/2m}\\langle p|p\\rangle=\\infty$ ($\\delta(0)$). Rigorously: $e^{-\\beta H}$ is then trace class, its spectrum is discrete, hence that of $H$.",
+        "hints": [
+         "For a discrete spectrum $Z=\\sum_ne^{-\\beta E_n}$. What would a continuous part of the spectrum contribute?",
+         "Try $V=0$: compute the trace in momentum states. What is $\\langle p|p\\rangle$?",
+         "$\\langle p|p\\rangle=\\delta(0)=\\infty$: continuous spectrum gives infinite weight, so $Z<\\infty$ excludes it."
+        ],
         "explain": "<p><b>Idea:</b> $Z=\\sum_ne^{-\\beta E_n}$ for discrete levels. A continuous part of the spectrum contributes an integral over states that\n    are not normalisable, and each of them comes with an infinite weight ($\\langle p|p\\rangle=\\delta(0)$). So a finite $Z$ rules out continuous\n    spectrum.</p>"
        },
        {
         "prompt": "(ii) Golden-Thompson.",
         "reveal": "$Z\\le\\int d^dq\\,\\langle q|e^{-\\beta T}|q\\rangle e^{-\\beta V(q)}$ ($V$ diagonal in $|q\\rangle$); inserting momentum states with $\\langle q|p\\rangle=(2\\pi\\hbar)^{-d/2}e^{ip\\cdot q/\\hbar}$: $\\langle q|e^{-\\beta T}|q\\rangle=(2\\pi\\hbar)^{-d}\\int d^dp\\,e^{-\\beta p^2/2m}$.",
+        "hints": [
+         "Golden–Thompson lets you split the exponential. In which basis is each factor simple?",
+         "Take the trace in position states: $e^{-\\beta V}$ is a number $e^{-\\beta V(q)}$ there. For $\\langle q|e^{-\\beta T}|q\\rangle$ insert momentum states.",
+         "$|\\langle q|p\\rangle|^2=(2\\pi\\hbar)^{-d}$; the $p$ integral is a Gaussian."
+        ],
         "explain": "<p>Golden–Thompson lets us split $e^{-\\beta(T+V)}$ into $e^{-\\beta T}e^{-\\beta V}$ inside the trace. Take the trace in position states: $e^{-\\beta V}$ is\n    just a number there; for $e^{-\\beta T}$ insert momentum states ($T$ is diagonal there) with $|\\langle q|p\\rangle|^2=(2\\pi\\hbar)^{-d}$. The result is\n    the classical partition function: quantum $Z$ is bounded by classical $Z$.</p>"
        },
        {
         "prompt": "(iii) Criterion and example.",
         "reveal": "Sufficient: $\\int d^dq\\,e^{-\\beta V(q)}<\\infty$ for all $\\beta>0$. For $\\nu\\|q\\|^\\alpha$: $\\mathrm{vol}(S^{d-1})\\int_0^\\infty r^{d-1}e^{-\\beta\\nu r^\\alpha}dr=\\frac{\\mathrm{vol}(S^{d-1})}{\\alpha(\\beta\\nu)^{d/\\alpha}}\\Gamma(\\frac d\\alpha)<\\infty$: discrete (e.g. the oscillator, $\\alpha=2$).",
+        "hints": [
+         "The $p$ integral is always finite. What must hold for the $q$ integral?",
+         "Sufficient: $\\int d^dq\\,e^{-\\beta V(q)}<\\infty$ for some $\\beta>0$. For $\\nu\\|q\\|^\\alpha$ use spherical coordinates.",
+         "$\\int_0^\\infty r^{d-1}e^{-\\beta\\nu r^\\alpha}dr$: substitute $u=\\beta\\nu r^\\alpha$ and recognise a Gamma function."
+        ],
         "explain": "<p>The $p$ integral is always a finite Gaussian, so everything hinges on $\\int e^{-\\beta V}d^dq<\\infty$: the potential must grow fast enough at\n    infinity. For $\\|q\\|^\\alpha$ use spherical coordinates; the radial integral is a Gamma function, finite for any $\\alpha>0$.</p>"
        }
       ],
@@ -1649,19 +2083,43 @@
       "steps": [
        {
         "prompt": "(i) Unitary.",
-        "reveal": "$v(\\hat Pt-m\\hat X)$ is hermitian ($v,t,m$ real, $\\hat X,\\hat P$ hermitian), so its exponential with $-i$ is unitary."
+        "reveal": "$v(\\hat Pt-m\\hat X)$ is hermitian ($v,t,m$ real, $\\hat X,\\hat P$ hermitian), so its exponential with $-i$ is unitary.",
+        "hints": [
+         "When is $e^{-iK}$ unitary?",
+         "When $K$ is hermitian. Is $v(\\hat Pt-m\\hat X)$ hermitian for real $v,t,m$?",
+         "Yes: a real combination of hermitian operators. Then $(e^{-iK})^\\dagger=e^{iK}=(e^{-iK})^{-1}$."
+        ],
+        "explain": "<p>A unitary is $e^{-iK}$ with $K$ hermitian (script 4.4 / 7.1): $(e^{-iK})^\\dagger=e^{iK^\\dagger}=e^{iK}$, the inverse. Here $K=v(\\hat Pt-m\\hat X)$ is a real combination of hermitian\n    operators, hence hermitian.</p>"
        },
        {
         "prompt": "(ii) BCH.",
-        "reveal": "$e^Ae^B=e^{A+B+\\frac12[A,B]}$ when $[A,B]$ is a number. Here $[-iv\\hat Pt,ivm\\hat X]=v^2tm[\\hat P,\\hat X]=-iv^2tm$, so $e^{-iv\\hat Pt}e^{ivm\\hat X}=e^{-iv\\hat Pt+ivm\\hat X-\\frac{i}2v^2tm}=U_m\\,e^{-\\frac i2v^2tm}$: they differ by a phase (equal only if $v^2tm=0$ mod $4\\pi$)."
+        "reveal": "$e^Ae^B=e^{A+B+\\frac12[A,B]}$ when $[A,B]$ is a number. Here $[-iv\\hat Pt,ivm\\hat X]=v^2tm[\\hat P,\\hat X]=-iv^2tm$, so $e^{-iv\\hat Pt}e^{ivm\\hat X}=e^{-iv\\hat Pt+ivm\\hat X-\\frac{i}2v^2tm}=U_m\\,e^{-\\frac i2v^2tm}$: they differ by a phase (equal only if $v^2tm=0$ mod $4\\pi$).",
+        "hints": [
+         "Two exponentials of non-commuting operators. Which formula combines $e^Ae^B$ when $[A,B]$ is a number?",
+         "Baker–Campbell–Hausdorff: $e^Ae^B=e^{A+B+\\frac12[A,B]}$. Compute $[-iv\\hat Pt,ivm\\hat X]$ with $[\\hat X,\\hat P]=i$.",
+         "$[A,B]=v^2tm[\\hat P,\\hat X]=-iv^2tm$: a phase relates the two."
+        ],
+        "explain": "<p><b>Why a formula is needed:</b> $e^{A+B}\\ne e^Ae^B$ when $A,B$ do not commute. When $[A,B]$ is a number (commutes with everything), BCH stops after one term:\n    $e^Ae^B=e^{A+B+\\frac12[A,B]}$.</p>\n    <p><b>Here:</b> $A=-iv\\hat Pt$, $B=ivm\\hat X$, $[A,B]=(-iv t)(ivm)[\\hat P,\\hat X]=v^2tm\\,(-i)$. So the product equals $U_m$ times the phase $e^{-\\frac i2v^2tm}$. Operators that differ by a\n    phase act identically on rays (sheet 5 Q2), but as operators they are different.</p>"
        },
        {
         "prompt": "(iii) Action on eigenstates.",
-        "reveal": "$U_m=e^{\\frac i2v^2tm}e^{-iv\\hat Pt}e^{ivm\\hat X}$, and $e^{-iv\\hat Pt}|x\\rangle=|x+vt\\rangle$ (a translation: $\\langle p|e^{-ivt\\hat P}|x\\rangle=e^{-ipvt}\\langle p|x\\rangle=\\langle p|x+vt\\rangle$). So $U_m|x\\rangle=e^{\\frac i2v^2tm}e^{ivmx}|x+vt\\rangle$. Ordered the other way, $U_m=e^{-\\frac i2v^2tm}e^{ivm\\hat X}e^{-iv\\hat Pt}$ and $e^{ivm\\hat X}$ shifts momentum: $U_m|p\\rangle=e^{-\\frac i2v^2tm}e^{-ivpt}|p+mv\\rangle$."
+        "reveal": "$U_m=e^{\\frac i2v^2tm}e^{-iv\\hat Pt}e^{ivm\\hat X}$, and $e^{-iv\\hat Pt}|x\\rangle=|x+vt\\rangle$ (a translation: $\\langle p|e^{-ivt\\hat P}|x\\rangle=e^{-ipvt}\\langle p|x\\rangle=\\langle p|x+vt\\rangle$). So $U_m|x\\rangle=e^{\\frac i2v^2tm}e^{ivmx}|x+vt\\rangle$. Ordered the other way, $U_m=e^{-\\frac i2v^2tm}e^{ivm\\hat X}e^{-iv\\hat Pt}$ and $e^{ivm\\hat X}$ shifts momentum: $U_m|p\\rangle=e^{-\\frac i2v^2tm}e^{-ivpt}|p+mv\\rangle$.",
+        "hints": [
+         "Use (ii) to write $U_m$ as a product. What does $e^{-ivt\\hat P}$ do to $|x\\rangle$?",
+         "$e^{-ia\\hat P}$ translates: $e^{-ia\\hat P}|x\\rangle=|x+a\\rangle$ (sheet 5 Q3). And $e^{ivm\\hat X}$ acting on $|x\\rangle$ is just the number $e^{ivmx}$.",
+         "For $|p\\rangle$ order the product the other way round: then $e^{ivm\\hat X}$ acts first-to-last as a momentum shift by $mv$."
+        ],
+        "explain": "<p><b>Translations:</b> $e^{-ia\\hat P}$ shifts positions by $a$ (sheet 5 Q3: momentum generates translations). Check in momentum space: $\\langle p|e^{-ia\\hat P}|x\\rangle=e^{-ipa}\\langle p|x\\rangle=e^{-ip(x+a)}/\\sqrt{2\\pi}=\\langle p|x+a\\rangle$.</p>\n    <p><b>Order matters:</b> write $U_m$ with $e^{ivm\\hat X}$ on the right when acting on $|x\\rangle$ (it is then just the number $e^{ivmx}$), and on the left of the translation when acting on\n    $|p\\rangle$; by the symmetric argument $e^{ivm\\hat X}$ shifts momenta by $mv$. The phases come from (ii).</p>"
        },
        {
         "prompt": "(iv) Conjugation.",
-        "reveal": "$U_m\\hat XU_m^\\dagger=\\int x\\,|x+vt\\rangle\\langle x+vt|\\,dx=\\hat X-vt$, and likewise $U_m\\hat PU_m^\\dagger=\\hat P-mv$. $U_m$ is the Galilean boost by $v$ at time $t$ (compare sheet 1 Q3): positions shift by $vt$, momenta by $mv$."
+        "reveal": "$U_m\\hat XU_m^\\dagger=\\int x\\,|x+vt\\rangle\\langle x+vt|\\,dx=\\hat X-vt$, and likewise $U_m\\hat PU_m^\\dagger=\\hat P-mv$. $U_m$ is the Galilean boost by $v$ at time $t$ (compare sheet 1 Q3): positions shift by $vt$, momenta by $mv$.",
+        "hints": [
+         "Write $\\hat X=\\int x|x\\rangle\\langle x|dx$ and apply $U_m\\cdot U_m^\\dagger$ using (iii).",
+         "The phases cancel between ket and bra: $U_m|x\\rangle\\langle x|U_m^\\dagger=|x+vt\\rangle\\langle x+vt|$.",
+         "Substitute $y=x+vt$ in the integral. Same steps for $\\hat P$ with the momentum basis."
+        ],
+        "explain": "<p><b>Conjugation</b> by $U_m$ moves an operator's eigenstates: from (iii), $U_m|x\\rangle\\langle x|U_m^\\dagger=|x+vt\\rangle\\langle x+vt|$ (the phase and its conjugate cancel). Then\n    $U_m\\hat XU_m^\\dagger=\\int x\\,|x+vt\\rangle\\langle x+vt|\\,dx=\\int(y-vt)|y\\rangle\\langle y|\\,dy=\\hat X-vt$. Same for $\\hat P$.</p>\n    <p><b>Meaning:</b> position shifted by $vt$, momentum by $mv$: a Galilean boost to a frame moving with $v$, the operator version of the phase in sheet 1 Q3.</p>"
        }
       ],
       "keyPoints": [
@@ -1696,15 +2154,33 @@
       "steps": [
        {
         "prompt": "(i) Pure gauge.",
-        "reveal": "$\\nabla\\times\\vec A=0$ in simply connected $G$: $\\vec A=\\nabla\\Lambda$ with $\\Lambda(\\vec x)=\\int_{\\vec x_0}^{\\vec x}d\\vec s\\cdot\\vec A$ (path independent in $G$). The gauge $\\chi=-\\Lambda$ gives $\\vec A^\\prime=0$ and $\\tilde\\psi_B=e^{ie\\Lambda/\\hbar c}\\psi_B$, which solves the field-free equation with the same data, so $\\tilde\\psi_B=\\psi_0$ and $\\psi_B=\\psi_0\\,e^{-\\frac{ie}{\\hbar c}\\Lambda}$."
+        "reveal": "$\\nabla\\times\\vec A=0$ in simply connected $G$: $\\vec A=\\nabla\\Lambda$ with $\\Lambda(\\vec x)=\\int_{\\vec x_0}^{\\vec x}d\\vec s\\cdot\\vec A$ (path independent in $G$). The gauge $\\chi=-\\Lambda$ gives $\\vec A^\\prime=0$ and $\\tilde\\psi_B=e^{ie\\Lambda/\\hbar c}\\psi_B$, which solves the field-free equation with the same data, so $\\tilde\\psi_B=\\psi_0$ and $\\psi_B=\\psi_0\\,e^{-\\frac{ie}{\\hbar c}\\Lambda}$.",
+        "hints": [
+         "In $G$ the field is zero. What does $\\nabla\\times\\vec A=0$ in a simply connected region allow you to write?",
+         "$\\vec A=\\nabla\\Lambda$ with $\\Lambda(\\vec x)=\\int_{\\vec x_0}^{\\vec x}d\\vec s\\cdot\\vec A$. A gauge transformation with $\\chi=-\\Lambda$ removes $\\vec A$ and multiplies $\\psi$ by a phase.",
+         "The gauged $\\psi_B$ solves the field-free equation with the same data as $\\psi_0$, so it equals $\\psi_0$ (uniqueness)."
+        ],
+        "explain": "<p><b>Gauge freedom:</b> $\\vec A\\to\\vec A+\\nabla\\chi$ leaves $\\vec B$ unchanged, and the Schrödinger equation keeps its form if $\\psi\\to e^{-ie\\chi/\\hbar c}\\psi$ (for charge $-e$).\n    Check the sign: $(-i\\hbar\\nabla+\\frac ec\\vec A')(e^{-ie\\chi/\\hbar c}\\psi)=e^{-ie\\chi/\\hbar c}(-i\\hbar\\nabla+\\frac ec\\vec A)\\psi$ needs $\\vec A'=\\vec A+\\nabla\\chi$.</p>\n    <p><b>In $G$</b>, $\\nabla\\times\\vec A=0$ and $G$ is simply connected, so line integrals are path independent and $\\Lambda(\\vec x)=\\int_{\\vec x_0}^{\\vec x}\\vec A\\cdot d\\vec s$ is a well-defined function with\n    $\\nabla\\Lambda=\\vec A$. Gauge with $\\chi=-\\Lambda$: the new $\\vec A$ is zero, the new wave function $e^{ie\\Lambda/\\hbar c}\\psi_B$ solves the field-free equation with the same initial and boundary\n    data (since $\\Lambda(\\vec x_0)=0$ and the data are given there) as $\\psi_0$. Uniqueness: they are equal.</p>"
        },
        {
         "prompt": "(ii) Two paths.",
-        "reveal": "Apply (i) in a simply connected neighbourhood of each slit path, same reference point at the source: $\\psi_{j,B}=\\psi_{j,0}\\exp\\left(-\\frac{ie}{\\hbar c}\\int_jd\\vec s\\cdot\\vec A\\right)$, $j=1,2$. The two path integrals differ by a closed loop around the coil: $\\int_1-\\int_2=\\oint d\\vec s\\cdot\\vec A=\\Phi_B$ (Stokes). So $\\psi_B=\\left[\\psi_{1,0}e^{-\\frac{ie}{\\hbar c}\\Phi_B}+\\psi_{2,0}\\right]e^{-\\frac{ie}{\\hbar c}\\int_2d\\vec s\\cdot\\vec A}$."
+        "reveal": "Apply (i) in a simply connected neighbourhood of each slit path, same reference point at the source: $\\psi_{j,B}=\\psi_{j,0}\\exp\\left(-\\frac{ie}{\\hbar c}\\int_jd\\vec s\\cdot\\vec A\\right)$, $j=1,2$. The two path integrals differ by a closed loop around the coil: $\\int_1-\\int_2=\\oint d\\vec s\\cdot\\vec A=\\Phi_B$ (Stokes). So $\\psi_B=\\left[\\psi_{1,0}e^{-\\frac{ie}{\\hbar c}\\Phi_B}+\\psi_{2,0}\\right]e^{-\\frac{ie}{\\hbar c}\\int_2d\\vec s\\cdot\\vec A}$.",
+        "hints": [
+         "Each path alone lies in a region without field. Apply (i) to each path separately.",
+         "Each $\\psi_{j,B}$ gets its own phase $\\exp(-\\frac{ie}{\\hbar c}\\int_jd\\vec s\\cdot\\vec A)$. What is the difference of the two line integrals?",
+         "Path 1 minus path 2 is a closed loop around the coil: Stokes gives the enclosed flux $\\Phi_B$."
+        ],
+        "explain": "<p><b>Why not one gauge for both slits:</b> the region around the coil is not simply connected; $\\oint\\vec A\\cdot d\\vec s=\\Phi_B\\ne0$ around it, so no single $\\Lambda$ exists. But a neighbourhood\n    of each path alone is simply connected, so (i) applies to each partial wave separately, with its own line integral.</p>\n    <p><b>Stokes:</b> $\\int_1-\\int_2$ is a closed loop around the coil: $\\oint\\vec A\\cdot d\\vec s=\\int(\\nabla\\times\\vec A)\\cdot d\\vec S=\\Phi_B$. Factor out the path-2 phase.</p>"
        },
        {
         "prompt": "(ii) Pattern.",
-        "reveal": "$I_B=|\\psi_{1,0}|^2+|\\psi_{2,0}|^2+2\\,\\mathrm{Re}\\left\\{\\psi_{1,0}\\psi_{2,0}^*\\,e^{-\\frac{ie}{\\hbar c}\\Phi_B}\\right\\}$: the fringes shift with the enclosed flux although $\\vec B=0$ along both paths, periodic in $\\Phi_B$ with period $\\frac{2\\pi\\hbar c}e=\\frac{hc}e$ (the flux quantum). The vector potential, through a gauge-invariant loop integral, is physical in quantum mechanics."
+        "reveal": "$I_B=|\\psi_{1,0}|^2+|\\psi_{2,0}|^2+2\\,\\mathrm{Re}\\left\\{\\psi_{1,0}\\psi_{2,0}^*\\,e^{-\\frac{ie}{\\hbar c}\\Phi_B}\\right\\}$: the fringes shift with the enclosed flux although $\\vec B=0$ along both paths, periodic in $\\Phi_B$ with period $\\frac{2\\pi\\hbar c}e=\\frac{hc}e$ (the flux quantum). The vector potential, through a gauge-invariant loop integral, is physical in quantum mechanics.",
+        "hints": [
+         "Compute $|\\psi_B|^2$. Which term contains the relative phase?",
+         "The overall phase drops out; only the interference term carries $e^{-ie\\Phi_B/\\hbar c}$.",
+         "When is the pattern unchanged? Find the period of $\\Phi_B$."
+        ],
+        "explain": "<p>$|\\psi_B|^2$: the common phase has modulus 1 and drops out; the interference term picks up $e^{-ie\\Phi_B/\\hbar c}$, which shifts the fringes. It returns to itself when\n    $\\frac{e\\Phi_B}{\\hbar c}=2\\pi n$, i.e. period $\\Phi_0=\\frac{hc}e$.</p>\n    <p><b>Why this matters:</b> the electrons only travel where $\\vec B=0$, so classically nothing happens. In QM the gauge-invariant loop integral of $\\vec A$ is measurable: the potentials, not\n    only the fields, carry physics.</p>"
        }
       ],
       "keyPoints": [
@@ -1742,16 +2218,31 @@
        {
         "prompt": "(i) Products.",
         "reveal": "Check $\\sigma_j^2=I$ and $\\sigma_1\\sigma_2=i\\sigma_3$ (cyclic); hence $(\\vec x\\cdot\\vec\\sigma)(\\vec y\\cdot\\vec\\sigma)=(\\vec x\\cdot\\vec y)I+i(\\vec x\\times\\vec y)\\cdot\\vec\\sigma$ and $(\\vec n\\cdot\\vec\\sigma)^2=I$.",
+        "hints": [
+         "Multiply the explicit Pauli matrices: $\\sigma_1\\sigma_2$, $\\sigma_1^2$, …",
+         "$\\sigma_j^2=I$, $\\sigma_1\\sigma_2=i\\sigma_3$ (cyclic), different $\\sigma$'s anticommute: that is $\\delta_{jk}I+i\\varepsilon_{jkl}\\sigma_l$.",
+         "Sum with $x_jy_k$: $(\\vec x\\cdot\\vec\\sigma)(\\vec y\\cdot\\vec\\sigma)=\\vec x\\cdot\\vec y+i(\\vec x\\times\\vec y)\\cdot\\vec\\sigma$; take $\\vec x=\\vec y=\\vec n$."
+        ],
         "explain": "<p>Check the products on the explicit matrices: $\\sigma_j^2=I$, $\\sigma_1\\sigma_2=i\\sigma_3$ and cyclic, and different $\\sigma$'s anticommute. The\n    combined formula $(\\vec x\\cdot\\vec\\sigma)(\\vec y\\cdot\\vec\\sigma)=\\vec x\\cdot\\vec y+i(\\vec x\\times\\vec y)\\cdot\\vec\\sigma$ follows by summing over components; for $\\vec x=\\vec y=\\vec n$\n    (unit vector) the cross product vanishes: $(\\vec n\\cdot\\vec\\sigma)^2=I$.</p>"
        },
        {
         "prompt": "(ii) Exponential.",
         "reveal": "Split the series into even powers ($I$) and odd powers ($\\vec n\\cdot\\vec\\sigma$): $\\cos\\frac\\omega2I-i\\sin\\frac\\omega2\\,\\vec n\\cdot\\vec\\sigma$. Note $U(2\\pi\\vec n)=-I$: spinors change sign under a full turn.",
+        "hints": [
+         "What are the powers of $\\vec n\\cdot\\vec\\sigma$, given $(\\vec n\\cdot\\vec\\sigma)^2=I$?",
+         "Even powers are $I$, odd powers are $\\vec n\\cdot\\vec\\sigma$. Split the exponential series accordingly.",
+         "The even part is the cosine series, the odd part the sine series (with the $-i$)."
+        ],
         "explain": "<p>Because $(\\vec n\\cdot\\vec\\sigma)^2=I$, even powers in the exponential series are $I$ and odd powers are $\\vec n\\cdot\\vec\\sigma$. The even part sums to\n    $\\cos\\frac\\omega2$, the odd part to $\\sin\\frac\\omega2$, exactly like $e^{i\\phi}=\\cos\\phi+i\\sin\\phi$. The half angle means a $2\\pi$ rotation gives $-I$.</p>"
        },
        {
         "prompt": "(iii) The rotation.",
         "reveal": "$\\tilde x^\\prime=\\left(\\cos\\omega\\,\\vec x-\\sin\\omega\\,\\vec x\\times\\vec n+(1-\\cos\\omega)(\\vec x\\cdot\\vec n)\\vec n\\right)\\cdot\\vec\\sigma$: Rodrigues’ formula for a rotation by $\\omega$ about $\\vec n$ (check with $\\vec n=\\hat e_3$: $\\hat e_1\\to\\cos\\omega\\,\\hat e_1+\\sin\\omega\\,\\hat e_2$).",
+        "hints": [
+         "Insert (ii) into $U\\tilde xU^\\dagger$ and multiply out: four terms.",
+         "Use (i) to reduce products like $(\\vec n\\cdot\\vec\\sigma)(\\vec x\\cdot\\vec\\sigma)(\\vec n\\cdot\\vec\\sigma)$ to a single $\\vec y\\cdot\\vec\\sigma$.",
+         "Use $\\cos^2\\frac\\omega2-\\sin^2\\frac\\omega2=\\cos\\omega$, $2\\sin\\frac\\omega2\\cos\\frac\\omega2=\\sin\\omega$; compare with Rodrigues' formula."
+        ],
         "explain": "<p>Multiply out $U\\tilde xU^\\dagger$ with the form from (ii) and use (i) to turn products of $\\sigma$'s back into single $\\sigma$'s. The half-angle\n    products combine with double-angle formulas into $\\cos\\omega$ and $\\sin\\omega$. The coefficients are exactly Rodrigues' formula for a rotation\n    by $\\omega$ about $\\vec n$: SU(2) acts on 3-vectors as rotations, two-to-one ($U$ and $-U$ give the same rotation).</p>"
        }
       ],
@@ -1790,21 +2281,41 @@
        {
         "prompt": "(i) Conservation and isomorphism.",
         "reveal": "$[H,a_i^\\dagger a_j]=\\hbar\\omega(a_i^\\dagger a_j-a_i^\\dagger a_j)=0$. $[E_{ij},E_{kl}]=\\delta_{jk}E_{il}-\\delta_{il}E_{kj}$ and $[a_i^\\dagger a_j,a_k^\\dagger a_l]=\\delta_{jk}a_i^\\dagger a_l-\\delta_{il}a_k^\\dagger a_j$: the same bracket.",
+        "hints": [
+         "Does $a_i^\\dagger a_j$ change the total number of quanta?",
+         "$[N,a_i^\\dagger]=a_i^\\dagger$, $[N,a_j]=-a_j$ with $N=\\sum a_k^\\dagger a_k$: compute $[H,a_i^\\dagger a_j]$.",
+         "For the bracket: $[a_i^\\dagger a_j,a_k^\\dagger a_l]=a_i^\\dagger[a_j,a_k^\\dagger]a_l+a_k^\\dagger[a_i^\\dagger,a_l]a_j$; compare with $[E_{ij},E_{kl}]$."
+        ],
         "explain": "<p>$a_i^\\dagger a_j$ moves one quantum from direction $j$ to direction $i$: the total number, hence the energy, is unchanged, so it commutes with\n    $H$. Its commutators reproduce those of the matrix units $E_{ij}$ (one use of $[a_j,a_k^\\dagger]=\\delta_{jk}$): the 9 operators form u(3).</p>"
        },
        {
         "prompt": "(ii) Roots.",
         "reveal": "$[h_1,e_1]=2e_1$, $[h_2,e_1]=-e_1$: root $(2,-1)$; $e_2$: $(-1,2)$; $e_3$: $(1,1)$; the $f$’s have the negatives. Each positive root gives $\\{e_\\alpha,h_\\alpha=[e_\\alpha,f_\\alpha],f_\\alpha\\}\\cong$ su(2) (e.g. $e_3,h_1+h_2,f_3$).",
+        "hints": [
+         "The $h$'s are diagonal. Compute $[h_1,E_{12}]$ by matrix multiplication.",
+         "$[\\mathrm{diag}(d),E_{ij}]=(d_i-d_j)E_{ij}$: read off the pair $(h_1,h_2)$ eigenvalues for each $e$.",
+         "For each positive root take $e_\\alpha$, $f_\\alpha=e_\\alpha^T$ and $h_\\alpha=[e_\\alpha,f_\\alpha]$: check they satisfy the su(2) relations."
+        ],
         "explain": "<p><b>Roots:</b> the $h$'s are diagonal, so each $e$ is an eigenvector of \"commutator with $h$\"; the pair of eigenvalues is its root. E.g.\n    $[E_{11}-E_{22},E_{12}]=2E_{12}$. Each root vector, its partner $f$ and their commutator form a copy of su(2), like $J_+,J_-,2J_3$.</p>"
        },
        {
         "prompt": "(iii) Highest weight.",
         "reveal": "A finite irrep has a weight vector $v$ killed by all $e_\\alpha$ (otherwise the weights would grow without bound); $V$ is spanned by the $f$’s acting on $v$. Restricting to each su(2) subalgebra forces $\\lambda(h_\\alpha)\\in\\mathbb Z_{\\ge0}$. The adjoint rep has highest weight vector $e_3$, weight $(1,1)$.",
+        "hints": [
+         "Raising operators increase the weight. What must happen in a finite-dimensional representation?",
+         "There is a weight vector $v$ killed by all $e_\\alpha$ (highest weight). Lowering operators acting on $v$ span the irrep.",
+         "Restricted to each su(2) copy, $v$ is a top state of a spin multiplet: its $h_\\alpha$-eigenvalue is a non-negative integer ($2j$)."
+        ],
         "explain": "<p><b>Highest weight:</b> raising operators $e$ increase the weight; in a finite-dimensional representation that must stop, so there is a vector\n    killed by all $e$'s. Applying lowering operators to it generates the whole irrep. Inside each su(2) copy the weight must be a non-negative\n    integer (spin-$j$ representations), which restricts the possible highest weights.</p>"
        },
        {
         "prompt": "(iv) The oscillator levels.",
         "reveal": "Level $N$ = all $|n_1,n_2,n_3\\rangle$ with $\\sum n_i=N$, dimension $\\frac{(N+1)(N+2)}{2}$. Highest weight vector $(a_1^\\dagger)^N|0\\rangle$, weight $(N,0)$: the symmetric irrep $\\mathrm{Sym}^N(\\mathbb C^3)$; su(3) explains the full degeneracy (more than SO(3) alone).",
+        "hints": [
+         "Level $N$: all ways to distribute $N$ quanta among 3 directions. How many?",
+         "Count with sheet 7 Q3: $\\frac{(N+1)(N+2)}2$. Which state cannot be raised further?",
+         "$(a_1^\\dagger)^N|0\\rangle$ has weight $(N,0)$; the irrep with that highest weight has exactly that dimension."
+        ],
         "explain": "<p>Level $N$ holds all ways to distribute $N$ quanta in 3 directions, $\\frac{(N+1)(N+2)}{2}$ states (sheet 7 Q3). The $J$'s map this level to itself.\n    The state with all quanta in direction 1 cannot be raised further (there is nowhere \"higher\" to move a quantum): it is the highest weight,\n    $(N,0)$. Its irrep has exactly that dimension, so the whole level is one su(3) irrep: su(3) explains the full degeneracy.</p>"
        }
       ],

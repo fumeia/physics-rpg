@@ -779,3 +779,49 @@ html[data-theme=light] .cp-tabs { background: #fff; } html[data-theme=light] .cp
 .cp-nexta { background: linear-gradient(135deg, rgba(245,196,81,.12), rgba(255,146,43,.05)); }
 html[data-theme=light] .bt-card { background: linear-gradient(135deg, #fff0ee, #fff); } html[data-theme=light] .bt-card.core { background: linear-gradient(135deg, #fff1e3, #fff); } html[data-theme=light] .bt-card.rare { background: #f6f6f6; }
 html[data-theme=light] .sidequest { background: linear-gradient(135deg, #f3effe, #fff); } html[data-theme=light] .sq-card { background: #fbf9ff; }
+
+/* ---- readability pass (no clipped text in the campaign) */
+.cp-goals .chip { max-width: none; white-space: normal; text-align: left; line-height: 1.3; padding: 3px 9px; }
+.cp-nt { -webkit-line-clamp: unset; display: block; overflow: visible; }
+.cp-armrow { grid-template-columns: minmax(0, 1fr) 34px 80px 54px; align-items: start; padding: 3px 0; }
+.cp-armlabel { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.3; }
+.cp-armrow > *:not(.cp-armlabel) { margin-top: 2px; }
+.cp-xpbar { height: 17px; } .cp-xpbar span { display: block; line-height: 17px; font-size: 11px; white-space: nowrap; }
+html[data-theme=light] .cp-hero .src, .cp-hero .src { color: rgba(255,255,255,.88); }
+@media (max-width: 600px) {
+  .cp-hero { padding: 10px 12px; gap: 10px; } .cp-badge { width: 42px; height: 48px; font-size: 18px; }
+  .cp-head3 { grid-template-columns: 1fr 1fr 1fr; gap: 6px; } .cp-head3 > div { padding: 8px; } .cp-head3 b { font-size: 20px; } .cp-head3 span { font-size: 11px; line-height: 1.25; }
+  .cp-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .cp-tabs::-webkit-scrollbar { display: none; } .cp-tab { flex: none; }
+}
+/* all-time study hours (Stats) */
+.st-tile.time b { color: var(--accent); }
+.st-hours { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 6px 22px; margin-bottom: 8px; }
+.st-hrow { display: grid; grid-template-columns: 150px 1fr 92px; gap: 8px; align-items: center; font-size: 13px; margin: 4px 0; }
+.st-hrow span:first-child { overflow-wrap: anywhere; } .st-hrow b { font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; } .st-hrow.dim { opacity: .6; }
+
+/* ---- Extras as portals: four wings, each mode a portal card with a swirling ring */
+.pt-wings { display: grid; gap: 14px; }
+.pt-wing { --c1: #ff7a59; --c2: #ffb347; border-radius: 16px; padding: 12px 12px 14px; background: linear-gradient(160deg, color-mix(in srgb, var(--c1) 14%, transparent), transparent 70%); border: 1px solid color-mix(in srgb, var(--c1) 35%, transparent); }
+.pt-wing.learn { --c1: #4f8cff; --c2: #8fd3ff; } .pt-wing.repair { --c1: #2fbf8f; --c2: #b6f0a0; } .pt-wing.explore { --c1: #9b5cff; --c2: #ff7ad9; } .pt-wing.sims { --c1: #f5b301; --c2: #ffe27a; }
+.pt-wing h3 { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 0 0 10px; } .pt-wing h3 span { font-size: 17px; letter-spacing: .03em; color: var(--c1); text-transform: uppercase; }
+.pt-wing h3 small { font-weight: 400; font-size: 12px; opacity: .75; }
+.pt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.pt-card { position: relative; display: flex; align-items: center; gap: 12px; text-align: left; font: inherit; color: inherit; cursor: pointer; padding: 10px 12px; border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--c1) 30%, transparent); background: color-mix(in srgb, var(--c1) 7%, var(--panel, #12151d)); transition: transform .15s ease, box-shadow .15s ease, border-color .15s; }
+.pt-card:hover, .pt-card:focus-visible { transform: translateY(-3px); border-color: var(--c1); box-shadow: 0 8px 22px color-mix(in srgb, var(--c1) 35%, transparent); }
+.pt-ring { position: relative; flex: none; width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; color: #fff; isolation: isolate;
+  background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--c1) 70%, #000) 0 46%, transparent 48%); }
+.pt-ring::before { content: ''; position: absolute; inset: 0; border-radius: 50%; z-index: -1; background: conic-gradient(from 0deg, var(--c1), var(--c2), var(--c1), transparent 70%, var(--c1));
+  -webkit-mask: radial-gradient(circle, transparent 54%, #000 56%); mask: radial-gradient(circle, transparent 54%, #000 56%); animation: pt-spin 6s linear infinite; }
+.pt-card:hover .pt-ring::before { animation-duration: 1.2s; } .pt-ring::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; box-shadow: 0 0 14px color-mix(in srgb, var(--c1) 60%, transparent); opacity: .6; z-index: -2; }
+.pt-ring svg { width: 22px; height: 22px; animation: none; filter: drop-shadow(0 1px 2px rgba(0,0,0,.4)); }
+@keyframes pt-spin { to { transform: rotate(360deg); } } @media (prefers-reduced-motion: reduce) { .pt-ring::before { animation: none; } }
+.pt-txt { display: grid; gap: 2px; min-width: 0; } .pt-txt b { font-size: 14px; } .pt-txt span { font-size: 12px; opacity: .75; line-height: 1.3; }
+.pt-badge { position: absolute; top: -7px; right: 8px; font-style: normal; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px; color: #fff; background: var(--c1); box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+.pt-sims { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; margin: 6px 0; }
+.pt-sim { display: grid; gap: 3px; text-align: left; font: inherit; color: inherit; cursor: pointer; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(245,179,1,.35);
+  background: linear-gradient(180deg, rgba(245,179,1,.10), transparent), repeating-linear-gradient(90deg, transparent 0 18px, rgba(245,179,1,.05) 18px 19px); transition: transform .15s; }
+.pt-sim:hover { transform: translateY(-2px); border-color: #f5b301; } .pt-sim b { font-size: 13px; line-height: 1.3; }
+.pt-simk { font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: #f5b301; font-weight: 700; }
+html[data-theme=light] .pt-card { background: #fff; } html[data-theme=light] .pt-wing h3 span { color: color-mix(in srgb, var(--c1) 80%, #000); }
+html[data-theme=light] .pt-simk { color: #a06a00; } html[data-theme=light] .pt-sim { background: #fffaf0; }

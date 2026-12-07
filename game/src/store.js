@@ -41,16 +41,14 @@ export const store = {
   xpOn(date) { return (state.xpLog || {})[date] || 0; },
   // Active study time: seconds spent working on exercises per day (main.js decides what counts). Days before the first measurement keep the
   // older "time with a panel open" numbers, so the history does not vanish.
-  // tag {course, kind}: what the time went to (flags.activeBy[day]["course|kind"] = seconds, kept 90 days like the total).
+  // tag {course, kind}: what the time went to (flags.activeBy[day]["course|kind"] = seconds; like the daily totals it is kept for good: a few KB a year, and the all-time hours need it).
   // Read by deploy/questboard_sync.py, which puts the time on the course's Questboard quest and goal.
   addActive(sec, tag = null) {
     const day = localDate(Date.now()), f = state.flags || {}, act = { ...(f.active || {}) }; act[day] = (act[day] || 0) + sec;
-    for (const k of Object.keys(act).sort().slice(0, -90)) delete act[k];
     let by = f.activeBy;
     if (tag) {
       by = { ...(by || {}) }; const d = { ...(by[day] || {}) }, k = `${tag.course || 'mixed'}|${tag.kind || 'other'}`;
       d[k] = (d[k] || 0) + sec; by[day] = d;
-      for (const k2 of Object.keys(by).sort().slice(0, -90)) delete by[k2];
     }
     // when it happened: stretches {s, e (ms), c (course), k (kind)}; a stretch that goes on with the same course and kind within 2 minutes
     // is extended, so one sitting is one entry. Questboard draws them as blocks in its calendar. Kept 90 days, at most 3000 stretches.
@@ -65,6 +63,8 @@ export const store = {
     state.flags = { ...f, active: act, ...(by ? { activeBy: by } : {}), ...(log ? { activeLog: log } : {}), 'active-since': f['active-since'] || day }; save();
   },
   activeSecondsOn(date) { const f = state.flags || {}, since = f['active-since']; return since && date >= since ? (f.active || {})[date] || 0 : (f.study || {})[date] || 0; },
+  // all-time seconds per course and per kind of study, from the per-day split (time before the split existed counts as 'untagged')
+  activeSplit() { const f = state.flags || {}, course = {}, kind = {}; let tagged = 0; for (const d of Object.values(f.activeBy || {})) for (const [k, v] of Object.entries(d)) { const [c, kd] = k.split('|'); course[c] = (course[c] || 0) + v; kind[kd] = (kind[kd] || 0) + v; tagged += v; } return { course, kind, untagged: Math.max(0, this.activeTotal() - tagged) }; },
   activeTotal() { const f = state.flags || {}, since = f['active-since']; return Object.entries(f.study || {}).filter(([d]) => !since || d < since).reduce((a, [, v]) => a + v, 0) + Object.values(f.active || {}).reduce((a, b) => a + b, 0); },
   // what was done: one entry per finished exercise or mission {t, id, title, type, ok, xp, review}; the last 400, at most 45 days
   logActivity(e) {

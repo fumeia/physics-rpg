@@ -140,6 +140,35 @@ export function createCampaign(ctx) {
   const hm = (m) => (m >= 90 ? `${Math.round(m / 6) / 10} h` : `${m} min`);
   // ---- extras around the runs: simulations and the sandbox of the weeks you are working on (free play, no pass or fail), mock
   // exams and mixed practice; everything else of the game is in the runs themselves
+  // Extras: every practice mode as a portal, in four wings (fight, learn, repair, explore), plus the simulations as a small gallery.
+  // A badge shows what is waiting there (formulas due, open mistakes, respawns). Each portal opens its mode directly.
+  const PORTALS = [
+    ['fight', 'Arena', 'Practise under pressure', [
+      ['exam', 'timer', 'Mock exam', 'A full old exam, timed and graded'], ['mix', 'shuffle', 'Mixed practice', 'Shuffled questions from all your rooms'],
+      ['drills', 'zap', 'Drills', 'Spot the error, limiting cases, quick recall'], ['units', 'scale', 'Units duel', 'Dimensions against the clock'],
+      ['quick', 'play', 'Quick session', 'Ten minutes of whatever is due'], ['missions', 'target', 'Daily missions', 'Three small goals for today']]],
+    ['learn', 'Library', 'Learn it and keep it', [
+      ['script', 'book', 'Script', 'Read the lecture notes section by section'], ['sheets', 'pencil', 'Exercise sheets', 'Every sheet, question by question'],
+      ['derivs', 'therefore', 'Derivations', 'Walk through, then write from memory'], ['forge', 'hammer', 'Formula forge', 'QM formulas by heart, spaced'],
+      ['feynman', 'speech', 'Feynman', 'Explain it in plain words'], ['summary', 'pen', 'My summary', 'Your own formula pages per course'],
+      ['codex', 'search', 'Formula codex', 'Look anything up (key B)']]],
+    ['repair', 'Infirmary', 'Fix the weak spots', [
+      ['mistakes', 'x', 'Mistakes', 'What went wrong, and why'], ['weak', 'shield', 'Weak spots', 'Rooms where you fail most'],
+      ['pile', 'review', 'Respawns', 'Failed questions coming back'], ['calib', 'target', 'Calibration', 'How sure were you, and were you right?'],
+      ['radar', 'compass', 'Exam radar', 'What the old exams ask most']]],
+    ['explore', 'Observatory', 'Look around', [
+      ['nexus', 'sparkle', 'Nexus', 'The 3D map of all three courses'], ['connections', 'steps', 'Connections', 'How topics link across courses'],
+      ['map', 'list', 'Room map', 'Every room of every region']]],
+  ];
+  function portalBadge(k) {
+    try {
+      if (k === 'forge') { const n = ctx.forgeDue?.() || 0; return n ? `${n} due` : ''; }
+      if (k === 'mistakes') { const n = (ctx.mistakes?.() || []).filter((x) => x.open).length; return n ? `${n} open` : ''; }
+      if (k === 'pile') { const n = store.dueReviews?.().length || 0; return n ? `${n} due` : ''; }
+      if (k === 'missions') { const m = ctx.missions?.() || []; return m.length ? `${m.filter((x) => x.done).length}/${m.length}` : ''; }
+    } catch { /* a badge is optional */ }
+    return '';
+  }
   function extrasHtml() {
     const short = (c) => cfg.courses[c]?.short || c, now = [], rest = [];
     for (const cid of courses()) {
@@ -147,12 +176,13 @@ export function createCampaign(ctx) {
       const p = pos(cid), cur = new Set(p.next ? [...p.next.theory, ...p.next.practice, ...(p.next.extra || [])].map((id) => ctx.encIndex.get(id)?.roomId) : []);
       for (const r of c.rooms) for (const e of r.encounters) if (e.sim || e.type === 'sandbox') (cur.has(r.slug) ? now : rest).push({ cid, e, room: r.title });
     }
-    const chip = (x) => `<button class="chip btn" data-wopen="${x.e.id}">${short(x.cid)} \u00b7 ${esc(String(x.e.title || x.e.id).replace(/<[^>]+>/g, ''))}</button>`;
-    return `<div class="cp-extras"><h3>${ic('sparkle')} Extras around the runs</h3>
-      <div class="row wrap"><button class="chip btn" id="cp-x-mock">${ic('timer')} Mock exam (exam hall, timed and graded)</button><button class="chip btn" id="cp-x-mix">${ic('shuffle')} Mixed practice (shuffled questions from your rooms)</button></div>
-      ${now.length ? `<p class="src">Simulations for the weeks you are working on (free play, no pass or fail: try what the formulas say):</p><div class="row wrap">${now.map(chip).join('')}</div>` : ''}
-      ${rest.length ? `<details><summary class="src">All other simulations and the sandbox (${rest.length})</summary><div class="row wrap">${rest.map(chip).join('')}</div></details>` : ''}
-      <p class="src">Mock exams also come into the runs by themselves in the last 14 days before your target; mixed practice every fourth day.</p></div>`;
+    const portal = (wing) => ([k, icon, title, desc]) => { const b = portalBadge(k); return `<button class="pt-card ${wing}" data-portal="${k}"><span class="pt-ring">${ic(icon)}</span><span class="pt-txt"><b>${title}</b><span>${desc}</span></span>${b ? `<em class="pt-badge">${b}</em>` : ''}</button>`; };
+    const sim = (x) => `<button class="pt-sim ${x.cid}" data-wopen="${x.e.id}"><span class="pt-simk">${short(x.cid)}</span><b>${esc(String(x.e.title || x.e.id).replace(/<[^>]+>/g, '').replace(/^PhET:\s*/, ''))}</b><span class="src">${esc(x.room)}</span></button>`;
+    return `<div class="pt-wings cp-extras">${PORTALS.map(([wing, name, sub, list]) => `<section class="pt-wing ${wing}"><h3><span>${name}</span><small>${sub}</small></h3><div class="pt-grid">${list.map(portal(wing)).join('')}</div></section>`).join('')}
+      <section class="pt-wing sims"><h3><span>Simulation gallery</span><small>free play, no pass or fail: try what the formulas say</small></h3>
+        ${now.length ? `<p class="src">For the weeks you are working on:</p><div class="pt-sims">${now.map(sim).join('')}</div>` : ''}
+        ${rest.length ? `<details><summary class="src">All other simulations and the sandbox (${rest.length})</summary><div class="pt-sims">${rest.map(sim).join('')}</div></details>` : ''}</section></div>
+      <p class="src">Mock exams also come into the runs by themselves in the last 14 days before your target; mixed practice every fourth day.</p>`;
   }
   // what used to be the finish plan: only the settings and the overdue sheet questions; no minutes-a-day or hours-left arithmetic
   function planHtml() {
@@ -540,6 +570,13 @@ export function createCampaign(ctx) {
     }[tab] || (() => runHtml());
     return `${head}${tabs}<div class="cp-pane">${body()}</div>`;
   }
+  function openPortal(k) {
+    if (k === 'exam') { const c = courses().map((cid) => ({ cid, d: examDateKnown(cid) ? Date.parse(examDateOf(cid)) : Infinity })).sort((a, b) => a.d - b.d)[0]?.cid; ctx.openExam(c); return; }
+    if (k === 'missions') return ctx.openMissions();
+    if (k === 'connections') return ctx.openConnection(null);
+    if (['quick', 'codex', 'nexus', 'map'].includes(k)) return ctx.go?.(k);
+    ctx.openTab(k);
+  }
   function wire(host, rerender) {
     const re = () => { rerender(); ctx.onChange(); };
     host.querySelectorAll('[data-tab]').forEach((b) => (b.onclick = () => { setTab(b.dataset.tab); host.scrollTop = 0; rerender(); host.scrollTop = 0; }));
@@ -552,8 +589,7 @@ export function createCampaign(ctx) {
     const capIn = host.querySelector('#cp-cap'); if (capIn) capIn.onchange = () => { const v = Math.round(+capIn.value); if (v >= 20 && v <= 240) { store.setVal('runCap', v); replan(runMinutes()); re(); } };
     host.querySelectorAll('[data-shorten]').forEach((b) => (b.onclick = () => { if (shortenRest(+b.dataset.shorten)) { ctx.toast(+b.dataset.shorten ? `Shortened: the rest of today\u2019s run fits in ${b.dataset.shorten} min. The other stops come back tomorrow.` : 'Today\u2019s run is closed with what you did. Well done for today; the open stops come back tomorrow.'); re(); } }));
     host.querySelectorAll('[data-len]').forEach((b) => (b.onclick = () => { store.setVal('runMinutes', b.dataset.len); replan(runMinutes()); re(); }));
-    const xm = host.querySelector('#cp-x-mock'); if (xm) xm.onclick = () => { const c = courses().map((cid) => ({ cid, d: examDateKnown(cid) ? Date.parse(examDateOf(cid)) : Infinity })).sort((a, b) => a.d - b.d)[0]?.cid; ctx.openExam(c); };
-    const xx = host.querySelector('#cp-x-mix'); if (xx) xx.onclick = () => ctx.openTab('mix');
+    host.querySelectorAll('[data-portal]').forEach((b) => (b.onclick = () => openPortal(b.dataset.portal)));
     const bf = host.querySelector('#cp-buffer'); if (bf) bf.onchange = () => { const v = Math.round(+bf.value); if (Number.isFinite(v) && v >= 0 && v <= 60) { store.setVal('examBuffer', v); replan(runMinutes()); re(); } };
     const fd = host.querySelector('#cp-finish-date'); if (fd) fd.onchange = () => { if (/^\d{4}-\d{2}-\d{2}$/.test(fd.value)) { store.setVal('finishBy', fd.value); replan(runMinutes()); re(); } };
     const au = host.querySelector('#cp-auto'); if (au) au.onclick = () => { store.setVal('runMinutes', 'auto'); replan(runMinutes()); re(); };

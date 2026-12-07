@@ -16,11 +16,12 @@ const tab = (t) => p.evaluate((k) => document.querySelector(`[data-tab="${k}"]`)
 await tab('more');
 const ex = await p.evaluate(() => ({ html: document.querySelector('.cp-extras')?.innerText || '', sims: document.querySelectorAll('.cp-extras [data-wopen]').length }));
 ck(`the campaign has an Extras section with simulations (${ex.sims})`, ex.sims >= 5 && /Mock exam/.test(ex.html) && /Mixed practice/.test(ex.html), ex.html.slice(0, 200));
+ck('every practice mode has a portal (fight, learn, repair, explore)', await p.evaluate(() => ['exam', 'mix', 'drills', 'units', 'quick', 'missions', 'script', 'sheets', 'derivs', 'forge', 'feynman', 'summary', 'codex', 'mistakes', 'weak', 'pile', 'calib', 'radar', 'nexus', 'connections', 'map'].every((k) => document.querySelector(`[data-portal="${k}"]`))));
 ck('setup marks early solid-state weeks as done, so a My summary stop comes into the run', await p.evaluate(() => window.__game.runStops().some((s) => s.kind === 'summary')), JSON.stringify(await p.evaluate(() => window.__game.runStops())));
-await p.evaluate(() => document.getElementById('cp-x-mock').click()); await p.waitForTimeout(600);
+await p.evaluate(() => document.querySelector('[data-portal="exam"]').click()); await p.waitForTimeout(600);
 ck('Mock exam opens the exam hall', await p.evaluate(() => /Exam hall/.test(document.getElementById('ov-body')?.innerText || '')));
 await p.keyboard.press('Escape'); await p.keyboard.press('KeyC'); await p.waitForTimeout(400);
-await p.evaluate(() => document.getElementById('cp-x-mix').click()); await p.waitForTimeout(600);
+await p.evaluate(() => document.querySelector('[data-portal="mix"]').click()); await p.waitForTimeout(600);
 console.log('   tab:', await p.evaluate(() => [...document.querySelectorAll('.studytabs .cur, [data-stab].cur')].map((x) => x.textContent + '|' + x.dataset.stab).join(',')));
 ck('Mixed practice opens its tab', await p.evaluate(() => !!document.querySelector('[data-stab="mix"].cur') || /Interleaved practice|Mixed topics/.test(document.getElementById('ov-body')?.innerText || '')));
 await p.keyboard.press('Escape'); await p.keyboard.press('KeyC'); await p.waitForTimeout(400);

@@ -6,132 +6,127 @@ content (rooms, Choudhuri exercises, experiments, exam hall). **Exams** = which 
 **Prio** from notes/syllabus.md: A every recent exam, B occasional, C rare.
 ✅ every concept has a lesson **and** practice · 🟡 some concept lacks a lesson or practice · ❌ nothing in the game.
 
-**68 covered, 10 thin, 1 missing** of 79 sections.
+**73 covered, 6 thin, 0 missing** of 79 sections.
 
 | § | Topic | p. | Prio | Exams | | Concept | Lessons | Quizzes | Exercises | Exam hall/bosses |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1.1 | Mass, length and time scales | 1 | B | S24 W24 P25 W25 | ✅ | astronomical units: AU, parsec, solar mass/luminosity | 18 | 6 | 46 | 9 |
-| 1.3 | Celestial coordinates | 6 | A | – | 🟡 | equatorial coordinates (RA, dec) | 1 | – | – | – |
-| 1.4 | Magnitude scale | 8 | A | S24 W24 P25 W25 | ✅ | apparent and absolute magnitude | 8 | 1 | 11 | – |
-|  |  |  |  | – |  | distance modulus | 2 | – | 4 | – |
-| 1.7 | Astronomy in different bands | 14 | A | – | ✅ | angular resolution, diffraction limit | 1 | – | 3 | – |
-|  |  |  |  | S24 P25 |  | telescope collecting area | 1 | – | 3 | – |
-| 2.2.1 | Radiation field: specific intensity, flux | 23 | A | S24 P25 W25 | ✅ | specific intensity I_nu | 4 | 5 | 9 | 1 |
-|  |  |  |  | W24 P25 W25 |  | flux and energy density from I | 8 | 4 | 3 | 2 |
-| 2.2.2 | Radiative transfer equation | 26 | A | S24 | ✅ | transfer equation with emission/absorption | 4 | 3 | 5 | 1 |
-| 2.2.3 | Optical depth, formal solution | 28 | A | S24 W24 P25 W25 | ✅ | optical depth tau | 4 | 6 | 9 | 1 |
-|  |  |  |  | W24 |  | source function | 4 | – | 7 | – |
-| 2.2.4 | Kirchhoff’s law | 30 | A | – | 🟡 | Kirchhoff j = alpha B | 1 | – | – | – |
-| 2.3 | Thermodynamic equilibrium, LTE | 31 | A | S24 W24 P25 W25 | ✅ | blackbody / Planck function | 6 | 1 | 9 | 2 |
-|  |  |  |  | – |  | local thermodynamic equilibrium | 1 | – | 4 | – |
-|  |  |  |  | W25 |  | Wien / Stefan-Boltzmann | 3 | 1 | 8 | – |
-| 2.4 | Stellar atmospheres, grey atmosphere, lines | 35 | B | – | ✅ | plane-parallel / grey atmosphere | 3 | – | 3 | – |
-|  |  |  |  | – |  | limb darkening | 1 | 1 | 2 | – |
-|  |  |  |  | W24 W25 |  | line formation (absorption lines) | 4 | – | 2 | – |
-| 2.5 | Radiative transport in the interior | 46 | A | – | ✅ | radiative diffusion, Rosseland opacity | 1 | – | 1 | – |
-| 2.6 | Opacity: Thomson, Kramers, H- | 48 | B | W25 | ✅ | Thomson scattering | 4 | 2 | 4 | – |
-|  |  |  |  | – |  | Kramers opacity / H minus | 2 | 1 | – | – |
-| 2.7 | Analysis of spectral lines | 53 | B | – | ✅ | Boltzmann / Saha equation | 4 | – | 8 | – |
-|  |  |  |  | W24 |  | line broadening, curve of growth | 1 | 1 | 1 | – |
-| 2.8 | Photon diffusion in the Sun | 55 | B | W24 | ✅ | random walk escape time | 4 | 1 | 4 | – |
-| 3.2.1 | Hydrostatic equilibrium | 62 | A | S24 W24 P25 | ✅ | dP/dr = -G M rho / r^2 | 5 | – | 5 | 2 |
-| 3.2.2 | Virial theorem for stars | 64 | A | S24 W24 P25 W25 | ✅ | 2K + U = 0 | 11 | 6 | 11 | 2 |
-| 3.2.3 | Energy transport | 66 | A | W24 | ✅ | luminosity equation dL/dr = 4 pi r^2 rho eps | 5 | – | 12 | 2 |
-| 3.2.4 | Convection | 67 | B | P25 | ✅ | Schwarzschild criterion, adiabatic gradient | 4 | 1 | 1 | – |
+| 1.1 | Mass, length and time scales | 1 | B | S24 W24 P25 W25 | ✅ | astronomical units: AU, parsec, solar mass/luminosity | 29 | 6 | 46 | 9 |
+| 1.3 | Celestial coordinates | 6 | A | – | 🟡 | equatorial coordinates (RA, dec) | 2 | – | – | – |
+| 1.4 | Magnitude scale | 8 | A | S24 W24 P25 W25 | ✅ | apparent and absolute magnitude | 11 | 1 | 11 | – |
+|  |  |  |  | – |  | distance modulus | 3 | – | 4 | – |
+| 1.7 | Astronomy in different bands | 14 | A | – | ✅ | angular resolution, diffraction limit | 2 | – | 3 | – |
+|  |  |  |  | S24 P25 |  | telescope collecting area | 2 | – | 3 | – |
+| 2.2.1 | Radiation field: specific intensity, flux | 23 | A | S24 P25 W25 | ✅ | specific intensity I_nu | 6 | 5 | 9 | 1 |
+|  |  |  |  | W24 P25 W25 |  | flux and energy density from I | 12 | 4 | 5 | 2 |
+| 2.2.2 | Radiative transfer equation | 26 | A | S24 | ✅ | transfer equation with emission/absorption | 6 | 3 | 5 | 1 |
+| 2.2.3 | Optical depth, formal solution | 28 | A | S24 W24 P25 W25 | ✅ | optical depth tau | 6 | 6 | 9 | 1 |
+|  |  |  |  | W24 |  | source function | 7 | – | 7 | – |
+| 2.2.4 | Kirchhoff’s law | 30 | A | – | ✅ | Kirchhoff j = alpha B | 3 | – | 1 | – |
+| 2.3 | Thermodynamic equilibrium, LTE | 31 | A | S24 W24 P25 W25 | ✅ | blackbody / Planck function | 13 | 1 | 10 | 2 |
+|  |  |  |  | – |  | local thermodynamic equilibrium | 3 | – | 5 | – |
+|  |  |  |  | W25 |  | Wien / Stefan-Boltzmann | 5 | 1 | 8 | – |
+| 2.4 | Stellar atmospheres, grey atmosphere, lines | 35 | B | – | ✅ | plane-parallel / grey atmosphere | 4 | – | 3 | – |
+|  |  |  |  | – |  | limb darkening | 2 | 1 | 2 | – |
+|  |  |  |  | W24 W25 |  | line formation (absorption lines) | 5 | – | 2 | – |
+| 2.5 | Radiative transport in the interior | 46 | A | – | ✅ | radiative diffusion, Rosseland opacity | 3 | – | 1 | – |
+| 2.6 | Opacity: Thomson, Kramers, H- | 48 | B | W25 | ✅ | Thomson scattering | 6 | 2 | 4 | – |
+|  |  |  |  | – |  | Kramers opacity / H minus | 3 | 1 | – | – |
+| 2.7 | Analysis of spectral lines | 53 | B | – | ✅ | Boltzmann / Saha equation | 6 | – | 10 | – |
+|  |  |  |  | W24 |  | line broadening, curve of growth | 2 | 1 | 1 | – |
+| 2.8 | Photon diffusion in the Sun | 55 | B | W24 | ✅ | random walk escape time | 6 | 1 | 4 | – |
+| 3.2.1 | Hydrostatic equilibrium | 62 | A | S24 W24 P25 | ✅ | dP/dr = -G M rho / r^2 | 10 | – | 5 | 2 |
+| 3.2.2 | Virial theorem for stars | 64 | A | S24 W24 P25 W25 | ✅ | 2K + U = 0 | 17 | 6 | 11 | 2 |
+| 3.2.3 | Energy transport | 66 | A | W24 | ✅ | luminosity equation dL/dr = 4 pi r^2 rho eps | 8 | – | 12 | 2 |
+| 3.2.4 | Convection | 67 | B | P25 | ✅ | Schwarzschild criterion, adiabatic gradient | 7 | 1 | 1 | – |
 | 3.3 | Constructing stellar models; polytropes | 70 | B | – | ✅ | polytrope / Lane-Emden | 1 | – | 9 | – |
-| 3.4 | Relations amongst stellar quantities | 74 | A | P25 W25 | ✅ | mass-luminosity relation, scaling | 3 | 2 | 12 | – |
-|  |  |  |  | S24 W24 |  | main-sequence lifetime | 2 | 1 | 6 | 1 |
-| 3.5 | Determination of stellar parameters; HR diagram | 77 | A | W24 | ✅ | HR diagram | 1 | – | 2 | – |
-|  |  |  |  | P25 |  | spectral classes OBAFGKM | 1 | 2 | – | – |
-| 3.6 | Main sequence, red giants, white dwarfs | 82 | A | W24 P25 | ✅ | red giants / evolution off the MS | 2 | 3 | – | – |
-| 3.6.1 | Eddington luminosity | 85 | A | W25 | ✅ | Eddington limit | 5 | 4 | 4 | 2 |
-| 3.6.2 | HR diagrams of clusters | 86 | A | P25 | ✅ | cluster age from turn-off | 3 | – | 5 | – |
-| 4.1 | Possibility of nuclear reactions | 91 | B | – | ✅ | Coulomb barrier, tunnelling, Gamow | 1 | 1 | 6 | – |
-| 4.2 | Nuclear reaction rates | 93 | B | – | ✅ | Gamow peak, rate temperature dependence | 6 | 3 | 16 | 2 |
-| 4.3 | Nuclear reactions in stars | 97 | B | P25 | ✅ | pp chain / CNO cycle | 3 | 3 | 3 | 1 |
-|  |  |  |  | W24 |  | binding energy per nucleon | 2 | – | – | 1 |
-| 4.4 | Solar neutrinos, helioseismology | 101 | B | S24 W24 | ✅ | solar neutrino problem / oscillations | 7 | 5 | 8 | – |
-|  |  |  |  | – |  | helioseismology | 1 | – | 1 | – |
-| 4.5 | Stellar evolution, binaries | 108 | A | – | 🟡 | post-MS evolution, helium flash, AGB | 3 | – | 1 | – |
-|  |  |  |  | – |  | binary evolution, mass transfer | 1 | – | – | – |
-| 4.6 | Mass loss, stellar winds | 112 | C | – | ✅ | stellar winds | 1 | – | 2 | – |
-| 4.7 | Supernovae | 115 | B | S24 | ✅ | core collapse / type Ia | 8 | – | 4 | – |
-| 4.8 | Stellar rotation, magnetic fields | 119 | C | – | ✅ | rotation, dynamo, magnetic braking | 1 | – | 2 | – |
-| 4.9 | Extrasolar planets | 123 | B | W24 W25 | ✅ | radial velocity / transit method | 2 | 1 | 4 | – |
-| 5.2 | Degeneracy pressure of a Fermi gas | 128 | B | – | ✅ | Fermi momentum, degeneracy pressure P ~ n^(5/3), n^(4/3) | 4 | 1 | 5 | – |
-| 5.3 | White dwarfs, Chandrasekhar limit | 132 | B | P25 W25 | ✅ | white dwarf mass-radius | 8 | 5 | 5 | – |
-|  |  |  |  | – |  | Chandrasekhar mass | 3 | 1 | 4 | – |
-| 5.4 | Neutron drip, neutron stars | 137 | B | – | ✅ | neutron stars | 6 | 2 | 2 | – |
-| 5.5 | Pulsars | 139 | B | – | ✅ | pulsar spin-down, magnetic dipole | 1 | 1 | 5 | – |
-| 5.6 | X-ray binaries, accretion disks | 145 | A | – | 🟡 | accretion luminosity G M Mdot / R | 4 | – | 3 | 1 |
+| 3.4 | Relations amongst stellar quantities | 74 | A | P25 W25 | ✅ | mass-luminosity relation, scaling | 5 | 2 | 12 | – |
+|  |  |  |  | S24 W24 |  | main-sequence lifetime | 3 | 1 | 6 | 1 |
+| 3.5 | Determination of stellar parameters; HR diagram | 77 | A | W24 | ✅ | HR diagram | 2 | – | 2 | – |
+|  |  |  |  | P25 |  | spectral classes OBAFGKM | 3 | 2 | 1 | – |
+| 3.6 | Main sequence, red giants, white dwarfs | 82 | A | W24 P25 | ✅ | red giants / evolution off the MS | 6 | 3 | – | – |
+| 3.6.1 | Eddington luminosity | 85 | A | W25 | ✅ | Eddington limit | 8 | 4 | 4 | 2 |
+| 3.6.2 | HR diagrams of clusters | 86 | A | P25 | ✅ | cluster age from turn-off | 8 | – | 5 | – |
+| 4.1 | Possibility of nuclear reactions | 91 | B | – | ✅ | Coulomb barrier, tunnelling, Gamow | 2 | 1 | 6 | – |
+| 4.2 | Nuclear reaction rates | 93 | B | – | ✅ | Gamow peak, rate temperature dependence | 11 | 3 | 17 | 2 |
+| 4.3 | Nuclear reactions in stars | 97 | B | P25 | ✅ | pp chain / CNO cycle | 5 | 3 | 3 | 1 |
+|  |  |  |  | W24 |  | binding energy per nucleon | 3 | – | 1 | 1 |
+| 4.4 | Solar neutrinos, helioseismology | 101 | B | S24 W24 | ✅ | solar neutrino problem / oscillations | 14 | 5 | 8 | – |
+|  |  |  |  | – |  | helioseismology | 3 | – | 1 | – |
+| 4.5 | Stellar evolution, binaries | 108 | A | – | 🟡 | post-MS evolution, helium flash, AGB | 4 | – | 1 | – |
+|  |  |  |  | – |  | binary evolution, mass transfer | 3 | – | – | – |
+| 4.6 | Mass loss, stellar winds | 112 | C | – | ✅ | stellar winds | 2 | – | 2 | – |
+| 4.7 | Supernovae | 115 | B | S24 | ✅ | core collapse / type Ia | 13 | – | 4 | – |
+| 4.8 | Stellar rotation, magnetic fields | 119 | C | – | ✅ | rotation, dynamo, magnetic braking | 4 | – | 3 | – |
+| 4.9 | Extrasolar planets | 123 | B | W24 W25 | ✅ | radial velocity / transit method | 5 | 1 | 4 | – |
+| 5.2 | Degeneracy pressure of a Fermi gas | 128 | B | – | ✅ | Fermi momentum, degeneracy pressure P ~ n^(5/3), n^(4/3) | 7 | 1 | 5 | – |
+| 5.3 | White dwarfs, Chandrasekhar limit | 132 | B | P25 W25 | ✅ | white dwarf mass-radius | 14 | 5 | 7 | – |
+|  |  |  |  | – |  | Chandrasekhar mass | 8 | 1 | 4 | – |
+| 5.4 | Neutron drip, neutron stars | 137 | B | – | ✅ | neutron stars | 10 | 2 | 2 | – |
+| 5.5 | Pulsars | 139 | B | – | ✅ | pulsar spin-down, magnetic dipole | 8 | 1 | 5 | – |
+| 5.6 | X-ray binaries, accretion disks | 145 | A | – | 🟡 | accretion luminosity G M Mdot / R | 7 | – | 3 | 1 |
 |  |  |  |  | – |  | accretion disk temperature | – | – | – | – |
-| 6.1 | Shape and size of the Galaxy, star counts, extinction | 153 | A | – | ✅ | star counts N(>F) ~ F^(-3/2) | 3 | 3 | 6 | 1 |
-|  |  |  |  | S24 P25 W25 |  | interstellar extinction and reddening | 4 | 3 | 7 | 2 |
-| 6.2 | Galactic rotation, Oort constants | 160 | A | S24 P25 W25 | ✅ | rotation curve | 5 | 3 | 2 | 1 |
-|  |  |  |  | – |  | Oort constants | 2 | – | 2 | – |
-| 6.3 | Nearly circular orbits, epicycles | 166 | B | – | 🟡 | epicycle frequency | 1 | – | 1 | – |
-|  |  |  |  | – |  | solar motion, velocity ellipsoid | 1 | – | – | – |
-| 6.4 | Stellar populations | 173 | A | S24 W24 W25 | ✅ | population I / II | 1 | 1 | 1 | – |
-| 6.5 | Interstellar gas, 21 cm | 174 | A | W25 | ✅ | 21 cm line | 2 | 4 | 5 | – |
-| 6.6 | Phases of the ISM | 177 | A | P25 | ✅ | HII regions, Stromgren sphere | 2 | 2 | 3 | – |
-|  |  |  |  | S24 W24 W25 |  | molecular clouds | 3 | 4 | 1 | – |
-| 6.7 | Galactic magnetic field, cosmic rays | 187 | C | W25 | ✅ | cosmic rays, Faraday rotation | 2 | 3 | – | – |
-| 6.8 | Thermal and dynamical considerations of the ISM | 191 | C | – | ✅ | ISM pressure balance, cooling | 1 | – | 2 | – |
-| 7.2 | Virial theorem in stellar dynamics | 199 | A | S24 W24 P25 W25 | ✅ | virial for clusters / galaxies, velocity dispersion | 9 | – | 11 | 1 |
-| 7.3 | Collisional relaxation | 201 | A | P25 | ✅ | relaxation time t_relax ~ N/(8 ln N) t_cross | 2 | 3 | 4 | – |
-| 7.4 | Thermodynamic equilibrium vs self-gravity | 204 | B | P25 | ✅ | negative heat capacity, isothermal sphere | 3 | 2 | 2 | – |
-| 7.5 | Boltzmann equation for collisionless systems | 207 | B | W25 | ✅ | collisionless Boltzmann / distribution function | 1 | – | 2 | 1 |
-| 7.6 | Jeans equations, Oort limit, asymmetric drift | 210 | A | – | ✅ | Jeans equations of stellar dynamics | 2 | 1 | 2 | – |
-|  |  |  |  | – |  | Oort limit / asymmetric drift | 1 | 1 | – | – |
-|  |  |  |  | P25 W25 |  | Plummer / isothermal models | 6 | 2 | 4 | 1 |
-| 8.2 | Equations of fluid mechanics | 220 | B | – | 🟡 | continuity / Euler equation | – | – | 3 | – |
-| 8.3 | Jeans instability | 223 | A | S24 | ✅ | Jeans length and mass | 3 | 2 | 1 | – |
-| 8.4 | Basic equations of MHD | 228 | C | – | ✅ | induction equation, magnetic Reynolds number | 1 | – | 1 | – |
-| 8.5 | Alfvén flux freezing | 230 | C | – | ✅ | flux freezing | 1 | – | 2 | – |
-| 8.6-8.9 | Sunspots, buoyancy, Parker instability, reconnection | 234 | C | – | 🟡 | sunspots / magnetic buoyancy / reconnection | – | 1 | 1 | – |
+| 6.1 | Shape and size of the Galaxy, star counts, extinction | 153 | A | – | ✅ | star counts N(>F) ~ F^(-3/2) | 4 | 3 | 6 | 1 |
+|  |  |  |  | S24 P25 W25 |  | interstellar extinction and reddening | 6 | 3 | 7 | 2 |
+| 6.2 | Galactic rotation, Oort constants | 160 | A | S24 P25 W25 | ✅ | rotation curve | 9 | 3 | 3 | 1 |
+|  |  |  |  | – |  | Oort constants | 4 | – | 2 | – |
+| 6.3 | Nearly circular orbits, epicycles | 166 | B | – | 🟡 | epicycle frequency | 3 | – | 1 | – |
+|  |  |  |  | – |  | solar motion, velocity ellipsoid | 3 | – | – | – |
+| 6.4 | Stellar populations | 173 | A | S24 W24 W25 | ✅ | population I / II | 6 | 1 | 1 | – |
+| 6.5 | Interstellar gas, 21 cm | 174 | A | W25 | ✅ | 21 cm line | 6 | 4 | 5 | – |
+| 6.6 | Phases of the ISM | 177 | A | P25 | ✅ | HII regions, Stromgren sphere | 4 | 2 | 3 | – |
+|  |  |  |  | S24 W24 W25 |  | molecular clouds | 5 | 4 | 1 | – |
+| 6.7 | Galactic magnetic field, cosmic rays | 187 | C | W25 | ✅ | cosmic rays, Faraday rotation | 3 | 3 | 1 | – |
+| 6.8 | Thermal and dynamical considerations of the ISM | 191 | C | – | ✅ | ISM pressure balance, cooling | 4 | – | 2 | – |
+| 7.2 | Virial theorem in stellar dynamics | 199 | A | S24 W24 P25 W25 | ✅ | virial for clusters / galaxies, velocity dispersion | 16 | – | 11 | 1 |
+| 7.3 | Collisional relaxation | 201 | A | P25 | ✅ | relaxation time t_relax ~ N/(8 ln N) t_cross | 3 | 3 | 4 | – |
+| 7.4 | Thermodynamic equilibrium vs self-gravity | 204 | B | P25 | ✅ | negative heat capacity, isothermal sphere | 6 | 2 | 2 | – |
+| 7.5 | Boltzmann equation for collisionless systems | 207 | B | W25 | ✅ | collisionless Boltzmann / distribution function | 2 | – | 2 | 1 |
+| 7.6 | Jeans equations, Oort limit, asymmetric drift | 210 | A | – | ✅ | Jeans equations of stellar dynamics | 3 | 1 | 2 | – |
+|  |  |  |  | – |  | Oort limit / asymmetric drift | 3 | 1 | – | – |
+|  |  |  |  | P25 W25 |  | Plummer / isothermal models | 12 | 2 | 4 | 1 |
+| 8.2 | Equations of fluid mechanics | 220 | B | – | ✅ | continuity / Euler equation | 3 | – | 3 | – |
+| 8.3 | Jeans instability | 223 | A | S24 | ✅ | Jeans length and mass | 6 | 2 | 1 | – |
+| 8.4 | Basic equations of MHD | 228 | C | – | ✅ | induction equation, magnetic Reynolds number | 3 | – | 2 | – |
+| 8.5 | Alfvén flux freezing | 230 | C | – | ✅ | flux freezing | 2 | – | 2 | – |
+| 8.6-8.9 | Sunspots, buoyancy, Parker instability, reconnection | 234 | C | – | ✅ | sunspots / magnetic buoyancy / reconnection | 2 | 1 | 1 | – |
 | 8.10 | Particle acceleration | 243 | C | – | ✅ | Fermi acceleration, power-law spectrum | 1 | – | 1 | – |
-| 8.11 | Relativistic beaming, synchrotron | 248 | B | S24 W25 | 🟡 | synchrotron radiation | 4 | 4 | 4 | – |
-|  |  |  |  | – |  | relativistic beaming | 3 | – | – | – |
-| 8.12 | Bremsstrahlung | 253 | B | W24 W25 | ✅ | thermal bremsstrahlung (X-ray clusters) | 4 | 2 | 3 | 1 |
-| 8.13 | Plasma oscillations, EM waves in plasma | 254 | C | – | 🟡 | plasma frequency, dispersion measure | – | – | 2 | – |
-| 9.2 | Normal galaxies: morphology and kinematics | 261 | A | S24 W24 P25 W25 | ✅ | Hubble sequence (spiral/elliptical) | 2 | 3 | 3 | – |
-|  |  |  |  | – |  | Tully-Fisher / Faber-Jackson, de Vaucouleurs | 1 | – | 3 | – |
-| 9.3 | Expansion of the Universe | 271 | A | W24 P25 W25 | ✅ | Hubble law, redshift | 6 | 6 | 7 | 1 |
-|  |  |  |  | – |  | distance ladder, Cepheids | 1 | – | 2 | – |
-| 9.4 | Active galaxies, quasars, superluminal motion | 276 | A | S24 W24 | ✅ | AGN / quasars, BH engine | 9 | 4 | 8 | 1 |
-|  |  |  |  | W24 |  | variability size limit R < c dt | 1 | – | – | 1 |
-|  |  |  |  | – |  | superluminal motion | 2 | 1 | 3 | – |
-| 9.5 | Clusters of galaxies, dark matter | 286 | A | S24 W24 P25 W25 | ✅ | cluster mass from virial / X-ray, dark matter | 9 | 5 | 5 | 1 |
-| 9.6 | Large-scale distribution of galaxies | 293 | C | – | ✅ | large-scale structure, correlation function | 1 | 1 | 1 | – |
-| 9.7 | Gamma ray bursts | 295 | C | – | ❌ | GRBs | – | – | – | – |
-| 10.3 | Metric of the Universe (FRW) | 304 | A | S24 W24 P25 W25 | ✅ | FRW metric, scale factor, comoving coordinates | 1 | – | 8 | 1 |
-| 10.4 | Friedmann equation | 308 | A | S24 W24 P25 W25 | ✅ | Friedmann equation, critical density | 5 | 1 | 17 | 2 |
+| 8.11 | Relativistic beaming, synchrotron | 248 | B | S24 W25 | ✅ | synchrotron radiation | 7 | 4 | 4 | – |
+|  |  |  |  | – |  | relativistic beaming | 5 | – | 2 | – |
+| 8.12 | Bremsstrahlung | 253 | B | W24 W25 | ✅ | thermal bremsstrahlung (X-ray clusters) | 6 | 2 | 3 | 1 |
+| 8.13 | Plasma oscillations, EM waves in plasma | 254 | C | – | ✅ | plasma frequency, dispersion measure | 2 | – | 2 | – |
+| 9.2 | Normal galaxies: morphology and kinematics | 261 | A | S24 W24 P25 W25 | ✅ | Hubble sequence (spiral/elliptical) | 3 | 3 | 3 | – |
+|  |  |  |  | – |  | Tully-Fisher / Faber-Jackson, de Vaucouleurs | 2 | – | 3 | – |
+| 9.3 | Expansion of the Universe | 271 | A | W24 P25 W25 | ✅ | Hubble law, redshift | 13 | 6 | 8 | 1 |
+|  |  |  |  | – |  | distance ladder, Cepheids | 3 | – | 3 | – |
+| 9.4 | Active galaxies, quasars, superluminal motion | 276 | A | S24 W24 | ✅ | AGN / quasars, BH engine | 12 | 4 | 8 | 1 |
+|  |  |  |  | W24 |  | variability size limit R < c dt | 2 | – | – | 1 |
+|  |  |  |  | – |  | superluminal motion | 3 | 1 | 3 | – |
+| 9.5 | Clusters of galaxies, dark matter | 286 | A | S24 W24 P25 W25 | ✅ | cluster mass from virial / X-ray, dark matter | 17 | 5 | 6 | 1 |
+| 9.6 | Large-scale distribution of galaxies | 293 | C | – | ✅ | large-scale structure, correlation function | 2 | 1 | 2 | – |
+| 9.7 | Gamma ray bursts | 295 | C | – | 🟡 | GRBs | 2 | – | – | – |
+| 10.3 | Metric of the Universe (FRW) | 304 | A | S24 W24 P25 W25 | ✅ | FRW metric, scale factor, comoving coordinates | 3 | – | 8 | 1 |
+| 10.4 | Friedmann equation | 308 | A | S24 W24 P25 W25 | ✅ | Friedmann equation, critical density | 10 | 1 | 18 | 2 |
 | 10.5 | Contents of the Universe, CMB | 313 | A | W24 | ✅ | density parameters Omega | 5 | 2 | 10 | 1 |
-|  |  |  |  | S24 P25 W25 |  | cosmic microwave background | 9 | – | 10 | 1 |
-| 10.6 | Matter-dominated Universe, closed/open, age | 317 | A | W24 | ✅ | closed / open solutions, cycloid | 1 | – | 1 | 1 |
-|  |  |  |  | W25 |  | age of the Universe | 5 | 2 | 28 | 5 |
-| 10.7 | Radiation-dominated Universe | 322 | A | W25 | ✅ | a ~ t^(1/2), T ~ 1/a | 4 | 1 | 4 | 2 |
-| 11.2 | Thermodynamic equilibrium in the early Universe | 327 | A | W24 W25 | ✅ | relativistic species, g_*, T(t) | 4 | 2 | 1 | – |
-| 11.3 | Primordial nucleosynthesis | 331 | A | P25 W25 | ✅ | BBN, n/p freeze-out, helium fraction | 6 | 2 | 9 | 1 |
-| 11.4 | Cosmic neutrino background | 334 | B | – | ✅ | neutrino temperature (4/11)^(1/3) | 1 | – | 1 | – |
-| 11.5 | Nature of dark matter | 336 | A | – | ✅ | hot vs cold dark matter, WIMPs | 2 | 1 | – | – |
-| 11.6 | Horizon problem, inflation, baryogenesis | 339 | C | – | 🟡 | horizon problem and inflation | 2 | – | 1 | – |
-|  |  |  |  | – |  | baryogenesis | – | – | – | – |
-| 11.7 | Recombination, last scattering, CMB anisotropies, SZ | 341 | A | S24 P25 W25 | ✅ | recombination / last scattering | 7 | 5 | 10 | – |
-|  |  |  |  | – |  | CMB anisotropies / SZ effect | 3 | – | 2 | – |
+|  |  |  |  | S24 P25 W25 |  | cosmic microwave background | 15 | – | 12 | 1 |
+| 10.6 | Matter-dominated Universe, closed/open, age | 317 | A | W24 | ✅ | closed / open solutions, cycloid | 3 | – | 3 | 1 |
+|  |  |  |  | W25 |  | age of the Universe | 10 | 2 | 28 | 5 |
+| 10.7 | Radiation-dominated Universe | 322 | A | W25 | ✅ | a ~ t^(1/2), T ~ 1/a | 8 | 1 | 5 | 2 |
+| 11.2 | Thermodynamic equilibrium in the early Universe | 327 | A | W24 W25 | ✅ | relativistic species, g_*, T(t) | 7 | 2 | 1 | – |
+| 11.3 | Primordial nucleosynthesis | 331 | A | P25 W25 | ✅ | BBN, n/p freeze-out, helium fraction | 8 | 2 | 9 | 1 |
+| 11.4 | Cosmic neutrino background | 334 | B | – | ✅ | neutrino temperature (4/11)^(1/3) | 2 | – | 1 | – |
+| 11.5 | Nature of dark matter | 336 | A | – | ✅ | hot vs cold dark matter, WIMPs | 3 | 1 | – | – |
+| 11.6 | Horizon problem, inflation, baryogenesis | 339 | C | – | 🟡 | horizon problem and inflation | 3 | – | 1 | – |
+|  |  |  |  | – |  | baryogenesis | 1 | – | – | – |
+| 11.7 | Recombination, last scattering, CMB anisotropies, SZ | 341 | A | S24 P25 W25 | ✅ | recombination / last scattering | 9 | 5 | 10 | – |
+|  |  |  |  | – |  | CMB anisotropies / SZ effect | 5 | – | 3 | – |
 | 11.8 | Evolution at z ~ 1-6, IGM | 344 | B | – | ✅ | Lyman-alpha forest, Gunn-Peterson | 1 | 1 | – | – |
-| 11.9 | Structure formation | 349 | A | W24 | ✅ | growth of perturbations, Jeans in expanding universe | 3 | 1 | 2 | – |
+| 11.9 | Structure formation | 349 | A | W24 | ✅ | growth of perturbations, Jeans in expanding universe | 5 | 1 | 2 | – |
 
 ## Gaps by priority
 
 - 🟡 **1.3 Celestial coordinates** (prio A, exams: none): equatorial coordinates (RA, dec): no practice
-- 🟡 **2.2.4 Kirchhoff’s law** (prio A, exams: none): Kirchhoff j = alpha B: no practice
 - 🟡 **4.5 Stellar evolution, binaries** (prio A, exams: none): binary evolution, mass transfer: no practice
 - 🟡 **5.6 X-ray binaries, accretion disks** (prio A, exams: none): accretion disk temperature: no lesson, no practice
-- 🟡 **8.11 Relativistic beaming, synchrotron** (prio B, exams: S24 W25): relativistic beaming: no practice
 - 🟡 **6.3 Nearly circular orbits, epicycles** (prio B, exams: none): solar motion, velocity ellipsoid: no practice
-- 🟡 **8.2 Equations of fluid mechanics** (prio B, exams: none): continuity / Euler equation: no lesson
-- 🟡 **8.6-8.9 Sunspots, buoyancy, Parker instability, reconnection** (prio C, exams: none): sunspots / magnetic buoyancy / reconnection: no lesson
-- 🟡 **8.13 Plasma oscillations, EM waves in plasma** (prio C, exams: none): plasma frequency, dispersion measure: no lesson
-- ❌ **9.7 Gamma ray bursts** (prio C, exams: none): GRBs: no lesson, no practice
-- 🟡 **11.6 Horizon problem, inflation, baryogenesis** (prio C, exams: none): baryogenesis: no lesson, no practice
+- 🟡 **9.7 Gamma ray bursts** (prio C, exams: none): GRBs: no practice
+- 🟡 **11.6 Horizon problem, inflation, baryogenesis** (prio C, exams: none): baryogenesis: no practice

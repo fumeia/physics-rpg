@@ -162,6 +162,69 @@ $$k=+1,\ \text{matter}:\ \frac{a}{a_0}=\frac{\Omega_0}{2(\Omega_0-1)}(1-\cos\eta
 
 </details>
 
+## 📖 What general relativity is: equivalence, curvature and the metric
+
+<b>Why Newton fails for the Universe (§10.1).</b> In an infinite uniform universe symmetry says $\mathbf g=0$ everywhere, yet Poisson's equation $\nabla\cdot\mathbf g=-4\pi G\rho$ demands $\nabla\cdot\mathbf g\neq0$: a contradiction. In GR space itself is dynamic: galaxies stay put while <b>space expands</b> between them.
+
+<b>Why a field theory (§10.2).</b> Coulomb's law $F=q_1q_2/4\pi\epsilon_0r^2$ (10.1) would transmit a change instantly when a charge moves; Maxwell's field equations transmit it at $c$. Newton's gravity has the same problem, so gravity needs a field theory consistent with special relativity. Two complications: (1) <b>equivalence principle</b>: all bodies fall with the same acceleration, so locally a gravitational field is equivalent to an accelerated frame; (2) <b>nonlinearity</b>: the field's own energy is mass-energy and gravitates.
+
+<b>Gravity as curvature (Einstein 1916).</b> Free bodies follow the straightest possible paths (geodesics) of curved spacetime; since the path depends only on the geometry, all masses follow the same path: the equivalence principle is built in. Curvature is meant <b>intrinsically</b>: ants on a surface can detect it by measuring triangles. A triangle of two meridians and the equator on a sphere has angle sum $>180^\circ$ (Fig. 10.1). A cylinder is intrinsically flat: it unrolls onto a plane without stretching.
+
+$$ds^2=\sum_{\alpha,\beta}g_{\alpha\beta}\,dx^\alpha dx^\beta;\qquad \text{sphere: }ds^2=a^2(d\theta^2+\sin^2\theta\,d\phi^2)$$  
+*Metric tensor, Choudhuri (10.4)-(10.5): distances between neighbouring points decide flatness*
+
+$$ds^2=a^2(dx_1^2+x_1^2dx_2^2),\qquad ds^2=a^2(dx_1^2+\sin^2x_1\,dx_2^2),\qquad ds^2=a^2(dx_1^2+\sinh^2x_1\,dx_2^2)$$  
+*Flat (10.7), positive curvature 2/a² (10.8), negative curvature −2/a² (10.9): the three spatial geometries reappear in the FRW metric (k = 0, +1, −1)*
+
+The structure parallels electromagnetism: charges and currents produce fields (Maxwell) and fields move charges (Lorentz force, 10.10); in GR mass-energy produces curvature (Einstein's equation, §12.4.2) and curvature tells masses how to move (geodesics).
+
+💡 **Intuition.** The $(\sinh)$ metric is a surface where every point is a saddle; no such surface fits in 3D space, but it is perfectly well defined by its metric. That is how an open universe can be 'negatively curved' without being embedded in anything.
+
+⚠️ **Pitfall.** (1) Curvature here is intrinsic: a cylinder is flat. (2) The equivalence principle is local (small region where the field is uniform). (3) 'Space expands' is not galaxies moving through space; redshift is the stretching of wavelengths with $a(t)$.
+
+📝 **How the exam asks it.** Background for the Friedmann questions (FRW metric with $k=0,\pm1$). MC: equivalence principle, why Newtonian gravity is inconsistent with special relativity, how to tell curvature intrinsically.
+
+### Check yourself
+
+**1.** A triangle on a sphere made of two meridians 90° apart and the equator has angle sum
+
+- A) 180°
+- B) 270°
+- C) 90°
+- D) 360°
+
+<details><summary>Answer</summary>
+
+**B**. Three right angles: $90^\circ\times3$; excess over 180° signals positive curvature.
+
+</details>
+
+**2.** Intrinsically, the surface of a cylinder is
+
+- A) positively curved
+- B) flat
+- C) negatively curved
+- D) not a surface
+
+<details><summary>Answer</summary>
+
+**B**. It unrolls onto a plane without stretching (Choudhuri §10.2).
+
+</details>
+
+**3.** Why must a relativistic theory of gravity be nonlinear?
+
+- A) Because masses are positive
+- B) Because the field carries energy, which is equivalent to mass and gravitates
+- C) Because of the equivalence principle
+- D) Because space is 3D
+
+<details><summary>Answer</summary>
+
+**B**. Choudhuri §10.2.
+
+</details>
+
 ## ❓ Quiz: Expansion Engine multiple choice
 
 *Exam-style multiple choice (3 pt each in the real exam).*

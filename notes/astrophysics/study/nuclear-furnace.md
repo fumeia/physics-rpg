@@ -366,7 +366,7 @@ Two protons (reduced mass $m=m_p/2$, so $2mc^2=m_pc^2=938.3$ MeV) at $T_c=1.5\ti
 
 ## 🔢 Calculation: Counting the Sun's neutrinos
 
-$4\,{}^1$H atoms ($1.007825$ u each) make one $^4$He atom ($4.002603$ u) and 2 neutrinos; $1\,\mathrm u\,c^2=931.494$ MeV. Ignore the small energy the neutrinos carry away. $L_\odot=3.828\times10^{26}$ W, $1$ AU $=1.495\times10^{11}$ m.
+$4\,{}^1$H atoms ($1.007825$ u each) make one $^4$He atom ($4.002603$ u) and 2 neutrinos; atomic mass unit $1\,\mathrm u=1.6605\times10^{-27}$ kg, $1\,\mathrm u\,c^2=931.494$ MeV. Ignore the small energy the neutrinos carry away. $L_\odot=3.828\times10^{26}$ W, $1$ AU $=1.495\times10^{11}$ m.
 
 1. Energy released per helium nucleus in MeV. *[MeV]*
 

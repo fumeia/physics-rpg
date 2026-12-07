@@ -177,6 +177,134 @@ $$\rho(r)=\frac{\sigma^2}{2\pi Gr^2},\qquad v_c^2=2\sigma^2=\text{const}$$
 
 </details>
 
+## 📖 The virial theorem for N bodies: 2T + V = 0 and cluster masses
+
+<b>Why a relation must exist.</b> A star cluster or galaxy that neither expands nor collapses must have the inward pull of gravity balanced by the random motions of its members, just as thermal pressure balances gravity in a star (§3.2.2). Choudhuri derives it for point masses, valid whether the system is collisionally relaxed or not.
+
+<b>Derivation (Choudhuri 7.1-7.8).</b> For particle $i$ with momentum $\mathbf p_i=m_i\mathbf v_i$: $\frac{d}{dt}(\mathbf p_i\cdot\mathbf x_i)=\mathbf F_i\cdot\mathbf x_i+2T_i$ (7.1). Average over a long time $\tau$ and sum over particles: $\frac1\tau\,\delta\big(\sum_i\mathbf p_i\cdot\mathbf x_i\big)=\overline{\sum_i\mathbf F_i\cdot\mathbf x_i}+2\overline T$ (7.3). For a system of fixed size $\sum\mathbf p_i\cdot\mathbf x_i$ stays bounded, so the left side vanishes: $\overline{\sum\mathbf F_i\cdot\mathbf x_i}+2\overline T=0$ (7.4).
+
+Now insert Newton's gravity, $\mathbf F_i=\sum_{j\ne i}Gm_im_j(\mathbf x_j-\mathbf x_i)/|\mathbf x_j-\mathbf x_i|^3$ (7.5). Each pair $(i,j)$ appears twice; together the two terms give $\frac{Gm_im_j}{|\mathbf x_j-\mathbf x_i|^3}[(\mathbf x_j-\mathbf x_i)\cdot\mathbf x_i+(\mathbf x_i-\mathbf x_j)\cdot\mathbf x_j]=-\frac{Gm_im_j}{|\mathbf x_j-\mathbf x_i|}$, the pair's potential energy. Hence
+
+$$2T+V=0,\qquad V=-\sum_{\rm pairs}\frac{Gm_im_j}{|\mathbf x_j-\mathbf x_i|}$$  
+*Virial theorem in stellar dynamics, Choudhuri (7.7)-(7.8): time averages, same form as 2E_T + E_G = 0 for a star*
+
+<b>Cluster masses (7.9).</b> $N$ stars of mass $m$: about $N^2/2$ pairs at typical separation $\sim R$, so $V\approx-\frac{N^2Gm^2}{2R}$; and $2T=Nm\langle v^2\rangle$. Then $Nm\langle v^2\rangle\approx\frac{N^2Gm^2}{2R}$, i.e.
+
+$$\langle v^2\rangle\approx\frac{GM}{R}\qquad\Longrightarrow\qquad M\approx\frac{\langle v^2\rangle R}{G},\qquad \langle v^2\rangle=3\sigma_{\rm los}^2\ \text{(isotropic)}$$  
+*Choudhuri (7.9): virial mass from velocity dispersion and size, order-of-magnitude*
+
+Recipe used by astronomers: $\sigma_{\rm los}$ from Doppler widths of the members' lines, $R$ from the angular size times the distance, then $M$. If the measured $\langle v^2\rangle$ is too small, the system cannot be in equilibrium: it shrinks, $V$ decreases, the released energy goes into $T$, until (7.9) holds. Total energy $E=T+V=-T<0$: like a star, a bound self-gravitating system has <b>negative heat capacity</b> (losing energy makes its members faster).
+
+💡 **Intuition.** Gravity's pull is quadratic in $N$ (pairs) while the kinetic energy is linear in $N$, so $\langle v^2\rangle\sim GNm/R=GM/R$: the mass per radius sets the speeds. The same estimate gives galaxy cluster masses (Zwicky, §9.5) and the case for dark matter.
+
+⚠️ **Pitfall.** (1) Use the 3D $\langle v^2\rangle$; spectra give only the line-of-sight part, $\langle v^2\rangle=3\sigma_{\rm los}^2$ if isotropic. (2) Only valid for a bound, <b>virialized</b> system (not one still collapsing or flying apart). (3) For a uniform sphere $V=-\frac35\frac{GM^2}R$ (exact prefactor); the $N^2/2$ estimate drops such O(1) factors, so keep the factor the exam gives.
+
+📝 **How the exam asks it.** HS24 summer Q5: derive $2T+V=0$ for an N-body system from $d(\mathbf p\cdot\mathbf x)/dt$; HS25 practice: estimate $\langle v^2\rangle$ or a mass from the virial theorem; Plummer sphere (HS25 winter) uses its exact $V$.
+
+### Check yourself
+
+**1.** In the derivation, why does $\frac1\tau\delta(\sum\mathbf p_i\cdot\mathbf x_i)$ vanish?
+
+- A) momentum is conserved
+- B) for a system of fixed size the sum stays bounded, so divided by a long time it goes to zero
+- C) the forces cancel in pairs
+- D) T is constant
+
+<details><summary>Answer</summary>
+
+**B**. Choudhuri 7.3-7.4: bounded quantity, long averaging time.
+
+</details>
+
+**2.** A cluster has $\sigma_{\rm los}=1$ km/s and $R=3$ pc. Its virial mass is about ($G=4.3\times10^{-3}$ pc M$_\odot^{-1}$ (km/s)$^2$)
+
+- A) $700,M_odot$
+- B) $2000,M_odot$
+- C) $7	imes10^4,M_odot$
+- D) $20,M_odot$
+
+<details><summary>Answer</summary>
+
+**B**. $M\approx3\sigma^2R/G=3\cdot1\cdot3/4.3\times10^{-3}\approx2100\,M_\odot$.
+
+</details>
+
+**3.** A virialized cluster loses energy (e.g. by ejecting a fast star). Its remaining members on average
+
+- A) slow down
+- B) speed up, as the cluster contracts
+- C) keep their speeds
+- D) become unbound
+
+<details><summary>Answer</summary>
+
+**B**. $E=-T$: lower $E$ means larger $T$ (negative heat capacity).
+
+</details>
+
+## 📖 Solar motion, the Schwarzschild velocity ellipsoid and the two subsystems
+
+<b>Solar motion (§6.3.2).</b> The local standard of rest (LSR) moves on the circular orbit through the Sun's position. Stars near the Sun move on epicycles about it, so on average they have no radial ($\Pi$) or vertical ($Z$) velocity: $\langle\Pi\rangle=\langle Z\rangle=0$ (6.39). Measuring velocities <i>relative to the Sun</i> (Doppler for the line-of-sight part, proper motion for the transverse part) and averaging therefore gives minus the Sun's own motion: $\langle\Pi-\Pi_\odot\rangle=-\Pi_\odot$ (6.40-6.41).
+
+$$\Pi_\odot=-10.0\ \mathrm{km\,s^{-1}},\qquad Z_\odot=7.2\ \mathrm{km\,s^{-1}},\qquad \Theta_\odot-\Theta_0=5.2\ \mathrm{km\,s^{-1}}$$  
+*Solar motion relative to the LSR, Choudhuri (6.42), (6.45)*
+
+The tangential part is harder: $\langle\Theta\rangle$ of nearby stars is <b>less</b> than $\Theta_0$. Beyond linear epicycle theory the guiding centre lags, because a star spends longer on the slow outer part of its epicycle (asymmetric drift, §7.6.2). So $\Theta_\odot-\Theta_0=-\langle\Theta-\Theta_\odot\rangle+(\langle\Theta\rangle-\Theta_0)$ (6.44) needs the drift correction. Amplitude ~10 km/s, so radial excursions $\Pi_0/\kappa\sim1$ kpc.
+
+<b>Velocity ellipsoid (§6.3.3).</b> A star with guiding centre $R_g$ seen at $R_0=R_g+\xi$ has tangential velocity relative to the LSR $2B\xi=\frac{2B}\kappa\Pi_0\sin\kappa t$ (6.48), while its radial velocity is $\Pi_0\cos\kappa t$. With $\kappa^2=-4B(A-B)$ the ratio of the random velocities is fixed by the Oort constants:
+
+$$\frac{\sigma_\Pi}{\sigma_\Theta}=\frac{\kappa}{-2B}=\sqrt{\frac{A-B}{-B}}\approx1.48,\qquad f\propto\exp\Big[-\frac{\Pi^2}{\sigma_\Pi^2}-\frac{(\Theta-\Theta_0)^2}{\sigma_\Theta^2}-\frac{Z^2}{\sigma_Z^2}\Big]$$  
+*Schwarzschild velocity ellipsoid, Choudhuri (6.49)-(6.50)*
+
+Observed: redder (older) stars have larger dispersions, but the ratio stays near 1.48 (Fig. 6.7). <b>Two subsystems (§7.7).</b> Oort's 1928 plot of $(\Pi,\Theta)$ for nearby stars (Fig. 7.5): most stars form the ellipsoid within ~65 km/s of the LSR (disk, nearly circular orbits, first subsystem). Stars with much larger velocities are members of the second subsystem (halo), which has little systematic rotation; no stars exceed ~365 km/s, presumably the escape velocity.
+
+💡 **Intuition.** Seen from a carousel (the LSR), riders on the carousel barely move, while people standing still on the ground (halo stars, little rotation) rush past at the carousel's speed. High-velocity stars are mostly slow in the Galactic frame.
+
+⚠️ **Pitfall.** (1) Averages of stellar velocities measured from the Sun give <b>minus</b> the solar motion. (2) $\sigma_\Pi>\sigma_\Theta$: the ellipsoid is elongated radially. (3) Sign of $B$ is negative in the Galaxy ($B\approx-12$ km/s/kpc), so $-B>0$ in the formula.
+
+📝 **How the exam asks it.** MC material: what the LSR is, why $\sigma_\Pi/\sigma_\Theta$ is set by Oort constants, why high-velocity stars belong to the halo (Pop II). Pairs with the Oort constants card.
+
+### Check yourself
+
+**1.** Averaging the radial velocities of nearby stars relative to the Sun gives $+10$ km/s outward. The Sun's radial motion w.r.t. the LSR is
+
+- A) +10 km/s outward
+- B) 10 km/s inward (towards the centre)
+- C) 0
+- D) 20 km/s
+
+<details><summary>Answer</summary>
+
+**B**. $\langle\Pi-\Pi_\odot\rangle=-\Pi_\odot$; Choudhuri's sign convention gives $\Pi_\odot=-10$ km/s.
+
+</details>
+
+**2.** With $A=15$, $B=-12$ km/s/kpc, $\sigma_\Pi/\sigma_\Theta=$
+
+- A) $approx1.5$
+- B) $approx0.8$
+- C) $approx2.3$
+- D) $1$ exactly
+
+<details><summary>Answer</summary>
+
+**A**. $\sqrt{27/12}=1.50$.
+
+</details>
+
+**3.** Stars with velocities > 65 km/s relative to the LSR are mostly
+
+- A) young disk stars
+- B) halo stars of the slowly rotating second subsystem
+- C) stars in spiral arms
+- D) binary stars
+
+<details><summary>Answer</summary>
+
+**B**. Choudhuri §7.7.
+
+</details>
+
 ## ❓ Quiz: Dynamics Bay multiple choice
 
 *Exam-style multiple choice (3 pt each in the real exam).*

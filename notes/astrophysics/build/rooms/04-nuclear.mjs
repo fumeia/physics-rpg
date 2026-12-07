@@ -142,7 +142,7 @@ const calcs = [
   },
   {
     type: 'calc', id: 'c2', title: 'Counting the Sun\'s neutrinos', fight: 'normal', xp: 30,
-    problem: t`$4\,{}^1$H atoms ($1.007825$ u each) make one $^4$He atom ($4.002603$ u) and 2 neutrinos; $1\,\mathrm u\,c^2=931.494$ MeV. Ignore the small energy the neutrinos carry away. $L_\odot=3.828\times10^{26}$ W, $1$ AU $=1.495\times10^{11}$ m.`,
+    problem: t`$4\,{}^1$H atoms ($1.007825$ u each) make one $^4$He atom ($4.002603$ u) and 2 neutrinos; atomic mass unit $1\,\mathrm u=1.6605\times10^{-27}$ kg, $1\,\mathrm u\,c^2=931.494$ MeV. Ignore the small energy the neutrinos carry away. $L_\odot=3.828\times10^{26}$ W, $1$ AU $=1.495\times10^{11}$ m.`,
     vars: { ...pick('Lsun', 'AU'), mH: 1.007825, mHe: 4.002603, uc2: 931.494, MeV: 1.602176634e-13 },
     steps: [
       S('Q', t`Energy released per helium nucleus in MeV.`, '(4*mH-mHe)*uc2', 'MeV', ['MeV', 'keV', 'u', 'J/kg'], 0.01, t`$\Delta m=0.0287$ u.`),

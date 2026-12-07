@@ -184,6 +184,66 @@ The ICM falls into the deep potential well and is shock-heated to the virial tem
 
 </details>
 
+## 📖 Gamma-ray bursts: from spy satellites to the most energetic explosions
+
+<b>What they are (§9.7).</b> Bursts of $\gamma$-rays lasting typically seconds. Discovered by the US Vela satellites built to detect nuclear tests (Klebesadel et al. 1973). After 1991 the Compton Gamma Ray Observatory saw many: their directions are <b>isotropic</b>, not concentrated to the Galactic plane, pointing to an extragalactic origin.
+
+<b>Afterglows (van Paradijs et al. 1997).</b> A fading optical source at the burst position, often in a faint galaxy with a measurable redshift, gave distances. With distance $d$ and measured fluence $\mathcal F$ (energy per area) the isotropic energy is
+
+$$E_{\rm iso}=4\pi d^2\,\mathcal F$$  
+*Isotropic-equivalent energy of a burst; an overestimate if the emission is beamed (§8.11)*
+
+Example: $\mathcal F=10^{-8}$ J m$^{-2}$ at $d\approx3$ Gpc gives $E_{\rm iso}\approx10^{45}$ J, about ten times what the Sun radiates in its whole 10 Gyr life, released in seconds. If the source moves relativistically towards us, beaming concentrates the emission in a cone of angle $\sim1/\gamma$ and the true energy is smaller. Choudhuri: possibly the most energetic explosions after the Big Bang.
+
+<b>Mechanism (open in the book).</b> Candidates discussed: neutron star mergers (binaries like the Hulse-Taylor pulsar spiral in by gravitational radiation), but the estimated merger rate seemed too low to explain all bursts; extreme supernovae; AGN-related events. Several mechanisms may be at work. (Beyond the book: today short bursts are linked to neutron star mergers, confirmed with gravitational waves in 2017, and long bursts to the collapse of massive stars.)
+
+💡 **Intuition.** Isotropy on the sky is the classic argument for 'far away': anything in the Milky Way's disk would cluster along the Galactic plane.
+
+⚠️ **Pitfall.** (1) Isotropic distribution argues for extragalactic (or very local) origin, not Galactic disk. (2) $E_{\rm iso}$ assumes isotropic emission; beaming reduces the true energy by the beaming fraction. (3) Fluence (J/m²) is not flux (W/m²).
+
+📝 **How the exam asks it.** C-priority MC: how GRBs were discovered, why isotropy implies extragalactic, what afterglows gave (redshifts, distances).
+
+### Check yourself
+
+**1.** The isotropic sky distribution of GRBs suggested that they are
+
+- A) in the Galactic disk
+- B) extragalactic (cosmological)
+- C) in the solar system
+- D) in globular clusters
+
+<details><summary>Answer</summary>
+
+**B**. Choudhuri §9.7.
+
+</details>
+
+**2.** What made redshift measurements of GRBs possible?
+
+- A) their gamma-ray spectra
+- B) optical afterglows locating faint host galaxies
+- C) radio pulses
+- D) gravitational waves
+
+<details><summary>Answer</summary>
+
+**B**. van Paradijs et al. 1997.
+
+</details>
+
+**3.** If a burst is beamed into a cone of solid angle $\Delta\Omega\ll4\pi$, the true energy is
+
+- A) larger than $E_{m iso}$
+- B) $E_{m iso},DeltaOmega/4pi$
+- C) equal to $E_{m iso}$
+- D) zero
+
+<details><summary>Answer</summary>
+
+**B**. Only the fraction $\Delta\Omega/4\pi$ of the sphere receives the emission.
+
+</details>
+
 ## ❓ Quiz: Quasar Beacon multiple choice
 
 *Exam-style multiple choice (3 pt each in the real exam).*

@@ -138,6 +138,66 @@ For a neutron star $\eta\approx0.1$–0.2, for a black hole (disk down to the in
 
 </details>
 
+## 📖 The binary pulsar and millisecond pulsars: GR tested, pulsars recycled
+
+<b>Hulse-Taylor binary pulsar (§5.5.1, 1975).</b> Pulse period 0.059 s, varying up and down with an 8 h period: Doppler shifts from orbiting an unseen companion. The orbit parameters give both masses, each $\approx1.4\,M_\odot$, right at the white dwarf limit: the companion is very likely another neutron star. The orbit is very eccentric ($e=0.62$).
+
+General relativity predicts that such a binary radiates gravitational waves, loses orbital energy and spirals in, so the orbital period shrinks:
+
+$$\dot P_{\rm orb}^{\rm GR}=-2.40\times10^{-12},\qquad \dot P_{\rm orb}^{\rm obs}=(-2.30\pm0.22)\times10^{-12}$$  
+*Orbital decay of the binary pulsar: indirect evidence for gravitational radiation (Choudhuri §5.5.1)*
+
+<b>Millisecond pulsars (§5.5.2).</b> Periods of a few ms (first: 1.56 ms, 1982), most in binaries, with magnetic fields $\sim10^4$ T, far below ordinary pulsars ($\sim10^8$ T), from $B$ estimated with $P$ and $\dot P$ (5.35). In the $B$-$P$ diagram (Fig. 5.5) they form a separate group at the lower left. A pulsar ages towards longer $P$ (age $\approx P/\dot P$) until it crosses the <b>death line</b> and stops emitting.
+
+<b>Recycling scenario.</b> A neutron star born as an ordinary pulsar in a binary dies (death line). Later its companion becomes a red giant, fills its Roche lobe (§4.5.1) and transfers mass; the accreted matter carries angular momentum and <b>spins the neutron star up</b> (it is seen as a binary X-ray source meanwhile, §5.6), while the field decays. It reappears as a millisecond pulsar below the spin-up line. Single ms pulsars had their binary disrupted.
+
+💡 **Intuition.** Two populations, one life story: ordinary pulsars are young and strongly magnetized; millisecond pulsars are old neutron stars rejuvenated by a companion. The binary pulsar is a clock in orbit, precise enough to test GR.
+
+⚠️ **Pitfall.** (1) The binary pulsar is indirect evidence for gravitational waves (energy loss), not a detection of the waves themselves. (2) Millisecond pulsars are old, not young, despite spinning fast. (3) Pulse period variation over the orbit is a Doppler effect, not intrinsic spin change.
+
+📝 **How the exam asks it.** MC: what the Hulse-Taylor pulsar tested, why ms pulsars are in binaries with weak fields, the meaning of the death line, age $\approx P/\dot P$.
+
+### Check yourself
+
+**1.** The 8-hour variation of the binary pulsar's period is due to
+
+- A) spin-down
+- B) Doppler shifts from orbital motion
+- C) precession
+- D) glitches
+
+<details><summary>Answer</summary>
+
+**B**. Choudhuri §5.5.1.
+
+</details>
+
+**2.** Millisecond pulsars are thought to be
+
+- A) newborn neutron stars
+- B) old neutron stars spun up by accretion from a binary companion
+- C) white dwarfs
+- D) magnetars
+
+<details><summary>Answer</summary>
+
+**B**. Recycling scenario, §5.5.2.
+
+</details>
+
+**3.** The orbital period of the binary pulsar decreases because
+
+- A) tidal friction
+- B) gravitational radiation carries away orbital energy
+- C) mass transfer
+- D) magnetic braking
+
+<details><summary>Answer</summary>
+
+**B**. Agreement with GR to ~10% (Choudhuri's numbers).
+
+</details>
+
 ## ❓ Quiz: Degenerate Vault multiple choice
 
 *Exam-style multiple choice (3 pt each in the real exam).*

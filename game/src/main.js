@@ -409,7 +409,7 @@ async function loadRoom(courseId, roomId, { silent = false } = {}) {
   setGlossaryCourse(courseId);
   // 3D scene: QM bridge or this course's set piece
   disposeSet();
-  world.resetEnvironment();
+  world.resetEnvironment(); world.setRegion(courseId);
   // QM rooms show the tunnelling bridge only if the room says exhibit: "bridge"; any other room builds its own set piece
   bridgeOn = room.exhibit ? room.exhibit === 'bridge' : course.bridge && !course.module;
   world.setBridgeVisible(bridgeOn);

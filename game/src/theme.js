@@ -63,6 +63,7 @@ function installPlotRemap() {
   for (const prop of ['fillStyle', 'strokeStyle']) {
     const d = Object.getOwnPropertyDescriptor(proto, prop);
     if (prop === 'fillStyle') { Object.defineProperty(proto, '__fill', d); fillDesc = (ctx, v) => d.set.call(ctx, v); }
+    if (prop === 'strokeStyle') Object.defineProperty(proto, '__stroke', d); // raw setter for canvases that bring their own light palette (decor.js)
     Object.defineProperty(proto, prop, { configurable: true, get() { return d.get.call(this); }, set(v) { d.set.call(this, typeof v === 'string' ? lighten(v) : v); } }); // every 2D canvas, also the textures of the 3D world (it has its own light palette now, no CSS inversion)
   }
 }

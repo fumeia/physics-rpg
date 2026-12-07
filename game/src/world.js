@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { mathTexture } from './mathtex.js';
 import { LIGHT, lightify } from './lightworld.js';
+import { buildDecor } from './decor.js';
 const LIGHTMODE = document.documentElement.dataset.theme === 'light';
 
 // 3D hall of the Tunneling Bridge: a viewing gallery in front of a bridge over a chasm, with
@@ -30,7 +31,7 @@ export class World {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, matchMedia('(pointer: coarse)').matches ? 1.5 : 2)); // phones: fewer pixels, steadier frame rate
     this.scene = new THREE.Scene();
-    this.scene.background = new THREE.Color(LIGHTMODE ? LIGHT.room : 0x070a12);
+    this.bgColor = new THREE.Color(LIGHTMODE ? LIGHT.room : 0x070a12); this.scene.background = this.bgColor;
     this.scene.fog = new THREE.Fog(LIGHTMODE ? LIGHT.room : 0x070a12, 14, 48);
     this.camera = new THREE.PerspectiveCamera(72, 1, 0.05, 400);
     // zoom (pinch or the + / - buttons, remembered) and a view shift that keeps the scene centred in the part of the screen no panel covers
@@ -95,6 +96,7 @@ export class World {
     const chasm = new THREE.Mesh(new THREE.PlaneGeometry(34, 16, 34, 16), new THREE.MeshBasicMaterial({ color: 0x0a2a44, wireframe: true, transparent: true, opacity: 0.35 }));
     chasm.rotation.x = -Math.PI / 2; chasm.position.set(0, -7, 0); g.add(chasm);
     const far = new THREE.Mesh(new THREE.BoxGeometry(34, 14, 0.4), flat(0x101726)); far.position.set(0, 0, -8); g.add(far);
+    this.hallParts = { floor, back, sides: g.children.filter((m) => m.position.x === 17 || m.position.x === -17), ceil, far, chasm };
     // railing between gallery and chasm
     const rail = new THREE.Mesh(new THREE.BoxGeometry(34, 0.08, 0.08), glow(0x58b6ff, 0.9)); rail.position.set(0, 1.0, GALLERY.zmin - 0.25); g.add(rail);
     for (let x = -16; x <= 16; x += 2) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.0, 0.06), flat(0x3b4a66)); p.position.set(x, 0.5, GALLERY.zmin - 0.25); g.add(p); }
@@ -258,6 +260,13 @@ export class World {
     it.locked = locked;
   }
 
+  // Dress the hall for a course region (decor.js); null = the plain hall
+  setRegion(id) {
+    this.decor?.dispose(); this.decor = null; this.region = id; this._threatApplied = null;
+    if (id && !this.hubMode) this.decor = buildDecor(this, id, LIGHTMODE);
+    if (!this.decor) { this.scene.background = this.bgColor; this.scene.fog.color.copy(this.bgColor); }
+  }
+
   // 'hub' = the Nexus (open space, hall hidden); 'room' = the gallery hall with consoles, door and portal
   setMode(mode) {
     const hub = mode === 'hub';
@@ -266,8 +275,9 @@ export class World {
     for (const it of this.interactables) if (it.group) it.group.visible = !hub;
     this.hemi.intensity = LIGHTMODE ? (hub ? 2.6 : 3.0) : hub ? 0.5 : 0.9;
     this.scene.fog.near = hub ? 40 : 14; this.scene.fog.far = hub ? 190 : 48;
-    this.scene.background.set(LIGHTMODE ? (hub ? LIGHT.sky : LIGHT.room) : hub ? 0x02030a : 0x070a12); this.scene.fog.color.copy(this.scene.background);
+    this.bgColor.set(LIGHTMODE ? (hub ? LIGHT.sky : LIGHT.room) : hub ? 0x02030a : 0x070a12); this.scene.background = this.bgColor; this.scene.fog.color.copy(this.bgColor);
     this.hubMode = hub;
+    if (hub) { this.decor?.dispose(); this.decor = null; this.region = null; }
   }
   // The QM exhibit (bridge, wave, barrier, labels) is only shown in QM rooms; other courses bring their own set piece.
   setBridgeVisible(vis) {
@@ -295,6 +305,11 @@ export class World {
     this.threat += (tgt - this.threat) * Math.min(1, dt * 1.6); const k = this.threat; this._threatApplied = k;
     if (this.hubMode) return;
     const pulse = 1 + 0.12 * k * Math.sin(this.t * 2.3);
+    if (this.decor) { // a dressed region: fade from its own fog and lamps towards red
+      for (const l of this.hallLights) { l.color.copy(this.baseLamp).lerp(new THREE.Color(1, 0.3, 0.25), k * 0.8); l.intensity = (LIGHTMODE ? 5 + 1.5 * k : 14 - 6 * k) * pulse; }
+      this.hemi.intensity = this.baseHemi * (1 - 0.35 * k); this.scene.fog.near = 14 - 6 * k; this.scene.fog.far = 48 - 20 * k;
+      this.scene.fog.color.copy(this.baseFog).lerp(new THREE.Color(LIGHTMODE ? 0xf3ddd6 : 0x3a0c10), k * 0.7); return;
+    }
     for (const l of this.hallLights) { if (LIGHTMODE) { l.color.setRGB(1, 1 - 0.18 * k, 1 - 0.25 * k); l.intensity = (5 + 1.5 * k) * pulse; } else { l.color.setRGB(0.5 + 0.5 * k, 0.77 - 0.47 * k, 1 - 0.72 * k); l.intensity = (14 - 6 * k) * pulse; } }
     this.hemi.intensity = LIGHTMODE ? 3.0 - 0.9 * k : 0.9 - 0.4 * k; this.scene.fog.near = 14 - 6 * k; this.scene.fog.far = 48 - 20 * k;
     if (LIGHTMODE) this.scene.fog.color.set(LIGHT.room).lerp(new THREE.Color(0xf3ddd6), k * 0.7); else this.scene.fog.color.setRGB(0.027 + 0.13 * k, 0.039 - 0.015 * k, 0.07 - 0.04 * k); this.scene.background.copy(this.scene.fog.color);
@@ -305,6 +320,7 @@ export class World {
   update(dt) {
     this.t += dt; this._applyThreat(dt);
     if (LIGHTMODE && (this._lt = (this._lt || 0) + dt) > 0.5) { this._lt = 0; lightify(this.scene); } // light theme: restyle new objects
+    this.decor?.update(dt, this.t);
     this.portalRing.rotation.x += dt * 1.5;
     this.portalDisc.rotation.x -= dt * 0.8;
     if (this.bridgeVisible !== false) this.barrierLight.intensity = 8 + Math.sin(this.t * 2) * 1.5;

@@ -825,3 +825,8 @@ html[data-theme=light] .cp-hero .src, .cp-hero .src { color: rgba(255,255,255,.8
 .pt-simk { font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: #f5b301; font-weight: 700; }
 html[data-theme=light] .pt-card { background: #fff; } html[data-theme=light] .pt-wing h3 span { color: color-mix(in srgb, var(--c1) 80%, #000); }
 html[data-theme=light] .pt-simk { color: #a06a00; } html[data-theme=light] .pt-sim { background: #fffaf0; }
+
+/* toast: a small x to dismiss it */
+#toast.on { pointer-events: auto; } #toast { padding-right: 34px; }
+.toast-x { position: absolute; top: 4px; right: 6px; width: 24px; height: 24px; border: 0; border-radius: 50%; background: transparent; color: inherit; font: 18px/24px system-ui, sans-serif; cursor: pointer; opacity: .55; padding: 0; }
+.toast-x:hover, .toast-x:focus-visible { opacity: 1; background: rgba(127,127,127,.18); }

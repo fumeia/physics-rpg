@@ -1241,7 +1241,9 @@ function streakNow() {
 }
 const streakMult = () => 1 + 0.05 * Math.min(10, streakNow().count);
 function missionStatus() { const day = store.missionsOf(todayStr()), ms = todays(); return { done: ms.filter((m) => day.done[m.id]).length, total: ms.length, day }; }
-function toast(html, ms = 4200) { const t = $('toast'); t.innerHTML = M(html); t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), ms); }
+// a toast can be dismissed with its small x (long ones are often read faster than they time out)
+function toast(html, ms = 4200) { const t = $('toast'); t.innerHTML = `<button class="toast-x" aria-label="Dismiss" title="Dismiss">×</button>${M(html)}`; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), ms);
+  t.querySelector('.toast-x').onclick = (ev) => { ev.stopPropagation(); clearTimeout(toast.h); t.classList.remove('on'); }; }
 function completeMission(m) {
   const date = todayStr(); if (!store.completeMission(date, m.id, m.xp, yesterdayStr(), dayBeforeYesterdayStr())) return;
   const gain = Math.round(m.xp * streakMult()); store.addXp(gain); store.setVal('stats', { ...(store.val('stats', {}) || {}), missions: ((store.val('stats', {}) || {}).missions || 0) + 1 }); setTimeout(runAchievements, 800);

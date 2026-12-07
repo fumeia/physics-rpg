@@ -9,59 +9,59 @@ A mention is not a lesson: this map finds gaps; it does not prove that a topic i
 
 | § | Topic | p. | | Concept | Lessons | Quizzes | Exercises | Sheet Qs |
 |---|---|---|---|---|---|---|---|---|
-| 1.1 | Planck’s radiation law | 5 | ✅ | Planck / blackbody | 2 | – | 11 | – |
-| 1.2 | Bohr’s quantum hypothesis | 8 | ✅ | Bohr model | 5 | 1 | 4 | 3 |
-| 1.3 | Bohr–Sommerfeld quantisation | 10 | ✅ | Bohr–Sommerfeld | 2 | – | – | 1 |
+| 1.1 | Planck’s radiation law | 5 | ✅ | Planck / blackbody | 3 | – | 11 | – |
+| 1.2 | Bohr’s quantum hypothesis | 8 | ✅ | Bohr model | 6 | 1 | 4 | 3 |
+| 1.3 | Bohr–Sommerfeld quantisation | 10 | ✅ | Bohr–Sommerfeld | 3 | – | – | 1 |
 | 1.4 | Photoelectric and Compton effect | 12 | ✅ | photoelectric / Compton | 2 | 1 | 2 | 1 |
 | 1.5 | de Broglie waves | 13 | ✅ | de Broglie | 2 | 1 | – | 1 |
-| 2.1 | Schrödinger equation | 14 | ✅ | time-dependent Schrödinger equation | 8 | 1 | 20 | 11 |
+| 2.1 | Schrödinger equation | 14 | ✅ | time-dependent Schrödinger equation | 10 | 1 | 20 | 11 |
 | 2.2 | Probability current, continuity | 16 | ✅ | probability current / continuity equation | 3 | 1 | 7 | 4 |
 | 2.3 | Ehrenfest theorem | 17 | ✅ | Ehrenfest | 4 | 1 | 9 | 2 |
-| 2.4 | Reality of observables | 19 | ✅ | Hermitian operators, real expectation values | 16 | 2 | 24 | 7 |
+| 2.4 | Reality of observables | 19 | ✅ | Hermitian operators, real expectation values | 17 | 2 | 24 | 7 |
 | 2.5–2.6 | Stationary states, energy eigenstates | 19 | ✅ | time-independent equation / stationary states | 9 | 2 | 20 | 4 |
-|  |  |  |  | superposition of energy eigenstates | 14 | 1 | 9 | 4 |
-| 2.7 | Energy measurement | 22 | ✅ | measurement probabilities |c_n|² | 9 | – | 13 | 1 |
-| 3.1 | Particle in a box | 26 | ✅ | infinite well | 6 | 1 | 13 | 5 |
+|  |  |  |  | superposition of energy eigenstates | 15 | 1 | 9 | 4 |
+| 2.7 | Energy measurement | 22 | ✅ | measurement probabilities |c_n|² | 10 | – | 13 | 1 |
+| 3.1 | Particle in a box | 26 | ✅ | infinite well | 8 | 1 | 13 | 5 |
 | 3.2 | Particle in a well | 28 | ✅ | finite well, bound states | 5 | 1 | 6 | 1 |
 | 3.3 | Step potential | 31 | ✅ | step potential, reflection | 1 | – | 3 | 1 |
-| 3.4 | Normalisation and wave packets | 33 | ✅ | wave packets | 5 | – | 3 | 1 |
-|  |  |  |  | Gaussian packet spreading | 16 | 3 | 19 | 11 |
-| 3.5 | Well: positive energies, tunnelling, resonances | 36 | ✅ | transmission / tunnelling | 6 | 1 | 15 | 2 |
+| 3.4 | Normalisation and wave packets | 33 | ✅ | wave packets | 6 | – | 3 | 1 |
+|  |  |  |  | Gaussian packet spreading | 20 | 3 | 19 | 11 |
+| 3.5 | Well: positive energies, tunnelling, resonances | 36 | ✅ | transmission / tunnelling | 8 | 1 | 15 | 2 |
 |  |  |  |  | resonances | 5 | 1 | 4 | 1 |
-| 4.1–4.3 | Hilbert space, L², separability | 41 | ✅ | Hilbert space / inner product | 8 | 1 | 7 | 3 |
-|  |  |  |  | orthonormal basis, completeness | 11 | 1 | 14 | 5 |
-| 4.4 | Operators and observables | 44 | ✅ | operators, eigenvalues | 17 | 1 | 42 | 10 |
+| 4.1–4.3 | Hilbert space, L², separability | 41 | ✅ | Hilbert space / inner product | 10 | 1 | 7 | 3 |
+|  |  |  |  | orthonormal basis, completeness | 12 | 1 | 14 | 5 |
+| 4.4 | Operators and observables | 44 | ✅ | operators, eigenvalues | 19 | 1 | 42 | 10 |
 |  |  |  |  | observables | 12 | – | 5 | 4 |
-| 4.5 | Measurements, expectation values, Dirac notation | 46 | ✅ | Dirac notation | 56 | 10 | 109 | 32 |
+| 4.5 | Measurements, expectation values, Dirac notation | 46 | ✅ | Dirac notation | 61 | 10 | 109 | 32 |
 |  |  |  |  | expectation value | 11 | – | 18 | 6 |
-| 4.6 | Continuous spectra (∞-dimensional) | 48 | ✅ | continuous spectrum, delta normalisation | 1 | – | – | 1 |
-| 4.7 | Other representations | 50 | ✅ | momentum representation | 3 | – | 3 | 2 |
-| 5.1 | Non-commuting observables | 52 | ✅ | commutators, compatible observables | 26 | 3 | 45 | 16 |
-| 5.2–5.3 | Uncertainty and the Heisenberg relation | 55 | ✅ | uncertainty relation | 12 | 2 | 21 | 6 |
-| 6.1.1 | Oscillator: conventional solution | 60 | ✅ | Hermite polynomials / series | 4 | – | 5 | 3 |
-| 6.1.2 | Oscillator: ladder operators | 61 | ✅ | ladder operators | 15 | 2 | 33 | 9 |
-| 6.2 | Classical limit | 64 | ✅ | coherent states / classical limit | 5 | 1 | 5 | 2 |
-| 7.1 | Unitary representations of symmetries | 66 | ✅ | unitary symmetry operators | 14 | 3 | 11 | 3 |
-| 7.2 | SO(3) and its Lie algebra | 67 | ✅ | rotation group, generators | 13 | 2 | 15 | 7 |
+| 4.6 | Continuous spectra (∞-dimensional) | 48 | ✅ | continuous spectrum, delta normalisation | 2 | – | – | 1 |
+| 4.7 | Other representations | 50 | ✅ | momentum representation | 5 | – | 3 | 2 |
+| 5.1 | Non-commuting observables | 52 | ✅ | commutators, compatible observables | 29 | 3 | 45 | 16 |
+| 5.2–5.3 | Uncertainty and the Heisenberg relation | 55 | ✅ | uncertainty relation | 14 | 2 | 21 | 6 |
+| 6.1.1 | Oscillator: conventional solution | 60 | ✅ | Hermite polynomials / series | 5 | – | 5 | 3 |
+| 6.1.2 | Oscillator: ladder operators | 61 | ✅ | ladder operators | 16 | 2 | 33 | 9 |
+| 6.2 | Classical limit | 64 | ✅ | coherent states / classical limit | 6 | 1 | 5 | 2 |
+| 7.1 | Unitary representations of symmetries | 66 | ✅ | unitary symmetry operators | 17 | 3 | 11 | 3 |
+| 7.2 | SO(3) and its Lie algebra | 67 | ✅ | rotation group, generators | 14 | 2 | 15 | 7 |
 | 7.3–7.4 | Irreducible representations of so(3) | 70 | ✅ | irreducible representations | 2 | 1 | 4 | 2 |
 |  |  |  |  | spectrum j(j+1), m = −j..j | 10 | 4 | 21 | 4 |
-| 7.5–7.6 | SO(3) vs SU(2), projective representations | 75 | ✅ | SU(2), spinors, 4π | 12 | 2 | 20 | 9 |
-| 7.7 | Spin of the electron | 78 | ✅ | spin ½, Pauli matrices, Stern–Gerlach | 3 | 1 | 13 | 2 |
-| 7.8 | Wigner’s theorem | 80 | ✅ | Wigner’s theorem | 3 | 1 | 1 | – |
-| 8.1 | Relative coordinates | 82 | ✅ | reduced mass, centre of mass | 2 | – | 1 | – |
-| 8.2 | Coulomb potential, radial equation | 84 | ✅ | radial equation, centrifugal term | 3 | – | 4 | 2 |
-|  |  |  |  | behaviour at r→0 and r→∞, series ends | 5 | 1 | 3 | 3 |
+| 7.5–7.6 | SO(3) vs SU(2), projective representations | 75 | ✅ | SU(2), spinors, 4π | 14 | 2 | 20 | 9 |
+| 7.7 | Spin of the electron | 78 | ✅ | spin ½, Pauli matrices, Stern–Gerlach | 4 | 1 | 13 | 2 |
+| 7.8 | Wigner’s theorem | 80 | ✅ | Wigner’s theorem | 4 | 1 | 1 | – |
+| 8.1 | Relative coordinates | 82 | ✅ | reduced mass, centre of mass | 3 | – | 1 | – |
+| 8.2 | Coulomb potential, radial equation | 84 | ✅ | radial equation, centrifugal term | 4 | – | 4 | 2 |
+|  |  |  |  | behaviour at r→0 and r→∞, series ends | 6 | 1 | 3 | 3 |
 | 8.3 | Dynamical symmetry (Runge–Lenz, so(4)) | 88 | ✅ | Runge–Lenz vector, so(4), n² degeneracy | 5 | 1 | 5 | 3 |
-| 9.1 | Tensor products | 93 | ✅ | tensor product | 15 | 1 | 18 | 2 |
+| 9.1 | Tensor products | 93 | ✅ | tensor product | 16 | 1 | 18 | 2 |
 | 9.2–9.4 | Addition of angular momenta, Clebsch–Gordan series | 94 | ✅ | j = |j1−j2| … j1+j2 | 12 | 1 | 10 | 5 |
-|  |  |  |  | singlet and triplet | 11 | 2 | 17 | 1 |
+|  |  |  |  | singlet and triplet | 12 | 2 | 17 | 1 |
 | 9.5 | Clebsch–Gordan coefficients | 99 | ✅ | Clebsch–Gordan coefficients | 4 | 1 | 8 | 2 |
-| 9.6 | Magnetic moment | 102 | ✅ | magnetic moment, Bohr magneton, g-factor | 2 | 1 | 3 | 1 |
-| 9.7 | Anomalous Zeeman effect, spin–orbit coupling | 105 | ✅ | Zeeman effect | 3 | 1 | 5 | 1 |
+| 9.6 | Magnetic moment | 102 | ✅ | magnetic moment, Bohr magneton, g-factor | 3 | 1 | 3 | 1 |
+| 9.7 | Anomalous Zeeman effect, spin–orbit coupling | 105 | ✅ | Zeeman effect | 4 | 1 | 5 | 1 |
 |  |  |  |  | spin–orbit coupling | 6 | 1 | 7 | 1 |
-| 10.1 | EPR paradox | 108 | ✅ | EPR, entanglement | 8 | 2 | 10 | – |
-| 10.2 | Bell inequality | 109 | ✅ | Bell / CHSH | 7 | 2 | 8 | 2 |
-| 10.3 | Quantum teleportation | 111 | ✅ | teleportation | 2 | 2 | 3 | – |
+| 10.1 | EPR paradox | 108 | ✅ | EPR, entanglement | 9 | 2 | 10 | – |
+| 10.2 | Bell inequality | 109 | ✅ | Bell / CHSH | 8 | 2 | 8 | 2 |
+| 10.3 | Quantum teleportation | 111 | ✅ | teleportation | 3 | 2 | 3 | – |
 | 11.1 | Non-degenerate perturbation theory | 114 | ✅ | first and second order corrections | 17 | 3 | 28 | 8 |
 | 11.1.1 | Perturbed oscillator | 117 | ✅ | anharmonic / perturbed oscillator | 5 | 2 | 5 | 2 |
 | 11.2 | Degenerate perturbation theory | 118 | ✅ | degenerate perturbation theory | 4 | – | 9 | 2 |

@@ -530,6 +530,99 @@
    ]
   },
   {
+   "type": "lesson",
+   "tier": "theory",
+   "minutes": 10,
+   "xp": 20,
+   "id": "qm-am-L5",
+   "title": "Wigner's theorem: symmetries are unitary or anti-unitary (time reversal)",
+   "source": [
+    {
+     "file": "materials/quantum-mechanics/scripts/QM25.Kap1+2+3+4+5+6+7+8+9+10+11.pdf",
+     "where": "Ch. 7.6 (projective representations), 7.8 eqs. (7.88)-(7.93), pp. 77-81"
+    }
+   ],
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<b>What a symmetry must preserve (script 7.8).</b> States are rays: $\\psi$ and $e^{i\\alpha}\\psi$ are the same physics. So a symmetry need not preserve every inner product, only the transition probabilities"
+    },
+    {
+     "kind": "eq",
+     "tex": "\\frac{|\\langle\\phi|\\psi\\rangle|^2}{\\langle\\phi|\\phi\\rangle\\langle\\psi|\\psi\\rangle}",
+     "label": "script 7.88: what a symmetry must leave invariant"
+    },
+    {
+     "kind": "text",
+     "html": "Unitary operators do it ($\\langle U\\phi|U\\psi\\rangle=\\langle\\phi|\\psi\\rangle$). So do <b>anti-unitary</b> ones, which are anti-linear ($U(c\\psi)=\\bar cU\\psi$) and satisfy"
+    },
+    {
+     "kind": "eq",
+     "tex": "\\langle U\\phi|U\\psi\\rangle=\\overline{\\langle\\phi|\\psi\\rangle}=\\langle\\psi|\\phi\\rangle",
+     "label": "script 7.89"
+    },
+    {
+     "kind": "text",
+     "html": "<b>Wigner's theorem:</b> these are the only two options. If $G$ acts on states preserving (7.88), each $g$ is represented by a unitary or anti-unitary $U(g)$ with $U(gh)=c(g,h)U(g)U(h)$ (7.90). The phases $c(g,h)$ (cocycle) are exactly the freedom of a <b>projective</b> representation (7.6): this is why spin 1/2 is allowed, a $2\\pi$ rotation giving $-1$ is just a phase."
+    },
+    {
+     "kind": "text",
+     "html": "<b>Time reversal is anti-unitary.</b> $(T\\Psi)(t,x)=\\overline{\\Psi(-t,x)}$ (7.91). The complex conjugation is needed: if $i\\hbar\\partial_t\\Psi=H\\Psi$ with real $H$, then $\\Psi'(t)=\\bar\\Psi(-t)$ also solves it (conjugate the equation and flip $t$). Charge conjugation is anti-unitary too."
+    },
+    {
+     "kind": "text",
+     "html": "<b>Weyl's lemma: continuous symmetries are unitary.</b> $U(g^2)=c(g,g)U(g)U(g)$ (7.92), and the product of two anti-unitaries is unitary: $\\langle U^2\\phi|U^2\\psi\\rangle=\\overline{\\langle U\\phi|U\\psi\\rangle}=\\langle\\phi|\\psi\\rangle$ (7.93). Every rotation is the square of the rotation by half the angle, so <b>every rotation is unitary</b>; the same holds for translations and time evolution."
+    },
+    {
+     "kind": "intuition",
+     "html": "Anti-unitary = unitary times complex conjugation. Conjugation flips $e^{-iEt/\\hbar}$ into $e^{+iEt/\\hbar}$: running the film backwards. That is why only a discrete symmetry like $T$ can be anti-unitary; anything connected continuously to the identity is a square, hence unitary."
+    },
+    {
+     "kind": "pitfall",
+     "html": "(1) Anti-unitary operators are <b>anti-linear</b>: $T(i\\psi)=-iT\\psi$. Do not pull complex constants through $T$. (2) $T$ maps $p\\to-p$ ($\\bar\\psi$ of $e^{ikx}$ is $e^{-ikx}$) but $x\\to x$. (3) Projective phases $c(g,h)$ are allowed; do not call spin-1/2 'not a representation of rotations', call it projective."
+    },
+    {
+     "kind": "exam",
+     "html": "Conceptual question material ('why can symmetries be represented by unitary operators? which symmetry is anti-unitary?'), and the background for spin 1/2 being a projective representation of SO(3) (sheet 9/11 rotations of spin)."
+    }
+   ],
+   "check": [
+    {
+     "q": "A symmetry in QM must leave invariant",
+     "options": [
+      "every inner product $\\langle\\phi|\\psi\\rangle$",
+      "the transition probabilities $|\\langle\\phi|\\psi\\rangle|^2$ of normalised states",
+      "the Hamiltonian's eigenvalues only",
+      "the phases of all states"
+     ],
+     "correct": 1,
+     "explain": "Script 7.88; states are rays, so overall phases do not matter."
+    },
+    {
+     "q": "Time reversal $(T\\Psi)(t,x)=\\overline{\\Psi(-t,x)}$ is",
+     "options": [
+      "unitary",
+      "anti-unitary",
+      "hermitian",
+      "not a symmetry"
+     ],
+     "correct": 1,
+     "explain": "It contains complex conjugation (script 7.91)."
+    },
+    {
+     "q": "Why must every rotation be represented unitarily?",
+     "options": [
+      "Because rotations commute",
+      "Each rotation is the square of another, and $U(g)^2$ is unitary even for anti-unitary $U(g)$",
+      "Because $J^2$ is hermitian",
+      "Because SO(3) is finite"
+     ],
+     "correct": 1,
+     "explain": "Weyl's lemma, script 7.92-7.93."
+    }
+   ]
+  },
+  {
    "type": "quiz",
    "xp": 30,
    "passMark": 0.75,

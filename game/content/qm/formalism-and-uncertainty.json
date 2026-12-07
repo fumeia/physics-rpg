@@ -440,6 +440,95 @@
    ]
   },
   {
+   "type": "lesson",
+   "tier": "theory",
+   "minutes": 10,
+   "xp": 20,
+   "id": "qm-fu-L5",
+   "title": "Position space and momentum space: the same state in two bases",
+   "source": [
+    {
+     "file": "materials/quantum-mechanics/scripts/QM25.Kap1+2+3+4+5+6+7+8+9+10+11.pdf",
+     "where": "Ch. 4.7, eqs. (4.49)-(4.58), pp. 50-51; Ch. 3.4 (3.49)-(3.50)"
+    }
+   ],
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<b>Wave mechanics is one basis choice (script 4.7).</b> In the <b>position representation</b> the Hilbert space is $L^2(\\mathbb R)$ of functions of $x$; $x$ acts by multiplication, $p$ by differentiation (4.49-4.50): $(x\\psi)(x)=x\\psi(x)$, $(p\\psi)(x)=-i\\hbar\\psi'(x)$. But nothing forces this: the state $|\\Psi\\rangle$ can be expanded in momentum eigenstates instead."
+    },
+    {
+     "kind": "eq",
+     "tex": "\\tilde\\Psi(p,t)=\\frac1{\\sqrt{2\\pi\\hbar}}\\int_{-\\infty}^{\\infty}dx\\,\\Psi(x,t)\\,e^{-ipx/\\hbar}",
+     "label": "script 4.51: momentum-space wave function"
+    },
+    {
+     "kind": "text",
+     "html": "In the <b>momentum representation</b> the roles swap (4.52-4.53): $p$ multiplies, $x$ differentiates with the opposite sign:"
+    },
+    {
+     "kind": "eq",
+     "tex": "(p\\tilde\\Psi)(p)=p\\,\\tilde\\Psi(p),\\qquad (x\\tilde\\Psi)(p)=+i\\hbar\\,\\frac{\\partial\\tilde\\Psi}{\\partial p}",
+     "label": "script 4.52-4.53"
+    },
+    {
+     "kind": "text",
+     "html": "<b>Check with the commutator</b> (4.54-4.58). In position space, on any $f$: $xpf=-i\\hbar xf'$ and $pxf=-i\\hbar(f+xf')$, so $[x,p]f=i\\hbar f$, i.e. $[x,p]=i\\hbar$. In momentum space: $xpf=i\\hbar\\partial_p(pf)=i\\hbar(f+pf')$ and $pxf=i\\hbar pf'$, so again $[x,p]=i\\hbar$. The algebra is representation independent; that is what makes both descriptions equivalent. A third common choice is the <b>energy representation</b>, where $H$ is diagonal (matrices $\\langle m|A|n\\rangle$, e.g. the oscillator)."
+    },
+    {
+     "kind": "text",
+     "html": "<b>Meaning.</b> $|\\tilde\\Psi(p)|^2dp$ is the probability to measure momentum in $[p,p+dp]$; by Parseval $\\int|\\tilde\\Psi|^2dp=\\int|\\Psi|^2dx=1$. In Dirac notation $\\Psi(x)=\\langle x|\\Psi\\rangle$, $\\tilde\\Psi(p)=\\langle p|\\Psi\\rangle$ and $\\langle x|p\\rangle=\\frac{e^{ipx/\\hbar}}{\\sqrt{2\\pi\\hbar}}$."
+    },
+    {
+     "kind": "intuition",
+     "html": "Same vector, different coordinates. A narrow $\\Psi(x)$ has a wide $\\tilde\\Psi(p)$ (Fourier), which is the uncertainty relation seen from the representation side. For a Gaussian of width $\\sigma$ in $x$ the momentum Gaussian has width $\\hbar/(2\\sigma)$."
+    },
+    {
+     "kind": "pitfall",
+     "html": "(1) Sign: $x=+i\\hbar\\partial_p$ but $p=-i\\hbar\\partial_x$; the opposite sign is required for $[x,p]=i\\hbar$ in both. (2) Use $\\frac1{\\sqrt{2\\pi\\hbar}}$ with $e^{-ipx/\\hbar}$ (variable $p$), $\\frac1{\\sqrt{2\\pi}}$ with $e^{-ikx}$ (variable $k$); mixing them breaks normalisation. (3) $\\langle p\\rangle$ can be computed either as $\\int\\Psi^*(-i\\hbar\\Psi')dx$ or $\\int p|\\tilde\\Psi|^2dp$."
+    },
+    {
+     "kind": "exam",
+     "html": "Typical sub-question: 'compute the momentum distribution of the box ground state / Gaussian / bound state of the δ-potential' (Fourier transform, then $|\\tilde\\Psi|^2$), or 'show $[x,p]=i\\hbar$ in momentum space'."
+    }
+   ],
+   "check": [
+    {
+     "q": "In momentum space, the position operator acts as",
+     "options": [
+      "$-i\\hbar\\partial_p$",
+      "$+i\\hbar\\partial_p$",
+      "multiplication by $p$",
+      "multiplication by $x$"
+     ],
+     "correct": 1,
+     "explain": "Script 4.53; the sign keeps $[x,p]=i\\hbar$."
+    },
+    {
+     "q": "$\\Psi(x)=\\frac1{\\sqrt a}$ on $[0,a]$, 0 elsewhere. Then $\\tilde\\Psi(p)$",
+     "options": [
+      "is again a step function",
+      "is proportional to $\\frac{\\sin(pa/2\\hbar)}{p}$ times a phase: a sinc",
+      "is a Gaussian",
+      "vanishes"
+     ],
+     "correct": 1,
+     "explain": "$\\int_0^ae^{-ipx/\\hbar}dx=\\frac{2\\hbar}{p}e^{-ipa/2\\hbar}\\sin\\frac{pa}{2\\hbar}$."
+    },
+    {
+     "q": "What makes position and momentum representation physically equivalent?",
+     "options": [
+      "Both are finite-dimensional",
+      "The same operator algebra $[x,p]=i\\hbar$ holds in both, and the Fourier transform is unitary",
+      "Both have discrete spectra",
+      "Nothing, they give different predictions"
+     ],
+     "correct": 1,
+     "explain": "Script 4.7: same algebraic structure; Parseval guarantees the same probabilities."
+    }
+   ]
+  },
+  {
    "type": "quiz",
    "xp": 30,
    "passMark": 0.75,

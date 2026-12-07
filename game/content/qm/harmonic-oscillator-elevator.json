@@ -306,6 +306,126 @@
   {
    "type": "lesson",
    "tier": "theory",
+   "minutes": 14,
+   "xp": 20,
+   "id": "qm-ho-L5",
+   "title": "The oscillator the conventional way (series ansatz) and its classical limit",
+   "source": [
+    {
+     "file": "materials/quantum-mechanics/scripts/QM25.Kap1+2+3+4+5+6+7+8+9+10+11.pdf",
+     "where": "Ch. 6.1 (6.1-6.5), 6.1.1 (6.6-6.13), 6.2 (6.35-6.38, Figs. 10-11), pp. 59-66"
+    },
+    {
+     "file": "materials/quantum-mechanics/old-exams/FS19.pdf",
+     "where": "Q2 explicit oscillator wave functions"
+    }
+   ],
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<b>Set-up (script 6.1).</b> With $x=\\sqrt{m\\omega/\\hbar}\\,q$ the eigenvalue problem becomes dimensionless, with $\\lambda=2E/\\hbar\\omega$ and the boundary condition $\\psi\\to0$ for $x\\to\\pm\\infty$:"
+    },
+    {
+     "kind": "eq",
+     "tex": "\\big(\\partial_x^2+\\lambda-x^2\\big)\\psi=0,\\qquad \\lambda=\\frac{2E}{\\hbar\\omega}",
+     "label": "script 6.5"
+    },
+    {
+     "kind": "text",
+     "html": "<b>Step 1: peel off the asymptotics</b> (6.6-6.7). For $x^2\\gg\\lambda$: $\\psi''\\approx x^2\\psi$, solved by $e^{-x^2/2}$ (check: $\\psi''=(x^2-1)\\psi\\approx x^2\\psi$). The other solution $e^{+x^2/2}$ is not normalisable. Ansatz $\\psi=H(x)e^{-x^2/2}$ gives the <b>Hermite equation</b>"
+    },
+    {
+     "kind": "eq",
+     "tex": "H''-2xH'+(\\lambda-1)H=0",
+     "label": "script 6.8"
+    },
+    {
+     "kind": "text",
+     "html": "<b>Step 2: power series</b> (6.9-6.10). $H=x^s\\sum_na_nx^n$, $a_0\\neq0$. Comparing coefficients: $s=0$ (even solutions) or $s=1$ (odd): definite parity because $V(q)=V(-q)$. The recursion is"
+    },
+    {
+     "kind": "eq",
+     "tex": "a_{n+2}=\\frac{2s+2n+1-\\lambda}{(s+n+2)(s+n+1)}\\,a_n",
+     "label": "script 6.10"
+    },
+    {
+     "kind": "text",
+     "html": "<b>Step 3: the series must terminate.</b> If it does not, $a_{n+2}/a_n\\to2/n$, the ratio of the series of $e^{x^2}$; then $\\psi\\sim e^{x^2}e^{-x^2/2}=e^{x^2/2}$, not normalisable. So the numerator must vanish for some $n$: $\\lambda=2n+1$ (with $s=0$). Then $H=H_n$, a polynomial of degree $n$ ($H_0=1,H_1=2x,H_2=4x^2-2$), and"
+    },
+    {
+     "kind": "eq",
+     "tex": "E_n=\\hbar\\omega\\Big(n+\\frac12\\Big),\\qquad \\psi_n=\\frac{1}{\\pi^{1/4}\\sqrt{2^nn!}}\\,H_n(x)\\,e^{-x^2/2}",
+     "label": "script 6.12-6.13"
+    },
+    {
+     "kind": "text",
+     "html": "This is the <b>standard recipe</b> for any 1D bound-state ODE (hydrogen radial equation uses it too, ch. 8): separate the asymptotics, series for the rest, the boundary condition forces termination, termination quantises the energy. The ladder-operator route (6.1.2) gives the same result without series."
+    },
+    {
+     "kind": "text",
+     "html": "<b>Classical limit (script 6.2).</b> A classical particle with energy $E=\\frac12m\\omega^2q_0^2$ spends time $dt=dq/|v|$ near $q$; energy conservation $\\frac12mv^2=\\frac12m\\omega^2(q_0^2-q^2)$ (6.36) gives the normalised probability density"
+    },
+    {
+     "kind": "eq",
+     "tex": "W_{kl}(q)=\\frac{1}{\\pi q_0\\sqrt{1-(q/q_0)^2}},\\qquad E_{kl}=\\tfrac12m\\omega^2q_0^2",
+     "label": "script 6.35; normalisation by $q=q_0\\sin\\theta$ (6.38)"
+    },
+    {
+     "kind": "text",
+     "html": "It is largest at the turning points $\\pm q_0$, where the particle is slowest. Fig. 10-11: $|\\psi_n|^2$ has $n$ nodes and leaks slightly beyond $\\pm q_0$ (tunnelling into the forbidden region). For $n=10$, averaged over the fast wiggles, $|\\psi_{10}|^2$ already follows $W_{kl}$ with $q_0$ from $E_{kl}=E_{10}$: correspondence principle."
+    },
+    {
+     "kind": "intuition",
+     "html": "Ground state vs classical: $|\\psi_0|^2$ peaks at $q=0$, the classical particle is mostly at the turning points. Quantum and classical agree only for large $n$, and only after averaging over the oscillations of wavelength $\\sim h/p(q)$."
+    },
+    {
+     "kind": "pitfall",
+     "html": "(1) The termination condition gives $\\lambda=2n+1$, i.e. $E=\\hbar\\omega(n+\\frac12)$, not $n\\hbar\\omega$. (2) $s=0$ and $s=1$ are the even and odd families; do not combine them into one series. (3) The classical density diverges at $\\pm q_0$ but stays integrable."
+    },
+    {
+     "kind": "exam",
+     "html": "FS19 Q2 asks for $\\psi_1,\\psi_2$ explicitly; a 'conventional' derivation question ('show that the series must terminate and deduce $E_n$') is a classic short derivation; 'compare $|\\psi_n|^2$ with the classical probability' is a standard interpretation part."
+    }
+   ],
+   "check": [
+    {
+     "q": "Why must the series for $H(x)$ terminate?",
+     "options": [
+      "Otherwise $H$ is not real",
+      "Otherwise $H\\sim e^{x^2}$ and $\\psi\\sim e^{x^2/2}$ is not normalisable",
+      "Because $s$ must be 0",
+      "Because of the uncertainty relation"
+     ],
+     "correct": 1,
+     "explain": "Script 6.1.1: $a_{n+2}/a_n\\to2/n$ like $e^{x^2}$."
+    },
+    {
+     "q": "The recursion numerator $2n+1-\\lambda$ vanishes. This gives",
+     "options": [
+      "$E=n\\hbar\\omega$",
+      "$E=\\hbar\\omega(n+\\frac12)$",
+      "$E=(2n+1)\\hbar\\omega$",
+      "$E=\\hbar\\omega/2$ always"
+     ],
+     "correct": 1,
+     "explain": "$\\lambda=2E/\\hbar\\omega=2n+1$."
+    },
+    {
+     "q": "The classical oscillator is most likely found",
+     "options": [
+      "at $q=0$",
+      "near the turning points $\\pm q_0$",
+      "uniformly anywhere in $[-q_0,q_0]$",
+      "outside $[-q_0,q_0]$"
+     ],
+     "correct": 1,
+     "explain": "$W_{kl}\\propto(1-q^2/q_0^2)^{-1/2}$ is largest where $v\\to0$ (script 6.35)."
+    }
+   ]
+  },
+  {
+   "type": "lesson",
+   "tier": "theory",
    "minutes": 15,
    "xp": 20,
    "id": "qm-ho-L3",

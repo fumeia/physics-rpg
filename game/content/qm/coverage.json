@@ -9,12 +9,13 @@
    "concepts": [
     {
      "concept": "Planck / blackbody",
-     "theory": 2,
+     "theory": 3,
      "quiz": 0,
      "exercise": 11,
      "sheet": 0,
      "ids": {
       "theory": [
+       "qm-wm-L0",
        "qm-gap-L6",
        "qm-read-01a"
       ],
@@ -40,7 +41,7 @@
    "concepts": [
     {
      "concept": "Bohr model",
-     "theory": 5,
+     "theory": 6,
      "quiz": 1,
      "exercise": 4,
      "sheet": 3,
@@ -48,6 +49,7 @@
       "theory": [
        "qm-pf-L3",
        "qm-hl-L1",
+       "qm-wm-L0",
        "qm-wm-L1",
        "qm-gap-L6",
        "qm-read-08a"
@@ -78,12 +80,13 @@
    "concepts": [
     {
      "concept": "Bohr–Sommerfeld",
-     "theory": 2,
+     "theory": 3,
      "quiz": 0,
      "exercise": 0,
      "sheet": 1,
      "ids": {
       "theory": [
+       "qm-wm-L0",
        "qm-gap-L6",
        "qm-read-01a"
       ],
@@ -163,18 +166,18 @@
    "concepts": [
     {
      "concept": "time-dependent Schrödinger equation",
-     "theory": 8,
+     "theory": 10,
      "quiz": 1,
      "exercise": 20,
      "sheet": 11,
      "ids": {
       "theory": [
        "qm-tunnel-L1",
+       "qm-am-L5",
        "qm-pf-L4",
        "qm-fu-L4",
        "qm-wm-L2",
-       "qm-wm-L5",
-       "qm-gap-L1"
+       "qm-wm-L5"
       ],
       "quiz": [
        "qm-tunnel-Q1"
@@ -284,7 +287,7 @@
    "concepts": [
     {
      "concept": "Hermitian operators, real expectation values",
-     "theory": 16,
+     "theory": 17,
      "quiz": 2,
      "exercise": 24,
      "sheet": 7,
@@ -292,10 +295,10 @@
       "theory": [
        "qm-ho-L3",
        "qm-am-L1",
+       "qm-am-L5",
        "qm-pf-L1",
        "qm-pf-L3",
-       "qm-fu-L1",
-       "qm-fu-L2"
+       "qm-fu-L1"
       ],
       "quiz": [
        "qm-fu-Q1",
@@ -364,7 +367,7 @@
     },
     {
      "concept": "superposition of energy eigenstates",
-     "theory": 14,
+     "theory": 15,
      "quiz": 1,
      "exercise": 9,
      "sheet": 4,
@@ -406,7 +409,7 @@
    "concepts": [
     {
      "concept": "measurement probabilities |c_n|²",
-     "theory": 9,
+     "theory": 10,
      "quiz": 0,
      "exercise": 13,
      "sheet": 1,
@@ -416,8 +419,8 @@
        "qm-sa-L3",
        "qm-sa-L4",
        "qm-fu-L2",
-       "qm-wm-L5",
-       "qm-wm-L4"
+       "qm-fu-L5",
+       "qm-wm-L5"
       ],
       "quiz": [],
       "exercise": [
@@ -443,7 +446,7 @@
    "concepts": [
     {
      "concept": "infinite well",
-     "theory": 6,
+     "theory": 8,
      "quiz": 1,
      "exercise": 13,
      "sheet": 5,
@@ -452,9 +455,9 @@
        "qm-tunnel-L1",
        "qm-tunnel-L2",
        "qm-tunnel-L4",
-       "qm-wm-L1",
-       "qm-wm-L4",
-       "qm-read-03a"
+       "qm-fu-L5",
+       "qm-wm-L0",
+       "qm-wm-L1"
       ],
       "quiz": [
        "qm-wm-Q1"
@@ -553,13 +556,14 @@
    "concepts": [
     {
      "concept": "wave packets",
-     "theory": 5,
+     "theory": 6,
      "quiz": 0,
      "exercise": 3,
      "sheet": 1,
      "ids": {
       "theory": [
        "qm-tunnel-L3",
+       "qm-wm-L6",
        "qm-gap-L5",
        "qm-read-02b",
        "qm-read-03d",
@@ -578,7 +582,7 @@
     },
     {
      "concept": "Gaussian packet spreading",
-     "theory": 16,
+     "theory": 20,
      "quiz": 3,
      "exercise": 19,
      "sheet": 11,
@@ -588,8 +592,8 @@
        "qm-ho-L3",
        "qm-am-L4",
        "qm-hl-L1",
-       "qm-fu-L3",
-       "qm-wm-L3"
+       "qm-hl-L5",
+       "qm-fu-L3"
       ],
       "quiz": [
        "qm-tunnel-Q1",
@@ -624,7 +628,7 @@
    "concepts": [
     {
      "concept": "transmission / tunnelling",
-     "theory": 6,
+     "theory": 8,
      "quiz": 1,
      "exercise": 15,
      "sheet": 2,
@@ -634,8 +638,8 @@
        "qm-tunnel-L2",
        "qm-tunnel-L3",
        "qm-tunnel-L4",
-       "qm-read-03b",
-       "qm-read-03c"
+       "qm-ho-L5",
+       "qm-wm-L6"
       ],
       "quiz": [
        "qm-tunnel-Q1"
@@ -692,18 +696,18 @@
    "concepts": [
     {
      "concept": "Hilbert space / inner product",
-     "theory": 8,
+     "theory": 10,
      "quiz": 1,
      "exercise": 7,
      "sheet": 3,
      "ids": {
       "theory": [
+       "qm-am-L5",
        "qm-sa-L1",
        "qm-fu-L1",
        "qm-fu-L4",
-       "qm-ent-L1",
-       "qm-sym-L1",
-       "qm-sym-L3"
+       "qm-fu-L5",
+       "qm-ent-L1"
       ],
       "quiz": [
        "qm-ent-Q1"
@@ -725,7 +729,7 @@
     },
     {
      "concept": "orthonormal basis, completeness",
-     "theory": 11,
+     "theory": 12,
      "quiz": 1,
      "exercise": 14,
      "sheet": 5,
@@ -768,18 +772,18 @@
    "concepts": [
     {
      "concept": "operators, eigenvalues",
-     "theory": 17,
+     "theory": 19,
      "quiz": 1,
      "exercise": 42,
      "sheet": 10,
      "ids": {
       "theory": [
        "qm-ho-L1",
+       "qm-ho-L5",
        "qm-ho-L4",
        "qm-am-L1",
        "qm-am-L3",
-       "qm-pf-L2",
-       "qm-fu-L1"
+       "qm-am-L5"
       ],
       "quiz": [
        "qm-fu-Q1"
@@ -843,7 +847,7 @@
    "concepts": [
     {
      "concept": "Dirac notation",
-     "theory": 56,
+     "theory": 61,
      "quiz": 10,
      "exercise": 109,
      "sheet": 32,
@@ -926,12 +930,13 @@
    "concepts": [
     {
      "concept": "continuous spectrum, delta normalisation",
-     "theory": 1,
+     "theory": 2,
      "quiz": 0,
      "exercise": 0,
      "sheet": 1,
      "ids": {
       "theory": [
+       "qm-wm-L6",
        "qm-gap-L5"
       ],
       "quiz": [],
@@ -951,7 +956,7 @@
    "concepts": [
     {
      "concept": "momentum representation",
-     "theory": 3,
+     "theory": 5,
      "quiz": 0,
      "exercise": 3,
      "sheet": 2,
@@ -959,6 +964,8 @@
       "theory": [
        "qm-pf-L4",
        "qm-fu-L1",
+       "qm-fu-L5",
+       "qm-wm-L6",
        "qm-read-04c"
       ],
       "quiz": [],
@@ -983,7 +990,7 @@
    "concepts": [
     {
      "concept": "commutators, compatible observables",
-     "theory": 26,
+     "theory": 29,
      "quiz": 3,
      "exercise": 45,
      "sheet": 16,
@@ -991,10 +998,10 @@
       "theory": [
        "qm-ho-L1",
        "qm-am-L4",
+       "qm-am-L5",
        "qm-pf-L2",
        "qm-pf-L3",
-       "qm-hl-L2",
-       "qm-sa-L4"
+       "qm-hl-L2"
       ],
       "quiz": [
        "qm-hl-Q1",
@@ -1029,7 +1036,7 @@
    "concepts": [
     {
      "concept": "uncertainty relation",
-     "theory": 12,
+     "theory": 14,
      "quiz": 2,
      "exercise": 21,
      "sheet": 6,
@@ -1037,10 +1044,10 @@
       "theory": [
        "qm-tunnel-L3",
        "qm-ho-L1",
+       "qm-ho-L5",
        "qm-am-L3",
        "qm-hl-L3",
-       "qm-fu-L1",
-       "qm-fu-L3"
+       "qm-fu-L1"
       ],
       "quiz": [
        "qm-tunnel-Q1",
@@ -1074,13 +1081,14 @@
    "concepts": [
     {
      "concept": "Hermite polynomials / series",
-     "theory": 4,
+     "theory": 5,
      "quiz": 0,
      "exercise": 5,
      "sheet": 3,
      "ids": {
       "theory": [
        "qm-ho-L1",
+       "qm-ho-L5",
        "qm-hl-L1",
        "qm-read-11a",
        "qm-read-06a"
@@ -1110,7 +1118,7 @@
    "concepts": [
     {
      "concept": "ladder operators",
-     "theory": 15,
+     "theory": 16,
      "quiz": 2,
      "exercise": 33,
      "sheet": 9,
@@ -1118,10 +1126,10 @@
       "theory": [
        "qm-ho-L1",
        "qm-ho-L2",
+       "qm-ho-L5",
        "qm-ho-L3",
        "qm-ho-L4",
-       "qm-am-L1",
-       "qm-pf-L1"
+       "qm-am-L1"
       ],
       "quiz": [
        "qm-ho-Q1",
@@ -1155,12 +1163,13 @@
    "concepts": [
     {
      "concept": "coherent states / classical limit",
-     "theory": 5,
+     "theory": 6,
      "quiz": 1,
      "exercise": 5,
      "sheet": 2,
      "ids": {
       "theory": [
+       "qm-ho-L5",
        "qm-ho-L3",
        "qm-fu-L4",
        "qm-wm-L5",
@@ -1193,18 +1202,18 @@
    "concepts": [
     {
      "concept": "unitary symmetry operators",
-     "theory": 14,
+     "theory": 17,
      "quiz": 3,
      "exercise": 11,
      "sheet": 3,
      "ids": {
       "theory": [
+       "qm-am-L5",
        "qm-sa-L4",
        "qm-fu-L1",
        "qm-fu-L4",
-       "qm-sym-L1",
-       "qm-sym-L3",
-       "qm-gap-L4"
+       "qm-fu-L5",
+       "qm-ent-L5"
       ],
       "quiz": [
        "qm-fu-Q1",
@@ -1236,7 +1245,7 @@
    "concepts": [
     {
      "concept": "rotation group, generators",
-     "theory": 13,
+     "theory": 14,
      "quiz": 2,
      "exercise": 15,
      "sheet": 7,
@@ -1246,8 +1255,8 @@
        "qm-am-L1",
        "qm-am-L2",
        "qm-am-L4",
-       "qm-pf-L2",
-       "qm-sym-L1"
+       "qm-am-L5",
+       "qm-pf-L2"
       ],
       "quiz": [
        "qm-am-Q1",
@@ -1352,7 +1361,7 @@
    "concepts": [
     {
      "concept": "SU(2), spinors, 4π",
-     "theory": 12,
+     "theory": 14,
      "quiz": 2,
      "exercise": 20,
      "sheet": 9,
@@ -1361,9 +1370,9 @@
        "qm-ho-L4",
        "qm-am-L1",
        "qm-am-L2",
+       "qm-am-L5",
        "qm-hl-L2",
-       "qm-sa-L1",
-       "qm-sa-L4"
+       "qm-sa-L1"
       ],
       "quiz": [
        "qm-am-Q1",
@@ -1397,7 +1406,7 @@
    "concepts": [
     {
      "concept": "spin ½, Pauli matrices, Stern–Gerlach",
-     "theory": 3,
+     "theory": 4,
      "quiz": 1,
      "exercise": 13,
      "sheet": 2,
@@ -1405,7 +1414,8 @@
       "theory": [
        "qm-am-L2",
        "qm-sa-L1",
-       "qm-ent-L2"
+       "qm-ent-L2",
+       "qm-ent-L5"
       ],
       "quiz": [
        "qm-sa-Q1"
@@ -1434,12 +1444,13 @@
    "concepts": [
     {
      "concept": "Wigner’s theorem",
-     "theory": 3,
+     "theory": 4,
      "quiz": 1,
      "exercise": 1,
      "sheet": 0,
      "ids": {
       "theory": [
+       "qm-am-L5",
        "qm-hl-L4",
        "qm-sym-L3",
        "qm-read-07d"
@@ -1463,13 +1474,14 @@
    "concepts": [
     {
      "concept": "reduced mass, centre of mass",
-     "theory": 2,
+     "theory": 3,
      "quiz": 0,
      "exercise": 1,
      "sheet": 0,
      "ids": {
       "theory": [
        "qm-hl-L1",
+       "qm-wm-L0",
        "qm-read-08a"
       ],
       "quiz": [],
@@ -1489,13 +1501,14 @@
    "concepts": [
     {
      "concept": "radial equation, centrifugal term",
-     "theory": 3,
+     "theory": 4,
      "quiz": 0,
      "exercise": 4,
      "sheet": 2,
      "ids": {
       "theory": [
        "qm-tunnel-L4",
+       "qm-ho-L5",
        "qm-hl-L1",
        "qm-read-08a"
       ],
@@ -1514,13 +1527,14 @@
     },
     {
      "concept": "behaviour at r→0 and r→∞, series ends",
-     "theory": 5,
+     "theory": 6,
      "quiz": 1,
      "exercise": 3,
      "sheet": 3,
      "ids": {
       "theory": [
        "qm-ho-L1",
+       "qm-ho-L5",
        "qm-ho-L4",
        "qm-hl-L1",
        "qm-read-08a",
@@ -1590,7 +1604,7 @@
    "concepts": [
     {
      "concept": "tensor product",
-     "theory": 15,
+     "theory": 16,
      "quiz": 1,
      "exercise": 18,
      "sheet": 2,
@@ -1665,7 +1679,7 @@
     },
     {
      "concept": "singlet and triplet",
-     "theory": 11,
+     "theory": 12,
      "quiz": 2,
      "exercise": 17,
      "sheet": 1,
@@ -1743,12 +1757,13 @@
    "concepts": [
     {
      "concept": "magnetic moment, Bohr magneton, g-factor",
-     "theory": 2,
+     "theory": 3,
      "quiz": 1,
      "exercise": 3,
      "sheet": 1,
      "ids": {
       "theory": [
+       "qm-hl-L5",
        "qm-gap-L3",
        "qm-read-09c"
       ],
@@ -1775,12 +1790,13 @@
    "concepts": [
     {
      "concept": "Zeeman effect",
-     "theory": 3,
+     "theory": 4,
      "quiz": 1,
      "exercise": 5,
      "sheet": 1,
      "ids": {
       "theory": [
+       "qm-hl-L5",
        "qm-hl-L4",
        "qm-gap-L3",
        "qm-read-09c"
@@ -1841,7 +1857,7 @@
    "concepts": [
     {
      "concept": "EPR, entanglement",
-     "theory": 8,
+     "theory": 9,
      "quiz": 2,
      "exercise": 10,
      "sheet": 0,
@@ -1851,8 +1867,8 @@
        "qm-ent-L2",
        "qm-ent-L3",
        "qm-ent-L4",
-       "qm-gap-L4",
-       "qm-read-09b"
+       "qm-ent-L5",
+       "qm-gap-L4"
       ],
       "quiz": [
        "qm-ent-Q1",
@@ -1879,7 +1895,7 @@
    "concepts": [
     {
      "concept": "Bell / CHSH",
-     "theory": 7,
+     "theory": 8,
      "quiz": 2,
      "exercise": 8,
      "sheet": 2,
@@ -1889,8 +1905,8 @@
        "qm-ent-L2",
        "qm-ent-L3",
        "qm-ent-L4",
-       "qm-gap-L4",
-       "qm-read-10a"
+       "qm-ent-L5",
+       "qm-gap-L4"
       ],
       "quiz": [
        "qm-ent-Q1",
@@ -1920,12 +1936,13 @@
    "concepts": [
     {
      "concept": "teleportation",
-     "theory": 2,
+     "theory": 3,
      "quiz": 2,
      "exercise": 3,
      "sheet": 0,
      "ids": {
       "theory": [
+       "qm-ent-L5",
        "qm-gap-L4",
        "qm-read-10b"
       ],

@@ -386,6 +386,108 @@
   {
    "type": "lesson",
    "tier": "theory",
+   "minutes": 12,
+   "xp": 20,
+   "id": "qm-hl-L5",
+   "title": "Charged particle in a magnetic field: magnetic moment and the normal Zeeman effect",
+   "source": [
+    {
+     "file": "materials/quantum-mechanics/scripts/QM25.Kap1+2+3+4+5+6+7+8+9+10+11.pdf",
+     "where": "Ch. 9.6.1, eqs. (9.37)-(9.51), Figs. 17-18, pp. 102-104; Ch. 9.7 (9.52)-(9.56)"
+    },
+    {
+     "file": "materials/quantum-mechanics/exercises/Exercises 14.pdf",
+     "where": "Q3 Zeeman Hamiltonian"
+    }
+   ],
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<b>Minimal coupling (script 9.6.1).</b> Fields from potentials, $\\vec E=-\\frac1c\\partial_t\\vec A-\\nabla\\Phi$, $\\vec B=\\nabla\\wedge\\vec A$ (Gaussian units). The classical Hamiltonian of a charge $q$ is"
+    },
+    {
+     "kind": "eq",
+     "tex": "H=\\frac1{2m}\\Big(\\vec p-\\frac qc\\vec A\\Big)^2+q\\Phi",
+     "label": "script 9.39: $\\vec p=m\\dot{\\vec x}+\\frac qc\\vec A$ is the canonical momentum"
+    },
+    {
+     "kind": "text",
+     "html": "Quantise $\\vec p\\to-i\\hbar\\nabla$ and expand (9.41). In Coulomb gauge $\\nabla\\cdot\\vec A=0$ (9.42) the operator $\\nabla$ can be moved past $\\vec A$, leaving $H=-\\frac{\\hbar^2}{2m}\\Delta+i\\frac{\\hbar q}{mc}\\vec A\\cdot\\nabla+\\frac{q^2}{2mc^2}\\vec A^2+q\\Phi$ (9.43)."
+    },
+    {
+     "kind": "text",
+     "html": "<b>Constant field.</b> Choose $\\vec A=-\\frac12\\vec x\\wedge\\vec B$ (9.44); one checks $\\nabla\\wedge\\vec A=\\vec B$. The linear term becomes $i\\frac{\\hbar q}{2mc}(\\vec x\\wedge\\nabla)\\cdot\\vec B=-\\frac q{2mc}\\vec L\\cdot\\vec B$ with $\\vec L=-i\\hbar\\,\\vec x\\wedge\\nabla$ (9.45). So the orbit carries a magnetic moment and couples like a classical dipole:"
+    },
+    {
+     "kind": "eq",
+     "tex": "\\vec M=\\frac{q}{2mc}\\vec L,\\qquad H_Z=-\\vec M\\cdot\\vec B",
+     "label": "script 9.46-9.47 (normal Zeeman term)"
+    },
+    {
+     "kind": "text",
+     "html": "The remaining $\\frac{q^2}{2mc^2}\\vec A^2$ is the diamagnetic term (9.48), negligible for hydrogen in lab fields. <b>Hydrogen in $B\\hat z$</b>: with $q=-e$, $H_Z=\\frac{eB}{2mc}L_z$ commutes with $H_0$, so the $|n,l,m\\rangle$ stay eigenstates and the $m$-degeneracy is lifted:"
+    },
+    {
+     "kind": "eq",
+     "tex": "\\Delta E_Z=\\mu_BB_z\\,m,\\qquad \\mu_B=\\frac{e\\hbar}{2m_ec}",
+     "label": "script 9.50-9.51 (Bohr magneton)"
+    },
+    {
+     "kind": "text",
+     "html": "<b>Spin adds its own moment</b> (9.52-9.56): $\\vec M_{el}=-g\\frac{e}{2mc}\\vec S$ with $g=2+\\frac\\alpha\\pi+\\dots$ (QED), so $H_Z=\\frac{eB_z}{2mc}(L_z+gS_z)$. Because $g\\approx2$ compensates the half-integer $m_s$, a $p$ level (6-fold: $3\\times2$) splits into 5 levels $\\mu_BB(m_l+2m_s)$ with the middle one doubly degenerate (Fig. 18). Proton $g_p\\approx5.59$, neutron $g_n\\approx3.83$: even neutral particles have a moment."
+    },
+    {
+     "kind": "intuition",
+     "html": "$q/2mc$ is the classical gyromagnetic ratio of a circulating charge: current $\\times$ area $/c$ equals $\\frac q{2mc}L$. The electron's spin is 'twice as magnetic' ($g\\approx2$), which is why the weak-field (anomalous) pattern needs the Landé factor (next card)."
+    },
+    {
+     "kind": "pitfall",
+     "html": "(1) Gaussian units: $\\mu_B=e\\hbar/2m_ec$; in SI drop the $c$. (2) Electron $q=-e$: $\\vec M$ is antiparallel to $\\vec L$, so $H_Z=+\\mu_BBL_z/\\hbar$, lowest energy for $m=-l$. (3) Normal Zeeman uses $L_z$ only; once spin matters you need $L_z+2S_z$."
+    },
+    {
+     "kind": "exam",
+     "html": "Sheet 14 Q3 and HS16: start from $H_Z=\\frac{\\mu_BB}\\hbar(L_z+2S_z)$; exams sometimes ask to derive the $-\\frac q{2mc}\\vec L\\cdot\\vec B$ term from minimal coupling with $\\vec A=-\\frac12\\vec x\\wedge\\vec B$, or to count the lines of a split $p$ level."
+    }
+   ],
+   "check": [
+    {
+     "q": "In a constant field, with $\\vec A=-\\frac12\\vec x\\wedge\\vec B$, the term linear in $\\vec A$ equals",
+     "options": [
+      "$-\\frac q{2mc}\\vec L\\cdot\\vec B$",
+      "$+\\frac q{mc}\\vec p\\cdot\\vec B$",
+      "$\\frac{q^2}{2mc^2}B^2r^2$",
+      "$0$ in Coulomb gauge"
+     ],
+     "correct": 0,
+     "explain": "Script 9.45."
+    },
+    {
+     "q": "A hydrogen $d$ level ($l=2$), ignoring spin, in a field $B\\hat z$ splits into",
+     "options": [
+      "2 levels",
+      "3 levels",
+      "5 equally spaced levels, spacing $\\mu_BB$",
+      "9 levels"
+     ],
+     "correct": 2,
+     "explain": "$\\Delta E=\\mu_BBm$, $m=-2..2$ (script 9.50)."
+    },
+    {
+     "q": "Why does a $p$ level including spin give 5 lines, not 6?",
+     "options": [
+      "Spin does not couple",
+      "With $g\\approx2$, $m_l+2m_s$ takes values $2,1,0,0,-1,-2$: the 0 is doubly degenerate",
+      "Because $l=1$ has 2 states",
+      "Because of the diamagnetic term"
+     ],
+     "correct": 1,
+     "explain": "Script Fig. 18."
+    }
+   ]
+  },
+  {
+   "type": "lesson",
+   "tier": "theory",
    "minutes": 15,
    "xp": 20,
    "id": "qm-hl-L4",
@@ -1204,7 +1306,7 @@
    "vars": {
     "alpha": 0.007297352573756914,
     "mc2": 510998.95,
-    "muB": 0.000057883818
+    "muB": 5.7883818e-05
    },
    "derivation": [
     {

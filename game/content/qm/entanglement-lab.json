@@ -443,6 +443,95 @@
    ]
   },
   {
+   "type": "lesson",
+   "tier": "theory",
+   "minutes": 10,
+   "xp": 20,
+   "id": "qm-ent-L5",
+   "title": "Quantum teleportation: sending an unknown spin state with two classical bits",
+   "source": [
+    {
+     "file": "materials/quantum-mechanics/scripts/QM25.Kap1+2+3+4+5+6+7+8+9+10+11.pdf",
+     "where": "Ch. 10.3, eqs. (10.13)-(10.15), table p. 112"
+    }
+   ],
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<b>The task (script 10.3).</b> Alice and Bob share an EPR pair (particles 1, 2) in the singlet $|\\psi\\rangle=\\frac1{\\sqrt2}(|\\uparrow\\downarrow\\rangle-|\\downarrow\\uparrow\\rangle)$ (10.13). Alice holds an unknown $|\\varphi\\rangle=\\alpha|\\uparrow\\rangle+\\beta|\\downarrow\\rangle$ (particle 0) and must give Bob this state using only classical bits. Measuring $|\\varphi\\rangle$ directly is useless: one measurement collapses it and reveals almost nothing about $\\alpha,\\beta$."
+    },
+    {
+     "kind": "text",
+     "html": "<b>The trick: rewrite the three-particle state in the Bell basis of particles 0 and 1.</b> $|\\varphi\\rangle\\otimes|\\psi\\rangle=\\frac1{\\sqrt2}(|\\varphi,\\uparrow\\rangle\\otimes|\\downarrow\\rangle-|\\varphi,\\downarrow\\rangle\\otimes|\\uparrow\\rangle)$ (10.14). Alice measures with the projectors $P_i=|\\chi_i\\rangle\\langle\\chi_i|$ (10.15) onto"
+    },
+    {
+     "kind": "eq",
+     "tex": "|\\chi_{1,2}\\rangle=\\tfrac1{\\sqrt2}(|\\uparrow\\downarrow\\rangle\\mp|\\downarrow\\uparrow\\rangle),\\qquad |\\chi_{3,4}\\rangle=\\tfrac1{\\sqrt2}(|\\uparrow\\uparrow\\rangle\\mp|\\downarrow\\downarrow\\rangle)",
+     "label": "script 10.15: Bell basis of particles 0 and 1"
+    },
+    {
+     "kind": "text",
+     "html": "Compute one case: $\\langle\\chi_1|\\varphi,\\uparrow\\rangle=-\\beta/\\sqrt2$, $\\langle\\chi_1|\\varphi,\\downarrow\\rangle=\\alpha/\\sqrt2$, so $P_1|\\varphi\\rangle|\\psi\\rangle=|\\chi_1\\rangle\\otimes\\frac12(-\\alpha|\\uparrow\\rangle-\\beta|\\downarrow\\rangle)=-\\frac12|\\chi_1\\rangle\\otimes|\\varphi\\rangle$. Each outcome has probability $\\frac14$, independent of $\\alpha,\\beta$, and leaves Bob's spin in a fixed unitary image of $|\\varphi\\rangle$:"
+    },
+    {
+     "kind": "eq",
+     "tex": "P_i|\\varphi\\rangle|\\psi\\rangle=\\tfrac12|\\chi_i\\rangle\\otimes\\begin{cases}-\\alpha|\\uparrow\\rangle-\\beta|\\downarrow\\rangle & i=1\\\\ -\\alpha|\\uparrow\\rangle+\\beta|\\downarrow\\rangle & i=2\\\\ \\alpha|\\downarrow\\rangle+\\beta|\\uparrow\\rangle & i=3\\\\ \\alpha|\\downarrow\\rangle-\\beta|\\uparrow\\rangle & i=4\\end{cases}",
+     "label": "script p. 112"
+    },
+    {
+     "kind": "text",
+     "html": "Alice sends $i$ (2 bits). Bob applies $\\mathbb 1,\\ \\sigma_3,\\ \\sigma_1,\\ \\sigma_2$ for $i=1,2,3,4$ and gets $-|\\varphi\\rangle,\\ -|\\varphi\\rangle,\\ |\\varphi\\rangle,\\ -i|\\varphi\\rangle$: always $|\\varphi\\rangle$ up to a global phase. Uses $\\sigma_1|\\uparrow\\rangle=|\\downarrow\\rangle$, $\\sigma_2|\\uparrow\\rangle=i|\\downarrow\\rangle$, $\\sigma_2|\\downarrow\\rangle=-i|\\uparrow\\rangle$, $\\sigma_3|\\downarrow\\rangle=-|\\downarrow\\rangle$. Realised with photons by Zeilinger et al. (1997)."
+    },
+    {
+     "kind": "intuition",
+     "html": "Nothing travels faster than light: before the 2 bits arrive, Bob's spin is in the completely mixed state $\\frac12\\mathbb 1$ (average over the four outcomes), carrying no information. And no copy is made: Alice's particle 0 ends up in a Bell state, the original $|\\varphi\\rangle$ is gone (no-cloning)."
+    },
+    {
+     "kind": "pitfall",
+     "html": "(1) Bob's correction depends on Alice's outcome; with the wrong Pauli matrix he gets e.g. $\\alpha|\\downarrow\\rangle+\\beta|\\uparrow\\rangle$, a different state. (2) The resource is the shared entangled pair; with a product state the protocol fails. (3) Signs depend on which Bell state is shared (singlet here, as in the script) and on the labelling of the $\\chi_i$."
+    },
+    {
+     "kind": "exam",
+     "html": "Verification question in the style of the script: show for one outcome $i$ that Bob's state is a Pauli matrix applied to $|\\varphi\\rangle$, and explain why no superluminal signalling occurs (reduced density matrix of particle 2 is $\\frac12\\mathbb 1$)."
+    }
+   ],
+   "check": [
+    {
+     "q": "How many classical bits must Alice send?",
+     "options": [
+      "0",
+      "1",
+      "2",
+      "infinitely many (to specify $\\alpha,\\beta$)"
+     ],
+     "correct": 2,
+     "explain": "Four outcomes $i=1..4$ (script 10.3)."
+    },
+    {
+     "q": "Alice finds $|\\chi_3\\rangle$. Bob's spin is $\\alpha|\\downarrow\\rangle+\\beta|\\uparrow\\rangle$. He should apply",
+     "options": [
+      "$\\mathbb 1$",
+      "$\\sigma_1$",
+      "$\\sigma_3$",
+      "$\\sigma_2$"
+     ],
+     "correct": 1,
+     "explain": "$\\sigma_1$ swaps $\\uparrow\\leftrightarrow\\downarrow$, giving $\\alpha|\\uparrow\\rangle+\\beta|\\downarrow\\rangle$."
+    },
+    {
+     "q": "Why is teleportation not faster than light?",
+     "options": [
+      "The EPR pair is destroyed",
+      "Before the classical bits arrive, Bob's reduced state is $\\frac12\\mathbb 1$, independent of $|\\varphi\\rangle$",
+      "Alice's measurement takes time",
+      "The Pauli matrices are slow"
+     ],
+     "correct": 1,
+     "explain": "Each outcome has probability $\\frac14$; averaging gives the maximally mixed state."
+    }
+   ]
+  },
+  {
    "type": "quiz",
    "xp": 30,
    "passMark": 0.75,

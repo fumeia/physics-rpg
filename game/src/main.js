@@ -23,7 +23,7 @@ import * as battle from './battle.js';
 import { createQuality } from './quality.js';
 import { notePass, noteFail, meanRetention } from './memory.js';
 import * as cards from './cards.js';
-import { renderForge, renderSummary, renderUnits, forgeDue, pinned, pin } from './forgeui.js';
+import { renderForge, renderSummary, renderUnits, forgeDue, pinned, pin, summaryOf } from './forgeui.js';
 import { renderDerivs, nextDeriv, runDeriv } from './derivui.js';
 import { configureFeedback, floatXp, pulse, sfx, watchAnswers } from './feedback.js';
 import { headers as apiHeaders, initSync, listProfiles, switchProfile, sync, onSyncStatus, push as pushNow } from './sync.js';
@@ -1585,9 +1585,34 @@ function openEncounter(enc, fromGroup) {
   }
   const sl = sheetLinksHtml(enc); if (sl) { const box = document.createElement('div'); box.innerHTML = M(sl); wireSheetLinks(box); $('panel').prepend(box); }
   if ((store.val('settings', {}) || {}).fights !== 'off') { const cid = encIndex.get(enc.id)?.course || course?.id, shown = new Set(); battle.begin(enc, $('panel'), { course: cid, onChange: null, M, recharge: env.readFirst ? () => env.openRead(env.readFirst.id) : rechargeFor(enc), cards: enc.type === 'lesson' ? null : cid !== 'qm' ? { summary: true, list: () => pinned(cid, catalog, (id) => store.isPassed(id)).map((c) => ({ ...c, charge: 3, shown: true })), more: () => cards.deck(catalog, (id) => store.isPassed(id)).filter((c) => c.course === cid && !pinned(cid, catalog, (id) => store.isPassed(id)).some((p) => p.key === c.key)).slice(0, 40), pin: (k) => pin(cid, k, 5), play: () => true, recharge: () => {} } : { list: () => cards.deck(catalog, (id) => store.isPassed(id)).filter((c) => c.course === cid).sort((a, b) => (b.room === room?.slug) - (a.room === room?.slug)).slice(0, 30).map((c) => ({ ...c, shown: shown.has(c.key) })), play: (k) => { const ok = cards.play(k); if (ok) shown.add(k); return ok; }, recharge: (k) => cards.recharge(k) } }); } // fights with stakes: enemy, focus, combo
-  if (!enc.synthetic) $('panel').prepend(pileBar(enc));
+  if (!enc.synthetic) { $('panel').prepend(pileBar(enc)); const fp = formulaPickBox(enc); if (fp) $('panel').appendChild(fp); }
   const nb = navBackBar(enc); if (nb) $('panel').prepend(nb);
   updateBar();
+}
+// "Formulas for this exercise": tick a formula to put it on your summary sheet (Practice -> My summary) without leaving the exercise.
+// Which formulas: a lesson's own; a sheet question's linked lessons; otherwise the lessons of the exercise's room.
+function formulaPickBox(enc) {
+  const ref = encIndex.get(enc.id), cid = ref?.course; if (!cid || !ref) return null;
+  let ids = [];
+  if (enc.type === 'lesson') ids = [enc.id];
+  else if (enc.sheet) ids = (sheetRefs().find((x) => x.q.enc.id === enc.id)?.q.related || []).filter((id) => encIndex.get(id)?.enc.type === 'lesson');
+  if (!ids.length) ids = (findRoom(cid, ref.roomId)?.encounters || []).filter((e) => e.type === 'lesson').map((e) => e.id);
+  const want = new Set(ids), list = cards.deck(catalog, () => true).filter((c) => c.course === cid && want.has(c.key.split('#')[0]));
+  if (!list.length) return null;
+  const box = document.createElement('details'); box.className = 'callout fpick';
+  const draw = () => {
+    const pins = summaryOf(cid).pins, on = list.filter((c) => pins[c.key]).length;
+    box.innerHTML = M(`<summary><b>${ic('book')} Formulas for this exercise</b> · tick to put them on your summary sheet (${on} of ${list.length} on it)</summary>
+      <div class="fpick-list">${list.map((c) => `<label class="fpick-row${pins[c.key] ? ' on' : ''}"><input type="checkbox" data-fpin="${c.key}"${pins[c.key] ? ' checked' : ''}><span class="fpick-tex"><b>${c.label}</b>${pins[c.key] ? ` <span class="src">page ${pins[c.key]}</span>` : ''}<span>$$${c.tex}$$</span></span></label>`).join('')}</div>
+      <p class="src">Pages and order: Practice → My summary.</p>`);
+    box.querySelectorAll('[data-fpin]').forEach((cb) => (cb.onchange = () => {
+      const k = cb.dataset.fpin, cur = summaryOf(cid).pins;
+      // page: the one where formulas of the same room already sit, else page 1
+      const room = list.find((c) => c.key === k)?.room, same = Object.entries(cur).filter(([kk]) => list.some((c) => c.key === kk && c.room === room)).map(([, pg]) => pg);
+      pin(cid, k, cb.checked ? (same[0] || 1) : 0); box.open = true; draw();
+    }));
+  };
+  draw(); return box;
 }
 function closePanel(silent) {
   battle.end();

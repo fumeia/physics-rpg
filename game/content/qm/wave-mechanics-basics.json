@@ -296,6 +296,107 @@
    "tier": "theory",
    "minutes": 14,
    "xp": 20,
+   "id": "qm-wm-L5",
+   "title": "Stationary states: the time-independent Schrödinger equation and the time evolution of any state",
+   "source": [
+    {
+     "file": "materials/quantum-mechanics/scripts/QM25.Kap1+2+3+4+5+6+7+8+9+10+11.pdf",
+     "where": "Ch. 2.5 (eqs. 2.32-2.39), 2.6 (eqs. 2.46-2.47), 2.7 (eqs. 2.48-2.52); Ch. 11.3 eqs. 11.63-11.66"
+    },
+    {
+     "file": "materials/quantum-mechanics/exercises/Exercises 7.pdf",
+     "where": "Q3 (ii) coherent states: time evolution"
+    },
+    {
+     "file": "materials/quantum-mechanics/exercises/Exercises 3.pdf",
+     "where": "Q4 sudden wall: time evolution"
+    }
+   ],
+   "blocks": [
+    {
+     "kind": "text",
+     "html": "<b>Two Schrödinger equations, one physics.</b> The equation of motion is always the <i>time-dependent</i> one, $i\\hbar\\partial_t\\Psi(x,t)=H\\Psi(x,t)$. If $V$ does not depend on $t$ (script 2.5), the lecturer separates variables with the ansatz $\\Psi(x,t)=\\psi(x)\\chi(t)$ (2.32). Insert and divide by $\\psi\\chi$: $i\\hbar\\frac{\\dot\\chi}{\\chi}=\\frac{H\\psi}{\\psi}$ (2.34). The left side depends only on $t$, the right side only on $x$: both must equal one constant, called $E$."
+    },
+    {
+     "kind": "eq",
+     "tex": "i\\hbar\\dot\\chi(t)=E\\chi(t)\\ \\Rightarrow\\ \\chi(t)=e^{-iEt/\\hbar},\\qquad H\\psi(x)=E\\psi(x)",
+     "label": "script 2.35-2.36, 2.38 (time-independent Schrödinger equation)"
+    },
+    {
+     "kind": "text",
+     "html": "So the <b>time-independent</b> Schrödinger equation $H\\psi=E\\psi$ is the eigenvalue problem of $H$, and each solution gives a solution of the full equation, $\\Psi(x,t)=\\psi(x)e^{-iEt/\\hbar}$ (2.37). It is called <b>stationary</b>: $|\\Psi|^2=|\\psi|^2$ never changes (2.39), so no expectation value of a time-independent operator moves. Check it yourself: $i\\hbar\\partial_t$ of $e^{-iEt/\\hbar}$ brings down $i\\hbar\\cdot(-\\tfrac{iE}\\hbar)=E$, the same number $H$ gives."
+    },
+    {
+     "kind": "text",
+     "html": "<b>Any state, not just eigenstates</b> (script 2.6). Expand the initial state in the eigenfunctions, $\\Psi(x,0)=\\sum_na_n\\psi_n(x)$ with $a_n=\\int\\psi_n^*\\Psi(x,0)dx$. The equation is <b>linear</b> (superposition principle), so each term evolves on its own with its own phase:"
+    },
+    {
+     "kind": "eq",
+     "tex": "\\Psi(x,t)=\\sum_na_n\\,\\psi_n(x)\\,e^{-iE_nt/\\hbar}",
+     "label": "script 2.47"
+    },
+    {
+     "kind": "text",
+     "html": "<b>Recipe for every 'find $\\Psi(t)$' question:</b> (1) eigenstates and energies of $H$; (2) coefficients $a_n$ of the initial state; (3) attach $e^{-iE_nt/\\hbar}$ to each term. Compact form (script 11.63-11.66): $\\Psi(t)=U(t)\\Psi(0)$ with $U(t)=e^{-iHt/\\hbar}$ for time-independent $H$; on an eigenstate the operator $H$ in the exponent simply becomes the number $E_n$, which is (2.47) again. In Dirac notation: $|\\psi(t)\\rangle=\\sum_n\\langle n|\\psi(0)\\rangle e^{-iE_nt/\\hbar}|n\\rangle$."
+    },
+    {
+     "kind": "text",
+     "html": "<b>Why the relative phases matter.</b> $|a_n|^2$ never changes: the probability to measure $E_n$ is constant in time (script 2.7), and the eigenfunctions of different $E_n$ are orthogonal (2.48) with real $E_n$ (2.52). But expectation values like $\\langle x\\rangle$ contain cross terms $a_m^*a_ne^{-i(E_n-E_m)t/\\hbar}$: they oscillate at the <b>Bohr frequencies</b> $(E_n-E_m)/\\hbar$. A common phase of all terms (e.g. $e^{-i\\omega t/2}$ from the oscillator's zero-point energy) cancels everywhere and is unobservable."
+    },
+    {
+     "kind": "intuition",
+     "html": "Oscillator example (sheet 7 Q3 (ii)): $E_n=\\hbar\\omega(n+\\frac12)$, so $|n\\rangle\\to e^{-i\\omega(n+\\frac12)t}|n\\rangle=e^{-i\\omega t/2}(e^{-i\\omega t})^n|n\\rangle$. In a coherent state the $(e^{-i\\omega t})^n$ merges with $\\alpha^n$: the state stays coherent with $\\alpha(t)=\\alpha e^{-i\\omega t}$, and the rest is the global phase $e^{-i\\omega t/2}$."
+    },
+    {
+     "kind": "pitfall",
+     "html": "(1) Each term gets <b>its own</b> $E_n$; writing one common $e^{-iEt/\\hbar}$ for a superposition is the classic slip (it would make every state stationary). (2) A superposition of different energies is <b>not</b> stationary, even though each piece is. (3) The recipe needs $V$ independent of $t$; for time-dependent $H$ (sudden changes, perturbations) use it piecewise or chapter 11."
+    },
+    {
+     "kind": "exam",
+     "html": "Appears in almost every exam as a sub-question: 'give $\\Psi(x,t)$' after a sudden change (sheet 3 Q4, FS26 Q2), 'compute $\\langle x\\rangle(t)$' for a two-level superposition, or the time evolution of a coherent state (sheet 7 Q3)."
+    }
+   ],
+   "check": [
+    {
+     "q": "$\\Psi(x,0)=\\frac1{\\sqrt2}(\\psi_1+\\psi_2)$ with $H\\psi_n=E_n\\psi_n$. Then $\\Psi(x,t)=$",
+     "options": [
+      "$\\frac1{\\sqrt2}(\\psi_1+\\psi_2)e^{-i(E_1+E_2)t/2\\hbar}$",
+      "$\\frac1{\\sqrt2}(\\psi_1e^{-iE_1t/\\hbar}+\\psi_2e^{-iE_2t/\\hbar})$",
+      "$\\frac1{\\sqrt2}(\\psi_1+\\psi_2)$, because each $\\psi_n$ is stationary",
+      "$\\frac1{\\sqrt2}(\\psi_1e^{iE_1t/\\hbar}+\\psi_2e^{iE_2t/\\hbar})$"
+     ],
+     "correct": 1,
+     "explain": "Linearity: each eigenfunction evolves with its own $e^{-iE_nt/\\hbar}$ (script 2.47); the sign follows from $i\\hbar\\dot\\chi=E\\chi$."
+    },
+    {
+     "q": "For that state, $\\langle x\\rangle(t)$ oscillates with angular frequency",
+     "options": [
+      "$E_1/\\hbar$",
+      "$(E_1+E_2)/\\hbar$",
+      "$(E_2-E_1)/\\hbar$",
+      "it does not oscillate"
+     ],
+     "correct": 2,
+     "explain": "Only the cross term $\\psi_1^*\\psi_2e^{-i(E_2-E_1)t/\\hbar}$ + c.c. depends on $t$: the Bohr frequency."
+    },
+    {
+     "q": "Where does the separation constant $E$ come from?",
+     "options": [
+      "It is put in by hand as the classical energy",
+      "A function of $t$ alone equals a function of $x$ alone, so both are a constant",
+      "From normalisation",
+      "From the boundary conditions"
+     ],
+     "correct": 1,
+     "explain": "Script 2.34: $i\\hbar\\dot\\chi/\\chi=H\\psi/\\psi$; the two sides depend on different variables."
+    }
+   ]
+  },
+  {
+   "type": "lesson",
+   "tier": "theory",
+   "minutes": 14,
+   "xp": 20,
    "id": "qm-wm-L3",
    "title": "The Gaussian packet: uncertainty and free spreading",
    "source": [

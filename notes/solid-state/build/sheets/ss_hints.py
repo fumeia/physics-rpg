@@ -1,0 +1,167 @@
+# Graded hints per step for the solid-state exercise sheets: HINTS[(sheet, q)] = [[nudge, method, key step], ...], one list per step.
+# They point to the starting point and the tool; they never repeat "Explain this step" and never give the final answer.
+# Sources: Weekly Solution Sets 1-9 and Script 2026 (notes/extracted).
+HINTS = {}
+
+HINTS[(1, 1)] = [
+    [r"Is a rotation axis through $A$ also an axis through $B$? Why may you rotate about both?",
+     r"All lattice points are equivalent, so yes. Put $A$ at the origin and $B=(a,0)$; write $D$ (rotate $B$ about $A$ by $\phi$) and $C$ (rotate $A$ about $B$ by $-\phi$) in coordinates.",
+     r"$C$ and $D$ have the same $y$-coordinate, so $\vec{DC}\parallel\vec{AB}$; subtract the $x$-coordinates."],
+    [r"$C$ and $D$ must be lattice points on a line parallel to $\vec{AB}$. How far apart can two such points be?",
+     r"$a$ is the shortest lattice distance, so along that direction lattice points are spaced by $a$: $\overline{DC}=ma$, $m$ integer.",
+     r"Solve $(1-2\cos\phi)=m$ for $\cos\phi$ and use $-1\le\cos\phi\le1$ to list the allowed $m$."],
+    [r"Convert the allowed values of $\cos\phi$ into angles.",
+     r"$\cos\phi\in\{1,\frac12,0,-\frac12,-1\}$; then $n=2\pi/\phi$.",
+     r"Check $n=5$: is $\cos72^\circ$ of the form $\frac{1-m}2$?"],
+]
+HINTS[(1, 2)] = [
+    [r"Which translations map the whole crystal onto itself? (A filled circle must land on a filled one.)",
+     r"The lattice is the square grid of filled circles. A primitive cell holds one lattice point, i.e. one filled and one empty atom.",
+     r"Wigner–Seitz: the region closer to one lattice point than to any other (perpendicular bisectors to the neighbours)."],
+    [r"All primitive cells have the same area. What is the area of the square cell?",
+     r"Identical atoms: is the shift by $(\frac a2,\frac a2)$ now a symmetry? What does that do to the lattice?",
+     r"New nearest-neighbour distance $a/\sqrt2$, square lattice rotated by $45^\circ$: compute its cell area."],
+    [r"Lattice vectors: the two shortest independent translations. Basis: the atoms in one cell, in fractions of them.",
+     r"Different atoms: $a\hat x$, $a\hat y$, atoms at $(0,0)$ and $(\frac12,\frac12)$.",
+     r"Identical atoms: use the diagonal half-steps $\frac a2(\hat x\pm\hat y)$ as lattice vectors; how many atoms per cell now?"],
+    [r"Corners of a cube one kind, centre the other: is the shift by $(\frac12,\frac12,\frac12)a$ a symmetry?",
+     r"No: it maps one kind onto the other. So only the cube edges are lattice vectors; the centre atom is part of the basis.",
+     r"Identical atoms: that shift becomes a symmetry. Which lattice has points at the corners and the body centre?"],
+]
+HINTS[(1, 3)] = [
+    [r"$\vec a_2\times\vec a_3$ is perpendicular to which vectors? That settles $\vec g_1\cdot\vec a_2$ and $\vec g_1\cdot\vec a_3$.",
+     r"For $\vec g_1\cdot\vec a_1$, the numerator becomes $\vec a_1\cdot(\vec a_2\times\vec a_3)$, the same as the denominator.",
+     r"For the general case use a triple product with a repeated vector (zero) and cyclic invariance of the triple product."],
+    [r"Write $\vec R=n_i\vec a_i$, $\vec G=m_i\vec g_i$ and use (a): what is $\vec G\cdot\vec R$?",
+     r"$e^{i\vec G\cdot\vec R}=1$ defines the reciprocal lattice. Apply the same definition to the $\vec G$'s: which $\vec K$ satisfy $e^{i\vec K\cdot\vec G}=1$ for all $\vec G$?",
+     r"Every $\vec R$ does. Conversely, take $\vec K=x_i\vec a_i$ and test it with $\vec G=\vec g_j$: what does that force on $x_j$?"],
+    [r"Insert the definition of $\vec g_1$ into $\vec g_1\cdot(\vec g_2\times\vec g_3)$. What kind of product appears?",
+     r"$(\vec a_2\times\vec a_3)\cdot(\vec g_2\times\vec g_3)$: a dot product of two cross products. Use the Lagrange identity.",
+     r"Every $\vec a_i\cdot\vec g_j$ is $2\pi$ or 0."],
+]
+
+HINTS[(2, 1)] = [
+    [r"BCC: lattice points at the cube corners and centres. Which short vectors from one point reach three other lattice points?",
+     r"From the body centre to three corners: $\frac a2(\pm1,\pm1,\pm1)$ with one sign flipped. Check they generate the corners too.",
+     r"Volume: the cube holds 2 lattice points, so the primitive cell is $a^3/2$; verify with the triple product."],
+    [r"Apply $\vec b_1=2\pi\frac{\vec a_2\times\vec a_3}{\vec a_1\cdot(\vec a_2\times\vec a_3)}$. Start with the cross product.",
+     r"$(1,-1,1)\times(1,1,-1)$ component by component; the volume is $a^3/2$.",
+     r"Check $\vec a_i\cdot\vec b_j=2\pi\delta_{ij}$ for at least one diagonal and one off-diagonal pair."],
+    [r"Look at $(0,1,1)$, $(1,0,1)$, $(1,1,0)$ in units of $2\pi/a$. From a cube corner, where do they point?",
+     r"To the centres of three faces of a cube. Which lattice has primitive vectors 'corner to face centre'?",
+     r"FCC. The cube edge is twice the unit: $2\cdot\frac{2\pi}a$."],
+    [r"The first Brillouin zone is the Wigner–Seitz cell of which lattice?",
+     r"Of the reciprocal (FCC) lattice: count the nearest neighbours of an FCC point, each gives one face.",
+     r"Volume of a primitive cell = $\vec b_1\cdot(\vec b_2\times\vec b_3)$, or the conventional cube divided by the 4 points it holds."],
+    [r"Remember sheet 1 Q3(b): what is the reciprocal of the reciprocal lattice?",
+     r"If BCC (edge $a$) → FCC (edge $4\pi/a$), then the FCC of edge $a$ goes to a BCC: with which edge?",
+     r"Its zone: BCC has 8 nearest and 6 next-nearest neighbours close enough to cut faces."],
+]
+HINTS[(2, 2)] = [
+    [r"Where does the plane $(hkl)$ cut the three axes? Differences of intercepts lie in the plane.",
+     r"Intercepts $\vec a_1/h$, $\vec a_2/k$, $\vec a_3/l$; in-plane vectors $\vec a_1/h-\vec a_2/k$ and $\vec a_1/h-\vec a_3/l$.",
+     r"Dot them with $[hkl]=h\vec a_1+k\vec a_2+l\vec a_3$ using orthogonal axes; what do you need about the lengths?"],
+    [r"Redo the dot product with $|\vec a_1|\neq|\vec a_2|\neq|\vec a_3|$.",
+     r"You get $a_1^2-a_2^2$. Is it zero?",
+     r"Which vector is always perpendicular to $(hkl)$? Think reciprocal lattice."],
+    [r"Distance between two parallel planes: project a vector connecting them onto the unit normal.",
+     r"One plane passes through the origin, its neighbour through $a\hat x/h$. The unit normal is $[hkl]$ normalised (cubic).",
+     r"$d=\hat n\cdot\frac{a\hat x}h$."],
+]
+HINTS[(2, 3)] = [
+    [r"For orthogonal axes, what does the formula for $\vec b_i$ reduce to?",
+     r"$\vec b_i=\frac{2\pi}{d_i}\hat e_i$: rectangular again.",
+     r"Which direction is short in reciprocal space: the one with the long $d$ or the short $d$?"],
+    [r"Elastic scattering: what stays the same for the X-ray photon?",
+     r"Its energy, so $|\vec k|=|\vec k'|=2\pi/\lambda$.",
+     r"Insert $\lambda\approx0.166$ nm."],
+    [r"Where does the $(210)$ plane cut the axes? Which reciprocal vector belongs to it?",
+     r"Intercepts $\vec a_1/2$ and $\vec a_2/1$; $\vec G_{210}=2\vec b_1+\vec b_2$ is perpendicular to the plane.",
+     r"Laue condition $\vec k'-\vec k=\vec G$ with $|\vec k|=|\vec k'|$: what shape is the triangle?"],
+    [r"With one atom per cell, can the structure factor make any peak vanish?",
+     r"From the isosceles triangle: $|\vec G|=2k\sin\theta$. So the angle grows with $|\vec G|$.",
+     r"Compute $|\vec G_{hk}|=2\pi\sqrt{h^2/d_1^2+k^2/d_2^2}$ for the small $(h,k)$ and sort."],
+]
+
+HINTS[(3, 1)] = [
+    [r"$F$ is a sum over the atoms in the cell you chose. Which atoms are in the conventional BCC cube, and where?",
+     r"Corner $(0,0,0)$ and centre $\frac a2(1,1,1)$; the peaks of the cubic description sit at $\vec q=\frac{2\pi}a(h,k,l)$.",
+     r"Compute $\vec q\cdot\vec r_1$ for the centre atom: a multiple of $\pi$."],
+    [r"Evaluate $1+e^{i\pi(h+k+l)}$ for even and odd $h+k+l$.",
+     r"$e^{i\pi m}=(-1)^m$. Why can a structure factor vanish at all? Think about how many lattice points the cube holds.",
+     r"The cube is not primitive (2 points): its 'reciprocal lattice' has extra points that the structure factor removes. Which lattice is the true reciprocal of BCC?"],
+    [r"Repeat (a) with $f_1$ at the corner and $f_2$ at the centre.",
+     r"$F=f_1+f_2e^{i\pi(h+k+l)}$.",
+     r"Does the odd case still vanish? What is the lattice now (is the half-diagonal still a symmetry)?"],
+    [r"How does $\sin^2\theta$ depend on $(hkl)$ for a cubic crystal?",
+     r"Bragg with $d=a/\sqrt{h^2+k^2+l^2}$: $\sin^2\theta\propto h^2+k^2+l^2$. List the allowed $(hkl)$ for BCC in order (only $h+k+l$ even).",
+     r"Compare the student's simple-cubic labels with the BCC list peak by peak; do the ratios distinguish them?"],
+    [r"Pick one well-identified peak and read off $2\theta$. Which law gives $d$?",
+     r"Bragg: $d=\frac{\lambda}{2\sin\theta}$ (careful: the plot shows $2\theta$).",
+     r"Then $a=d\sqrt{h^2+k^2+l^2}$ with the correct (BCC) indices of that peak."],
+]
+HINTS[(3, 2)] = [
+    [r"Which term wins at small $r$, which at large $r$? Where is $U=0$?",
+     r"$r^{-12}$ dominates at small $r$, $-r^{-6}$ at large $r$; $U(\sigma)=0$. The force is $F=-dU/dr$.",
+     r"Repulsive where $U$ decreases with $r$ (left of the minimum), attractive where it increases."],
+    [r"Bond length = minimum of $U$. Which condition?",
+     r"$dU/dr=0$; differentiate $(\sigma/r)^n$ as $-\frac nr(\sigma/r)^n$ and divide by the common factor.",
+     r"You get $(\sigma/r_0)^6=\frac12$; insert $(\sigma/r_0)^6$ and $(\sigma/r_0)^{12}$ back into $U$."],
+    [r"Taylor-expand $U$ around $r_0$ to second order. Which term vanishes?",
+     r"The linear term ($U'(r_0)=0$). The spring constant is $\kappa=U''(r_0)$.",
+     r"$\frac{d^2}{dr^2}r^{-n}=n(n+1)r^{-n-2}$; at $r_0$ use $(\sigma/r_0)^{12}=\frac14$, $(\sigma/r_0)^6=\frac12$."],
+]
+HINTS[(3, 3)] = [
+    [r"Away from $x_1$ the potential is zero. Which bound-state solution decays on both sides?",
+     r"$\psi_1=\sqrt\kappa\,e^{-\kappa|x-x_1|}$. Integrate the Schrödinger equation across $x_1$ to get the jump of $\psi'$.",
+     r"Jump $-2\kappa\psi(x_1)=-\frac{2mV_0}{\hbar^2}\psi(x_1)$ gives $\kappa$; then $\epsilon_0=-\hbar^2\kappa^2/2m$."],
+    [r"Split $\hat H=\hat H_1+\hat V_2$. What is $\hat H_1|1\rangle$?",
+     r"$E_0=\epsilon_0+\langle1|\hat V_2|1\rangle$. A delta potential just samples the wave function: $\int\psi_1^2\delta(x-x_2)dx=\psi_1(x_2)^2$.",
+     r"For the hopping write $\hat H=\hat H_2+\hat V_1$ acting on $|2\rangle$ and use $\langle1|2\rangle=0$: $\langle1|\hat V_1|2\rangle=-V_0\psi_1(x_1)\psi_2(x_1)$."],
+    [r"Your $2\times2$ matrix has equal diagonal entries $A$ and off-diagonal $B$. What are its eigenvalues?",
+     r"$A\pm B$ with eigenvectors $\frac1{\sqrt2}(1,\pm1)$.",
+     r"$B<0$ here: which combination (symmetric or antisymmetric) has the lower energy? Look at $\alpha\to0$."],
+]
+
+HINTS[(4, 1)] = [
+    [r"Newton for one atom of plane $n$: mass × acceleration = sum of spring forces. Then insert the plane-wave ansatz.",
+     r"$\ddot u_n=-\omega^2u_n$ and $u_{n\pm s}=e^{\pm iska}u_n$: every term is proportional to $u_n$.",
+     r"Divide by $u_n$; $e^{i\theta}+e^{-i\theta}-2=2\cos\theta-2=-4\sin^2\frac\theta2$."],
+    [r"Keep only $s=1$. What does $\omega(k)$ look like near $k=0$ and near $k=\pi/a$?",
+     r"Small $k$: $\sin x\approx x$, a straight line whose slope is the sound speed. At $k=\pi/a$: $e^{in\pi}=(-1)^n$.",
+     r"Periodic boundary conditions $u_0=u_N$ give $e^{iNka}=1$. Show $k$ and $k+2\pi/a$ give the same $u_n$; count the distinct $k$."],
+    [r"Write $\omega^2(k)$ from (a) as a function of $ka$. What kind of series is it?",
+     r"A Fourier cosine series: constant $+\sum(-\frac{2C_s}M)\cos(ska)$.",
+     r"Multiply by $\cos(nka)$ and integrate over the zone: orthogonality picks out $C_n$."],
+    [r"Long wavelength: $ka\ll1$. Expand $\cos(ska)$ to second order.",
+     r"$\omega^2=k^2\frac{a^2}M\sum_sC_ss^2$: linear dispersion $\omega=ck$. Which wave equation has plane-wave solutions with $\omega=ck$?",
+     r"$\frac1{c^2}\partial_t^2u=\partial_x^2u$. For the modulus use $c=\sqrt{E/\rho}$."],
+    [r"Use (d) with nearest neighbours only: $C_1=Mc^2/a^2$. What are $a$ and $M$ for GaAs along [100]?",
+     r"The model needs identical repeating planes. Along [100] in zincblende the layers go Ga, As, Ga, As: after which distance does the pattern repeat?",
+     r"$a=d/2$, and one 'plane' carries one Ga and one As: $M=m_{\rm Ga}+m_{\rm As}$ in kg."],
+]
+HINTS[(4, 2)] = [
+    [r"Every heat-capacity problem uses the same energy integral. Which one, and what changes between models?",
+     r"$U=\int d\varepsilon\,\mathcal N(\varepsilon)\,\varepsilon\,(n(\varepsilon)+\frac12)$; only the density of states changes. What is it for one single frequency?",
+     r"All $3N$ modes at $\hbar\omega_E$: a delta function."],
+    [r"Insert the delta-function density of states into the energy integral.",
+     r"The delta picks out $\omega=\omega_E$: $3N$ oscillators, each with mean energy $\hbar\omega_E(n+\frac12)$.",
+     r"$n=1/(e^{\hbar\omega_E/kT}-1)$ (Bose–Einstein)."],
+    [r"Only one factor depends on $T$. Which?",
+     r"Differentiate $\frac1{e^x-1}$ with $x=\hbar\omega_E/kT$ by the chain rule; $dx/dT=-x/T$.",
+     r"Collect into $3Nk\frac{x^2e^x}{(e^x-1)^2}$ (divide by $V$ for the specific heat)."],
+    [r"High $T$ means $x\to0$, low $T$ means $x\to\infty$. Expand the Einstein function in both limits.",
+     r"$x\to0$: $e^x-1\approx x$. $x\gg1$: $e^x-1\approx e^x$.",
+     r"Interpret: classical equipartition at high $T$; at low $T$ an activation factor $e^{-\Theta_E/T}$. Why do real crystals show $T^3$ instead?"],
+]
+HINTS[(4, 3)] = [
+    [r"Each atom sits in a harmonic well with the same spring constant. What is its frequency?",
+     r"$\omega=\sqrt{k/m}$ for each isotope.",
+     r"Take the ratio: $k$ drops out."],
+    [r"Treat the two isotopes as two separate Einstein solids. How many oscillators per atom?",
+     r"3 (x, y, z), each with mean energy $\hbar\omega(n(\omega)+\frac12)$.",
+     r"Total = $N_1E_1+N_2E_2$ with $N_1=0.075N$, $N_2=0.925N$."],
+    [r"Differentiate (b) with respect to $T$: you get two Einstein functions. Weighted how?",
+     r"$C=3Nk_B[0.075f(x_1)+0.925f(x_2)]$ with $f(x)=\frac{x^2e^x}{(e^x-1)^2}$.",
+     r"Each population freezes out below its own $\hbar\omega/k_B$. Which one is lower, and so decides when all atoms are in the ground state?"],
+]

@@ -12,6 +12,8 @@ p.on('pageerror', (e) => { fails++; console.log('pageerror', e.message); });
 await p.evaluate(() => document.getElementById('tut-skip')?.click());
 await p.click('#st-go').catch(() => {}); await p.waitForTimeout(600); await p.evaluate(() => document.getElementById('tut-skip')?.click()); await p.keyboard.press('Escape');
 await p.keyboard.press('KeyC'); await p.waitForTimeout(500); await p.evaluate(() => document.getElementById('cp-setup-ok').click()); await p.waitForTimeout(600);
+const tab = (t) => p.evaluate((k) => document.querySelector(`[data-tab="${k}"]`)?.click(), t).then(() => p.waitForTimeout(200));
+await tab('more');
 const ex = await p.evaluate(() => ({ html: document.querySelector('.cp-extras')?.innerText || '', sims: document.querySelectorAll('.cp-extras [data-wopen]').length }));
 ck(`the campaign has an Extras section with simulations (${ex.sims})`, ex.sims >= 5 && /Mock exam/.test(ex.html) && /Mixed practice/.test(ex.html), ex.html.slice(0, 200));
 ck('setup marks early solid-state weeks as done, so a My summary stop comes into the run', await p.evaluate(() => window.__game.runStops().some((s) => s.kind === 'summary')), JSON.stringify(await p.evaluate(() => window.__game.runStops())));
@@ -24,7 +26,8 @@ ck('Mixed practice opens its tab', await p.evaluate(() => !!document.querySelect
 await p.keyboard.press('Escape'); await p.keyboard.press('KeyC'); await p.waitForTimeout(400);
 // final phase: a target 7 days away puts a mock exam into the run and into the finish plan
 await p.evaluate(() => { const d = new Date(Date.now() + 7 * 86400000); const i = document.getElementById('cp-finish-date'); i.value = d.toISOString().slice(0, 10); i.dispatchEvent(new Event('change')); }); await p.waitForTimeout(500);
+await tab('today');
 await p.evaluate(() => [...document.querySelectorAll('[data-len]')].find((b) => b.classList.contains('cur'))?.click()); await p.waitForTimeout(500);
 ck('in the last 14 days a timed mock exam is a run stop', await p.evaluate(() => window.__game.runStops().some((s) => s.kind === 'mock')), JSON.stringify(await p.evaluate(() => window.__game.runStops())));
-ck('the finish plan counts the mock exams', /timed mock exam/.test(await p.evaluate(() => document.querySelector('.cp-finish').innerText)));
+ck('the mock exam shows on the run path', await p.evaluate(() => !!document.querySelector('.cp-node.mock')));
 await b.close(); server.close(); console.log(fails ? `${fails} FAILED` : 'ALL OK'); process.exit(fails ? 1 : 0);

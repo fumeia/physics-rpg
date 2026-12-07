@@ -20,7 +20,11 @@ ck('defaults: QM 2 behind, solid state 6 behind, astro up to date', await p.eval
 await p.click('[data-step="solid-state:1"]'); await p.click('[data-step="solid-state:-1"]');
 await p.click('#cp-setup-ok'); await p.waitForTimeout(300);
 ck('after setup the Campaign chip joins the top bar', await p.evaluate(() => getComputedStyle(document.getElementById('btn-campaign')).display !== 'none'));
+const tab = (t) => p.evaluate((k) => document.querySelector(`[data-tab="${k}"]`)?.click(), t).then(() => p.waitForTimeout(200));
+await tab('progress');
 ck('three course tracks with 14 tiles', await p.evaluate(() => document.querySelectorAll('.cp-track').length === 3 && document.querySelectorAll('.cp-tile').length === 42));
+ck('progress table: three courses by five kinds of exercise', await p.evaluate(() => document.querySelectorAll('.cp-ptab tbody tr').length === 3 && document.querySelectorAll('.cp-ptab thead th').length === 7));
+await tab('today');
 const stops = await p.evaluate(() => [...document.querySelectorAll('.cp-node')].map((x) => x.dataset.stop));
 ck('today has a run with 2+ stops', stops.length >= 2, stops.length);
 ck('top bar shows the run', /0\/\d/.test(await p.textContent('#btn-run')), await p.textContent('#btn-run'));
@@ -28,9 +32,10 @@ ck('top bar shows the run', /0\/\d/.test(await p.textContent('#btn-run')), await
   const encStops = await p.evaluate(() => { const ids = new Set(window.__game.catalog().flatMap((c) => c.rooms.flatMap((r) => r.encounters.map((e) => e.id)))); return [...document.querySelectorAll('.cp-node')].map((x) => x.dataset.stop).filter((id) => ids.has(id)); });
   const first = await p.$(`.cp-node[data-stop="${encStops[0]}"]`); if (first) await first.click(); await p.waitForTimeout(2000);
   const bar = await p.evaluate(() => document.querySelector('#panel .pilebar')?.textContent || '');
-  ck('a run stop opens inside the run queue, showing the whole run (all stops, its length)', /Today’s run: \d+ of \d+ stops done \(\d+ min run\)/.test(bar), bar.slice(0, 120));
+  ck('a run stop opens inside the run queue, showing the whole run (all stops, its length)', /Today’s run: \d+ of \d+ stops done/.test(bar), bar.slice(0, 120));
   await p.evaluate(() => window.__game.close()); await p.keyboard.press('KeyC'); await p.waitForTimeout(300);
 }
+await tab('progress');
 const wk = await p.evaluate(() => document.querySelector('.cp-tile.you[data-week^="solid-state/"]')?.dataset.week || 'solid-state/5'); await p.click(`[data-week="${wk}"]`); await p.waitForTimeout(150);
 ck('a week unfolds with its theory and its sheet', await p.evaluate((n) => new RegExp(`Week ${n}`).test(document.querySelector('.cp-week')?.innerText || '') && document.querySelectorAll('.cp-week [data-wopen]').length >= 4, wk.split('/')[1]));
 const before = await p.evaluate(() => document.getElementById('btn-campaign').textContent);
@@ -38,15 +43,16 @@ await p.click('.cp-week [data-knownto]'); await p.waitForTimeout(250);
 const after = await p.evaluate(() => document.getElementById('btn-campaign').textContent);
 ck('marking weeks as done on paper raises the progress (% done)', before !== after && parseFloat(after.match(/[\d.]+/)) > parseFloat(before.match(/[\d.]+/)), `${before} -> ${after}`);
 await p.screenshot({ path: '/tmp/shots/campaign.png' });
+ck('the ghost stands on the lecture week of every course', await p.evaluate(() => document.querySelectorAll('.cp-ghost').length === 3));
+ck('weeks the lecture passed and you did not clear are dark', await p.evaluate(() => document.querySelectorAll('.cp-tile.dark').length >= 1));
+await tab('today');
 // a fork: take the risk, the stop is swapped for a harder one and can be swapped back
 const hasAlt = await p.evaluate(() => !!document.querySelector('[data-alt]'));
 if (hasAlt) { const t0 = await p.evaluate(() => document.querySelector('[data-alt]').closest('.cp-stop').querySelector('.cp-node').dataset.stop); await p.click('[data-alt]'); await p.waitForTimeout(200);
   ck('taking the risk swaps the stop', await p.evaluate((t) => { const n = document.querySelector('.cp-node.risk'); return !!n && n.dataset.stop !== t; }, t0));
   await p.click('.cp-node.risk ~ [data-alt]'); await p.waitForTimeout(200); ck('the safe stop can be taken back', await p.evaluate((t) => !document.querySelector('.cp-node.risk') && !!document.querySelector(`.cp-node[data-stop="${t}"]`), t0)); }
-ck('the ghost stands on the lecture week of every course', await p.evaluate(() => document.querySelectorAll('.cp-ghost').length === 3));
-ck('weeks the lecture passed and you did not clear are dark', await p.evaluate(() => document.querySelectorAll('.cp-tile.dark').length >= 1));
 ck('week row: seven day pips and a locked chest', await p.evaluate(() => document.querySelectorAll('.cp-pip').length === 7 && document.getElementById('cp-chest').disabled));
-ck('weekly bosses render without error (present while a sheet is due within 9 days)', await p.evaluate(() => document.querySelectorAll('.cp-boss').length >= 0));
+ck('no weekly bosses and no minutes-a-day plan on the campaign page', await p.evaluate(() => !document.querySelector('.cp-boss') && !/min a day/.test(document.getElementById('ov-body').innerText)));
 // run from start to end
 const stops2 = await p.evaluate(() => [...document.querySelectorAll('.cp-node')].map((x) => x.dataset.stop));
 const acts = stops2.filter((s) => s.startsWith('@')), encs = stops2.filter((s) => !s.startsWith('@'));

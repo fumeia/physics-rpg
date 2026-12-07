@@ -27,7 +27,7 @@ import { renderForge, renderSummary, renderUnits, forgeDue, pinned, pin, summary
 import { renderDerivs, nextDeriv, runDeriv } from './derivui.js';
 import { configureFeedback, floatXp, pulse, sfx, watchAnswers } from './feedback.js';
 import { headers as apiHeaders, initSync, listProfiles, switchProfile, sync, onSyncStatus, push as pushNow } from './sync.js';
-import { ACH, context as achContext, unlockedNow } from './achievements.js';
+import { ACH, context as achContext, unlockedNow, achHtml, nextUp } from './achievements.js';
 import { buildMissions, examPlan, levelOf, todayStr, yesterdayStr, dayBeforeYesterdayStr, daysToExam, setExamDates, examDateOf, examDateKnown, EXAM_DATE } from './missions.js';
 
 const $ = (id) => document.getElementById(id);
@@ -204,7 +204,7 @@ async function boot() {
   exposeTestApi();
   if (params.has('test')) { $('start').style.display = 'none'; player.enabled = true; if (params.has('tutorial')) startTutorial(); }
   $('btn-menu').onclick = () => openOverlay('menu');
-  $('xp').onclick = () => { openOverlay('campaign'); setTimeout(() => $('cp-stats')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); }; $('xp').title = 'Your stats (bottom of the campaign page)'; $('xp').style.cursor = 'pointer';
+  $('xp').onclick = () => { campaign?.setTab('stats'); openOverlay('campaign'); }; $('xp').title = 'Your stats (campaign, Stats tab)'; $('xp').style.cursor = 'pointer';
   $('btn-gear').onclick = () => (overlay === 'settings' ? closeOverlay() : openOverlay('settings'));
   $('btn-run').onclick = () => { if (campaign) campaign.startRun(); }; $('btn-campaign').onclick = () => openOverlay('campaign');
   $('st-run').onclick = (ev) => { ev.stopPropagation(); requestStart(() => { player.enabled = true; if (campaign) campaign.startRun(); }); };
@@ -440,7 +440,7 @@ const roomProgress = (r) => { const es = r.encounters.filter((e) => core(e)); re
 function refresh() {
   $('xp').innerHTML = `${ic('flame')} ${streakNow().count} \u00b7 XP ${store.xp}`;
   if (campaign) { try { const cs = JSON.stringify(campaign.stat()); if (cs !== JSON.stringify(store.val('campaignStat', null))) store.setVal('campaignStat', JSON.parse(cs)); } catch (e) { console.warn('campaign stat', e); } }
-  if (campaign) { if (campaign.onProgress() && (store.markActiveDay(todayStr(), yesterdayStr(), dayBeforeYesterdayStr()), true)) setTimeout(() => { if (!current || $('panel').querySelector('#result .msg')) { toast('Run complete. Well done.'); sfx.goal(); } openOverlayWhenFree('campaign'); }, 900); updateRunChips(); }
+  if (campaign) { if (campaign.onProgress() && (store.markActiveDay(todayStr(), yesterdayStr(), dayBeforeYesterdayStr()), true)) setTimeout(() => { if (!current || $('panel').querySelector('#result .msg')) { toast('Run complete. Well done.'); sfx.goal(); } openOverlayWhenFree('campaign'); setTimeout(runAchievements, 2500); }, 900); updateRunChips(); }
   const due = store.dueReviews();
   $('reviews').textContent = `Respawns due: ${due.length}`;
   $('reviews').classList.toggle('review', due.length > 0);
@@ -582,13 +582,20 @@ function tickStudy() { // real elapsed time, not the frame step: a slow frame ra
   studyAcc += dt; if (current?.enc?.id) encSec[current.enc.id] = (encSec[current.enc.id] || 0) + dt;
   if (studyAcc >= 15) { flushStudy(); checkGoal(); checkBreak(); if (current?.enc?.id && encSec[current.enc.id] > 60) { const all = { ...(store.val('encSec', {}) || {}) }, id = current.enc.id; all[id] = (all[id] || 0) + encSec[id]; encSec[id] = 0; store.setVal('encSec', Object.fromEntries(Object.entries(all).slice(-200))); } }
 }
+const achCtx = () => achContext({ catalog, isPassed: isPassedEnc, store, level: levelOf(store.xp).lv, streak: streakNow().count, extra: { pct: campaign?.isSetup() ? campaign.coursePct() : {} } });
 function runAchievements() {
-  const have = { ...(store.val('ach', {}) || {}) }, ctx = achContext({ catalog, isPassed: isPassedEnc, store, level: levelOf(store.xp).lv, streak: streakNow().count });
+  const have = { ...(store.val('ach', {}) || {}) }, ctx = achCtx();
   const fresh = unlockedNow(ctx, have); if (!fresh.length) return;
   for (const a of fresh) have[a.id] = todayStr(); store.setVal('ach', have);
-  toast(`<b>Achievement unlocked:</b> ${fresh.map((a) => a.title).join(', ')}<br><span class="src">${fresh.map((a) => a.desc).join(' ')}</span>`);
+  const xp = fresh.reduce((s, a) => s + (a.xp || 0), 0); if (xp) store.addXp(xp);
+  const list = fresh.length > 4 ? `${fresh.slice(0, 4).map((a) => a.title).join(', ')} and ${fresh.length - 4} more` : fresh.map((a) => `<b>${a.title}</b> \u2014 ${a.desc}`).join('<br>');
+  toast(`<div class="achtoast">\u{1F3C6} <b>Trophy${fresh.length > 1 ? `s (${fresh.length})` : ''} unlocked</b> \u00b7 +${xp} XP<br>${list}</div>`, 6500);
+  sfx.goal?.(); pulse?.('right'); try { world?.successEffect?.(); } catch { /* no 3D scene */ } refresh();
 }
+const trophiesHtml = () => achHtml(achCtx(), store.val('ach', {}) || {});
+const nextTrophies = () => nextUp(achCtx(), store.val('ach', {}) || {});
 window.addEventListener('encounter-done', () => setTimeout(runAchievements, 600));
+setTimeout(() => { try { runAchievements(); } catch { /* catalog not ready */ } }, 4000); // trophies earned elsewhere (sync, older profile)
 const fmtMin = (s) => `${Math.floor(s / 3600) ? Math.floor(s / 3600) + ' h ' : ''}${Math.round((s % 3600) / 60)} min`;
 function profileHtml() {
   const have = store.val('ach', {}) || {}, st = { sens: 1, quality: 'auto', sound: false, haptics: true, goal: 'normal', ...(store.val('settings', {}) || {}) }, week = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - (6 - i)); return [todayStr(d), store.activeSecondsOn(todayStr(d))]; }), mx = Math.max(600, ...week.map((w) => w[1]));
@@ -602,7 +609,7 @@ function profileHtml() {
       <label class="labrow">controls <select id="set-ctl">${[['auto', 'automatic'], ['touch', 'touch (stick, drag to look)'], ['desktop', 'keyboard and mouse']].map(([v, t]) => `<option value="${v}" ${controlsChoice() === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label></div></div>
     <h3>Profiles</h3><div class="row" id="prof-list"><span class="src">loading…</span></div>
     <div class="row"><input type="text" id="prof-new" placeholder="new profile name (letters, digits, - _)" maxlength="40"><button class="go" id="prof-create">Create and switch</button><button class="link" id="exp2">export progress file</button><label class="link">import <input id="imp2" type="file" accept="application/json" style="display:none"></label></div>
-    <h3>Achievements (${Object.keys(have).length} / ${ACH.length})</h3><div class="achgrid">${ACH.map((a) => `<div class="ach${have[a.id] ? ' got' : ''}"><b>${a.title}</b><span class="src">${a.desc}${have[a.id] ? ` · ${have[a.id]}` : ''}</span></div>`).join('')}</div>`;
+    <h3>Trophies (${ACH.filter((a) => have[a.id]).length} / ${ACH.length})</h3>${trophiesHtml()}`;
 }
 async function wireProfile() {
   const sens = $('set-sens'), q = $('set-q');
@@ -919,7 +926,7 @@ function renderPlan(host) {
 function compactMenuHtml() {
   const d = store.dueReviews().length, open = mistakes().filter((x) => x.open).length;
   const big = (m, title, sub) => `<button class="bigbtn" data-m="${m}"><b>${title}</b><span>${sub}</span></button>`;
-  return `<div class="menu menu6">${campaign ? big('run', campaign.chipText(), `${campaign.startLine()} (R)`) + (campaign.isSetup() ? big('campaign', `Campaign: ${campaign.behindText()}`, 'lecture weeks, weekly bosses, chest and today\u2019s bonus goals (C)') : big('quick', 'Quick session', 'one exercise, about 10 minutes, without setting anything up (Q)')) : ''}
+  return `<div class="menu menu6">${campaign ? big('run', campaign.chipText(), `${campaign.startLine()} (R)`) + (campaign.isSetup() ? big('campaign', `Campaign: ${campaign.behindText()}`, 'today\u2019s run, progress, trophies and the exam dungeon (C)') : big('quick', 'Quick session', 'one exercise, about 10 minutes, without setting anything up (Q)')) : ''}
     ${big('study', 'Practice', `sheets, drills, mistakes${open ? ` (${open} open)` : ''}, explain-it, your pile${d ? ` \u00b7 ${d} respawn${d > 1 ? 's' : ''} due` : ''} (V)`)}
     ${big('exam', 'Exam hall', 'old exams under the timer, with a grade (X)')}
     ${big('map', 'Map', 'rooms and route, the Nexus, connections between topics (Shift+M)')}
@@ -1174,7 +1181,7 @@ function weekHtml() {
   const dn = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
   return `<div class="msn-head"><div><b>${w.total} min</b> on exercises<div class="src">on ${w.studied} of the last 7 days</div></div>
     <div><b>${w.exercises} exercises</b> passed<div class="src">${w.missions} mission${w.missions === 1 ? '' : 's'} done, streak ${sn.count} day${sn.count === 1 ? '' : 's'}</div></div>
-    <div><b>${store.dueReviews().length} respawns</b> due<div class="src">exam in ${plan.days} days: ${plan.left} items to go ≈ ${plan.perDay} a day</div></div></div>
+    <div><b>${store.dueReviews().length} respawns</b> due<div class="src">exam in ${plan.days} days: ${plan.left} items to go</div></div></div>
     <div class="spark week">${w.minutes.map((x, i) => `<span><i title="${w.days[i]}: ${x} min" style="height:${Math.max(3, Math.round(38 * x / mx))}px"></i><em>${dn[new Date(w.days[i] + 'T00:00:00').getDay()]}</em></span>`).join('')}</div>
     <h3>Progress per course</h3>${w.courses.map((c) => `<div class="goalrow"><b>${c.region}</b> <span class="src">${c.passed} / ${c.total} done${c.week ? `, ${c.week} new this week` : ''}</span><div class="bar"><i style="width:${Math.round(100 * c.passed / Math.max(1, c.total))}%"></i></div></div>`).join('')}
     <p><b>Strongest:</b> ${best.region}. ${w.weak.length ? `<b>Needs work:</b> ${w.weak.join(' and ')}.` : 'No weak spots recorded yet.'}</p>
@@ -1215,7 +1222,7 @@ function missionStatus() { const day = store.missionsOf(todayStr()), ms = todays
 function toast(html, ms = 4200) { const t = $('toast'); t.innerHTML = M(html); t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), ms); }
 function completeMission(m) {
   const date = todayStr(); if (!store.completeMission(date, m.id, m.xp, yesterdayStr(), dayBeforeYesterdayStr())) return;
-  const gain = Math.round(m.xp * streakMult()); store.addXp(gain); store.setVal('stats', { ...(store.val('stats', {}) || {}), missions: ((store.val('stats', {}) || {}).missions || 0) + 1 });
+  const gain = Math.round(m.xp * streakMult()); store.addXp(gain); store.setVal('stats', { ...(store.val('stats', {}) || {}), missions: ((store.val('stats', {}) || {}).missions || 0) + 1 }); setTimeout(runAchievements, 800);
   const st = missionStatus(); let extra = '';
   if (st.done === st.total) { store.addXp(50); extra = ' All missions of the day done: <b>+50 XP bonus</b>.'; }
   const frozen = store.freezeJustUsed === date ? ' <b>Your weekly streak freeze saved the streak.</b>' : '';
@@ -1236,7 +1243,7 @@ function missionsHtml() {
   const ms = todays(), day = store.missionsOf(todayStr()), lv = levelOf(store.xp), plan = examPlan(catalog, isPassedEnc), sn = streakNow(), active = sn.count, g = goalInfo();
   return `<div class="msn-head"><div><b>${lv.rank}</b> · level ${lv.lv}<div class="bar"><i style="width:${Math.round(100 * lv.into / lv.need)}%"></i></div><span class="src">${lv.into} / ${lv.need} XP to the next rank</span></div>
     <div><b>Streak: ${active} day${active === 1 ? '' : 's'}</b><div class="src">bonus ×${(1 + 0.05 * Math.min(10, active)).toFixed(2)} on mission XP</div><div class="src">A day counts when you finish today\u2019s run <i>or</i> complete one of these missions. Missions are bonus goals.</div><div class="src">${sn.saved ? '<b class="due">Do one mission today: only your weekly freeze is keeping the streak.</b>' : sn.alive && !sn.today ? 'Do one mission today to keep it.' : ''} ${store.freezeAvailable(todayStr()) ? 'Weekly freeze ready: it forgives one missed day.' : 'Freeze used this week, back on Monday.'}</div></div>
-    <div><b>First exam in ${daysToExam()} days</b><div class="src">${plan.done} / ${plan.total} items done; ${plan.left} to go ≈ ${plan.perDay} per day</div></div></div>
+    <div><b>First exam in ${daysToExam()} days</b><div class="src">${plan.done} / ${plan.total} items done; ${plan.left} to go</div></div></div>
     <p class="src">Done today: ${todayItems().filter((x) => !x.mission && x.ok).length} exercises, ${store.xpOn(todayStr()) >= 0 ? '+' : '\u2212'}${Math.abs(store.xpOn(todayStr()))} XP. <button class="link" id="msn-today">See what you did today</button></p>
     <div class="row"><button class="go" id="quick-go">Quick session (${quickInfo()})</button></div>
     <h3>Today's missions (${ms.filter((m) => day.done[m.id]).length} / ${ms.length})</h3><div class="maplist">${ms.map((m) => `<div class="maprow msn${day.done[m.id] ? ' done' : ''}"><span class="mt"><span class="tag">${m.kind}</span> ${m.title}</span><span class="mp">${day.done[m.id] ? 'done' : '+' + Math.round(m.xp * streakMult()) + ' XP'}</span><span class="md">${m.desc}</span>${day.done[m.id] ? '' : `<button class="go" data-mission="${m.id}">Start</button>`}</div>`).join('')}</div>
@@ -1342,7 +1349,7 @@ function openOverlay(kind, { back = false } = {}) {
   document.querySelectorAll('[data-goto]').forEach((b) => (b.onclick = async () => { const [c, r] = b.dataset.goto.split('/'); if (lite) { await loadRoom(c, r, { silent: true }); openOverlay('roomMenu'); return; } loadRoom(c, r, { silent: false }); if (!player.enabled) player.enabled = true; }));
 }
 let stopExam = null;
-function renderCampaign() { if (!campaign) { $('ov-body').innerHTML = '<p>The campaign could not be loaded.</p>'; return; } const b = $('ov-body'), y = b.scrollTop; b.innerHTML = M(campaign.html() + `<div class="cp-stats" id="cp-stats"><h3>Your stats</h3>${statsHtml()}</div>`); campaign.wire(b, renderCampaign); b.scrollTop = y; }
+function renderCampaign() { if (!campaign) { $('ov-body').innerHTML = '<p>The campaign could not be loaded.</p>'; return; } const b = $('ov-body'), y = b.scrollTop; b.innerHTML = M(campaign.html({ stats: () => `<div class="cp-stats" id="cp-stats">${statsHtml()}</div>`, trophies: trophiesHtml, next: nextTrophies })); campaign.wire(b, renderCampaign); b.scrollTop = y; }
 function updateRunChips() {
   if (!campaign) return; const r = $('btn-run'), c = $('btn-campaign'); if (!r || !c) return;
   r.innerHTML = campaign.chipText(); r.classList.toggle('done', campaign.isSetup() && (campaign.runInfo().complete || !campaign.runInfo().total)); c.textContent = campaign.isSetup() ? `Campaign \u00b7 ${campaign.behindText()}` : 'Campaign'; c.style.display = campaign.isSetup() ? '' : 'none'; // before the setup it would open the same thing as the gold button next to it

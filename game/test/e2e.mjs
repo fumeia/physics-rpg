@@ -284,7 +284,7 @@ check('connect-the-dots quiz starts', await waitFor(() => !!document.querySelect
 for (let i = 0; i < 8; i++) { if (!(await page.$('#qbox .opt'))) break; const c = await page.$eval('#qbox', (el) => el.dataset.correct); await page.click(`#qbox .opt[data-orig="${c}"]`); await page.click('#qnext'); }
 check('quiz result shown', await waitFor(() => /correct \(/.test(document.getElementById('result').textContent)));
 check('mission completes with a toast', await waitFor(() => /Mission complete/.test(document.getElementById('toast').textContent)));
-await page.evaluate(() => window.__game.close()); await page.waitForTimeout(300); await page.keyboard.press('KeyC'); await page.waitForTimeout(300); await page.evaluate(() => document.querySelector('.cp-suit[data-tab="log"]')?.click()); await page.waitForTimeout(300);
+await page.evaluate(() => window.__game.close()); await page.waitForTimeout(300); await page.keyboard.press('KeyC'); await page.waitForTimeout(300); await page.evaluate(() => document.querySelector('.cp-suit[data-tab="stats"]')?.click()); await page.waitForTimeout(300);
 check('mission counter and streak update (ledger Log)', /1 of \d+ missions done, streak 1 day/.test(await text('#ov-body')), (await text('#ov-body')).slice(0, 200));
 check('no respawn entries for synthetic mission quizzes', await page.evaluate(() => !Object.keys(JSON.parse(localStorage.getItem('physics-rpg-v1')).reviews).some((k) => k.startsWith('mission-'))));
 check('no browser errors', errors.length === 0, errors.join(' | '));

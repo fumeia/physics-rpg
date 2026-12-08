@@ -26,10 +26,12 @@ export function createCampaign(ctx) {
   let topicsCache = null, openTopic = null; // openTopic: 'course/topic' whose cards are unfolded
   // the campaign window is split into tabs instead of one long page; the tab is remembered per browser
   // Phase 3: no tabs any more. The campaign is a ledger opened from the hub's Today and Stats cards; its sections are suits (as in the
-  // tarot mockup): the run, progress by topic, trophies, stats and the log. The tower and the extras moved to the hub (towers, courtyard, codex).
-  const TABS = [['today', 'Run', 'sun'], ['progress', 'Progress', 'list'], ['trophies', 'Trophies', 'starFull'], ['stats', 'Stats', 'scale'], ['log', 'Log', 'pen']];
-  let tab = (() => { try { const t = localStorage.getItem('cp-tab'); return TABS.some(([k]) => k === t) ? t : 'today'; } catch { return 'today'; } })();
-  const setTab = (t) => { tab = TABS.some(([k]) => k === t) ? t : 'today'; try { localStorage.setItem('cp-tab', tab); } catch { /* private mode */ } };
+  // tarot mockup): the run, progress by topic, trophies and stats (the Log suit was folded into Stats: today and the last 7 days
+  // sit at its top). The tower and the extras moved to the hub (towers, courtyard, codex).
+  const TABS = [['today', 'Run', 'sun'], ['progress', 'Progress', 'list'], ['trophies', 'Trophies', 'starFull'], ['stats', 'Stats', 'scale']];
+  const tabKey = (t) => (t === 'log' ? 'stats' : t); // an old stored or linked 'log' opens Stats
+  let tab = (() => { try { const t = tabKey(localStorage.getItem('cp-tab')); return TABS.some(([k]) => k === t) ? t : 'today'; } catch { return 'today'; } })();
+  const setTab = (t) => { t = tabKey(t); tab = TABS.some(([k]) => k === t) ? t : 'today'; try { localStorage.setItem('cp-tab', tab); } catch { /* private mode */ } };
   // the topics of every course (topics.js): built once from the exam radar and the loaded cards
   const T = () => (topicsCache ||= buildTopics(ctx.radar(), ctx.catalog, ctx.sheetsByCourse));
   const TC = () => T().courses;
@@ -540,8 +542,7 @@ export function createCampaign(ctx) {
       progress: () => `<h3>${ic('list')} Done by course and kind of exercise</h3>${progressTableHtml()}<p class="src">Grade forecast (1–6, 4 passes; from exam-weighted material passed and still remembered): ${gr.map((g) => `${short(g.cid)} <b class="${g.grade >= 4 ? 'cp-ok' : ''}">${g.grade.toFixed(1)}</b>`).join(' · ')}</p>
         ${nextHtml()}<h3>${ic('book')} Topics</h3>${courses().map(topicTrackHtml).join('')}<p class="src">Topics in script order. The bar fills with the cards you passed (lighter: tried, not passed yet); the number is how many old exams asked the topic. The course total weighs every topic by that number. Tap a topic to see its cards and sheet questions.</p>`,
       trophies: () => (opts.trophies ? opts.trophies() : ''),
-      stats: () => (opts.stats ? opts.stats() : ''),
-      log: () => (opts.log ? opts.log() : ''),
+      stats: () => (opts.log ? opts.log() : '') + (opts.stats ? opts.stats() : ''), // today and the last 7 days first, then the stats
     }[tab] || (() => runHtml());
     return `${tabs}${tab === 'progress' ? head : ''}<div class="cp-pane">${body()}${tab === 'today' ? `<details class="cp-settings"><summary>${ic('gear')} Run settings</summary>${planHtml()}<p class="src">Mock exams come into the runs by themselves in the last 14 days before your target; mixed practice every fourth day.</p></details>` : ''}</div>`;
   }

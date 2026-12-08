@@ -1465,14 +1465,14 @@ function openOverlay(kind, { back = false } = {}) {
   document.querySelectorAll('[data-goto]').forEach((b) => (b.onclick = async () => { const [c, r] = b.dataset.goto.split('/'); if (lite) { await loadRoom(c, r, { silent: true }); openOverlay('roomMenu'); return; } loadRoom(c, r, { silent: false }); if (!player.enabled) player.enabled = true; }));
 }
 let stopExam = null;
-// the ledger (the campaign overlay): its suits are the run, progress by topic, trophies, stats and the log of today and this week
-const LEDGER = { today: 'Today', progress: 'Progress by topic', trophies: 'Trophies', stats: 'Your stats', log: 'Your log' };
+// the ledger (the campaign overlay): its suits are the run, progress by topic, trophies and stats (today and this week at its top)
+const LEDGER = { today: 'Today', progress: 'Progress by topic', trophies: 'Trophies', stats: 'Your log and stats' };
 function openLedger(tab) { campaign?.setTab(tab); openOverlay('campaign'); }
 function renderCampaign() { if (!campaign) { $('ov-body').innerHTML = '<p>The campaign could not be loaded.</p>'; return; } const b = $('ov-body'), y = b.scrollTop;
   b.innerHTML = M(campaign.html({ stats: () => `<div class="cp-stats" id="cp-stats">${statsHtml()}</div>`, trophies: trophiesHtml, next: nextTrophies, board: () => sideq?.board(sheetsByCourse, sheetDue) || [],
     log: () => `<div class="cp-log">${todayHtml()}<h3>${ic('list')} The last 7 days</h3>${weekHtml()}</div>` })); campaign.wire(b, renderCampaign); b.scrollTop = y;
   $('ov-title').textContent = LEDGER[campaign.tab()] || 'Today';
-  if (campaign.tab() === 'log') { wireToday(b); const wq = $('week-quick'); if (wq) wq.onclick = () => startQuick(); const wp = $('week-plan'); if (wp) wp.onclick = () => { campaign.setTab('today'); renderCampaign(); }; } }
+  if (campaign.tab() === 'stats') { wireToday(b); const wq = $('week-quick'); if (wq) wq.onclick = () => startQuick(); const wp = $('week-plan'); if (wp) wp.onclick = () => { campaign.setTab('today'); renderCampaign(); }; } }
 function updateRunChips() {
   if (!campaign) return; // the run and campaign chips moved to the hub (Today card); the start screen still carries the plan
   const sp = $('st-plan'); if (sp) sp.textContent = campaign.startLine();

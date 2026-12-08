@@ -26,7 +26,7 @@ ck('the minimal HUD: hub button, level/XP, gear', await p.evaluate(() => !!docum
 // each card
 await p.click('#hub [data-hb="today"]'); await p.waitForTimeout(300);
 ck('Today opens the run (ledger, Run suit)', await st() === 'campaign' && await p.evaluate(() => !!document.querySelector('.cp-suit.cur[data-tab="today"]') && !!document.querySelector('.cp-run')));
-ck('the ledger has suits, not tabs, and no Tower/Extras', await p.evaluate(() => document.querySelectorAll('.cp-suit').length === 5 && !document.querySelector('[data-tab="tower"], [data-tab="more"], .cp-tabs')));
+ck('the ledger has suits, not tabs, and no Tower/Extras', await p.evaluate(() => document.querySelectorAll('.cp-suit').length === 4 && !document.querySelector('[data-tab="log"]') && !document.querySelector('[data-tab="tower"], [data-tab="more"], .cp-tabs')));
 await p.click('#ov-back'); await p.waitForTimeout(200); ck('the Hub button of a page returns to the hub', await hubOn());
 await p.click('#hub [data-hb="stats"]'); await p.waitForTimeout(300);
 ck('Stats opens the Stats suit', await p.evaluate(() => !!document.querySelector('.cp-suit.cur[data-tab="stats"]') && !!document.querySelector('#cp-stats')));

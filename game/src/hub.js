@@ -29,15 +29,15 @@ export const PLACES = [
 ];
 // the codex spread: [key, icon, name, line]. Keys that are portals open through the campaign; glossary and sims are hub pages.
 export const CODEX = [
-  ['codex', 'sigma', 'Formulas', 'the formula drawer · B'],
+  ['codex', 'sigma', 'Formulas', 'the formula drawer'],
   ['glossary', 'alpha', 'Glossary', 'every symbol explained'],
   ['script', 'scroll', 'Script', 'read the lecture notes'],
   ['sheets', 'quill', 'Sheets', 'question by question'],
   ['summary', 'journal', 'My summary', 'your formula pages'],
   ['radar', 'compass', 'Exam radar', 'what old exams ask'],
-  ['map', 'map', 'Map', 'every room · Shift M'],
-  ['nexus', 'stars', 'Nexus', 'the 3D star map · N'],
-  ['connections', 'bridge', 'Connections', 'links across courses · K'],
+  ['map', 'map', 'Map', 'every room'],
+  ['nexus', 'stars', 'Nexus', 'the 3D star map'],
+  ['connections', 'bridge', 'Connections', 'across courses'],
   ['sims', 'flask', 'Simulations', 'free play'],
 ];
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];

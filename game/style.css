@@ -1051,7 +1051,7 @@ html[data-theme=light] #hub { background-image: radial-gradient(rgba(60,40,10,.0
 .hb-ring .hb-spin { fill: none; stroke: var(--acc); stroke-width: 1.6; stroke-dasharray: 2 6 14 6; transform-origin: 60px 60px; animation: pt-spin 22s linear infinite; }
 .hb-card:hover .hb-spin { animation-duration: 4s; }
 .hb-ring .hb-glyph, .hb-ring .hb-glyph * { fill: none; stroke: var(--acc); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; } .hb-ring .hb-glyph [fill="currentColor"] { fill: var(--acc); }
-.hb-sunring circle:not(.hb-spin) { fill: #e8dfc8; stroke: var(--hb-ink); stroke-width: 1.2; } .hb-sunring circle.on { fill: var(--hb-gold); }
+.hb-sunring > circle:not(.hb-spin) { fill: #e8dfc8; stroke: var(--hb-ink); stroke-width: 1.2; } .hb-sunring > circle.on { fill: var(--hb-gold); }
 .hb-glyphbig { display: grid; place-items: center; color: var(--acc, var(--hb-ink)); } .hb-glyphbig .ic { width: 88px !important; height: 88px !important; stroke-width: 1.5; }
 .hb-medal { width: 120px; height: 120px; border-radius: 50%; border: 4px double var(--hb-crimson); display: grid; place-items: center; font-family: Cinzel, serif; font-weight: 900; font-size: 56px; color: var(--hb-crimson); position: relative; }
 .hb-medal::before { content: ''; position: absolute; inset: -10px; border-radius: 50%; border: 1.5px dashed var(--hb-crimson); animation: pt-spin 30s linear infinite; }
@@ -1072,7 +1072,7 @@ html[data-theme=light] .hb-plinth { background: var(--hb-card); }
 .hb-seal { position: absolute; top: -4px; right: 2px; background: var(--hb-crimson); color: #fff; font: 700 12px/1 'Libre Caslon Text', serif; font-style: normal; padding: 3px 6px; transform: rotate(8deg); white-space: nowrap; }
 .p-exam { --pc: #c9a227; } .p-quick { --pc: #d9b56a; } .p-missions { --pc: #b9965b; } .p-mix { --pc: #4fae8c; } .p-drills { --pc: #c98a4a; } .p-units { --pc: #d0503f; } .p-forge { --pc: #e07b39; }
 .p-derivs { --pc: #a77be0; } .p-feynman { --pc: #e0b84a; } .p-calib { --pc: #6fa8dc; } .p-mistakes { --pc: #a9b3a7; } .p-weak { --pc: #d65a6a; } .p-pile { --pc: #5fa0c8; }
-html[data-theme=light] .hb-places { --dk: 1; } html[data-theme=light] .hb-place { filter: saturate(1.2) brightness(.78); }
+html[data-theme=light] .hb-title b { color: #8a6d1f; } html[data-theme=light] .hb-plinth { border-width: 3px; } html[data-theme=light] .hb-place { --pcl: 1; }
 /* the codex spread: ten smaller cards in two rows */
 .hb-codex { flex-wrap: wrap; align-content: center; max-width: 1240px; margin: 0 auto; row-gap: 26px; }
 .hb-mini { --h: clamp(200px, 31vh, 270px); width: min(calc(var(--h) * .62), calc((100vw - 160px) / 5)); }
@@ -1116,3 +1116,5 @@ details.cp-settings { margin-top: 18px; } details.cp-settings > summary { cursor
 .hb-mini .hb-glyphbig { color: var(--acc); } .hb-mini .hb-num { color: var(--acc); }
 @media (max-width: 1000px) { .hb-codex { grid-template-columns: repeat(auto-fill, minmax(150px, auto)); } }
 #hud .tr .hud-btn.touch-only { display: none; } body.touch #hud .tr .hud-btn.touch-only { display: inline-flex; }
+html[data-theme=light] .p-exam, html[data-theme=light] .p-quick, html[data-theme=light] .p-missions, html[data-theme=light] .p-feynman { --pc: #8a6d1f; }
+html[data-theme=light] .p-mistakes { --pc: #5d6b5b; } html[data-theme=light] .p-drills { --pc: #a0612a; } html[data-theme=light] .p-mix { --pc: #2f7f63; } html[data-theme=light] .p-calib, html[data-theme=light] .p-pile { --pc: #2f6f9a; }

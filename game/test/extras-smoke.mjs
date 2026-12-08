@@ -43,4 +43,13 @@ await tab('today');
 await p.evaluate(() => [...document.querySelectorAll('[data-len]')].find((b) => b.classList.contains('cur'))?.click()); await p.waitForTimeout(500);
 ck('in the last 14 days a timed mock exam is a run stop', await p.evaluate(() => window.__game.runStops().some((s) => s.kind === 'mock')), JSON.stringify(await p.evaluate(() => window.__game.runStops())));
 ck('the mock exam shows on the run path', await p.evaluate(() => !!document.querySelector('.cp-node.mock')));
+ck('Phase 5: the mock exam is a quest stop of the run (played in the exam hall)', await p.evaluate(() => window.__game.runStops().some((s) => s.kind === 'mock' && s.mode === 'exam')));
+// Phase 5: the practice modes are quest steps. The free-practice places name the floor quest or bounty that uses them, and bounties chain 2-3 modes
+await p.evaluate(() => window.__game.hub.open('spread')); await p.waitForTimeout(300);
+{ const used = await p.evaluate(() => Object.fromEntries([...document.querySelectorAll('#hub .hb-place')].map((x) => [x.dataset.portal, x.querySelector('.hb-used')?.textContent.trim() || ''])));
+  ck('the drill yard, trap and shrine are used by floor quests', ['drills', 'units', 'feynman'].every((k) => Object.entries(used).some(([h, t]) => h.endsWith(k) && /QM|SS|Astro|bounty/i.test(t))), JSON.stringify(used)); }
+{ const bs = await p.evaluate(() => window.__game.tower.bounties());
+  ck('bounties combine 2-3 modes each', bs.length >= 3 && bs.every((b) => b.modes.length >= 2 && b.modes.length <= 3), JSON.stringify(bs.map((b) => b.modes)));
+  await p.evaluate((id) => window.__game.tower.startBounty(id), bs[0].id); await p.waitForTimeout(400);
+  ck('taking a bounty shows its first step', await p.evaluate(() => !!document.querySelector('.tw-modal, #overlay[data-kind]'))); await p.evaluate(() => document.querySelector('.tw-modal')?.remove()); }
 await b.close(); server.close(); console.log(fails ? `${fails} FAILED` : 'ALL OK'); process.exit(fails ? 1 : 0);

@@ -42,6 +42,16 @@ await T((id) => window.__game.finish(id, true, 10), plain.id); await p.waitForTi
 ck('clearing the card unseals its door', await T((id) => window.__game.tower.crypt().doorState(id) === 'open', plain.id));
 ck('the HUD counts the cleared door', /1 of \d+/.test(await p.textContent('#tw-hud .tw-htl')));
 await T(() => window.__game.close?.()); await p.waitForTimeout(300);
+// Phase 5: the floor is a quest chain, card doors and mode stops of its topic (drill dummy, units trap, shrine, oracle...)
+{ const stops = await T(() => window.__game.tower.stops());
+  ck('the floor quest has mode stops between its doors', stops.length >= 1 && await T(() => window.__game.world().interactables.filter((x) => x.type === 'tw-stop').length) === stops.length, JSON.stringify(stops.map((s) => s.mode)));
+  ck('the HUD counts doors and stops together', /of \d+ stops cleared/.test(await p.textContent('#tw-hud .tw-htl')));
+  const s1 = stops.find((s) => ['drills', 'units', 'runes', 'forge'].includes(s.mode)) || stops[0];
+  await T((k) => window.__game.tower.interact(`tw-stop:${k}`), s1.key); await p.waitForTimeout(500);
+  ck(`walking into a stop (${s1.mode}) plays it in place`, await T(() => !!document.querySelector('.tw-modal .tw-mcard') || /show|open/.test(document.getElementById('panel')?.className || '')));
+  for (let k = 0; k < 12 && await T(() => !!document.querySelector('.tw-modal')); k++) { await T(() => { const m = document.querySelector('.tw-modal'); const b = m.querySelector('.tw-after:not([hidden]) [data-close], [data-close]:not(.tw-after [data-close])'); if (b && b.offsetParent) { b.click(); return; } const o = m.querySelector('[data-o]:not([disabled]), [data-rune="0"], .tw-rune:not([disabled]), [data-ok], [data-k]'); o?.click(); }); await p.waitForTimeout(350); }
+  ck('a played-through stop counts toward the floor', await T((k) => window.__game.tower.stops().find((s) => s.key === k)?.done, s1.key), s1.mode);
+  await T(() => document.querySelector('.tw-modal')?.remove()); }
 
 // the weakness rune before a Duel
 const duel = doors.find((d) => d.sort === 'duel') || (await T(() => window.__game.world().interactables.filter((x) => x.type === 'tw-door' && x.ref.sort === 'duel').map((x) => ({ id: x.ref.id }))))[0];

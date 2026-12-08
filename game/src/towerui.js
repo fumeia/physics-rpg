@@ -81,7 +81,7 @@ export function createTower(ctx) {
       ${heartsHtml(run ? run.hearts : max, max)}
       <div class="tw-relics">${relics.length ? relics.map((r) => `<span class="tw-relic" title="${esc(r.name)}: ${esc(r.desc)}">${ic(r.icon)}</span>`).join('') : '<span class="tw-norelic" title="Relics come from bosses">no relics yet</span>'}</div>
       <div class="tw-assist" role="radiogroup" title="Assist level">${Object.entries(TW.ASSIST).map(([k, a]) => `<button data-assist="${k}" class="${s.assist === k ? 'cur' : ''}" title="${esc(a.desc)}">${ic(a.icon)}${a.name}</button>`).join('')}</div>
-      <button class="tw-x" data-twx title="Back to the hub (H)">${ic('spread')}</button></header>`;
+      <button class="tw-x" data-twx title="Back to the Camp (H)">${ic('spread')}</button></header>`;
   }
   function windowsHtml(f, due) {
     const ids = f.doors.slice(0, 30); return ids.map((id) => `<i class="${passed(id) ? 'lit' : due.has(id) ? 'due' : store.isSolved(id) ? 'tried' : ''}"></i>`).join('');

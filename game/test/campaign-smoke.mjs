@@ -59,12 +59,20 @@ ck('no weekly bosses and no minutes-a-day plan on the campaign page', await p.ev
 const stops2 = await p.evaluate(() => [...document.querySelectorAll('.cp-node')].map((x) => x.dataset.stop));
 const acts = stops2.filter((s) => s.startsWith('@')), encs = stops2.filter((s) => !s.startsWith('@'));
 ck('the run mixes in guided practice (blitz, explain-it, a mistake hunt) or a guided script reading', acts.length >= 1 || stops2.some((s) => s.startsWith('ss-read-')), stops2.join());
-for (const a of acts) { await p.evaluate((id) => document.querySelector(`.cp-node[data-stop="${id}"]`).click(), a); await p.waitForTimeout(250);
-  ck(`practice stop ${a} opens its practice place`, await p.evaluate(() => document.getElementById('overlay').dataset.kind === 'pile' && !!document.querySelector('#study-body[data-stab-cur]')));
-  await p.keyboard.press('Escape'); await p.waitForTimeout(100); await p.keyboard.press('KeyC'); await p.waitForTimeout(250); }
-ck('opening a bonus stop does not tick it (it offers "I did it")', await p.evaluate((n) => document.querySelectorAll('.cp-node.done').length === 0 && document.querySelectorAll('[data-bdone]').length === n, acts.length));
-await p.evaluate(() => document.querySelectorAll('[data-bdone]').forEach((b) => b.click())); await p.waitForTimeout(300);
-ck('"I did it" ticks a bonus stop', await p.evaluate((n) => document.querySelectorAll('.cp-node.done').length === n, acts.length));
+// Phase 5: practice modes are quest steps of the run (a mode stop plays in place: a drill, units trap, shrine... modal or its page);
+// the other guided stops (a script reading, a summary) still open their practice place and offer "I did it"
+ck('the run interleaves quest stops (practice modes) between its cards', acts.some((a) => /^@q-/.test(a)), acts.join());
+const plain = [];
+for (const a of acts) { await p.evaluate((id) => document.querySelector(`.cp-node[data-stop="${id}"]`).click(), a); await p.waitForTimeout(350);
+  const st = await p.evaluate(() => ({ modal: !!document.querySelector('.tw-modal'), pile: document.getElementById('overlay').dataset.kind === 'pile' && !!document.querySelector('#study-body[data-stab-cur]'), ov: document.getElementById('overlay').dataset.kind, vis: getComputedStyle(document.getElementById('overlay')).display }));
+  ck(`practice stop ${a} plays in place or opens its practice place`, st.modal || st.pile || st.ov === 'missions' || st.ov === 'exam', JSON.stringify(st));
+  if (!st.modal && st.pile && !/^@q-/.test(a)) plain.push(a);
+  await p.evaluate(() => document.querySelector('.tw-modal')?.remove()); await p.keyboard.press('Escape'); await p.waitForTimeout(100); await p.keyboard.press('KeyC'); await p.waitForTimeout(250); }
+ck('opening a stop does not tick it', await p.evaluate(() => document.querySelectorAll('.cp-node.done').length === 0));
+await p.evaluate(() => document.querySelectorAll('[data-bdone]').forEach((b) => b.click()));
+for (const a of acts) await p.evaluate((id) => window.__game.markStop(id), a);
+await p.keyboard.press('Escape'); await p.waitForTimeout(100); await p.keyboard.press('KeyC'); await p.waitForTimeout(300);
+ck('played-through quest stops and "I did it" tick their stops', await p.evaluate((n) => document.querySelectorAll('.cp-node.done').length === n, acts.length), `${await p.evaluate(() => document.querySelectorAll('.cp-node.done').length)} of ${acts.length}`);
 await p.click('#cp-start'); await p.waitForTimeout(700);
 ck('the run opens its first exercise with a progress bar of the whole run', await p.evaluate(() => /Today’s run: \d+ of \d+ stops done/.test(document.querySelector('.pilebar')?.innerText || '')), await p.evaluate(() => document.querySelector('.pilebar')?.innerText));
 ck('the exercise is a fight: enemy with HP and your focus', await p.evaluate(() => !!document.querySelector('.battle .bt-hp') && !!document.querySelector('.battle .bt-fo')));

@@ -447,7 +447,7 @@ async function loadRoom(courseId, roomId, { silent = false } = {}) {
   $('region').textContent = course.region; $('room-title').textContent = room.title;
   $('sources').innerHTML = 'Sources: ' + (room.sources || []).map((s) => `${s.file.split('/').pop()} (${s.where})`).join('; ');
   if (codexOpen) buildCodex();
-  $('hint').textContent = bridgeOn ? 'WASD move · E interact · H hub · Q quick session · B formulas · Esc frees mouse / closes · Space pause, Shift+R replay, O loop, [ ] speed, L labels' : 'WASD move · E interact · H hub · Q quick session · B formulas · Esc frees mouse / closes';
+  $('hint').textContent = bridgeOn ? 'WASD move · E interact · H Camp · Q quick session · B formulas · Esc frees mouse / closes · Space pause, Shift+R replay, O loop, [ ] speed, L labels' : 'WASD move · E interact · H Camp · Q quick session · B formulas · Esc frees mouse / closes';
   const ci = course.rooms.indexOf(room), nextRoom = course.rooms[ci + 1];
   world.setDoorSign(['MAP / NEXT ROOM', nextRoom ? nextRoom.title : 'last room of this region']);
   updateBar(); refresh();
@@ -650,9 +650,9 @@ async function wireProfile() {
 }
 function helpHtml() {
   const t = touch ? `<h3>On the phone</h3><p><b>Left stick</b> walks (in the Nexus it flies where you look; the ▲ ▼ » buttons fly up, down and fast). <b>Drag</b> anywhere on the 3D view to look. The big <b>button at the bottom right</b> does what <b>E</b> does: it appears when you stand at a console, a star or an experiment.</p>
-    <p>The <b>hub</b> button at the top has everything: the towers, today, the codex, stats and the courtyard of practice places. <b>Formulas</b> opens the formula drawer; with an exercise open too, both show side by side (phone held sideways) or one above the other (upright). The <b>⤢</b> button of a panel makes it fill the screen, tap it again to go back. Add the page to your home screen for full screen.</p>` : '';
+    <p>The <b>Camp</b> button at the top has everything: the towers, today, the codex, the Logbook, the bounty board and the free-practice places. <b>Formulas</b> opens the formula drawer; with an exercise open too, both show side by side (phone held sideways) or one above the other (upright). The <b>⤢</b> button of a panel makes it fill the screen, tap it again to go back. Add the page to your home screen for full screen.</p>` : '';
   return `<div class="cols"><div>${t}<h3>Moving</h3><p><b>W A S D</b> walk (in the Nexus: fly; <b>Space</b> up, <b>C</b> down, <b>Shift</b> faster). Mouse looks around; with a panel open drag with the mouse. <b>E</b> interacts with the console or star you face. <b>Esc</b> frees the mouse or closes a panel.</p>
-    <h3>Keys</h3><p><b>H</b> or <b>M</b> the hub · <b>R</b> today's run · <b>C</b> today, progress, stats · <b>T</b> the tower · <b>J</b> missions (journal) · <b>Q</b> quick session · <b>N</b> Nexus · <b>Shift+M</b> map and route · <b>X</b> exam hall · <b>V</b> the last practice place · <b>B</b> formulas · <b>K</b> connections of this room · <b>P</b> profile · <b>F1</b> this help · <b>L</b> labels · QM bridge: <b>Space</b> pause, <b>Shift+R</b> replay, <b>O</b> loop, <b>[ ]</b> speed.</p></div>
+    <h3>Keys</h3><p><b>H</b> or <b>M</b> the Camp · <b>R</b> today's run · <b>C</b> today, progress, stats · <b>T</b> the tower · <b>J</b> missions (journal) · <b>Q</b> quick session · <b>N</b> Nexus · <b>Shift+M</b> map and route · <b>X</b> exam hall · <b>V</b> the last practice place · <b>B</b> formulas · <b>K</b> connections of this room · <b>P</b> profile · <b>F1</b> this help · <b>L</b> labels · QM bridge: <b>Space</b> pause, <b>Shift+R</b> replay, <b>O</b> loop, <b>[ ]</b> speed.</p></div>
     <div><h3>The consoles of a room</h3><p><b>Library</b>: theory and intuition. <b>Experiments</b>: interactive simulations, change things and see what happens. <b>Quiz hall</b>: exam-style multiple choice. <b>Derivation desk</b>: show-that problems on paper. <b>Stations</b>: predict, watch, explain. <b>Fights</b>: calculations; afterwards a "What if?" explorer opens. <b>Boss gate</b>: a real old-exam problem on paper.</p>
     <h3>How to use it</h3><p>Follow the <b>Guide</b>. Do the daily missions (J): they mix question types like the exam. Wrong answers come back as <b>respawns</b> after 1, 3, 7, 16 days. Your progress is saved in your <b>profile</b> (P).</p></div></div>`;
 }
@@ -1050,7 +1050,7 @@ function settingsHtml() {
 }
 function roomMenuHtml() {
   if (!room) return '';
-  return `<div class="menu"><p class="src">${room.intro || ''}</p>${groups.map((g, i) => `<button class="bigbtn" data-m="group:${i}"><b>${g.label}</b><span>${g.items.filter(passed).length} of ${g.items.length} done</span></button>`).join('')}<button class="bigbtn" data-m="conn"><b>Connections</b><span>how this room links to others</span></button><button class="bigbtn" data-m="hub"><b>Back to the hub</b></button></div>`;
+  return `<div class="menu"><p class="src">${room.intro || ''}</p>${groups.map((g, i) => `<button class="bigbtn" data-m="group:${i}"><b>${g.label}</b><span>${g.items.filter(passed).length} of ${g.items.length} done</span></button>`).join('')}<button class="bigbtn" data-m="conn"><b>Connections</b><span>how this room links to others</span></button><button class="bigbtn" data-m="hub"><b>Back to the Camp</b></button></div>`;
 }
 function wireMenu() {
   const tc = document.getElementById('set-tutorial'); if (tc) tc.onchange = () => { const st = store.val('settings', {}) || {}; store.setVal('settings', { ...st, tutorial: tc.checked }); if (tc.checked) { closeOverlay(true); tutorial?.start(); } else tutorial?.end(true); };
@@ -1436,7 +1436,7 @@ function openOverlay(kind, { back = false } = {}) {
   tower?.hide();
   if (!back) { if (overlay && overlay !== kind && ovStack[ovStack.length - 1] !== overlay) ovStack.push(overlay); else if (!overlay) ovStack.length = 0; }
   const root = hub ? 'hub' : 'settings', prev = ovStack[ovStack.length - 1] || (['suggest', 'roomMenu'].includes(kind) ? null : root);
-  const bb = $('ov-back'); bb.style.display = prev ? '' : 'none'; bb.innerHTML = prev === 'hub' ? `${ic('spread')} Hub` : '\u2190 Back';
+  const bb = $('ov-back'); bb.style.display = prev ? '' : 'none'; bb.innerHTML = prev === 'hub' ? `${ic('spread')} Camp` : '\u2190 Back';
   bb.onclick = () => { const to = ovStack.pop() || root; openOverlay(to, { back: true }); };
   overlay = kind; player.unlock();
   $('overlay').style.display = '';
@@ -1845,7 +1845,7 @@ function exposeTestApi() {
     open: (id) => openById(id), openGroup: (key) => openGroup(groups.find((g) => g.key === key)),
     loadRoom: (c, r) => loadRoom(c, r), close: () => closePanel(),
     activeBy: () => (store.snapshot.flags || {}).activeBy || {},
-    syncState: () => ({ ...sync }), groundworkFor: (id) => groundworkFor(encIndex.get(id).enc), needGroundwork: (id, why) => needGroundwork(encIndex.get(id).enc, why, false), runStops: () => campaign?.runInfo().r.stops.map((s) => ({ id: s.id, kind: s.kind })) || [], parked: () => campaign?.parked() || {}, syncNow: () => pushNow(), solvedIds: () => Object.keys(store.snapshot.solved || {}),
+    syncState: () => ({ ...sync }), groundworkFor: (id) => groundworkFor(encIndex.get(id).enc), needGroundwork: (id, why) => needGroundwork(encIndex.get(id).enc, why, false), runStops: () => campaign?.runInfo().r.stops.map((s) => ({ id: s.id, kind: s.kind, mode: s.mode || null })) || [], parked: () => campaign?.parked() || {}, syncNow: () => pushNow(), solvedIds: () => Object.keys(store.snapshot.solved || {}),
     activeLog: () => (store.snapshot.flags || {}).activeLog || [],
     catalog: () => catalog.map((c) => ({ id: c.id, rooms: c.rooms.map((r) => ({ id: r.slug, encounters: r.encounters.map((e) => ({ id: e.id, type: e.type })) })) })),
     groups: () => groups.map((g) => ({ key: g.key, items: g.items.length })),
@@ -1856,7 +1856,7 @@ function exposeTestApi() {
     activeSeconds: () => studyToday() + Math.round(studyAcc),
     failFrames: (n) => { testHooks.failFrames = n; }, teleport: (...a) => player.teleport(...a), holoParams: () => holos?.params?.() || [], fov: () => world.camera.fov, view: () => ({ ...world.camera.view }), zoom: () => world.zoom, frames: () => world.renderer.info.render.frame,
     addXp: (n) => store.addXp(n), // tests: earn XP without a card (the +XP pop)
-    finish: (id, ok, xp) => { finishEncounter(encIndex.get(id).enc, ok, xp); refresh(); }, reason: () => reasonLine(), previewRuns: (n, m) => campaign?.previewRuns(n, m), reach: () => { const r = examReach(); return { reach: r.reach, bosses: r.bosses, next: r.next && { boss: r.next.boss.id, need: r.next.need.map((e) => e.id) } }; }, nextStep: () => { const n = nextRouteStep(); return n ? { key: n.key, enc: n.enc?.id || null } : null; }, quickIds: () => quickIds(), weekStats: () => weekStats(), goal: () => goalInfo(), streak: () => streakNow(),
+    finish: (id, ok, xp) => { finishEncounter(encIndex.get(id).enc, ok, xp); refresh(); }, reason: () => reasonLine(), previewRuns: (n, m) => campaign?.previewRuns(n, m), markStop: (id) => { campaign?.markStop(id); refresh(); }, reach: () => { const r = examReach(); return { reach: r.reach, bosses: r.bosses, next: r.next && { boss: r.next.boss.id, need: r.next.need.map((e) => e.id) } }; }, nextStep: () => { const n = nextRouteStep(); return n ? { key: n.key, enc: n.enc?.id || null } : null; }, quickIds: () => quickIds(), weekStats: () => weekStats(), goal: () => goalInfo(), streak: () => streakNow(),
     quality: () => quality?.info(), battle: () => battle.current(),
     setSpeed: (s) => setSpeed(s), sim: () => view.sim, world: () => world, set: () => set, scale: SCALE,
     tutorial: tutorial && { start: () => tutorial.start(), end: () => tutorial.end(true), on: () => tutorial.isOn(), step: () => tutorial.step(), index: () => tutorial.index(), steps: tutorial.steps, next: () => tutorial.next(), show: () => tutorial.show(), ready: () => tutorial.ready(), sandboxed: () => store.sandboxed },

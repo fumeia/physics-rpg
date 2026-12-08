@@ -24,10 +24,18 @@ function load() {
   return { xp: 0, solved: {}, reviews: {}, flags: {} };
 }
 let state = load();
-function save() { state.updated = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ignore */ } if (saveHook) saveHook(state); }
+// sandbox (Phase 5, the playable tutorial): everything goes on in memory, nothing is saved or synced, and leaving it restores the
+// state exactly as it was (a reload in between also drops it: nothing reached localStorage).
+let sandboxed = null;
+function save() { state.updated = Date.now(); if (sandboxed) return; try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ignore */ } if (saveHook) saveHook(state); }
 
 export const store = {
   get profile() { return profileName(); },
+  get sandboxed() { return !!sandboxed; },
+  sandbox(on) {
+    if (on && !sandboxed) { sandboxed = JSON.stringify(state); state = JSON.parse(sandboxed); }
+    else if (!on && sandboxed) { state = JSON.parse(sandboxed); sandboxed = null; }
+  },
   get snapshot() { return state; },
   get updated() { return state.updated || 0; },
   // adopt a newer state from the save server (same profile)

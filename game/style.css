@@ -1348,9 +1348,9 @@ body.p-side:not(.touch) .tw-htr { right: calc(min(560px, 100vw) + 24px); }
 .hb-bstep { display: grid; place-items: center; width: 40px; height: 40px; border: 2px solid var(--pc); color: var(--pc); background: #fbf6e8; }
 .hb-bstep .ic { width: 24px !important; height: 24px !important; } .hb-bstep.done { background: var(--pc); color: #f3e9d2; } .hb-bstep.cur { box-shadow: 0 0 0 3px #c9a227; }
 .hb-barrow { width: 10px; height: 2px; background: var(--hb-ink); }
-.hb-btxt { display: grid; min-width: 0; } .hb-btxt b { font: 700 16px/1.2 Cinzel, serif; letter-spacing: .02em; padding-right: 74px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hb-btxt { display: grid; min-width: 0; } .hb-btxt b { font: 700 16px/1.2 Cinzel, serif; letter-spacing: .02em; padding-right: 30px; }
 .hb-btxt span { font-size: 15.5px; line-height: 1.3; color: #4a3b22; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.hb-bxp { position: absolute; top: 8px; right: 10px; font: 900 15px Cinzel, serif; font-style: normal; color: #f3e9d2; background: var(--hb-crimson); padding: 3px 7px; transform: rotate(4deg); }
+.hb-bxp { position: absolute; top: -12px; right: -8px; box-shadow: 2px 2px 0 rgba(0,0,0,.3); font: 900 15px Cinzel, serif; font-style: normal; color: #f3e9d2; background: var(--hb-crimson); padding: 3px 7px; transform: rotate(4deg); }
 .hb-bxp .ic { width: 14px; height: 14px; vertical-align: -2px; }
 /* free practice: a small row; each place names the floor quest or bounty that uses it */
 .hb-yard { padding: 4px 28px 16px; }
@@ -1381,3 +1381,32 @@ html[data-theme=light] .hb-place.used .hb-used { color: #8a5a1c; }
 .tw-oname { display: flex; gap: 10px; align-items: center; min-width: 0; } .tw-oname .ic { width: 28px; height: 28px; flex: none; color: var(--sc); } .tw-oname b { font-weight: 400; font-size: 17px; line-height: 1.3; }
 .tw-oconf { display: flex; gap: 6px; } .tw-rlabel { font-size: 19px; margin: 14px 0 6px; }
 @media (max-width: 640px) { .tw-orow { grid-template-columns: 1fr; } .tw-stophead .tw-stopic { width: 54px; height: 54px; } }
+/* the playable tutorial: a cream card with big text and a gold frame around the real element it talks about */
+#tt { position: fixed; z-index: 60; left: 50%; top: 18px; transform: translateX(-50%); width: min(560px, calc(100vw - 32px)); box-sizing: border-box; background: #f3e9d2; color: #1b1b1b;
+  border: 6px double #c9a227; box-shadow: 9px 9px 0 rgba(0,0,0,.45); padding: 14px 20px 16px; font: 19px/1.45 'Libre Caslon Text', Georgia, serif; }
+#tt.at-bottom { top: auto; bottom: 18px; } #tt.at-right { left: auto; right: 18px; transform: none; } #tt.at-left { left: 18px; transform: none; }
+#tt h3 { font: 900 25px/1.15 Cinzel, serif; letter-spacing: .04em; margin: 4px 0 8px; color: #1b1b1b; }
+#tt p { margin: 0 0 8px; } #tt .tt-small { font-size: 17px; color: #4a3b22; font-style: italic; }
+#tt .ic { width: 1em; height: 1em; vertical-align: -.12em; }
+.tt-top { display: flex; justify-content: space-between; align-items: center; }
+.tt-n { font: 700 15px Cinzel, serif; letter-spacing: .16em; color: #9b2335; }
+#tt .tt-skip { background: none; border: 0; padding: 0; font: italic 16px 'Libre Caslon Text', Georgia, serif; color: #6b5636; text-decoration: underline; cursor: pointer; }
+.tt-nav { display: flex; gap: 10px; justify-content: flex-end; align-items: center; margin-top: 10px; } .tt-nav > span { flex: 1; }
+#tt .tt-btn { display: inline-flex; gap: 8px; align-items: center; padding: 9px 16px; background: #fbf5e6; color: #1b1b1b; border: 2px solid #1b1b1b; box-shadow: 3px 3px 0 #1b1b1b; font: 700 16px Cinzel, serif; letter-spacing: .06em; cursor: pointer; }
+#tt .tt-btn.gold { background: #c9a227; } #tt .tt-btn:disabled { opacity: .45; cursor: default; box-shadow: none; }
+#tt .tt-btn:first-child { margin-right: auto; }
+.tt-ok { color: #1f6a3a; font: 700 18px Cinzel, serif; }
+#tt-hl { position: fixed; z-index: 59; pointer-events: none; border: 4px solid #c9a227; outline: 3px solid #1b1b1b; outline-offset: 2px; box-shadow: 0 0 0 9999px rgba(10,8,4,.22); transition: left .25s, top .25s, width .25s, height .25s; animation: tt-pulse 1.4s ease-in-out infinite; }
+@keyframes tt-pulse { 50% { border-color: #f3e9d2; } }
+.tt-head .tw-stopic { background: #9b2335; }
+@media (max-width: 640px) { #tt { font-size: 17px; padding: 10px 14px 12px; } #tt h3 { font-size: 21px; } #tt.at-right, #tt.at-left { left: 50%; right: auto; transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { #tt-hl { animation: none; transition: none; } }
+/* Settings: the tutorial checkbox, a big tickable row */
+.tt-check { display: flex; gap: 14px; align-items: center; margin: 0 0 16px; padding: 12px 16px; border: 1px solid var(--rule, #c9a227); outline: 1px solid var(--rule, #c9a227); outline-offset: 3px; cursor: pointer; }
+.tt-check input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.tt-box { display: grid; place-items: center; width: 34px; height: 34px; flex: none; border: 3px solid var(--gold, #c9a227); color: transparent; }
+.tt-box .ic { width: 24px; height: 24px; } .tt-check input:checked + .tt-box { background: var(--gold, #c9a227); color: #1b1b1b; }
+.tt-check input:focus-visible + .tt-box { outline: 3px solid var(--gold, #c9a227); outline-offset: 3px; }
+.tt-ctext { display: grid; gap: 2px; } .tt-ctext b { font: 700 20px var(--f-title, Cinzel), serif; letter-spacing: .04em; } .tt-ctext b .ic { width: 20px; height: 20px; vertical-align: -3px; } .tt-ctext span { font-size: 17px; opacity: .85; }
+body.tt-on .tw-modal { place-items: start center; padding-top: 14px; }
+body.tt-on .tw-modal .tw-mcard { max-height: calc(100vh - 330px); }

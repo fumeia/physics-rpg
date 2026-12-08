@@ -25,6 +25,7 @@ import { createQuality } from './quality.js';
 import { notePass, noteFail, meanRetention } from './memory.js';
 import * as cards from './cards.js';
 import { buildPools, modesOf, MODES as QMODES } from './quests.js';
+import { createTutorial } from './tutorial.js';
 import { renderForge, renderSummary, renderUnits, forgeDue, pinned, pin, summaryOf, grade as forgeGrade } from './forgeui.js';
 import { renderDerivs, nextDeriv, runDeriv } from './derivui.js';
 import { configureFeedback, floatXp, pulse, sfx, watchAnswers } from './feedback.js';
@@ -168,6 +169,7 @@ async function boot() {
   try { initSideQuests(); } catch (e) { console.warn('side quests unavailable', e); }
   try { if (campaign) initTower(); } catch (e) { console.warn('tower unavailable', e); tower = null; }
   try { initHub(); } catch (e) { console.warn('hub unavailable', e); hub = null; }
+  try { if (hub && tower) initTutorial(); } catch (e) { console.warn('tutorial unavailable', e); tutorial = null; }
   // Phase 3: one minimal HUD for everyone (hub button, level and XP, the gear); the old chip rows are gone
   document.body.classList.add('hudc');
   progress(88, 'Building the 3D world...'); await nextFrame();
@@ -220,7 +222,7 @@ async function boot() {
   if (params.has('test') && !params.has('nexus')) await loadRoom(start.course, start.room, { silent: true });
   else await loadNexus({ silent: true });
   exposeTestApi();
-  if (params.has('test')) { $('start').style.display = 'none'; player.enabled = true; if (params.has('tutorial')) startTutorial(); if (params.has('hub')) openOverlay('hub'); }
+  if (params.has('test')) { $('start').style.display = 'none'; player.enabled = true; if (params.has('tutorial')) startTutorial(); if (params.has('hub')) openOverlay('hub'); if (params.has('tour')) setTimeout(() => tutorial?.start(), 300); }
   $('xp').onclick = () => openLedger('stats'); $('xp').title = 'Your stats'; $('xp').style.cursor = 'pointer';
   $('btn-gear').onclick = () => (overlay === 'settings' ? closeOverlay() : openOverlay('settings'));
   $('reviews').onclick = () => { closeOverlay(true); if (dueTarget) openById(dueTarget); }; $('reviews').title = 'Open the first card that is due again';
@@ -311,7 +313,12 @@ const findCourse = (id) => catalog.find((c) => c.id === id);
 const findRoom = (cid, rid) => findCourse(cid)?.rooms.find((r) => r.slug === rid);
 const blocking = () => !!(current || overlay || tut || tower?.modalOpen());
 
-function startPlay() { player.enabled = true; if (hub && !(params.has('test') && !params.has('hub'))) { openOverlay('hub'); return; } if (offerTour()) return; } // the hub is the start screen (Phase 3) // the mouse stays free: a click into the 3D view makes you the player
+function startPlay() {
+  player.enabled = true;
+  // the playable tutorial starts on the first launch (and whenever the Settings checkbox is ticked)
+  const wantTut = tutorial && !params.has('test') && !lite && (!store.flag('tutorial-done') || (store.val('settings', {}) || {}).tutorial);
+  if (hub && !(params.has('test') && !params.has('hub'))) { openOverlay('hub'); if (wantTut) setTimeout(() => tutorial.start(), 400); return; }
+  if (offerTour()) return; } // the hub is the start screen (Phase 3) // the mouse stays free: a click into the 3D view makes you the player
 // The tour used to open by itself and block the screen for 5 taps. Now it is a small offer on the first visit of the Nexus and of each room.
 function offerTour() {
   const chip = $('tour-chip'); clearTimeout(offerTour.t); chip.style.display = 'none';
@@ -708,6 +715,23 @@ function initHub() {
     gear: () => openOverlay('settings'),
     todayMin: () => Math.round((studyToday() + studyAcc) / 60), hearts: () => tower?.heartsInfo() || { max: 3, relics: [] }, startBounty: (id) => tower?.startBounty(id) });
 }
+// ---- the playable tutorial (tutorial.js, Phase 5): Settings "Play the tutorial", the first launch, ?tour=1
+let tutorial = null;
+function initTutorial() {
+  tutorial = createTutorial({ store, M, tower, openHub: (v) => { openOverlay('hub'); if (v) hub.setView(v); }, overlay: () => overlay, openTower: (cid) => { tower.show(cid); openOverlay('tower'); },
+    inFloor: () => inTowerFloor, enterFloor: (key) => tower.enter(key, 'full'), floorKey: () => tutorialFloor(),
+    openDoor: () => { const it = world.interactables.find((x) => x.type === 'tw-door' && !['duel', 'boss'].includes(x.ref.sort) && x.ref.state !== 'open') || world.interactables.find((x) => x.type === 'tw-door'); if (it) tower.interact(it); },
+    panelOpen: () => !!current, closePanel: () => { if (current) closePanel(true); }, closeAll: () => { closePanel(true); closeCodex(); tower?.closeModal(); },
+    codexOpen: () => codexOpen, openCodex: () => openCodex(), closeCodex: () => closeCodex(),
+    onEnd: () => { refresh(); hub?.render(); toast(`${ic('scroll')} Tutorial over: your real progress is back.`, 4200); openOverlay('hub'); } });
+}
+// the floor the tutorial plays: a QM floor with signboards, a units trap and an oracle before duels (the most complete quest chain)
+let tutFloor = null;
+function tutorialFloor() {
+  if (tutFloor) return tutFloor; const fl = tower.test.towers().qm.filter((f) => f.kind === 'floor');
+  const score = (f) => { const st = tower.floorStops(f.key).join(); return (st.includes(':units') ? 2 : 0) + (st.includes(':calib') ? 2 : 0) + (st.includes(':drills') ? 1 : 0) - f.doors / 40; };
+  return (tutFloor = [...fl].sort((a, b) => score(b) - score(a))[0]?.key || fl[0]?.key);
+}
 // the glossary of the Codex: every symbol with its meaning, per course (content/glossary.json)
 let glossCourse = null;
 function renderGlossary() {
@@ -1012,7 +1036,9 @@ function renderPlan(host) {
 function settingsHtml() {
   const SYM = { profile: 'journal', update: 'review', theme: 'sun', controls: 'compass', guide: 'map', connections: 'bridge', litetoggle: 'list', landscape: 'shuffle', unlock: 'shuffle', help: 'book', tutorial: 'scroll' };
   const big = (m, title, sub) => `<button class="bigbtn" data-m="${m}">${ic(SYM[m] || 'sparkle')}<b>${title}</b><span>${sub}</span></button>`;
-  return `<div class="menu menu6">${big('profile', 'Profile and settings', `${store.profile} \u00b7 ${sync.available ? sync.status : 'browser only'} \u00b7 graphics, sound, achievements (P)`)}
+  const tutOn = !!(store.val('settings', {}) || {}).tutorial || !!tutorial?.isOn();
+  return `<label class="tt-check" for="set-tutorial"><input type="checkbox" id="set-tutorial" ${tutOn ? 'checked' : ''}><span class="tt-box">${ic('check')}</span><span class="tt-ctext"><b>${ic('scroll')} Play the tutorial</b><span>a guided walk you play yourself: the Camp, a tower, a floor, cards and hearts, quest stops, bounties, the keys. A sandbox: nothing in it is saved.</span></span></label>
+    <div class="menu menu6">${big('profile', 'Profile and settings', `${store.profile} \u00b7 ${sync.available ? sync.status : 'browser only'} \u00b7 graphics, sound, achievements (P)`)}
     ${big('update', 'Update now', 'get the newest version of the game from the server onto this device')}
     ${big('theme', `Theme: ${isLight() ? 'light' : 'dark'}`, isLight() ? 'switch to the dark theme' : 'switch to the white room (light theme)')}
     ${big('controls', `Controls: ${touch ? 'touch' : 'keyboard and mouse'}`, touch ? 'switch to the keyboard and mouse layout' : 'switch to the touch layout (stick, drag to look)')}
@@ -1020,13 +1046,14 @@ function settingsHtml() {
     ${big('connections', 'Connections here', 'how the room or star in front of you links to other topics (K)')}
     ${big('litetoggle', lite ? 'Switch to the 3D game' : 'Simple menu (no 3D)', lite ? 'walk around, experiments, both panels side by side' : 'for slow phones: no walking, only lists')}
     ${touch && !lite ? big('landscape', 'Play sideways', 'lock the screen to landscape (this visit only)') + big('unlock', 'Let the screen rotate', 'unlock the rotation') : ''}
-    ${big('help', 'Controls and help', touch ? 'stick, look, buttons, both panels (F1)' : 'keys and tips (F1)')}${lite ? '' : big('tutorial', 'Replay the tutorial', 'for the room you are in')}</div>`;
+    ${big('help', 'Controls and help', touch ? 'stick, look, buttons, both panels (F1)' : 'keys and tips (F1)')}${lite ? '' : big('tutorial', 'Room tour', 'the labelled tour of the room you are in')}</div>`;
 }
 function roomMenuHtml() {
   if (!room) return '';
   return `<div class="menu"><p class="src">${room.intro || ''}</p>${groups.map((g, i) => `<button class="bigbtn" data-m="group:${i}"><b>${g.label}</b><span>${g.items.filter(passed).length} of ${g.items.length} done</span></button>`).join('')}<button class="bigbtn" data-m="conn"><b>Connections</b><span>how this room links to others</span></button><button class="bigbtn" data-m="hub"><b>Back to the hub</b></button></div>`;
 }
 function wireMenu() {
+  const tc = document.getElementById('set-tutorial'); if (tc) tc.onchange = () => { const st = store.val('settings', {}) || {}; store.setVal('settings', { ...st, tutorial: tc.checked }); if (tc.checked) { closeOverlay(true); tutorial?.start(); } else tutorial?.end(true); };
   document.querySelectorAll('[data-m]').forEach((b) => (b.onclick = async () => {
     const [k, arg] = b.dataset.m.split(':');
     if (k === 'stats') openOverlay('stats'); else if (k === 'missions') openOverlay('missions'); else if (k === 'study') openOverlay('pile'); else if (k === 'exam') openOverlay('exam'); else if (k === 'map') openOverlay('map'); else if (k === 'profile') openOverlay('profile'); else if (k === 'menu' || k === 'hub') openOverlay('hub');
@@ -1832,6 +1859,7 @@ function exposeTestApi() {
     finish: (id, ok, xp) => { finishEncounter(encIndex.get(id).enc, ok, xp); refresh(); }, reason: () => reasonLine(), previewRuns: (n, m) => campaign?.previewRuns(n, m), reach: () => { const r = examReach(); return { reach: r.reach, bosses: r.bosses, next: r.next && { boss: r.next.boss.id, need: r.next.need.map((e) => e.id) } }; }, nextStep: () => { const n = nextRouteStep(); return n ? { key: n.key, enc: n.enc?.id || null } : null; }, quickIds: () => quickIds(), weekStats: () => weekStats(), goal: () => goalInfo(), streak: () => streakNow(),
     quality: () => quality?.info(), battle: () => battle.current(),
     setSpeed: (s) => setSpeed(s), sim: () => view.sim, world: () => world, set: () => set, scale: SCALE,
+    tutorial: tutorial && { start: () => tutorial.start(), end: () => tutorial.end(true), on: () => tutorial.isOn(), step: () => tutorial.step(), index: () => tutorial.index(), steps: tutorial.steps, next: () => tutorial.next(), show: () => tutorial.show(), ready: () => tutorial.ready(), sandboxed: () => store.sandboxed },
     hub: hub && { open: (v) => { openOverlay('hub'); if (v) hub.setView(v); }, isOpen: () => hub.isOpen(), view: () => hub.view() },
     tower: tower && { ...tower.test, open: (cid) => { if (cid) tower.show(cid); openOverlay('tower'); }, enter: (key, mode, o) => tower.enter(key, mode, o), inFloor: () => inTowerFloor, end: (why) => tower.endRun(why || 'left'),
       interact: (id) => { const it = world.interactables.find((x) => x.id === id); if (it) tower.interact(it); return !!it; }, its: () => world.interactables.filter((x) => String(x.type).startsWith('tw-')).map((x) => ({ id: x.id, type: x.type, pos: [x.pos.x, x.pos.z] })) },

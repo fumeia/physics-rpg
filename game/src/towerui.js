@@ -291,7 +291,7 @@ export function createTower(ctx) {
       patchRun((x) => { x.weak = { ...(x.weak || {}), [e.id]: hit ? 1 : 0 }; });
       if (hit) { store.addXp(TW.XP.weak); ctx.sfx?.right?.(); }
       const msg = document.createElement('p'); msg.className = `tw-rmsg ${hit ? 'good' : 'bad'}`; msg.innerHTML = hit ? `<b>Weakness hit!</b> +${TW.XP.weak} XP. ${reading ? 'This is the section the exercise builds on.' : ''}` : `Not this one: the rune that breaks it is <b>${esc(opt.right)}</b>.`; modal.querySelector('.tw-runes').after(msg);
-      setTimeout(() => { closeModal(); go(); }, hit ? 900 : 1900);
+      const me = modal; setTimeout(() => { if (modal !== me) return; closeModal(); go(); }, hit ? 900 : 1900); // not when something else (the tutorial, a stop) replaced it
     }));
   }
   function openModal(html, cls = '') { closeModal(); modal = document.createElement('div'); modal.className = `tw-modal ${cls}`; modal.innerHTML = `<div class="tw-mcard">${ctx.M(html)}</div>`; document.body.appendChild(modal); ctx.onModal?.(true); return modal; }
@@ -366,7 +366,7 @@ export function createTower(ctx) {
   const ambLog = () => store.val('towerAmb', {}) || {};
   function noteAmb(id, ok) { const l = { ...ambLog() }, x = l[id] || { w: 0 }; l[id] = { w: Math.max(0, (x.w || 0) + (ok ? -1 : 1)), t: Date.now() }; const keys = Object.keys(l); if (keys.length > 300) for (const k of keys.sort((a, b) => l[a].t - l[b].t).slice(0, keys.length - 300)) delete l[k]; store.setVal('towerAmb', l); }
   // quick items as fight cards: a units trap, a swarm quiz, a drill (limiting case), a formula rune
-  const unitsQ = (id, it) => ({ id, sort: 'trap', q: `Which expression has the units of <b>${esc(it.q)}</b> (${esc(it.unit)})?`, options: it.options.map((o) => `$${o}$`), correct: it.correct, why: it.why || '', src: it.ref || '' });
+  const unitsQ = (id, it) => ({ id, sort: 'trap', q: `Which expression has the units of <b>${esc(it.q)}</b> ($\\mathrm{${it.unit}}$)?`, options: it.options.map((o) => `$${o}$`), correct: it.correct, why: it.why || '', src: it.ref || '' });
   const blitzQ = (q) => ({ id: q.id, sort: 'swarm', q: q.q, options: q.options, correct: q.correct, why: q.explain || '', src: q.source || '' });
   const drillQ = (id, d) => ({ id, sort: 'swarm', q: `${d.formula ? `<p>${d.formula}</p>` : ''}<b>${d.prompt || d.title}</b>`, options: d.options, correct: d.correct, why: d.explain || '', src: d.source || '' });
   const runeQ = (id, c) => ({ id, sort: 'rune', label: c.label, tex: c.tex, src: c.roomTitle || '', room: c.room });
@@ -642,6 +642,7 @@ export function createTower(ctx) {
     show, hide, isOpen, enter, interact, tick, onWrong, onHint, onPanelClosed, endRun, leaveFloor, settle,
     // Phase 5: quest stops, bounties and the courtyard's "used by"
     runStop, bounties, startBounty, usedBy, stopDone, heartsInfo: () => { const s = S(); return { max: TW.maxHearts(s.relics), relics: TW.RELICS.filter((r) => s.relics[r.id]) }; }, modes: QS.MODES, pending: () => pending && { kind: pending.kind, mode: pending.step.mode },
+    select: (key) => { const f = floorOf(key); if (!f || f.kind === 'mixed') return; patch((s) => { s.cur = f.cid; s.sel[f.cid] = key; }); lastResult = null; if (isOpen()) render(); },
     floorStops: (key) => { const f = floorOf(key); return f ? staticStops(f) : []; }, poolFor: (topicKey) => { try { return P().byTopic.get(topicKey) || null; } catch { return null; } },
     loseHeartTest: (why) => loseHeart(`tut:${Date.now()}`, why || 'wrong'), quickFight: (it, o) => quickFight(it, o), lightSign: () => { const r = run(), f = floorNow; if (!r || !f) return false; const id = r.ids.find((x) => f.signs?.has(x)); if (id) crypt?.setSign(id, true); patchRun((x) => { x.free = (x.free || 0) + 1; }); paintHud(); return true; },
     runePick: () => { const r = run(); const id = r?.ids.find((x) => TW.WEAK_SORTS.includes(sortId(x))); if (!id) return false; openDoor(id); return true; }, sampleQuiz: (cid) => { const it = ambushItems(cid || floorNow?.cid || 'qm').find((x) => x.sort === 'swarm' || x.sort === 'trap'); return it || null; },

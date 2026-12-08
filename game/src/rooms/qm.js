@@ -1,12 +1,12 @@
 import * as THREE from 'three';
-import { mathTexture } from '../mathtex.js';
+import { mathTexture, TAROT } from '../mathtex.js';
 
 // QM set pieces (one builder per room id). Contract like the other courses: buildRoom(world, room) -> { group, update(dt), dispose() }.
 const mat = (c, e = 0) => new THREE.MeshStandardMaterial({ color: c, flatShading: true, emissive: e ? c : 0x000000, emissiveIntensity: e, roughness: 0.6 });
 const line = (pts, color, opacity = 1) => new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts.map((p) => new THREE.Vector3(...p))), new THREE.LineBasicMaterial({ color, transparent: opacity < 1, opacity }));
 function sign(group, lines, pos, w = 1000, h = 230) {
   if (typeof document === 'undefined') return;
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(w / 120, h / 120), new THREE.MeshBasicMaterial({ map: mathTexture(lines, { w, h, bg: 'rgba(11,26,43,0.9)', size: 38, small: 28 }), transparent: true }));
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w / 120, h / 120), new THREE.MeshBasicMaterial({ map: mathTexture(lines, { w, h, ...TAROT, size: 38, small: 28 }), transparent: true }));
   m.position.copy(pos); m.position.y = Math.min(m.position.y, 7.2 - h / 240); group.add(m); // never poke into the ceiling (underside at 7.45)
 }
 

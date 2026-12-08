@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { mathTexture } from '../mathtex.js';
+import { mathTexture, TAROT } from '../mathtex.js';
 
 // Astro "Observatory Ship" set pieces. buildRoom(world, room) replaces the QM bridge with a physics-driven
 // exhibit for the room (in the area in front of the gallery, x in [-14, 14], z in [-7, 4]) and returns
@@ -36,7 +36,7 @@ function label(lines, size, { color = '#9fd8ff', accent = '#ffd86b' } = {}) {
   const visible = (t) => String(typeof t === 'string' ? t : t.text).replace(/\\[A-Za-z]+/g, 'x').replace(/[${}^_]/g, '');
   const maxChars = Math.max(...lines.map((l) => visible(l).length));
   const small = Math.max(14, Math.min(34, Math.floor((hh - 44) / (n * 1.45)), Math.floor((w - 52) / (0.5 * maxChars))));
-  const tex = mathTexture(lines, { w, h: hh, bg: 'rgba(11,26,43,0.9)', fg: color, accent, border: color, size: Math.round(small * 1.25), small });
+  const tex = mathTexture(lines, { w, h: hh, ...TAROT, size: Math.round(small * 1.25), small });
   return new THREE.MeshBasicMaterial({ map: tex, transparent: true });
 }
 function sign(group, lines, pos, size0 = [4, 1.25]) {

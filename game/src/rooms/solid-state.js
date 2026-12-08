@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { mathTexture } from '../mathtex.js';
+import { mathTexture, TAROT } from '../mathtex.js';
 
 // Crystal Caverns: one procedural showpiece per solid-state room, shown in the chasm behind the gallery (x in [-9, 9], z in [-6, 0]).
 // Contract: buildRoom(world, room) adds a group to world.scene and returns { group, update(dt), dispose() }.
@@ -105,7 +105,7 @@ const SIGNS = {
 };
 function addSign(group, id) {
   const lines = SIGNS[id]; if (!lines || typeof document === 'undefined') return;
-  const w = 1100, h = 250, tex = mathTexture(lines, { w, h, bg: 'rgba(11,26,43,0.9)', size: 40, small: 30 });
+  const w = 1100, h = 250, tex = mathTexture(lines, { w, h, ...TAROT, size: 40, small: 30 });
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w / 120, h / 120), new THREE.MeshBasicMaterial({ map: tex, transparent: true }));
   m.position.set(0, Math.min(6.8, 7.2 - h / 240), -5.4); group.add(m); // below the ceiling (underside 7.45)
 }

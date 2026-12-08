@@ -47,6 +47,9 @@ function lineHtml(text) {
  * lines: [title, ...rest]; an item is a string or {text, color}. Returns a THREE.CanvasTexture.
  * opts: {w, h, bg, fg, accent, border, size (title px), small (body px), align}
  */
+// Phase 5: the room signs and posters in the tarot palette of the Camp (warm ink card, cream text, gold title and frame; in light
+// mode the theme remap turns it into a pale warm card with dark ink)
+export const TAROT = { bg: 'rgba(46,38,22,0.94)', fg: '#f3e9d2', accent: LIGHT_INK ? '#e08a96' : '#c9a227', border: '#c9a227' }; // light: the remap turns #e08a96 into the crimson ink
 export function mathTexture(lines, opts = {}) {
   if (typeof document === 'undefined') return new THREE.Texture(); // Node smoke tests have no DOM
   const o = { w: 512, h: 320, bg: '#0b1a2b', fg: '#9fd8ff', accent: '#ffd86b', border: '#9fd8ff', size: 40, small: 30, align: 'left', ...opts };

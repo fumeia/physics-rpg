@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { mathTexture } from './mathtex.js';
+import { mathTexture, TAROT } from './mathtex.js';
 import { LIGHT, lightify } from './lightworld.js';
 import { buildDecor } from './decor.js';
 const LIGHTMODE = document.documentElement.dataset.theme === 'light';
@@ -17,10 +17,10 @@ const flat = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, flat
 const glow = (color, intensity = 1.2) => new THREE.MeshStandardMaterial({ color: 0x000000, emissive: color, emissiveIntensity: intensity });
 
 // All text in the 3D world goes through KaTeX: write math between $...$ (see mathtex.js).
-function labelTexture(lines, opts = {}) { return mathTexture(lines, opts); }
+function labelTexture(lines, opts = {}) { return mathTexture(lines, { ...TAROT, ...opts }); } // Phase 5: the tarot palette
 
 function textSprite(lines, { w = 440, h = 130, ppm = 100 } = {}) {
-  const tex = mathTexture(lines, { w, h, size: 30, small: 24, bg: 'rgba(8,16,30,0.88)', border: '#58b6ff', fg: '#cfe6ff', accent: '#ffffff' });
+  const tex = mathTexture(lines, { w, h, size: 30, small: 24, ...TAROT });
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true }));
   s.scale.set(w / ppm, h / ppm, 1); s.renderOrder = 10;
   return s;

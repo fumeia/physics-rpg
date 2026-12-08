@@ -14,8 +14,8 @@ await p.click('#st-go').catch(() => {}); await p.waitForTimeout(600); await p.ev
 await p.keyboard.press('KeyC'); await p.waitForTimeout(500);
 const tab = (t) => p.evaluate((k) => document.querySelector(`[data-tab="${k}"]`)?.click(), t).then(() => p.waitForTimeout(250));
 const body = () => p.evaluate(() => document.getElementById('ov-body').innerText);
-ck('six tabs: Today, Progress, Trophies, Tower, Extras, Stats', await p.evaluate(() => [...document.querySelectorAll('.cp-tab')].map((b) => b.dataset.tab).join() === 'today,progress,trophies,tower,more,stats'));
-ck('the campaign opens on Today with the run', await p.evaluate(() => document.querySelector('.cp-tab.cur')?.dataset.tab === 'today' && document.querySelectorAll('.cp-node').length > 0));
+ck('five suits: Run, Progress, Trophies, Stats, Log (the tower and extras live on the hub)', await p.evaluate(() => [...document.querySelectorAll('.cp-suit')].map((b) => b.dataset.tab).join() === 'today,progress,trophies,stats,log'));
+ck('the ledger opens on Today with the run', await p.evaluate(() => document.querySelector('.cp-suit.cur')?.dataset.tab === 'today' && document.querySelectorAll('.cp-node').length > 0));
 for (const t of ['today', 'progress', 'trophies', 'tower', 'more', 'stats']) { await tab(t); const tx = await body(); ck(`${t}: no minutes a day, no hours left, no weekly boss`, !/min a day|min\/day|h left|Weekly boss|Warden/.test(tx), tx.slice(0, 160)); }
 await tab('progress');
 const cells = await p.evaluate(() => [...document.querySelectorAll('.cp-ptab tbody tr')].map((r) => [...r.querySelectorAll('td')].map((td) => td.textContent)));
@@ -31,8 +31,8 @@ await p.evaluate(() => window.__game.close()); await p.keyboard.press('Escape');
 const p1 = await pct(), m1 = await mast(); ck(`passing a solid-state topic raises its share (${p0}% -> ${p1}%) and its weighted mastery (${m0}% -> ${m1}%)`, p1 > p0 && m1 > m0);
 ck('the topic row shows it done with a full bar', await p.evaluate(() => document.querySelector('[data-topic="solid-state/magnetism"]').classList.contains('done')));
 ck('no lecture weeks anywhere on the progress tab', !/lecture week|Week \d|weeks behind/i.test(await body()));
-await tab('more'); ck('run settings live in Extras (target date, buffer, cap)', await p.evaluate(() => !!document.getElementById('cp-finish-date') && !!document.getElementById('cp-buffer') && !!document.getElementById('cp-cap')));
+await tab('today'); ck('run settings live under the run (target date, buffer, cap)', await p.evaluate(() => !!document.getElementById('cp-finish-date') && !!document.getElementById('cp-buffer') && !!document.getElementById('cp-cap')));
 await tab('trophies'); const n = await p.evaluate(() => document.querySelectorAll('.ach').length); ck(`trophy grid with progress bars (${n})`, n >= 60 && await p.evaluate(() => document.querySelectorAll('.ach .achbar').length > 20));
 await p.keyboard.press('Escape'); await p.keyboard.press('KeyC'); await p.waitForTimeout(400);
-ck('the tab is remembered', await p.evaluate(() => document.querySelector('.cp-tab.cur')?.dataset.tab === 'trophies'));
+ck('the suit is remembered', await p.evaluate(() => document.querySelector('.cp-suit.cur')?.dataset.tab === 'trophies'));
 await b.close(); server.close(); console.log(fails ? `${fails} FAILED` : 'ALL OK'); process.exit(fails ? 1 : 0);

@@ -533,8 +533,16 @@ export function createTower(ctx) {
     done?.(ok, note); settle(); paintHud(); ctx.onChange?.();
   }
   function noItems(step, done) { ctx.toast(`${ic(QS.MODES[step.mode].icon)} Nothing for ${QS.MODES[step.mode].name} here yet: the stop is skipped.`); if (step.key) saveQ((q) => { q.stops[step.key] = Date.now(); }); done?.(true, 'skipped'); paintHud(); }
+  // the course of the task that is open (a stop or bounty step, else the floor): the formula drawer follows it
+  let taskCid = null;
+  function taskCourse() {
+    if (!modal && !pending && !floorNow) return null;
+    const c = (modal || pending) ? taskCid : null; if (c && c !== 'mixed') return c;
+    return floorNow && floorNow.cid !== 'mixed' ? floorNow.cid : null;
+  }
   function runStop(step, done) {
     const m = step.mode; step = { n: QS.STOP_N[m] || 1, ...step };
+    taskCid = step.cid || (step.topic ? String(step.topic).split('/')[0] : null) || (step.ids?.[0] && ctx.encIndex.get(step.ids[0])?.course) || null;
     if (m === 'drills') return stopDrills(step, done);
     if (m === 'units' || m === 'mix') return stopQuick(step, done);
     if (m === 'runes' || m === 'forge') return stopRunes(step, done);
@@ -709,7 +717,7 @@ export function createTower(ctx) {
     summary: (cid) => { const t = T()[cid]; if (!t) return null; const s = S(), cur = TW.currentFloor(t, passed, s.keys, xtra), fl = t.floors.filter((f) => f.kind === 'floor');
       return { name: COURSE[cid].tower, cur: cur ? { n: cur.n, kind: cur.kind, label: cur.short || cur.label } : null, keys: fl.filter((f) => s.keys[f.key]).length, floors: fl.length, bosses: t.floors.filter((f) => f.kind === 'boss' && s.bossWins[f.key]).length }; },
     inFloor: () => !!floorNow, floor: () => floorNow, codexBlocked: () => !!floorNow && S().assist === 'exam', reset: () => { towers = null; },
-    modalOpen: () => !!modal, closeModal,
-    test: { stops: () => (run()?.stops || []).map((x) => ({ key: x.key, mode: x.mode, done: stopDone(x.key) })), playStop: (key) => playStop(key), bounties: () => bounties(true).map((b) => ({ id: b.id, kind: b.kind, title: b.title, modes: QS.bountyModes(b), step: b.step, done: b.done })), startBounty: (id) => startBounty(id), towers: () => Object.fromEntries(Object.entries(T()).map(([c, t]) => [c, t.floors.map((f) => ({ key: f.key, kind: f.kind, n: f.n, doors: f.doors.length, label: f.label }))])), state: () => S(), run, ambush: (sort) => ambush(sort || 'swarm'), crypt: () => crypt, focus: () => focusIt && { id: focusIt.id, type: focusIt.type } },
+    modalOpen: () => !!modal, closeModal, taskCourse,
+    test: { stops: () => (run()?.stops || []).map((x) => ({ key: x.key, mode: x.mode, done: stopDone(x.key) })), playStop: (key) => playStop(key), bounties: () => bounties(true).map((b) => ({ id: b.id, kind: b.kind, title: b.title, modes: QS.bountyModes(b), step: b.step, done: b.done, cid: b.steps[b.step]?.cid || (b.steps[b.step]?.topic ? String(b.steps[b.step].topic).split('/')[0] : null) })), startBounty: (id) => startBounty(id), towers: () => Object.fromEntries(Object.entries(T()).map(([c, t]) => [c, t.floors.map((f) => ({ key: f.key, kind: f.kind, n: f.n, doors: f.doors.length, label: f.label }))])), state: () => S(), run, ambush: (sort) => ambush(sort || 'swarm'), crypt: () => crypt, focus: () => focusIt && { id: focusIt.id, type: focusIt.type } },
   };
 }

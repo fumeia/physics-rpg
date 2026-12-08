@@ -25,6 +25,7 @@ for (const [W, H, phone] of [[1440, 900, false], [390, 844, true]]) {
   ck(`${tag}: the Camp shows bounties`, n >= 1, n);
   for (let k = 0; k < n; k++) {
     await T(() => window.__game.hub.open('spread')); await p.waitForTimeout(300);
+    const bid = await T((k) => document.querySelectorAll('#hub .hb-bounty[data-bounty]')[k].dataset.bounty, k);
     await T((k) => document.querySelectorAll('#hub .hb-bounty[data-bounty]')[k].click(), k); await p.waitForTimeout(900);
     const w = await T(`(${WIN})()`); if (!w) { ck(`${tag} bounty ${k + 1}: opens a window`, false); continue; }
     const xr = await T(`(${rect})(${JSON.stringify(w.x)})`);
@@ -36,6 +37,9 @@ for (const [W, H, phone] of [[1440, 900, false], [390, 844, true]]) {
     if (!phone) ck(`${tag} bounty ${k + 1}: B opens the formulas beside it, both readable`, cx.open && cx.text > 200 && cx.r <= wr.l + 2 && cx.w >= 380 && wr.w >= 500 && await T(`(${onTop})(${JSON.stringify(['#cx', cx.r / 2, H / 2])})`) && await T(`(${onTop})(${JSON.stringify([w.sel, wr.l + wr.w / 2, H / 2])})`), JSON.stringify({ cx, wr }));
     else { ck(`${tag} bounty ${k + 1}: B brings the formulas on top`, cx.open && cx.text > 200 && await T(`(${onTop})(${JSON.stringify(['#cx', 100, H / 2])})`), JSON.stringify(cx));
       await p.keyboard.press('KeyB'); await p.waitForTimeout(300); ck(`${tag} bounty ${k + 1}: B again goes back to the bounty`, await T(() => document.getElementById('cx').classList.contains('hidden')) && await T(`(${onTop})(${JSON.stringify([w.sel, W / 2, H / 2])})`)); }
+    if (!phone) { const want = await T((id) => window.__game.tower.bounties().find((x) => x.id === id)?.cid, bid);
+      if (want) { const t = await T(() => document.getElementById('cx-title').textContent), names = { qm: /quantum/i, 'solid-state': /solid/i, astrophysics: /astro/i };
+        ck(`${tag} bounty ${k + 1}: the formulas follow the bounty's course (${want})`, names[want]?.test(t), t); } }
     if (!(await T(() => document.getElementById('cx').classList.contains('hidden')))) { await p.keyboard.press('Escape'); await p.waitForTimeout(200); }
     if (k === 0) { await p.click(w.x); await p.waitForTimeout(400); ck(`${tag} bounty ${k + 1}: × closes it`, !(await T(`(${WIN})()`)), JSON.stringify(await T(`(${WIN})()`))); }
     else { await p.keyboard.press('Escape'); await p.waitForTimeout(400); ck(`${tag} bounty ${k + 1}: Esc closes it`, !(await T(`(${WIN})()`)), JSON.stringify(await T(`(${WIN})()`))); }

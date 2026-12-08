@@ -1510,29 +1510,35 @@ function mapHtmlCourses() {
 }
 // ---- formula drawer (left side, also while a problem is open) ----
 let codexOpen = false, codexBuiltFor = null;
-function codexEntries() {
-  const cx = codexByCourse[course.id];
+// the course the formula drawer shows: that of the open task (a card, a tower stop or bounty step, the tower floor), else the room's
+function codexCourse() {
+  const task = tower && (tower.modalOpen() || $('overlay').classList.contains('dock') || inTowerFloor) ? tower.taskCourse?.() : null; // a closed or abandoned stop does not count
+  const id = (current?.enc && encIndex.get(current.enc.id)?.course) || task || null;
+  return (id && findCourse(id)) || course;
+}
+function codexEntries(c = codexCourse()) {
+  const cx = codexByCourse[c.id];
   if (cx) return cx.entries;
   // no hand-made codex: collect every displayed equation of the course's lessons
   const seen = new Set(), out = [];
-  for (const r of course.rooms) for (const e of r.encounters) if (e.type === 'lesson') {
+  for (const r of c.rooms) for (const e of r.encounters) if (e.type === 'lesson') {
     const eqs = e.blocks.filter((b) => b.kind === 'eq' && !seen.has(b.tex)); let n = 0;
     for (const b of eqs) { seen.add(b.tex); n++; out.push({ group: r.title, title: eqs.length > 1 ? `${e.title} (${n})` : e.title, tex: b.tex, meaning: b.label || '', source: e.source?.[0]?.where || '' }); }
   }
   return out;
 }
 function buildCodex() {
-  const entries = codexEntries(), by = {};
+  const cc = codexCourse(), entries = codexEntries(cc), by = {};
   for (const e of entries) (by[e.group] ??= []).push(e);
   const render = (tex) => { try { return katex.renderToString(tex, { displayMode: true, throwOnError: false, strict: 'ignore' }); } catch { return tex; } };
-  $('cx-title').textContent = `Formulas: ${course.name}`;
+  $('cx-title').textContent = `Formulas: ${cc.name}`;
   $('cx-body').innerHTML = `<input id="cx-search" type="text" class="wide" placeholder="search (name, meaning, symbol)" autocomplete="off">` +
     Object.entries(by).map(([g, es]) => `<h3 class="cxg">${M(prettyText(g))}</h3>` + es.map((e) => {
       const q = (e.title + ' ' + (e.meaning || '') + ' ' + e.tex + ' ' + (e.when || '')).toLowerCase().replace(/"/g, '');
       return `<div class="cxe" data-q="${q}"><div class="cxt">${M(prettyText(e.title))}</div>${render(e.tex)}${e.meaning ? `<div class="cxm">${M(prettyText(e.meaning))}</div>` : ''}${M(whereHtml(e.tex, e.group + ' ' + e.title))}${e.when ? `<div class="cxm"><i>When:</i> ${M(e.when)}</div>` : ''}${e.source ? `<div class="src">${e.source}</div>` : ''}</div>`;
     }).join('')).join('');
   const s = $('cx-search'); s.onkeydown = (ev) => { if (ev.key === 'Escape') { closeCodex(); return; } ev.stopPropagation(); }; s.oninput = () => filterCodex(s.value);
-  codexBuiltFor = course.id;
+  codexBuiltFor = cc.id;
 }
 function filterCodex(q) {
   q = q.trim().toLowerCase();
@@ -1541,7 +1547,7 @@ function filterCodex(q) {
 }
 function openCodex() {
   if (tower?.codexBlocked()) { toast('Exam assist: no formula sheet on this floor (switch the assist level in the tower).'); return; }
-  codexOpen = true; if (codexBuiltFor !== course.id) buildCodex();
+  codexOpen = true; if (codexBuiltFor !== codexCourse().id) buildCodex();
   $('cx').classList.remove('hidden'); $('cx').scrollLeft = 0; player.unlock();
 }
 function closeCodex() {

@@ -1300,3 +1300,7 @@ input[type=checkbox], input[type=radio], input[type=range] { accent-color: var(-
   .hb-pname { font-size: 14px; letter-spacing: 0; }
 }
 @media (max-width: 640px) { .hb-next span { white-space: normal; line-height: 1.25; } .hb-place:last-child:nth-child(3n+1) { grid-column: 2; } }
+/* tower floor card: the attack-sort suits at full size (the #tower .ic rule shrank them) */
+#tower .tw-sort .ic { width: 40px; height: 40px; padding: 7px; }
+.tw-sort { grid-template-columns: 40px 1fr; padding: 6px 10px 6px 6px; } .tw-sort b { font-size: 16px; } .tw-sort small { font-size: 18px; }
+#tower .tw-btn .ic { width: 28px; height: 28px; } #tower .tw-badge .ic { width: 18px; height: 18px; }

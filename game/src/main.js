@@ -188,7 +188,7 @@ async function boot() {
   startEl.onclick = (ev) => { if (!ev.target.closest('#st-profile, #resume, #st-go, #st-run')) requestStart(); };
   // the top bar keeps only the hub button, level / XP and the gear (Phase 3); everything else is on the hub or behind a key
   $('btn-hub').onclick = () => (overlay === 'hub' ? closeOverlay() : openOverlay('hub'));
-  $('side-cx').onclick = () => toggleCodex(); $('cx-close').onclick = () => closeCodex();
+  $('side-cx').onclick = () => toggleCodex(); $('btn-fx').onclick = () => toggleCodex(); $('cx-close').onclick = () => closeCodex();
   $('ov-close').onclick = () => closeOverlay();
   $('debug-due').onclick = () => { store.makeAllDue(); refresh(); };
   $('debug-reset').onclick = () => { store.reset(); refresh(); };

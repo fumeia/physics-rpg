@@ -1428,3 +1428,8 @@ body.tt-on .tw-modal .tw-mcard { max-height: calc(100vh - 330px); }
 #tt-hl.nodim { box-shadow: none; }
 /* a page is open: toasts sit at the bottom, not over its title */
 #toast.low { top: auto; bottom: 28px; }
+/* the ⤢ button: the exercise panel (and the formula drawer) fill the whole screen; a second click restores them. Stated last and
+   with !important because the Phase 4 panel rules (#side, html[data-theme=light] #side { width: min(560px, 100vw) }) are more
+   specific than the old #side.max and only shifted the panel to the left edge */
+#side.max, html[data-theme=light] #side.max, body.touch #side.max, #cx.max, html[data-theme=light] #cx.max, body.touch #cx.max { top: 0 !important; bottom: 0 !important; left: 0 !important; right: 0 !important; width: 100% !important; max-width: none !important; height: auto !important; border-left: 0 !important; border-right: 0 !important; border-radius: 0; box-shadow: none !important; z-index: 12 !important; }
+#side.max #panel, #cx.max > *:not(button) { max-width: 960px; margin-left: auto; margin-right: auto; }

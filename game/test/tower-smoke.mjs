@@ -33,6 +33,11 @@ ck('one sealed door per card of the floor', doors.length >= 3 && await T(() => w
 const plain = doors.find((d) => !['duel', 'boss'].includes(d.sort));
 await T((id) => window.__game.tower.interact(`tw-door:${id}`), plain.id); await p.waitForTimeout(1200);
 ck('opening a door opens its card', await T(() => /show|open/.test(document.getElementById('panel')?.className || '') || document.body.classList.contains('p-side') || !!document.querySelector('#panel .bt-card, #panel h2, #panel h3')));
+// the ⤢ button fills the screen with the card and a second click restores it (it used to only shift the panel to the left)
+{ const w0 = await T(() => document.getElementById('side').getBoundingClientRect().width); await p.click('#side-max'); await p.waitForTimeout(200);
+  const r = await T(() => { const b = document.getElementById('side').getBoundingClientRect(); return { l: b.left, w: b.width, h: b.height }; });
+  ck('the card panel ⤢ fills the screen', r.l <= 1 && r.w >= 1270 && r.h >= 790, JSON.stringify(r));
+  await p.click('#side-max'); await p.waitForTimeout(200); ck('a second ⤢ restores the panel', Math.abs(await T(() => document.getElementById('side').getBoundingClientRect().width) - w0) < 2); }
 const h0 = await T(() => window.__game.tower.run().hearts);
 await T((id) => window.__game.finish(id, false, 0), plain.id); await p.waitForTimeout(300);
 ck('a failed card costs a heart', await T(() => window.__game.tower.run().hearts) === h0 - 1 && await T(() => document.querySelectorAll('#tw-hud .tw-hearts i.lost').length) === 1);

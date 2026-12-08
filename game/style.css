@@ -919,7 +919,7 @@ html[data-theme=light] .pt-simk { color: #a06a00; } html[data-theme=light] .pt-s
 .tw-seg i.mark::after { content: ''; position: absolute; left: -5px; top: -8px; width: 3px; height: 28px; background: var(--tw-crimson); }
 .tw-keyst { display: inline-flex; align-items: center; gap: 6px; font: 700 14px Cinzel, Georgia, serif; letter-spacing: .06em; text-transform: uppercase; padding: 4px 8px; border: 2px dashed #8a7a5a; color: #6a5a3a; }
 .tw-keyst.got { border-style: solid; border-color: var(--tw-gold); background: var(--tw-gold); color: var(--tw-ink); }
-.tw-sorts { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; margin: 0 0 14px; }
+.tw-sorts { display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 8px; margin: 0 0 14px; }
 .tw-sort { display: grid; grid-template-columns: 34px 1fr; grid-template-rows: auto auto; column-gap: 8px; align-items: center; padding: 6px 8px 6px 6px; border: 2px solid var(--tw-ink); background: #fbf5e6; }
 .tw-sort .ic { grid-row: span 2; width: 34px; height: 34px; padding: 6px; background: var(--sc); color: #fff; }
 .tw-sort b { font: 700 13px Cinzel, Georgia, serif; letter-spacing: .04em; } .tw-sort small { font: 700 16px 'Pixelify Sans', monospace; }

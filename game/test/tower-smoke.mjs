@@ -1,0 +1,75 @@
+// The Tower in the browser: overview from the top bar, a floor as a 3D crypt, a door opens its card, a wrong answer costs a heart,
+// a right one unseals the door, the weakness rune pick before a Duel, a boss floor with its timer, the campaign's Tower tab.
+// Usage: node test/tower-smoke.mjs
+import { createServer } from 'node:http'; import { readFile } from 'node:fs/promises'; import { extname, join, normalize } from 'node:path';
+import { chromium } from 'playwright-core';
+const root = new URL('..', import.meta.url).pathname; const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.woff2': 'font/woff2', '.png': 'image/png' };
+const server = createServer(async (q, res) => { try { const p = normalize(decodeURIComponent(new URL(q.url, 'http://x').pathname)); if (p === '/api/ping') { res.writeHead(200); return res.end('{"ok":false}'); } const f = await readFile(join(root, p === '/' ? 'index.html' : p)); res.writeHead(200, { 'content-type': types[extname(p)] || 'application/octet-stream' }); res.end(f); } catch { res.writeHead(404); res.end(); } }).listen(0);
+const b = await chromium.launch({ executablePath: process.env.CHROMIUM || '/opt/pw-browsers/chromium', args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const p = await b.newPage({ viewport: { width: 1280, height: 860 } }); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
+await p.goto(`http://127.0.0.1:${server.address().port}/index.html?test=1`); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForFunction(() => !!window.__game);
+let fails = 0; const ck = (n, c, x = '') => { if (!c) fails++; console.log(`${c ? 'PASS' : 'FAIL'} ${n} ${c ? '' : x}`); };
+await p.evaluate(() => document.getElementById('tut-skip')?.click()); await p.click('#st-go').catch(() => {}); await p.waitForTimeout(600); await p.evaluate(() => document.getElementById('tut-skip')?.click());
+const T = (f, a) => p.evaluate(f, a);
+
+// overview
+await p.click('#btn-tower'); await p.waitForTimeout(500);
+ck('the Tower button opens the tower overview', await p.isVisible('#tower .tw-col'));
+const qm = await T(() => window.__game.tower.towers().qm);
+ck('one floor per topic, boss floors between, a crown on top', qm.filter((f) => f.kind === 'floor').length >= 15 && qm.some((f) => f.kind === 'boss') && qm.at(-1).kind === 'crown', qm.length);
+ck('three course tabs, three hearts, the assist toggle', await T(() => document.querySelectorAll('#tower [data-twc]').length === 3 && document.querySelectorAll('#tower .tw-top .tw-hearts i:not(.lost)').length === 3 && document.querySelectorAll('#tower [data-assist]').length === 3));
+ck('every floor has a row in the tower', await T((n) => document.querySelectorAll('#tower [data-fl]').length === n, qm.length));
+ck('the floor card shows attack sorts and session options', await T(() => document.querySelectorAll('#tower .tw-sort').length >= 1 && !!document.querySelector('#tower [data-twgo="full"]') && !!document.querySelector('#tower [data-twgo="one"]')));
+await p.click('#tower [data-twc="astrophysics"]'); await p.waitForTimeout(200);
+ck('switching course redraws the tower', await T(() => document.getElementById('tower').classList.contains('c-astrophysics')));
+await p.click('#tower [data-twc="qm"]'); await p.waitForTimeout(200);
+
+// a full floor
+const f1 = qm[0].key;
+await p.click(`#tower [data-fl="${f1}"]`); await p.waitForTimeout(150); await p.click(`#tower [data-twgo="full"][data-twf="${f1}"]`); await p.waitForTimeout(2000);
+ck('entering a floor walks into the 3D crypt with the floor HUD', await T(() => window.__game.tower.inFloor() && !!document.querySelector('#tw-hud .tw-htl') && getComputedStyle(document.getElementById('tower')).display === 'none'));
+const doors = await T(() => window.__game.world().interactables.filter((x) => x.type === 'tw-door').map((x) => ({ id: x.ref.id, sort: x.ref.sort })));
+ck('one sealed door per card of the floor', doors.length >= 3 && await T(() => window.__game.tower.run().ids.length) >= doors.length, doors.length);
+const plain = doors.find((d) => !['duel', 'boss'].includes(d.sort));
+await T((id) => window.__game.tower.interact(`tw-door:${id}`), plain.id); await p.waitForTimeout(1200);
+ck('opening a door opens its card', await T(() => /show|open/.test(document.getElementById('panel')?.className || '') || document.body.classList.contains('p-side') || !!document.querySelector('#panel .bt-card, #panel h2, #panel h3')));
+const h0 = await T(() => window.__game.tower.run().hearts);
+await T((id) => window.__game.finish(id, false, 0), plain.id); await p.waitForTimeout(300);
+ck('a failed card costs a heart', await T(() => window.__game.tower.run().hearts) === h0 - 1 && await T(() => document.querySelectorAll('#tw-hud .tw-hearts i.lost').length) === 1);
+await T((id) => window.__game.finish(id, false, 0), plain.id); await p.waitForTimeout(300);
+ck('the same card costs at most one heart per run', await T(() => window.__game.tower.run().hearts) === h0 - 1);
+await T((id) => window.__game.finish(id, true, 10), plain.id); await p.waitForTimeout(600);
+ck('clearing the card unseals its door', await T((id) => window.__game.tower.crypt().doorState(id) === 'open', plain.id));
+ck('the HUD counts the cleared door', /1 of \d+/.test(await p.textContent('#tw-hud .tw-htl')));
+await T(() => window.__game.close?.()); await p.waitForTimeout(300);
+
+// the weakness rune before a Duel
+const duel = doors.find((d) => d.sort === 'duel') || (await T(() => window.__game.world().interactables.filter((x) => x.type === 'tw-door' && x.ref.sort === 'duel').map((x) => ({ id: x.ref.id }))))[0];
+if (duel) {
+  await T((id) => window.__game.tower.interact(`tw-door:${id}`), duel.id); await p.waitForTimeout(400);
+  ck('a Duel starts with the weakness rune pick', await T(() => document.querySelectorAll('.tw-weak .tw-rune').length >= 2));
+  await p.click('.tw-weak [data-rune="0"]'); await p.waitForTimeout(2300);
+  ck('after the rune the duel card opens', await T(() => !document.querySelector('.tw-modal')));
+  await T(() => window.__game.close?.());
+} else console.log('SKIP no duel door on floor 1');
+
+// leave, then a boss floor (forced) with its timer
+await T(() => window.__game.tower.end('left')); await p.waitForTimeout(1500);
+ck('leaving returns to the tower overview with a result', await T(() => !window.__game.tower.inFloor() && !!document.querySelector('#tower .tw-result')));
+const boss = qm.find((f) => f.kind === 'boss');
+await T((k) => window.__game.tower.enter(k, 'boss', { force: true }), boss.key); await p.waitForTimeout(2000);
+const t1 = await p.textContent('#tw-hud .tw-time b').catch(() => '');
+ck('a boss floor shows a countdown (2 min per point)', /^\d+:\d\d$/.test(t1.trim()), t1);
+ck('boss floor: doors are old-exam problems', await T(() => window.__game.world().interactables.filter((x) => x.type === 'tw-door').every((x) => x.ref.sort === 'boss')));
+await T(() => window.__game.tower.end('left')); await p.waitForTimeout(1200);
+
+// persistence and the campaign tab
+ck('tower state is stored (assist, the ended run)', await T(() => { const s = window.__game.tower.state(); return !!s && s.assist === 'standard' && !!s.run?.done; }));
+await p.keyboard.press('Escape'); await p.waitForTimeout(200);
+await p.keyboard.press('KeyC'); await p.waitForTimeout(300); await T(() => document.querySelector('[data-tab="tower"]')?.click()); await p.waitForTimeout(200);
+ck('the campaign has a Tower tab with one card per course', await T(() => document.querySelectorAll('.cp-towercard[data-tower]').length === 3));
+await p.click('.cp-towercard[data-tower="solid-state"]'); await p.waitForTimeout(400);
+ck('a tower card opens that tower', await T(() => document.getElementById('tower')?.classList.contains('c-solid-state') && getComputedStyle(document.getElementById('tower')).display !== 'none'));
+ck('no page errors', !errs.length, errs.join(' | '));
+await b.close(); server.close();
+console.log(fails ? `${fails} FAILED` : 'ALL PASS'); process.exit(fails ? 1 : 0);

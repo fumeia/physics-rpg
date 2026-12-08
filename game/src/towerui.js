@@ -47,6 +47,7 @@ export function createTower(ctx) {
     const lv = level().lv, prev = s.lv || 0; if (lv > prev) { s.lv = lv; changed = true; if (!quiet && prev) { gains.push(`${ic('starFull')} <b>Level up: ${lv}</b> · ${level().rank}`); levelBanner(lv); } }
     if (changed) save({ ...S(), keys: s.keys, bossWins: s.bossWins, relics: s.relics, lv: s.lv, init: s.init });
     for (const g of gains) ctx.toast(g, 6000);
+    if (changed && root && isOpen()) render();
     return gains;
   }
   function levelBanner(lv) { const b = document.createElement('div'); b.className = 'tw-lvup'; b.innerHTML = `<b>LEVEL ${lv}</b><span>${esc(level().rank)}</span>`; document.body.appendChild(b); ctx.sfx?.goal?.(); setTimeout(() => b.remove(), 2600); }
@@ -100,7 +101,7 @@ export function createTower(ctx) {
   function segBar(pct) { const n = 10, on = Math.round(pct * n); return `<span class="tw-seg">${Array.from({ length: n }, (_, i) => `<i class="${i < on ? 'on' : ''}${i === 6 ? ' mark' : ''}"></i>`).join('')}</span>`; }
   function cardHtml(cid) {
     const t = T()[cid], f = selected(cid), s = S(), due = dueSet(), st = TW.floorStatus(f, passed, (id) => due.has(id));
-    const res = lastResult ? `<div class="tw-result ${lastResult.cls}">${lastResult.html}</div>` : '';
+    const res = lastResult && (lastResult.key === f.key || !String(lastResult.key).includes("/") || String(lastResult.key).startsWith(f.cid + "/")) ? `<div class="tw-result ${lastResult.cls}">${lastResult.html}</div>` : '';
     let body = '';
     if (f.kind === 'crown') {
       body = `<h2><span class="tw-badge crown">${ic('crown')} CROWN</span>The full old exam</h2><p class="tw-lead">At the top of the ${COURSE[cid].tower}: a whole old exam under the real timer, graded 1 to 6 like the exam itself.</p>
@@ -264,8 +265,8 @@ export function createTower(ctx) {
   function runePick(e, go) {
     const ref = ctx.encIndex.get(e.id), reading = ctx.readingFor?.(e), s = S();
     const topic = ctx.campaign.topicOf(e.id), multi = floorNow && (floorNow.kind !== 'floor');
-    const labels = multi ? Object.values(ctx.campaign.topics().courses).flat().filter((t) => t.course === ref?.course && t.counted.length).map((t) => t.label) : null;
-    const opt = TW.runeOptions({ reading, readings: reading ? ctx.readingsOf(ref.course) : [], topicLabel: multi ? topic?.label : null, topicLabels: labels, many: s.relics.lens ? 2 : 3, seed: [...e.id].reduce((a, c) => a * 33 + c.charCodeAt(0), 5) });
+    const labels = Object.values(ctx.campaign.topics().courses).flat().filter((t) => t.course === ref?.course && t.counted.length).map((t) => t.label);
+    const opt = TW.runeOptions({ reading, readings: reading ? ctx.readingsOf(ref.course) : [], topicLabel: topic?.label || null, topicLabels: labels, many: s.relics.lens ? 2 : 3, seed: [...e.id].reduce((a, c) => a * 33 + c.charCodeAt(0), 5) });
     if (!opt) { go(); return; }
     const so = TW.SORTS[TW.sortOf(e)];
     openModal(`<div class="tw-mhead" style="--sc:${so.color}">${spriteSvg(enemyOf(e, ref?.course), 72)}<div><small>${ic(so.icon)} ${so.name} · weakness</small><b>${reading ? 'Which part of the script breaks it?' : 'Which topic is this?'}</b><span>${esc(plain(e.title))}</span></div></div>
@@ -330,7 +331,7 @@ export function createTower(ctx) {
       patchRun((x) => { x.done = why; x.end = Date.now(); });
       const f = floorOf(r.floor), st = f && f.doors.length ? TW.floorStatus(f, passed) : null;
       const cls = why === 'retreat' || why === 'time' ? 'bad' : 'good';
-      lastResult = { cls, html: `<b>${{ retreat: `${ic('heart')} Retreat`, time: `${ic('timer')} Time is up`, stairs: `${ic('stairs')} Back from the floor`, one: `${ic('door')} One door done`, left: `${ic('stairs')} You left the floor`, portal: `${ic('portal')} Through the portal` }[why] || 'Floor run over'}</b><span>${cleared} door${cleared === 1 ? '' : 's'} cleared · ${gained >= 0 ? '+' : '−'}${Math.abs(gained)} XP · ${r.hearts} of ${r.max} hearts left${st ? ` · floor ${Math.round(100 * st.pct)} %${st.clear ? ' · cleared' : ''}` : ''}</span>` };
+      lastResult = { key: r.floor, cls, html: `<b>${{ retreat: `${ic('heart')} Retreat`, time: `${ic('timer')} Time is up`, stairs: `${ic('stairs')} Back from the floor`, one: `${ic('door')} One door done`, left: `${ic('stairs')} You left the floor`, portal: `${ic('portal')} Through the portal` }[why] || 'Floor run over'}</b><span>${cleared} door${cleared === 1 ? '' : 's'} cleared · ${gained >= 0 ? '+' : '−'}${Math.abs(gained)} XP · ${r.hearts} of ${r.max} hearts left${st ? ` · floor ${Math.round(100 * st.pct)} %${st.clear ? ' · cleared' : ''}` : ''}</span>` };
     }
     closeModal(); settle();
     if (silent) return;

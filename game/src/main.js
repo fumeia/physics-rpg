@@ -676,7 +676,7 @@ window.addEventListener('encounter-done', (ev) => { if (sideq && ev.detail?.id) 
 // ---- the Tower (towerui.js): its floors open in a 3D crypt corridor (rooms/crypt.js); the cards open in the usual panel
 function initTower() {
   tower = createTower({ store, encIndex, campaign, M, toast, sfx, links: () => linksData, board: () => sideq?.board(sheetsByCourse, sheetDue, 40) || [],
-    readingFor: (enc) => readingFor(enc), readingsOf: (cid) => scriptCards(cid), isLocked: (id) => { const e = encIndex.get(id)?.enc; return !e || isLocked(e); },
+    readingFor: (enc) => readingForAny(enc), readingsOf: (cid) => scriptCards(cid), isLocked: (id) => { const e = encIndex.get(id)?.enc; return !e || isLocked(e); },
     units: () => unitsDuel.items || [], blitz: (cid) => banks[cid]?.questions || [],
     formulas: (cid) => [...cards.deck(catalog, () => true).filter((c) => c.course === cid), ...(cid === 'qm' ? forgeItems.map((f) => ({ key: `forge:${f.id}`, label: f.name, tex: f.tex, roomTitle: 'Formula forge', room: '' })) : [])],
     enterFloor: (spec) => enterTowerFloor(spec), leaveFloor: () => { inTowerFloor = false; player.bounds = null; loadNexus({ silent: true }); },
@@ -982,7 +982,6 @@ function compactMenuHtml() {
   const d = store.dueReviews().length, open = mistakes().filter((x) => x.open).length;
   const big = (m, title, sub) => `<button class="bigbtn" data-m="${m}"><b>${title}</b><span>${sub}</span></button>`;
   return `<div class="menu menu6">${campaign ? big('run', campaign.chipText(), `${campaign.startLine()} (R)`) + (campaign.isSetup() ? big('campaign', `Campaign: ${campaign.behindText()}`, 'today\u2019s run, progress, trophies and stats (C)') : big('quick', 'Quick session', 'one exercise, about 10 minutes, without setting anything up (Q)')) : ''}
-    ${tower ? big('tower', 'The Tower', 'climb the topics floor by floor: doors, bosses, the crown (U)') : ''}
     ${big('study', 'Practice', `sheets, drills, mistakes${open ? ` (${open} open)` : ''}, explain-it, your pile${d ? ` \u00b7 ${d} respawn${d > 1 ? 's' : ''} due` : ''} (V)`)}
     ${big('exam', 'Exam hall', 'old exams under the timer, with a grade (X)')}
     ${big('map', 'Map', 'rooms and route, the Nexus, connections between topics (Shift+M)')}

@@ -12,7 +12,7 @@ ck('start screen carries the plan for today', (await p.textContent('#st-plan')).
 await p.evaluate(() => document.getElementById('tut-skip')?.click());
 await p.click('#st-go').catch(() => {}); await p.waitForTimeout(600); await p.evaluate(() => document.getElementById('tut-skip')?.click()); await p.keyboard.press('Escape');
 const vis = await p.evaluate(() => [...document.querySelectorAll('#hud .tr > .chip.btn')].filter((x) => getComputedStyle(x).display !== 'none').map((x) => x.id));
-ck('compact top bar: run, campaign, menu, gear (no setup step any more)', ['btn-run', 'btn-campaign', 'btn-menu', 'btn-gear'].every((x) => vis.includes(x)) && vis.length === 4, vis.join());
+ck('compact top bar: tower, run, campaign, menu, gear (no setup step any more)', ['btn-tower', 'btn-run', 'btn-campaign', 'btn-menu', 'btn-gear'].every((x) => vis.includes(x)) && vis.length === 5, vis.join());
 ck('old buttons still exist (hidden, shortcuts kept)', await p.evaluate(() => !!document.getElementById('btn-pile') && !!document.getElementById('btn-exam')));
 await p.keyboard.press('KeyC'); await p.waitForTimeout(300);
 ck('the campaign opens straight away: no placement by lecture week', !(await p.isVisible('#cp-setup-ok')) && await p.evaluate(() => document.querySelectorAll('.cp-node').length > 0));

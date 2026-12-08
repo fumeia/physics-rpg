@@ -14,9 +14,9 @@ await p.click('#st-go').catch(() => {}); await p.waitForTimeout(600); await p.ev
 await p.keyboard.press('KeyC'); await p.waitForTimeout(500);
 const tab = (t) => p.evaluate((k) => document.querySelector(`[data-tab="${k}"]`)?.click(), t).then(() => p.waitForTimeout(250));
 const body = () => p.evaluate(() => document.getElementById('ov-body').innerText);
-ck('six tabs: Today, Progress, Trophies, Exam dungeon, Extras, Stats', await p.evaluate(() => [...document.querySelectorAll('.cp-tab')].map((b) => b.dataset.tab).join() === 'today,progress,trophies,dungeon,more,stats'));
+ck('six tabs: Today, Progress, Trophies, Tower, Extras, Stats', await p.evaluate(() => [...document.querySelectorAll('.cp-tab')].map((b) => b.dataset.tab).join() === 'today,progress,trophies,tower,more,stats'));
 ck('the campaign opens on Today with the run', await p.evaluate(() => document.querySelector('.cp-tab.cur')?.dataset.tab === 'today' && document.querySelectorAll('.cp-node').length > 0));
-for (const t of ['today', 'progress', 'trophies', 'dungeon', 'more', 'stats']) { await tab(t); const tx = await body(); ck(`${t}: no minutes a day, no hours left, no weekly boss`, !/min a day|min\/day|h left|Weekly boss|Warden/.test(tx), tx.slice(0, 160)); }
+for (const t of ['today', 'progress', 'trophies', 'tower', 'more', 'stats']) { await tab(t); const tx = await body(); ck(`${t}: no minutes a day, no hours left, no weekly boss`, !/min a day|min\/day|h left|Weekly boss|Warden/.test(tx), tx.slice(0, 160)); }
 await tab('progress');
 const cells = await p.evaluate(() => [...document.querySelectorAll('.cp-ptab tbody tr')].map((r) => [...r.querySelectorAll('td')].map((td) => td.textContent)));
 ck('progress table: 3 courses x (5 kinds + all)', cells.length === 3 && cells.every((r) => r.length === 6), JSON.stringify(cells));

@@ -139,3 +139,32 @@ Earlier feedback on the mockups (in `docs/mockups/`):
 - **For Phase 2:** floors = `topics().courses[cid]` (use `t.n`). Boss floors can take `t.exam` of 3-4 consecutive topics. The crown is
   the exam hall plus astro `full-exams`. Two QM topics (wkb, born-partial-waves) and solid-state superconductivity have no cards yet,
   so skip or grey them. `campaign.json` (week config) is no longer read for weeks, only for `courses[c].short`.
+
+### Phase 2: the Tower (2026-12-08)
+- **Where:** `game/src/tower.js` (pure rules, no DOM), `game/src/towerui.js` (overview, floor runs, HUD, modals), `game/src/rooms/crypt.js`
+  (the 3D corridor), tower CSS at the end of `game/style.css` (`.tw-*`, `#tw-hud`, `.cp-tower*`), pixel fonts in `game/fonts/` (OFL).
+  Smoke: `node game/test/tower-smoke.mjs`; screenshots: `node game/test/tower-shots.mjs` writes `docs/shots/tower/`.
+- **Towers:** `buildTowers(topics, encOf)`: one tower per course, floors = topics with cards in `t.n` order; after every 3 floors a boss
+  floor (`cid/boss-<topicId>`) with the old-exam bosses (`t.exam`, type boss) of those floors; the crown (`cid/crown`) is the exam hall plus
+  astro `full-exams`. Topics without cards are skipped. A floor key needs 70 % of its counted cards passed (`CLEAR`); a boss floor
+  opens with 2 of its 3 keys ("Challenge it anyway" forces it). Boss timer = 2 min per point (points = boss `minutes / 2`).
+- **Attack sorts** (`SORTS`, `sortOf(e)`): Fog (lesson/reading), Swarm (quiz), Duel (calc), Ritual (derivation), Warden (sheet),
+  Contraption (lab/sim), Gamble (Fermi), Trap (units), Rune (formula recall), Boss. Each has an icon (`icons.js`, also `drawIcon` for canvas)
+  and a colour used on tiles, 3D door seals and plaques.
+- **Rules:** 3 hearts (+1 with the Vial relic); the first wrong answer or failed card per card per run costs one heart (battle.js `setHooks`
+  reports wrong answers and hints); 0 hearts = retreat. Relics drop on boss wins in order (vial, quill, aegis, lens, lantern, laurel).
+  Signboards (reading cards) light a torch = one free hint on that floor. XP: key +50, boss +120, weakness rune +10, echo +12; Exam assist
+  doubles card XP, costs a heart per hint and closes the formula sheet; Training opens it and refunds hints. Duels and bosses start with a
+  weakness-rune pick (the right rune is the cited script reading, distractors are nearby readings, else topic labels).
+  Ambushes every ~15 m walked (echo of a due card, or a quick Swarm/Trap/Rune fight). Session options: full floor, one door, lazy day
+  (signboards and the rune shrine), boss attempt / one problem; the mixed hall shuffles due cards and cards from cleared floors.
+- **State:** store flag `tower` = `{assist, keys, relics, bossWins, lv, cur, sel, run, init}`: all maps of timestamps or last-write values,
+  no summed counters, so `merge.js` keeps it (last write wins). XP goes through `store.addXp` as before. Achievements: `stats.dungeons` /
+  `dungeonClears` now count boss-floor entries and wins.
+- **Entry points:** top-bar `#btn-tower` (also in the compact bar), key U, the campaign's Tower tab (replaced the old "Exam dungeon":
+  `enterDungeon`/`dungeonHtml`/`settleDungeon` are gone). In a floor: E or click a door, Q leaves, U back to the tower.
+  `window.__game.tower` has a test API (`open, enter, towers, run, state, crypt, interact, its, end, ambush`).
+- **For Phase 3:** the 3D floors reuse `world.js` with a fake room `tower:<key>` (main.js `enterTowerFloor`); `player.bounds` clamps the
+  corridor. Open ends: no sound design of its own, the overview tower shows ~10 floors at a time (it scrolls), mobile layout is basic
+  (single column under 900 px), the crown hall's exam sets are plain doors (no special crown scene). Pre-existing smoke failures (404 on
+  optional `guides.json` in exam-smoke and pile-smoke) are unrelated.

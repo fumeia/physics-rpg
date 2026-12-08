@@ -171,7 +171,7 @@ export function buildCrypt(world, spec) {
   const N = 260, dp = new Float32Array(N * 3), base = new Float32Array(N * 3);
   for (let i = 0; i < N; i++) { base[i * 3] = (R() - 0.5) * (W - 0.4); base[i * 3 + 1] = R() * H; base[i * 3 + 2] = z0 - R() * L; }
   dp.set(base); const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.BufferAttribute(dp, 3));
-  const dust = new THREE.Points(dg, keep(new THREE.PointsMaterial({ color: spec.light ? 0x8a6a40 : 0xffd9a0, size: 0.03, transparent: true, opacity: spec.light ? 0.5 : 0.7, depthWrite: false }))); dust.frustumCulled = false; group.add(dust);
+  const dust = new THREE.Points(dg, keep(new THREE.PointsMaterial({ color: spec.light ? 0x8a6a40 : 0xffd9a0, size: 0.018, transparent: true, opacity: spec.light ? 0.5 : 0.7, depthWrite: false }))); dust.frustumCulled = false; group.add(dust);
 
   for (const it of its) world.interactables.push(it);
   world.scene.add(group);

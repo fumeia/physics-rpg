@@ -1,4 +1,4 @@
-// The Tower in the browser: overview from the top bar, a floor as a 3D crypt, a door opens its card, a wrong answer costs a heart,
+// The Tower in the browser: overview by key U, a floor as a 3D crypt, a door opens its card, a wrong answer costs a heart,
 // a right one unseals the door, the weakness rune pick before a Duel, a boss floor with its timer, the campaign's Tower tab.
 // Usage: node test/tower-smoke.mjs
 import { createServer } from 'node:http'; import { readFile } from 'node:fs/promises'; import { extname, join, normalize } from 'node:path';
@@ -13,8 +13,8 @@ await p.evaluate(() => document.getElementById('tut-skip')?.click()); await p.cl
 const T = (f, a) => p.evaluate(f, a);
 
 // overview
-await p.click('#btn-tower'); await p.waitForTimeout(500);
-ck('the Tower button opens the tower overview', await p.isVisible('#tower .tw-col'));
+await p.keyboard.press('KeyU'); await p.waitForTimeout(500);
+ck('the U key opens the tower overview', await p.isVisible('#tower .tw-col'));
 const qm = await T(() => window.__game.tower.towers().qm);
 ck('one floor per topic, boss floors between, a crown on top', qm.filter((f) => f.kind === 'floor').length >= 15 && qm.some((f) => f.kind === 'boss') && qm.at(-1).kind === 'crown', qm.length);
 ck('three course tabs, three hearts, the assist toggle', await T(() => document.querySelectorAll('#tower [data-twc]').length === 3 && document.querySelectorAll('#tower .tw-top .tw-hearts i:not(.lost)').length === 3 && document.querySelectorAll('#tower [data-assist]').length === 3));
@@ -66,9 +66,9 @@ await T(() => window.__game.tower.end('left')); await p.waitForTimeout(1200);
 // persistence and the campaign tab
 ck('tower state is stored (assist, the ended run)', await T(() => { const s = window.__game.tower.state(); return !!s && s.assist === 'standard' && !!s.run?.done; }));
 await p.keyboard.press('Escape'); await p.waitForTimeout(200);
-await p.keyboard.press('KeyC'); await p.waitForTimeout(300); await T(() => document.querySelector('[data-tab="tower"]')?.click()); await p.waitForTimeout(200);
-ck('the campaign has a Tower tab with one card per course', await T(() => document.querySelectorAll('.cp-towercard[data-tower]').length === 3));
-await p.click('.cp-towercard[data-tower="solid-state"]'); await p.waitForTimeout(400);
+await p.keyboard.press('KeyH'); await p.waitForTimeout(300);
+ck('the hub has one tower card per course', await T(() => document.querySelectorAll('#hub .hb-card[data-hb^="tower:"]').length === 3));
+await p.click('#hub [data-hb="tower:solid-state"]'); await p.waitForTimeout(400);
 ck('a tower card opens that tower', await T(() => document.getElementById('tower')?.classList.contains('c-solid-state') && getComputedStyle(document.getElementById('tower')).display !== 'none'));
 ck('no page errors', !errs.length, errs.join(' | '));
 await b.close(); server.close();

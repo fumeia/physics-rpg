@@ -1030,7 +1030,7 @@ html[data-theme=light] #hub { background-image: radial-gradient(rgba(60,40,10,.0
 .hb-tool .ic { width: 22px; height: 22px; } .hb-tool:hover { border-color: var(--hb-gold) !important; color: var(--hb-gold); }
 /* the spread: six cards, fanned */
 .hb-spread { flex: 1; display: flex; justify-content: center; align-items: center; gap: clamp(12px, 1.6vw, 26px); padding: 10px 24px; min-height: 0; }
-.hb-card { --h: clamp(250px, 42vh, 350px); position: relative; width: calc(var(--h) * .6); height: var(--h); flex: none; padding: 8px !important; background: var(--hb-card) !important; color: var(--hb-ink) !important;
+.hb-card { --h: clamp(250px, 42vh, 350px); position: relative; box-sizing: border-box; width: min(calc(var(--h) * .6), calc((100vw - 240px) / 6)); height: var(--h); flex: none; padding: 8px !important; background: var(--hb-card) !important; color: var(--hb-ink) !important;
   transform: rotate(var(--r)) translateY(var(--y)); box-shadow: 0 10px 0 rgba(0,0,0,.28); transition: transform .18s ease, box-shadow .18s ease; }
 .hb-card:hover, .hb-card:focus-visible { transform: rotate(0deg) translateY(calc(var(--y) - 16px)); box-shadow: 0 22px 0 rgba(0,0,0,.22); z-index: 2; outline: none; }
 .hb-card:focus-visible .hb-in { outline-color: var(--hb-gold); }
@@ -1118,3 +1118,4 @@ details.cp-settings { margin-top: 18px; } details.cp-settings > summary { cursor
 #hud .tr .hud-btn.touch-only { display: none; } body.touch #hud .tr .hud-btn.touch-only { display: inline-flex; }
 html[data-theme=light] .p-exam, html[data-theme=light] .p-quick, html[data-theme=light] .p-missions, html[data-theme=light] .p-feynman { --pc: #8a6d1f; }
 html[data-theme=light] .p-mistakes { --pc: #5d6b5b; } html[data-theme=light] .p-drills { --pc: #a0612a; } html[data-theme=light] .p-mix { --pc: #2f7f63; } html[data-theme=light] .p-calib, html[data-theme=light] .p-pile { --pc: #2f6f9a; }
+.hud-btn, #hud .tr #xp, #hud .tr #reviews { pointer-events: auto; }

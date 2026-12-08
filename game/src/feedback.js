@@ -30,7 +30,7 @@ export const sfx = {
 const shown = (e) => { const st = getComputedStyle(e); if (st.display === 'none' || st.visibility === 'hidden') return null; const r = e.getBoundingClientRect(); return r.width && r.height && r.bottom > 0 && r.top < innerHeight ? r : null; };
 function obstacles() {
   const out = [];
-  for (const e of document.querySelectorAll('button, a[href], input, select, textarea, .hud-btn, #xp, .tw-lv, .hb-title, #reviews.review')) {
+  for (const e of document.querySelectorAll('button, a[href], input, select, textarea, .hud-btn, #xp, .tw-lv, .hb-title b, .hb-title span, #reviews.review')) {
     const r = shown(e); if (!r) continue;
     const h = document.elementFromPoint(Math.min(innerWidth - 1, Math.max(0, r.left + r.width / 2)), Math.min(innerHeight - 1, Math.max(0, r.top + r.height / 2)));
     if (h && !e.contains(h) && !h.contains(e)) continue; // covered by a panel: not visible, not in the way
@@ -44,7 +44,7 @@ export function floatXp(n) {
   el.style.visibility = 'hidden'; el.style.left = '0px'; el.style.top = '0px'; document.body.appendChild(el);
   const w = el.offsetWidth, h = el.offsetHeight, $ = (q) => document.querySelector(q), c = [];
   const hub = $('#hub'), tower = $('#tower');
-  if (hub && shown(hub)) { const t = $('.hb-title'), r = t && shown(t); if (r) c.push([r.right + 18, r.top + r.height / 2 - h / 2, -16], [r.left, r.bottom + 10, 16]); }
+  if (hub && shown(hub)) { for (const q of ['.hb-title span', '.hb-title b']) { const t = $(q), r = t && shown(t); if (r) c.push([r.right + 16, r.top + r.height / 2 - h / 2, -8]); } }
   else if (tower && shown(tower)) { const lv = $('.tw-lv'), r = lv && shown(lv); if (r) c.push([r.left, r.bottom + 14, 22], [r.right + 14, r.top, 0]); }
   else { const xp = $('#xp'), bar = $('#hud .tr'), r = xp && shown(xp), b = bar && shown(bar); if (r && b) c.push([r.left + r.width / 2 - w / 2, b.bottom + 10, 28], [b.left - w - 14, b.top + b.height / 2 - h / 2, 0]); }
   c.push([innerWidth / 2 - w / 2, innerHeight * 0.3, -30]);

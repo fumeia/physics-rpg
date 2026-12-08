@@ -1456,3 +1456,22 @@ body.tt-on .tw-modal .tw-mcard { max-height: calc(100vh - 330px); }
 .tw-mcard > .tw-mhead { padding-right: 44px; }
 #tt .tt-tr { display: inline-flex; align-items: center; gap: 12px; }
 #tt .tt-x { width: 34px; height: 34px; font-size: 22px; }
+/* working windows (tower stops, bounty steps, duels; a quest stop's practice page) dock on the right like the card panel, with no
+   backdrop; the formula drawer opens on the left above them, so both stay readable. Only .confirm keeps the dimmed backdrop. */
+#cx { z-index: 9; }
+.tw-modal:not(.confirm) { inset: 0 0 0 auto; width: min(620px, 100vw); background: none; display: block; }
+.tw-modal:not(.confirm) .tw-mcard { width: 100%; height: 100%; max-height: none; box-sizing: border-box; padding-top: 60px; overflow-y: auto; }
+body.tt-on .tw-modal:not(.confirm) .tw-mcard { height: auto; max-height: calc(100vh - 330px); }
+.tw-mcard > .tw-mtools { position: absolute; top: 10px; right: 10px; left: 10px; display: flex; justify-content: flex-end; gap: 8px; z-index: 2; }
+.tw-mcard > .tw-mtools .tw-mx { position: static; }
+.tw-mfx { height: 40px; padding: 0 12px; background: transparent; border: 2px solid var(--tw-ink, #1b1b1b); color: var(--tw-ink, #1b1b1b); font: 700 15px var(--f-title, Cinzel, serif); border-radius: 0; cursor: pointer; }
+.tw-mcard > .tw-mhead { padding-right: 0; }
+#overlay.dock { inset: 0 0 0 auto; width: min(780px, 100vw); background: none; align-items: stretch; justify-content: stretch; }
+#overlay.dock .ov-card { width: 100%; max-height: none; height: 100%; box-sizing: border-box; }
+@media (min-width: 1100px) { #overlay.dock { width: min(780px, calc(100vw - 490px)); } } /* room for the formulas on the left */
+/* phone: the overlay head fits the screen, so its × stays visible (the title wraps smaller instead of pushing the buttons out) */
+@media (max-width: 560px) {
+  .ov-card .ov-head { gap: 6px; padding-left: 10px; padding-right: 10px; }
+  .ov-head #ov-title { min-width: 0; font-size: 17px; letter-spacing: .04em; overflow-wrap: anywhere; }
+  .ov-head #ov-back, .ov-head .ov-btns { flex: 0 0 auto; }
+}

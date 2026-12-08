@@ -343,12 +343,15 @@ export function createTower(ctx) {
       const me = modal; setTimeout(() => { if (modal !== me) return; closeModal(); go(); }, hit ? 900 : 1900); // not when something else (the tutorial, a stop) replaced it
     }));
   }
-  // every tower popup (bounty steps, mode stops, duels and their rune pick, ambushes, the oracle) has a × in its top-right corner,
-  // closes with Esc (main.js) and with a click on the dimmed backdrop around the card
+  // every tower popup (bounty steps, mode stops, duels and their rune pick, ambushes, the oracle) has a × in its top-right corner
+  // and closes with Esc (main.js). They are working windows: docked on the right like the card panel, with no backdrop, so the
+  // formula drawer (B or the Formulas button in the window) opens beside them. Only a pure confirmation (cls 'confirm') keeps
+  // the dimmed full-screen backdrop, and a click on it closes it.
   function openModal(html, cls = '') {
     closeModal(); modal = document.createElement('div'); modal.className = `tw-modal ${cls}`;
-    modal.innerHTML = `<div class="tw-mcard"><button class="tw-mx" type="button" title="Close (Esc)" aria-label="Close">×</button>${ctx.M(html)}</div>`;
-    const me = modal; me.addEventListener('click', (ev) => { if (modal !== me) return; if (ev.target === me || ev.target.closest('.tw-mx')) closeModal(); });
+    const fx = /\bconfirm\b/.test(cls) ? '' : '<button class="tw-mfx" type="button" data-twfx title="Formula drawer (B)">Σ Formulas (B)</button>';
+    modal.innerHTML = `<div class="tw-mcard"><div class="tw-mtools">${fx}<button class="tw-mx" type="button" title="Close (Esc)" aria-label="Close">×</button></div>${ctx.M(html)}</div>`;
+    const me = modal; me.addEventListener('click', (ev) => { if (modal !== me) return; if (ev.target.closest('[data-twfx]')) { ctx.toggleFormulas?.(); return; } if (ev.target === me || ev.target.closest('.tw-mx')) closeModal(); });
     document.body.appendChild(modal); ctx.onModal?.(true); return modal;
   }
   function closeModal() { if (modal) { modal.remove(); modal = null; ctx.onModal?.(false); setTimeout(() => { if (!modal) syncDoors(); }, 0); } }
@@ -631,9 +634,9 @@ export function createTower(ctx) {
   function stopPage(step, done) {
     const m = step.mode;
     if (m === 'derivs') { const id = pickItems(step, 'derivs', 1)[0]; if (!id) return noItems(step, done); const d = P().items.derivs.get(id), t0 = (store.val('derivs', {}) || {})[d.id]?.t || 0;
-      setPending({ kind: 'poll', step, done, test: () => ((store.val('derivs', {}) || {})[d.id]?.t || 0) > t0 }); closeModal(); ctx.openTab?.('derivs', { id: d.id, mode: 'ladder' }); ctx.toast(`${ic('ritual')} <b>Altar</b>: climb one rung of “${esc(plain(d.title))}”. The stop clears when you pass it.`, 5000); return; }
-    if (m === 'missions') { const n0 = ctx.missionsDone?.() || 0; setPending({ kind: 'poll', step, done, test: () => (ctx.missionsDone?.() || 0) > n0 }); closeModal(); ctx.openMissions?.(); ctx.toast(`${ic('board')} <b>Notice board</b>: finish one of today's missions.`, 4500); return; }
-    const n0 = (store.val('exam-hist', []) || []).length; setPending({ kind: 'poll', step, done, test: () => (store.val('exam-hist', []) || []).length > n0 }); closeModal(); ctx.openExam(step.cid || null); ctx.toast(`${ic('crown')} <b>The Crown</b>: a full old exam on the clock. Hand it in to clear the stop.`, 5000);
+      setPending({ kind: 'poll', step, done, test: () => ((store.val('derivs', {}) || {})[d.id]?.t || 0) > t0 }); closeModal(); ctx.openTab?.('derivs', { id: d.id, mode: 'ladder' }); ctx.dockOverlay?.(); ctx.toast(`${ic('ritual')} <b>Altar</b>: climb one rung of “${esc(plain(d.title))}”. The stop clears when you pass it.`, 5000); return; }
+    if (m === 'missions') { const n0 = ctx.missionsDone?.() || 0; setPending({ kind: 'poll', step, done, test: () => (ctx.missionsDone?.() || 0) > n0 }); closeModal(); ctx.openMissions?.(); ctx.dockOverlay?.(); ctx.toast(`${ic('board')} <b>Notice board</b>: finish one of today's missions.`, 4500); return; }
+    const n0 = (store.val('exam-hist', []) || []).length; setPending({ kind: 'poll', step, done, test: () => (store.val('exam-hist', []) || []).length > n0 }); closeModal(); ctx.openExam(step.cid || null); ctx.dockOverlay?.(); ctx.toast(`${ic('crown')} <b>The Crown</b>: a full old exam on the clock. Hand it in to clear the stop.`, 5000);
   }
   function setPending(p) { pending = { ...p, at: Date.now() }; clearInterval(pollIv); if (p.kind === 'poll') pollIv = setInterval(() => { if (!pending || pending.kind !== 'poll') { clearInterval(pollIv); return; } if (pending.test()) { const x = pending; pending = null; clearInterval(pollIv); finishStop(x.step, x.done, true); } }, 1000); }
   window.addEventListener('encounter-done', (ev) => {

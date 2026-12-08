@@ -699,6 +699,7 @@ function initTower() {
     // Phase 5: the content the quest stops are made of (quests.js buildPools) and the pages some stops open
     pools: () => questPools(),
     openQueue: (ids, label, startId) => { queueLabel = label; pileQueue = ids; closeOverlay(true); openById(startId); player.enabled = true; },
+    toggleFormulas: () => toggleCodex(), dockOverlay: () => $('overlay').classList.add('dock'), // a quest stop's practice page is a working window: docked right, the formulas beside it
     openTab: (t, arg) => { derivStart = t === 'derivs' ? arg || null : null; summaryStart = t === 'summary' ? arg || null : null; openOverlay('pile'); renderStudy(t); derivStart = null; summaryStart = null; }, openMissions: () => openOverlay('missions'), missionsDone: () => Object.keys(store.missionsOf(todayStr()).done || {}).length,
     weakCards: () => { const out = []; for (const w of weakSpots(encIndex, 4)) { const [c, sl] = w.key.split('/'), r = findRoom(c, sl); for (const e of r?.encounters || []) if (core(e) && store.isSolved(e.id) && !store.isPassed(e.id)) out.push(e.id); for (const e of r?.encounters || []) if (core(e) && !store.isPassed(e.id) && !isLocked(e) && !out.includes(e.id) && out.length < 6) out.push(e.id); } return out; },
     forgeGrade: (id, ok) => forgeGrade(id, ok), onChange: () => { refresh(); hub?.render(); } });
@@ -1381,6 +1382,7 @@ function updatePrompt() {
   else el.textContent = `[E] ${t.spec.label}: ${t.spec.blurb}`;
 }
 function onKey(e) {
+  if (e.code === 'Escape' && !codexOpen && !current && tower?.modalOpen()) { tower.closeModal(); return; } // a tower window sits on top (also of the Camp): Esc closes it first, also while typing in it
   if (e.code === 'Escape' && (overlay || codexOpen)) { codexOpen ? closeCodex() : closeOverlay(); return; } // also while typing in the codex search
   if (['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
   if (e.code === 'Escape') {
@@ -1392,6 +1394,7 @@ function onKey(e) {
   if ((e.code === 'KeyT' || e.code === 'KeyU') && !tut && !current && tower) { overlay === 'tower' ? closeOverlay() : openOverlay('tower'); return; } // T: the tower (U kept as an alias)
   if (e.code === 'KeyH' && !tut && !current && hub) { if (overlay === 'hub' && hub.view() === 'spread') closeOverlay(); else openOverlay('hub'); return; } // H: the hub (from anywhere)
   if (e.code === 'KeyQ' && !tut && !current && inTowerFloor && !overlay) { tower.endRun('left'); return; }
+  if (e.code === 'KeyB' && !tut && tower?.modalOpen()) { toggleCodex(); return; } // the formulas open beside a tower window
   if (tower?.modalOpen()) return;
   if (e.code === 'KeyK' && !tut && !current) { connectionsHere(); return; }
   if (e.code === 'KeyP' && !tut && !current) { overlay === 'profile' ? closeOverlay() : openOverlay('profile'); return; }
@@ -1484,7 +1487,7 @@ function openOverlayWhenFree(kind) { if (current) pendingOverlay = kind; else op
 function closeOverlay(silent) {
   if (stopExam) { stopExam(); stopExam = null; }
   tower?.hide(); hub?.hide();
-  overlay = null; ovStack.length = 0; $('overlay').style.display = 'none';
+  overlay = null; ovStack.length = 0; $('overlay').style.display = 'none'; $('overlay').classList.remove('dock');
   // (no automatic pointer lock: a click into the 3D view takes the mouse)
 }
 function mapHtml() {

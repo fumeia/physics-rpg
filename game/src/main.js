@@ -605,7 +605,6 @@ function runAchievements() {
   sfx.goal?.(); pulse?.('right'); try { world?.successEffect?.(); } catch { /* no 3D scene */ } refresh();
 }
 // the player card on top of the campaign: rank, level, XP to the next level, streak, trophies, XP today
-function heroData() { const lv = levelOf(store.xp), have = store.val('ach', {}) || {}; return { ...lv, xp: store.xp, streak: streakNow().count, trophies: ACH.filter((a) => have[a.id]).length, of: ACH.length, today: store.xpOn(todayStr()) }; }
 const trophiesHtml = () => achHtml(achCtx(), store.val('ach', {}) || {});
 const nextTrophies = () => nextUp(achCtx(), store.val('ach', {}) || {});
 window.addEventListener('encounter-done', () => setTimeout(runAchievements, 600));
@@ -1425,7 +1424,7 @@ let stopExam = null;
 const LEDGER = { today: 'Today', progress: 'Progress by topic', trophies: 'Trophies', stats: 'Your stats', log: 'Your log' };
 function openLedger(tab) { campaign?.setTab(tab); openOverlay('campaign'); }
 function renderCampaign() { if (!campaign) { $('ov-body').innerHTML = '<p>The campaign could not be loaded.</p>'; return; } const b = $('ov-body'), y = b.scrollTop;
-  b.innerHTML = M(campaign.html({ stats: () => `<div class="cp-stats" id="cp-stats">${statsHtml()}</div>`, trophies: trophiesHtml, next: nextTrophies, board: () => sideq?.board(sheetsByCourse, sheetDue) || [], hero: heroData,
+  b.innerHTML = M(campaign.html({ stats: () => `<div class="cp-stats" id="cp-stats">${statsHtml()}</div>`, trophies: trophiesHtml, next: nextTrophies, board: () => sideq?.board(sheetsByCourse, sheetDue) || [],
     log: () => `<div class="cp-log">${todayHtml()}<h3>${ic('list')} The last 7 days</h3>${weekHtml()}</div>` })); campaign.wire(b, renderCampaign); b.scrollTop = y;
   $('ov-title').textContent = LEDGER[campaign.tab()] || 'Today';
   if (campaign.tab() === 'log') { wireToday(b); const wq = $('week-quick'); if (wq) wq.onclick = () => startQuick(); const wp = $('week-plan'); if (wp) wp.onclick = () => { campaign.setTab('today'); renderCampaign(); }; } }

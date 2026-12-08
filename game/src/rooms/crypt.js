@@ -97,6 +97,21 @@ export function buildCrypt(world, spec) {
       if (d.state !== 'open') { g.fillStyle = d.color; g.beginPath(); g.arc(w / 2, h * 0.48, 70, 0, 7); g.fill(); g.strokeStyle = '#1b1b1b'; g.lineWidth = 5; g.stroke(); drawIcon(g, d.icon, w / 2 - 44, h * 0.48 - 44, 88, '#f3e9d2', 5); }
     }));
   }
+  // the doorway behind the leaf: a lit room with the door's card waiting on a stand (flat colour bands, no gradients)
+  function innerTex(d) {
+    return T(canvasTex(256, 480, (g, w, h) => {
+      const lit = spec.light ? '#fff1cf' : '#f2b85a', far = spec.light ? '#f6dca4' : '#d9923e', floor = spec.light ? '#d9b27a' : '#8a5426';
+      g.fillStyle = lit; g.fillRect(0, 0, w, h); g.fillStyle = far; g.fillRect(w * 0.22, h * 0.1, w * 0.56, h * 0.52);
+      g.fillStyle = floor; g.beginPath(); g.moveTo(0, h); g.lineTo(w * 0.22, h * 0.62); g.lineTo(w * 0.78, h * 0.62); g.lineTo(w, h); g.fill();
+      g.strokeStyle = spec.light ? '#b8905a' : '#6a3e1a'; g.lineWidth = 3; for (const f of [0.3, 0.5, 0.7]) { g.beginPath(); g.moveTo(w * f, h); g.lineTo(w * (0.22 + 0.56 * f), h * 0.62); g.stroke(); }
+      g.fillStyle = d.color; g.fillRect(0, 0, w, 26); // the sort's colour on the inner lintel
+      const cw = w * 0.5, ch = cw * 1.55, cx = (w - cw) / 2, cy = h * 0.2; // the card
+      g.fillStyle = 'rgba(0,0,0,.28)'; g.fillRect(cx + 8, cy + 8, cw, ch);
+      g.fillStyle = '#f3e9d2'; g.fillRect(cx, cy, cw, ch); g.strokeStyle = '#c9a227'; g.lineWidth = 4; g.strokeRect(cx + 6, cy + 6, cw - 12, ch - 12); g.lineWidth = 2; g.strokeRect(cx + 13, cy + 13, cw - 26, ch - 26);
+      drawIcon(g, d.icon, cx + cw / 2 - 30, cy + ch / 2 - 34, 60, d.color, 4);
+      g.fillStyle = '#5a4a2e'; g.fillRect(w / 2 - 6, cy + ch, 12, h * 0.62 - cy - ch + 30); g.fillRect(w / 2 - 34, h * 0.62 + 26, 68, 10); // the stand
+    }));
+  }
   // ---- slots along both walls: signboards first (read before the fights), then the doors; torches between them
   const slots = [...spec.signs.map((s) => ({ kind: 'sign', d: s })), ...spec.doors.map((d) => ({ kind: 'door', d }))];
   const doorMap = new Map(), signMap = new Map();
@@ -108,14 +123,16 @@ export function buildCrypt(world, spec) {
       const d = s.d;
       for (const px of [-0.78, 0.78]) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.24, 2.7, 0.22), frameM); p.position.set(px, 1.35, 0.05); g.add(p); }
       const lintel = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.26, 0.24), frameM); lintel.position.set(0, 2.72, 0.05); g.add(lintel);
-      const inner = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 2.4), basic({ color: new THREE.Color(d.color).multiplyScalar(spec.light ? 0.9 : 0.75) })); inner.position.set(0, 1.2, 0.005); g.add(inner);
+      const inner = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 2.4), basic({ map: innerTex(d) })); inner.position.set(0, 1.2, 0.005); g.add(inner);
+      const pool = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 1.5), basic({ color: spec.light ? 0xffe7a8 : 0xffb24a, transparent: true, opacity: 0, depthWrite: false })); // light spilling out once open
+      pool.rotation.x = -Math.PI / 2; pool.position.set(0, 0.012, 0.8); g.add(pool);
       const hinge = new THREE.Group(); hinge.position.set(-0.62, 1.2, 0.07); g.add(hinge);
       const leafM = std({ map: leafTex(d) }), leaf = new THREE.Mesh(leafGeo, leafM); leaf.position.set(0.62, 0, 0); hinge.add(leaf);
       const seal = new THREE.Mesh(new THREE.CircleGeometry(0.33, 24), basic({ color: d.color, transparent: true, opacity: 0 })); seal.position.set(0.62, 0.06, 0.06); hinge.add(seal); // the glow that pulses on due doors
       const plM = basic({ map: plaqueTex(d) }), pl = new THREE.Mesh(new THREE.PlaneGeometry(1.62, 0.63), plM); pl.position.set(0, 3.2, 0.03); g.add(pl);
       const it = { id: `tw-door:${d.id}`, type: 'tw-door', ref: d, pos: new THREE.Vector3(x - side * 0.4, 0, z), radius: 0.9 };
       for (const m of [leaf, pl, inner]) { m.userData.it = it; meshes.push(m); }
-      its.push(it); doorMap.set(d.id, { d, hinge, leaf, leafM, pl, plM, seal, open: d.state === 'open' ? 1 : 0, target: d.state === 'open' ? 1 : 0 });
+      its.push(it); doorMap.set(d.id, { d, hinge, leaf, leafM, pl, plM, seal, pool, open: d.state === 'open' ? 1 : 0, target: d.state === 'open' ? 1 : 0 });
     } else {
       const d = s.d, bd = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.05, 0.08), std({ color: 0x4a2c16 })); bd.position.set(0, 1.75, 0.04); g.add(bd);
       const tex = T(canvasTex(512, 360, (gg, w, h) => { gg.fillStyle = P.parchment; gg.fillRect(0, 0, w, h); gg.strokeStyle = '#6b4b2a'; gg.lineWidth = 8; gg.strokeRect(6, 6, w - 12, h - 12);
@@ -186,7 +203,7 @@ export function buildCrypt(world, spec) {
     // the point lights sit at the lit torches nearest to the player
     if (playerPos) { const near = torches.filter((x) => x.f.visible).map((x) => [x, x.pos.distanceToSquared(playerPos)]).sort((a, b) => a[1] - b[1]).slice(0, lights.length);
       lights.forEach((l, i) => { const n = near[i]; if (!n) { l.intensity = 0; return; } l.position.copy(n[0].pos); l.intensity = (spec.light ? 4 : 7) * (1 + 0.15 * Math.sin(t * 11 + n[0].seed)); }); }
-    for (const d of doorMap.values()) { d.open += (d.target - d.open) * Math.min(1, dt * 2.2); d.hinge.rotation.y = -d.open * 1.75; d.seal.material.opacity = d.target ? 0 : (d.d.state === 'due' ? 0.25 + 0.25 * Math.sin(t * 4) : 0); }
+    for (const d of doorMap.values()) { d.open += (d.target - d.open) * Math.min(1, dt * 2.2); d.hinge.rotation.y = -d.open * 1.75; d.pool.material.opacity = d.open * (spec.light ? 0.35 : 0.22) * (1 + 0.08 * Math.sin(t * 7 + d.open)); d.seal.material.opacity = d.target ? 0 : (d.d.state === 'due' ? 0.25 + 0.25 * Math.sin(t * 4) : 0); }
     for (const r of rings) { r.r1.rotation.z += dt * 1.6; r.r2.rotation.z -= dt * 2.4; }
     const pos = dg.attributes.position; for (let i = 0; i < N; i++) { pos.array[i * 3] = base[i * 3] + 0.25 * Math.sin(t * 0.3 + i); pos.array[i * 3 + 1] = (base[i * 3 + 1] + t * 0.05 * (1 + (i % 3))) % H; pos.array[i * 3 + 2] = base[i * 3 + 2] + 0.2 * Math.cos(t * 0.2 + i); } pos.needsUpdate = true;
     tmp.set(0, 0, 0);

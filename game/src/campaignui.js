@@ -514,10 +514,7 @@ export function createCampaign(ctx) {
     const prog = courses().map((cid) => ({ cid, ...courseM(cid) }));
     const all = new Set(courses().flatMap((cid) => TC()[cid].flatMap((t) => t.counted))), since = Date.now() - 7 * 86400000, acts = ((store.snapshot.flags || {}).activity || []).filter((x) => x.ok && all.has(x.id));
     const wk = new Set(acts.filter((x) => x.t >= since).map((x) => x.id)), td = new Set(acts.filter((x) => new Date(x.t).toDateString() === new Date().toDateString()).map((x) => x.id));
-    const h = opts.hero ? opts.hero() : null;
-    const hero = h ? `<div class="cp-hero"><div class="cp-badge" title="Level ${h.lv}">${h.lv}</div><div class="cp-herobody"><div class="cp-rank"><b>${esc(h.rank)}</b><span class="src">${h.xp} XP${h.today ? ` \u00b7 <span class="cp-up">+${h.today} today</span>` : ''}</span></div><div class="cp-xpbar" title="${h.into} of ${h.need} XP to level ${h.lv + 1}"><i style="width:${Math.round(100 * h.into / Math.max(1, h.need))}%"></i><span>${h.need - h.into} XP to level ${h.lv + 1}</span></div></div>
-      <div class="cp-herostats"><span title="Day streak">${ic('flame')} <b>${h.streak}</b></span><button class="cp-heroch" data-tab="trophies" title="Trophies">${ic('starFull')} <b>${h.trophies}</b>/${h.of}</button><span title="Days to the first exam">${ic('timer')} <b>${d}</b> d</span></div></div>` : '';
-    const head = hero + `<div class="cp-head cp-head3"><div><b>${d}</b><span>days to the first exam${courses().every((c) => examDateKnown(c)) ? '' : ' (dates: Settings → Profile)'}</span></div><div title="Mastery of each course: its topics' cards passed, weighted by how often each topic came up in old exams (details: Progress tab)"><b class="cp-grades">${prog.map((x) => `<span>${x.pct}%</span>`).join(' ')}</b><span>mastered: ${prog.map((x) => short(x.cid)).join(' · ')}</span></div><div title="Cards passed in the last 7 days and today"><b>+${wk.size}</b><span>cards this week${td.size ? ` (${td.size} today)` : ''}</span></div></div>`;
+    const head = `<div class="cp-head cp-head3"><div><b>${d}</b><span>days to the first exam${courses().every((c) => examDateKnown(c)) ? '' : ' (dates: Settings → Profile)'}</span></div><div title="Mastery of each course: its topics' cards passed, weighted by how often each topic came up in old exams (details: Progress tab)"><b class="cp-grades">${prog.map((x) => `<span>${x.pct}%</span>`).join(' ')}</b><span>mastered: ${prog.map((x) => short(x.cid)).join(' · ')}</span></div><div title="Cards passed in the last 7 days and today"><b>+${wk.size}</b><span>cards this week${td.size ? ` (${td.size} today)` : ''}</span></div></div>`;
     const tabs = `<nav class="cp-suits" role="tablist">${TABS.map(([k, l, i]) => `<button class="cp-suit${k === tab ? ' cur' : ''}" data-tab="${k}" role="tab">${ic(i)}<span>${l}</span></button>`).join('')}</nav>`;
     const nx = opts.next ? opts.next() : [];
     const teaser = nx.length ? `<div class="cp-next"><span class="src">${ic('sparkle')} Trophies within reach:</span>${nx.map((x) => `<button class="cp-nexta" data-tab="trophies" title="${esc(x.a.desc)}"><b>${esc(x.a.title)}</b><span class="achbar"><i style="width:${Math.round(100 * x.f)}%"></i></span><span class="src">${x.h}/${x.need} · +${x.a.xp} XP</span></button>`).join('')}</div>` : '';
@@ -529,7 +526,6 @@ export function createCampaign(ctx) {
       stats: () => (opts.stats ? opts.stats() : ''),
       log: () => (opts.log ? opts.log() : ''),
     }[tab] || (() => runHtml());
-    void hero; // the player card lives on the hub now (Stats card)
     return `${tabs}${tab === 'progress' ? head : ''}<div class="cp-pane">${body()}${tab === 'today' ? `<details class="cp-settings"><summary>${ic('gear')} Run settings</summary>${planHtml()}<p class="src">Mock exams come into the runs by themselves in the last 14 days before your target; mixed practice every fourth day.</p></details>` : ''}</div>`;
   }
   function nextHtml() {

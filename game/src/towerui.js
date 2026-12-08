@@ -41,7 +41,7 @@ export function createTower(ctx) {
       if (f.kind === 'floor' && st.clear && !s.keys[f.key]) { s.keys[f.key] = Date.now(); changed = true; if (!quiet) { store.addXp(TW.XP.key); gains.push(`${ic('key')} Floor key: <b>${esc(f.short)}</b> (+${TW.XP.key} XP)`); } }
       if (f.kind === 'boss' && st.clear && !s.bossWins[f.key]) {
         s.bossWins[f.key] = Date.now(); changed = true; const r = TW.nextRelic(s.relics); if (r) s.relics[r.id] = Date.now();
-        if (!quiet) { store.addXp(TW.XP.boss); gains.push(`${ic('crown')} Boss defeated (+${TW.XP.boss} XP)${r ? `. Relic: <b>${r.name}</b>, ${r.desc}` : ''}`); const sv = store.val('stats', {}) || {}; store.setVal('stats', { ...sv, dungeonClears: (sv.dungeonClears || 0) + 1 }); }
+        if (!quiet) { store.addXp(TW.XP.boss); gains.push(`${ic('horns')} Boss defeated (+${TW.XP.boss} XP)${r ? `. Relic: <b>${r.name}</b>, ${r.desc}` : ''}`); const sv = store.val('stats', {}) || {}; store.setVal('stats', { ...sv, dungeonClears: (sv.dungeonClears || 0) + 1 }); }
       }
     }
     const lv = level().lv, prev = s.lv || 0; if (lv > prev) { s.lv = lv; changed = true; if (!quiet && prev) { gains.push(`${ic('starFull')} <b>Level up: ${lv}</b> · ${level().rank}`); levelBanner(lv); } }
@@ -89,8 +89,8 @@ export function createTower(ctx) {
       const st = TW.floorStatus(f, passed, (id) => due.has(id)), open = f.kind !== 'boss' || TW.bossOpen(f, s.keys);
       const cls = [f.kind, st.clear ? 'clear' : '', f === cur ? 'cur' : '', f === sel ? 'sel' : '', open ? '' : 'locked', st.due ? 'hasdue' : ''].join(' ');
       if (f.kind === 'crown') return `<button class="tw-roof${f === sel ? ' sel' : ''}" data-fl="${f.key}" title="${esc(f.label)}"><span class="tw-flag"></span><span class="tw-roofwin">${ic('crown')}</span><span class="tw-rooflab">CROWN</span></button>`;
-      const tag = f.kind === 'boss' ? (s.bossWins[f.key] ? ic('crown') : open ? ic('skull') : ic('key')) : s.keys[f.key] ? ic('key') : st.due ? `<em>${st.due}</em>` : '';
-      return `<button class="tw-fl ${cls}" data-fl="${f.key}" title="${esc(f.label)}"><span class="tw-num">${f.kind === 'boss' ? ic('crown') : f.n}</span><span class="tw-win">${windowsHtml(f, due)}</span><span class="tw-tag">${tag}</span>${f === cur || f === sel ? `<span class="tw-door pt-ring">${ic(f.kind === 'boss' ? 'skull' : 'door')}</span>` : ''}${f === cur ? '<span class="tw-hero"></span>' : ''}</button>`;
+      const tag = f.kind === 'boss' ? (s.bossWins[f.key] ? ic('medal') : open ? ic('skull') : ic('key')) : s.keys[f.key] ? ic('key') : st.due ? `<em>${st.due}</em>` : '';
+      return `<button class="tw-fl ${cls}" data-fl="${f.key}" title="${esc(f.label)}"><span class="tw-num">${f.kind === 'boss' ? ic('horns') : f.n}</span><span class="tw-win">${windowsHtml(f, due)}</span><span class="tw-tag">${tag}</span>${f === cur || f === sel ? `<span class="tw-door pt-ring">${ic(f.kind === 'boss' ? 'skull' : 'door')}</span>` : ''}${f === cur ? '<span class="tw-hero"></span>' : ''}</button>`;
     }).join('');
     return `<div class="tw-scroll"><div class="tw-build"><div class="tw-torches"></div>${rows}<div class="tw-gate">${ic('door')}</div></div><div class="tw-ground"></div></div>`;
   }
@@ -111,9 +111,9 @@ export function createTower(ctx) {
       const pick = boss ? TW.sessionDoors(f, 'boss', passed).map(encOf) : [], mins = boss ? TW.bossMinutes(pick) : 0;
       const portals = boss ? [] : TW.portalsFor(T(), f, ctx.links(), (id) => ctx.encIndex.get(id)?.roomId);
       const guards = boss ? f.floors.map((k) => floorOf(k)).filter(Boolean) : [];
-      const head = boss ? `<h2><span class="tw-badge boss">${ic('crown')} BOSS</span>${esc(f.label)}</h2><p class="tw-lead">Old-exam problems of ${guards.map((g) => `<b>${esc(g.short)}</b>`).join(', ')}. Paper and pen, final answers only, ${TW.MIN_PER_POINT} min per point.</p>`
+      const head = boss ? `<h2><span class="tw-badge boss">${ic('horns')} BOSS</span>${esc(f.label)}</h2><p class="tw-lead">Old-exam problems of ${guards.map((g) => `<b>${esc(g.short)}</b>`).join(', ')}. Paper and pen, final answers only, ${TW.MIN_PER_POINT} min per point.</p>`
         : `<h2><span class="tw-badge">FLOOR ${f.n}</span>${esc(f.label)}</h2><p class="tw-freq">${ic('flame')} in <b>${f.count}</b> of ${f.of} old exams${f.freq >= 0.6 ? ' · <b class="hot">core topic</b>' : ''}</p>`;
-      const state = `<div class="tw-state">${segBar(st.pct)}<span><b>${st.done}</b>/${st.n} doors${st.due ? ` · <b class="due">${st.due} due</b>` : ''}</span><span class="tw-keyst ${(boss ? s.bossWins[f.key] : s.keys[f.key]) ? 'got' : ''}">${ic(boss ? 'crown' : 'key')}${(boss ? s.bossWins[f.key] : s.keys[f.key]) ? (boss ? 'defeated' : 'key won') : '70 % clears'}</span></div>`;
+      const state = `<div class="tw-state">${segBar(st.pct)}<span><b>${st.done}</b>/${st.n} doors${st.due ? ` · <b class="due">${st.due} due</b>` : ''}</span><span class="tw-keyst ${(boss ? s.bossWins[f.key] : s.keys[f.key]) ? 'got' : ''}">${ic(boss ? 'medal' : 'key')}${(boss ? s.bossWins[f.key] : s.keys[f.key]) ? (boss ? 'defeated' : 'key won') : '70 % clears'}</span></div>`;
       const links = portals.length ? `<div class="tw-links">${portals.map((p) => `<button class="tw-portal" data-twf="${p.floor}" data-twsel="1" title="${esc(p.title)}"><span class="pt-ring">${ic('portal')}</span><span><small>${COURSE[p.cid].short} · ${esc(p.title)}</small><b>${esc(p.label)}</b></span></button>`).join('')}</div>` : '';
       const go = !open ? `<p class="tw-lock">${ic('key')} Sealed: clear ${Math.ceil(f.floors.length * 2 / 3)} of the ${f.floors.length} floors below it to open the gate.</p><div class="tw-go"><button class="tw-btn" data-twgo="boss" data-twf="${f.key}" data-twforce="1">${ic('skull')}<b>Challenge it anyway</b><small>${pick.length} problem${pick.length === 1 ? '' : 's'} · ${mins} min</small></button></div>`
         : boss ? `<div class="tw-go"><button class="tw-btn big crimson" data-twgo="boss" data-twf="${f.key}">${ic('skull')}<b>Boss attempt</b><small>${pick.length} problem${pick.length === 1 ? '' : 's'} · ${mins} min</small></button><button class="tw-btn" data-twgo="one" data-twf="${f.key}">${ic('timer')}<b>One problem</b><small>${TW.bossMinutes(pick.slice(0, 1))} min</small></button></div>`

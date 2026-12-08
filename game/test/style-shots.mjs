@@ -30,6 +30,11 @@ if (want('1')) { // a card fight: a door card opened on a tower floor
   const f = await d.evaluate(() => window.__game.tower.towers().qm.filter((x) => x.kind === 'floor')[2].key);
   await d.evaluate((k) => window.__game.tower.enter(k, 'full'), f); await d.waitForTimeout(1500);
   await d.keyboard.down('KeyW'); await d.waitForTimeout(900); await d.keyboard.up('KeyW');
+  await shot(d, '1a-corridor.png');
+  { const its = await d.evaluate(() => window.__game.world().interactables.filter((x) => x.type === 'tw-door').map((x) => ({ id: x.id, x: x.pos.x, z: x.pos.z })));
+    const r = its.find((x) => x.x > 0) || its[0]; await d.evaluate((q) => window.__game.teleport(-q.x * 0.15, q.z, q.x > 0 ? -Math.PI / 2 : Math.PI / 2, 0.42), r); await d.waitForTimeout(1200); await shot(d, '1d-plaque-close.png');
+    const l = its.find((x) => x.x < 0); if (l) { await d.evaluate((q) => window.__game.teleport(-q.x * 0.15, q.z, Math.PI / 2, 0.42), l); await d.waitForTimeout(1200); await shot(d, '1e-plaque-close-left.png'); }
+    await d.evaluate((q) => window.__game.teleport(0, q.z + 3, 0, 0), r); await d.waitForTimeout(600); }
   const door = await d.evaluate(() => window.__game.world().interactables.find((x) => x.type === 'tw-door' && x.ref.sort === 'swarm')?.id || window.__game.world().interactables.find((x) => x.type === 'tw-door')?.id);
   await d.evaluate((id) => window.__game.tower.interact(id), door); await d.waitForTimeout(800);
   await d.evaluate(() => document.querySelector('.tw-weak [data-rune="skip"]')?.click()); await d.waitForTimeout(1200);

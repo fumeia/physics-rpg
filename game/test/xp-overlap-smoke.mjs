@@ -22,7 +22,7 @@ async function earnAndCheck(p, name, shot) {
   const hits = new Set(); let seen = 0;
   for (let t = 0; t < 6; t++) {
     const r = await p.evaluate(() => {
-      const vis = (e) => { const s = getComputedStyle(e), r = e.getBoundingClientRect(); return s.display !== 'none' && s.visibility !== 'hidden' && +s.opacity > 0.05 && r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight; };
+      const vis = (e) => { const s = getComputedStyle(e), r = e.getBoundingClientRect(); return s.display !== 'none' && s.visibility !== 'hidden' && (e.classList.contains('xpfloat') || +s.opacity > 0.05) && r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight; };
       const isTop = (e, r) => { const x = Math.min(innerWidth - 1, Math.max(0, r.left + r.width / 2)), y = Math.min(innerHeight - 1, Math.max(0, r.top + r.height / 2)); const h = document.elementFromPoint(x, y); return !h || e.contains(h) || h.contains(e) || h.classList.contains('xpfloat'); };
       const name = (e) => e.id ? '#' + e.id : (e.dataset.hb ? `[data-hb=${e.dataset.hb}]` : e.className.baseVal !== undefined ? 'svg' : '.' + String(e.className).split(' ').join('.'));
       const pops = [...document.querySelectorAll('.xpfloat')].filter(vis);

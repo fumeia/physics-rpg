@@ -81,9 +81,14 @@ export function buildCrypt(world, spec) {
     return T(canvasTex(PW, PH, (g, w, h) => {
       g.fillStyle = P.plaque; g.fillRect(0, 0, w, h); g.strokeStyle = '#e2c27a'; g.lineWidth = 6; g.strokeRect(10, 10, w - 20, h - 20); g.lineWidth = 2; g.strokeRect(20, 20, w - 40, h - 40);
       drawIcon(g, d.icon, 34, 36, 54, d.color, 3.2);
-      g.fillStyle = d.color; g.font = '700 40px Cinzel, Georgia, serif'; g.textAlign = 'left'; g.fillText(d.name.toUpperCase(), 100, 76);
-      g.fillStyle = P.plaqueInk; g.font = '28px "Libre Caslon Text", Georgia, serif';
-      wrap(g, plain(d.title), w - 70, 2).forEach((l, i) => g.fillText(l, 36, 124 + i * 34));
+      // the sort name shrinks to stay clear of the stamp; the title wraps to two lines, or three smaller ones, before it is ever cut
+      const stamp = d.state === 'open' || d.state === 'due' || d.state === 'echo' || d.bounty, nameW = w - 100 - (stamp ? 150 : 36);
+      let fs = 40; g.font = `700 ${fs}px Cinzel, Georgia, serif`; while (fs > 22 && g.measureText(d.name.toUpperCase()).width > nameW) g.font = `700 ${--fs}px Cinzel, Georgia, serif`;
+      g.fillStyle = d.color; g.textAlign = 'left'; g.fillText(d.name.toUpperCase(), 100, 76);
+      g.fillStyle = P.plaqueInk; const t = plain(d.title);
+      g.font = '28px "Libre Caslon Text", Georgia, serif'; let lines = wrap(g, t, w - 70, 9), lh = 34, y0 = 124;
+      if (lines.length > 2) { g.font = '22px "Libre Caslon Text", Georgia, serif'; lines = wrap(g, t, w - 64, 3); lh = 25; y0 = 114; }
+      lines.forEach((l, i) => g.fillText(l, 34, y0 + i * lh));
       if (d.state === 'open') { g.save(); g.translate(w - 84, 64); g.rotate(-0.25); g.fillStyle = '#2f6b3a'; g.beginPath(); g.arc(0, 0, 44, 0, 7); g.fill(); g.fillStyle = '#f3e9d2'; g.font = '700 20px Cinzel, Georgia, serif'; g.textAlign = 'center'; g.fillText('CLEARED', 0, 7); g.restore(); }
       else if (d.state === 'due' || d.state === 'echo') { g.save(); g.translate(w - 84, 64); g.rotate(-0.25); g.fillStyle = '#9b2335'; g.beginPath(); g.arc(0, 0, 44, 0, 7); g.fill(); g.fillStyle = '#f3e9d2'; g.font = '700 20px Cinzel, Georgia, serif'; g.textAlign = 'center'; g.fillText(d.state === 'echo' ? 'ECHO' : 'DUE', 0, 7); g.restore(); }
       else if (d.bounty) { g.save(); g.translate(w - 84, 64); g.rotate(-0.2); g.fillStyle = '#c9a227'; g.fillRect(-52, -22, 104, 44); g.fillStyle = '#1b1b1b'; g.font = '700 22px Cinzel, Georgia, serif'; g.textAlign = 'center'; g.fillText(`+${d.bounty} XP`, 0, 8); g.restore(); }
@@ -117,7 +122,8 @@ export function buildCrypt(world, spec) {
   const doorMap = new Map(), signMap = new Map();
   const leafGeo = new THREE.BoxGeometry(1.25, 2.35, 0.1), frameM = std({ color: bossTint ? 0x3a1a1e : 0x2c2520, flatShading: true });
   slots.forEach((s, k) => {
-    const side = k % 2 ? 1 : -1, z = z0 - 4.4 - Math.floor(k / 2) * STEP - (side > 0 ? STEP / 2 : 0), x = side * (W / 2);
+    // doors face each other in pairs, centred between two arches (1.55 m clear each side), so frames and plaques never run into a pillar
+    const side = k % 2 ? 1 : -1, z = z0 - 0.4 - STEP * 1.5 - Math.floor(k / 2) * STEP, x = side * (W / 2);
     const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = -side * Math.PI / 2; group.add(g); // local +z faces into the corridor
     if (s.kind === 'door') {
       const d = s.d;
@@ -143,7 +149,7 @@ export function buildCrypt(world, spec) {
       face.userData.it = it; bd.userData.it = it; meshes.push(face, bd); its.push(it);
       const tc = torch(x, z + 1.0 * (side > 0 ? 1 : 1), d.lit, side); signMap.set(d.id, { d, torch: tc });
     }
-    if (s.kind === 'door' && k % 2 === 0) torch(x, z - STEP / 2 + 0.2, true, side);
+    if (k % 2 === 0) torch(side * (W / 2 - 0.34), z - STEP / 2, true, side); // on the face of the arch pillar between two doors
   });
   // a few torches on the opposite walls near the entrance so the start is never dark
   torch(-W / 2, z0 - 0.6, true, -1); torch(W / 2, z0 - 0.6, true, 1);

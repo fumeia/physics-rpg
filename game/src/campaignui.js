@@ -2,7 +2,7 @@
 // script order, with exam frequency and mastery), a daily run laid out as a path of stops, and the run summary.
 // Logic lives in campaign.js and topics.js; this file only renders and stores (flags: run, runLog, runsPrev, reread, handIn).
 import { buildRun } from './campaign.js';
-import { buildTopics, topicStatus, courseMastery, rankTopics, suggestNext } from './topics.js';
+import { buildTopics, topicStatus, courseMastery, rankTopics, suggestNext, lowLast } from './topics.js';
 import { ic } from './icons.js';
 import { todayStr, daysToExam, examDateOf, examDateKnown } from './missions.js';
 import { fightsToday, enemyOf, spriteSvg, gradeBook } from './battle.js';
@@ -227,7 +227,7 @@ export function createCampaign(ctx) {
   // the runs of the next days as they would be built from today's state (no progress assumed): which kinds of stops come when
   function previewRuns(n = 14, minutes = runMinutes()) {
     const rv = store.snapshot.reviews || {}, due = store.dueReviews().filter((id) => ctx.encIndex.has(id)), today = Math.floor(Date.now() / 86400000), out = [];
-    for (let d = 0; d < n; d++) out.push(buildRun({ topics: TC(), isPassed: cleared, due, minutes, encOf: (id) => ctx.encIndex.get(id)?.enc, isLocked: ctx.isLockedId, dueSoon: dueSoon(), defend: fadingIds(), reread: rereadStops(), examDays: Object.fromEntries(courses().map((c) => [c, daysToExam(new Date(), c)])), day: today + d, focus: focusToday() }).stops.filter((x) => x.kind === 'exam').map((x) => x.id));
+    for (let d = 0; d < n; d++) out.push(buildRun({ topics: TC(), isPassed: cleared, due, minutes, encOf: (id) => ctx.encIndex.get(id)?.enc, isLocked: (id) => ctx.isLockedId(id) || snoozedNow(id), dueSoon: dueSoon(), defend: fadingIds(), reread: rereadStops(), examDays: Object.fromEntries(courses().map((c) => [c, daysToExam(new Date(), c)])), day: today + d, focus: focusToday() }).stops.filter((x) => x.kind === 'exam').map((x) => x.id));
     return out;
   }
   // Today's focus: the courses chosen for today, in order (tap order). Only for the day it was set; tomorrow is automatic again.
@@ -235,7 +235,7 @@ export function createCampaign(ctx) {
   function setFocus(order) { store.setVal('runFocus', { date: todayStr(), order }); replan(runMinutes()); }
   function freshRun(minutes = runMinutes()) {
     const rv = store.snapshot.reviews || {}, due = store.dueReviews().filter((id) => ctx.encIndex.has(id)).sort((a, b) => (rv[a].due || 0) - (rv[b].due || 0));
-    const r = buildRun({ topics: TC(), isPassed: cleared, due, minutes, encOf: (id) => ctx.encIndex.get(id)?.enc, isLocked: ctx.isLockedId, dueSoon: dueSoon(), defend: fadingIds(), reread: rereadStops(), examDays: Object.fromEntries(courses().map((c) => [c, daysToExam(new Date(), c)])), focus: focusToday() });
+    const r = buildRun({ topics: TC(), isPassed: cleared, due, minutes, encOf: (id) => ctx.encIndex.get(id)?.enc, isLocked: (id) => ctx.isLockedId(id) || snoozedNow(id), dueSoon: dueSoon(), defend: fadingIds(), reread: rereadStops(), examDays: Object.fromEntries(courses().map((c) => [c, daysToExam(new Date(), c)])), focus: focusToday() });
     // parked cards ("I need more groundwork first"): until their groundwork is passed, the groundwork stands in their place
     { const pk = parked(); let changed = false;
       for (const [pid, p] of Object.entries(pk)) { if (passed(pid) || (p.pre || []).every((x) => passed(x))) { delete pk[pid]; changed = true; } }
@@ -282,6 +282,24 @@ export function createCampaign(ctx) {
     return { v: 2, date: todayStr(), minutes, stops: r.stops, est: r.minutes, startedAt: 0, xp0: store.xp, m0: masteryAll(), n: (() => { const pr = store.val('run', null); return pr?.date === todayStr() ? (pr.n || 1) + (pr.summarized ? 1 : 0) : 1; })() };
   }
   // ---- groundwork: a card that needs earlier material first is parked; its groundwork takes its place in the run
+  // "Not today": a stop you do not have the energy for is swapped for a lighter card; the card is skipped by the planner for two
+  // days and then comes back (never failed, never removed, no XP lost)
+  const SNOOZE_DAYS = 2, today0 = () => Math.floor(Date.now() / 86400000);
+  const snoozed = () => ({ ...(store.val('snoozed', {}) || {}) });
+  const snoozedNow = (id) => { const d = snoozed()[id]; return Number.isFinite(d) && today0() - d < SNOOZE_DAYS; };
+  function notToday(i) {
+    const r = run(), s = r.stops[i]; if (!s) return null;
+    const sz = snoozed(); sz[s.id] = today0(); for (const [k, d] of Object.entries(sz)) if (today0() - d >= SNOOZE_DAYS) delete sz[k]; store.setVal('snoozed', sz);
+    const inRun = new Set(r.stops.map((x) => x.id)), ok = (id) => id && !inRun.has(id) && !cleared(id) && !ctx.isLockedId(id) && !snoozedNow(id) && ctx.encIndex.has(id);
+    const t = topicOf(s.id), light = (tt) => tt ? [...tt.theory, ...lowLast(tt.practice.filter((id) => !ctx.encIndex.get(id)?.enc?.sheet)), ...tt.reading] : [];
+    // lighter first: a theory card or a short practice card of the same topic, then the same from the nearest topics of the course
+    let alt = light(t).find(ok);
+    if (!alt && t) for (const tt of (TC()[t.course] || []).filter((x) => x.key !== t.key).sort((a, b) => Math.abs(a.n - t.n) - Math.abs(b.n - t.n))) { alt = light(tt).find(ok); if (alt) break; }
+    if (alt) { const at = topicOf(alt); r.stops[i] = { id: alt, kind: ctx.encIndex.get(alt).enc.type === 'lesson' ? 'theory' : 'extra', course: at?.course || s.course, min: s.min, why: `Not today for the other one: a lighter card${at ? ` on ${at.label}` : ''} instead (the skipped one comes back in ${SNOOZE_DAYS} days)` }; }
+    else r.stops.splice(i, 1);
+    r.est = r.stops.reduce((a, y) => a + (y.min || 0), 0); store.setVal('run', r);
+    return alt;
+  }
   const parked = () => ({ ...(store.val('parked', {}) || {}) });
   const preStop = (id, title) => { const e = ctx.encIndex.get(id)?.enc; return { id, kind: 'pre', min: estMin(e), why: `Groundwork for \u201c${title}\u201d: the earlier part it builds on` }; };
   function groundwork(id, pre, title, why) {
@@ -474,8 +492,9 @@ export function createCampaign(ctx) {
     const grades = Object.fromEntries(fightsToday().map((f) => [f.id, f.grade]));
     const foe = (id) => { const ref = ctx.encIndex.get(id); return ref ? spriteSvg(enemyOf(ref.enc, ref.course), 30) : ''; };
     const nodes = r.stops.map((s, i) => { const open = st[i] === 'open';
+      const skip = open && s.kind !== 'warmup' && !s.action && !/^(Due|Review|Respawn)/i.test(s.why || '') ? `<button class="cp-skip" data-nt="${i}" title="Not in the mood for this one: swap it for a lighter card. It is not failed; it comes back in two days.">Not today \u21b7</button>` : '';
       const fork = open && s.alt && ctx.encIndex.has(s.alt.id) ? `<button class="cp-alt" data-alt="${i}" title="Swap this stop for ${s.alt.back ? 'the safe one' : 'a harder one from the same room'}"><span class="cp-altk">${s.alt.back ? 'or go back to the safe stop' : `or take the risk · +${s.alt.bonus} XP`}</span><span class="cp-altt">${foe(s.alt.id)} ${esc(title(s.alt.id))}</span></button>` : '';
-      return `<div class="cp-stop"><button class="cp-node ${s.kind} ${st[i]}${isBonus(s) ? ' bonus' : ''}${open && st.indexOf('open') === i ? ' next' : ''}${s.risk ? ' risk' : ''}" data-stop="${s.id}" title="${esc(s.why)}"><span class="cp-dot">${st[i] === 'done' ? (grades[s.id] || ic('check')) : st[i] === 'failed' ? ic('x') : open && !s.action ? foe(s.id) || ICON[s.kind] : ICON[s.kind]}</span><span class="cp-nk">${s.risk ? 'Risk · ' : ''}${isBonus(s) ? 'Bonus · ' : ''}${s.mode ? esc(ctx.modeName?.(s.mode) || KIND[s.kind]) : KIND[s.kind]}${s.course ? ` · ${cfg.courses[s.course]?.short || ''}` : ''}</span><span class="cp-nt">${s.action ? esc(s.why) : esc(title(s.id))}</span></button>${isBonus(s) && st[i] === 'started' ? `<button class="chip btn cp-bdone" data-bdone="${s.id}" title="Only when you really did it: opening it is not enough">${ic('check')} I did it</button>` : ''}${fork}</div>`; }).join('<span class="cp-link"></span>');
+      return `<div class="cp-stop"><button class="cp-node ${s.kind} ${st[i]}${isBonus(s) ? ' bonus' : ''}${open && st.indexOf('open') === i ? ' next' : ''}${s.risk ? ' risk' : ''}" data-stop="${s.id}" title="${esc(s.why)}"><span class="cp-dot">${st[i] === 'done' ? (grades[s.id] || ic('check')) : st[i] === 'failed' ? ic('x') : open && !s.action ? foe(s.id) || ICON[s.kind] : ICON[s.kind]}</span><span class="cp-nk">${s.risk ? 'Risk · ' : ''}${isBonus(s) ? 'Bonus · ' : ''}${s.mode ? esc(ctx.modeName?.(s.mode) || KIND[s.kind]) : KIND[s.kind]}${s.course ? ` · ${cfg.courses[s.course]?.short || ''}` : ''}</span><span class="cp-nt">${s.action ? esc(s.why) : esc(title(s.id))}</span></button>${isBonus(s) && st[i] === 'started' ? `<button class="chip btn cp-bdone" data-bdone="${s.id}" title="Only when you really did it: opening it is not enough">${ic('check')} I did it</button>` : ''}${fork}${skip}</div>`; }).join('<span class="cp-link"></span>');
     const sum = complete && r.summarized ? `<p class="msg good">Run complete: ${st.filter((x) => x === 'done').length} of ${total} passed, ${r.xp1 - r.xp0 >= 0 ? '+' : '−'}${Math.abs(r.xp1 - r.xp0)} XP${r.bonus ? ` (risk bonus +${r.bonus})` : ''}${(r.m1 ?? 0) - (r.m0 ?? 0) > 0.05 ? `, mastery +${((r.m1 ?? 0) - (r.m0 ?? 0)).toFixed(1)} points` : ''}. ${st.includes('failed') ? 'The missed ones come back as respawns.' : ''}</p>${r.resonance ? `<p class="msg good">Resonance (+15 XP): <b>${esc(r.resonance.title)}</b> \u2014 two stops of this run are the same physics in two courses. <button class="link" data-reso="${r.resonance.a}">show the connection</button></p>` : ''}` : '';
     return `<div class="cp-run"><div class="cp-runhead"><div><h3>Today’s run${r.n > 1 ? ` #${r.n}` : ''}</h3><span class="src">${total ? `${done} of ${total} stops${ri.bonusN ? ` (+ ${ri.bonusN} optional bonus stop${ri.bonusN === 1 ? '' : 's'})` : ''} · run streak ${runStreak()} day${runStreak() === 1 ? '' : 's'}` : 'nothing open'}</span></div>${total && !complete ? `<button class="go cp-go cp-go-top" data-cpstart>${r.startedAt ? 'Continue' : 'Start the run'} ${ic('play')}</button>` : ''}
       <div class="row cp-focus"><span class="src">Today's focus:</span><button class="chip btn${focusToday().length ? '' : ' cur'}" data-focus="" title="Automatic: the course with the most to gain (low mastery of frequent exam topics) comes first">Auto</button>${courses().map((c) => { const i = focusToday().indexOf(c); return `<button class="chip btn${i >= 0 ? ' cur' : ''}" data-focus="${c}" title="Tap the courses in the order you want them today; tap again to remove">${i >= 0 ? `<b>${i + 1}</b> ` : ''}${ctx.courseName(c)}</button>`; }).join('')}${focusToday().length ? '<span class="src">other courses: only sheets due within 3 days</span>' : ''}</div>
@@ -580,6 +599,7 @@ export function createCampaign(ctx) {
     host.querySelectorAll('[data-stop]').forEach((b) => (b.onclick = () => { const r = run(); const as = r.stops.find((s) => s.id === b.dataset.stop && s.action); if (as) { doAction(as); return; } if (!r.startedAt) { r.startedAt = Date.now(); r.xp0 = store.xp; r.m0 = masteryAll(); store.setVal('run', r); } ctx.openQueue(r.stops.filter((s) => !s.action).map((s) => s.id), 'Today\u2019s run', b.dataset.stop); }));
     host.querySelectorAll('[data-unpark]').forEach((b) => (b.onclick = () => { unpark(b.dataset.unpark); ctx.openQueue([b.dataset.unpark], 'pile', b.dataset.unpark); }));
     host.querySelectorAll('[data-bdone]').forEach((b) => (b.onclick = (ev) => { ev.stopPropagation(); const r = run(); r.bonusDone = { ...(r.bonusDone || {}), [b.dataset.bdone]: Date.now() }; store.setVal('run', r); re(); }));
+    host.querySelectorAll('[data-nt]').forEach((b) => (b.onclick = (ev) => { ev.stopPropagation(); const alt = notToday(+b.dataset.nt); ctx.toast?.(alt ? `${ic('coffee')} Swapped for a lighter card. The skipped one comes back in two days, nothing lost.` : `${ic('coffee')} Dropped from today\u2019s run. It comes back in two days, nothing lost.`, 3600); re(); }));
     host.querySelectorAll('[data-alt]').forEach((b) => (b.onclick = () => { const r = run(), i = +b.dataset.alt, s = r.stops[i], a = s.alt; r.stops[i] = a.back ? { ...a.orig } : { ...s, id: a.id, kind: a.kind, min: a.min, bonus: a.bonus, risk: true, alt: { id: s.id, back: true, orig: { ...s } }, why: 'You took the risk: a harder problem from the same room, for bonus XP' }; r.est = r.stops.reduce((x, y) => x + y.min, 0); store.setVal('run', r); re(); }));
     host.querySelectorAll('[data-tower]').forEach((b) => (b.onclick = () => ctx.openTower?.(b.dataset.tower)));
     host.querySelectorAll('[data-rrstart]').forEach((b) => (b.onclick = () => { const c = b.dataset.rrstart, from = +(host.querySelector(`[data-rrfrom="${c}"]`)?.value || 1); store.setVal('reread', { ...rereadState(), [c]: { from, since: Date.now(), done: [] } }); replan(); re(); }));

@@ -1480,3 +1480,7 @@ body.tt-on .tw-modal:not(.confirm) .tw-mcard { height: auto; max-height: calc(10
 #cx-switch .cx-pick { font: 600 14px/1 Cinzel, serif; letter-spacing: .04em; padding: 6px 9px; background: transparent; color: var(--gold, #c9a227); border: 1px solid var(--rule, #c9a22766); border-radius: 0; cursor: pointer; }
 #cx-switch .cx-pick.cur { background: var(--gold, #c9a227); color: #16291f; border-color: var(--gold, #c9a227); }
 html[data-theme=light] #cx-switch .cx-pick { color: #6b5410; border-color: #8a6d1a; } html[data-theme=light] #cx-switch .cx-pick.cur { background: #8a6d1a; color: #fff; }
+/* run stop: "Not today" swaps a stop you have no energy for (a lighter card; the skipped one comes back in two days) */
+.cp-skip { border: 1px solid var(--rule, rgba(201,162,39,.45)); background: transparent; color: var(--dim, #b9ae8f); font: 600 14px/1.2 'Libre Caslon Text', serif; padding: 5px 8px; border-radius: 0; cursor: pointer; text-align: center; }
+.cp-skip:hover { color: var(--gold, #c9a227); border-color: var(--gold, #c9a227); }
+html[data-theme=light] .cp-skip { color: #5a4a20; border-color: #8a6d1a; }

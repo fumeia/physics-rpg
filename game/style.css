@@ -1484,3 +1484,9 @@ html[data-theme=light] #cx-switch .cx-pick { color: #6b5410; border-color: #8a6d
 .cp-skip { border: 1px solid var(--rule, rgba(201,162,39,.45)); background: transparent; color: var(--dim, #b9ae8f); font: 600 14px/1.2 'Libre Caslon Text', serif; padding: 5px 8px; border-radius: 0; cursor: pointer; text-align: center; }
 .cp-skip:hover { color: var(--gold, #c9a227); border-color: var(--gold, #c9a227); }
 html[data-theme=light] .cp-skip { color: #5a4a20; border-color: #8a6d1a; }
+/* --muted was never defined, so its fallbacks (slate grey) were used: unreadable on the dark felt (sheet question text under each
+   derivation step, the low-exam-weight tag). Define it for both themes. */
+:root { --muted: #d8cdae; }
+html[data-theme=light] { --muted: #4a4130; }
+.sheetpart { color: var(--muted); border-left-color: var(--rule, rgba(201,162,39,.45)); }
+.tag.lowrel { font-size: 14px; }

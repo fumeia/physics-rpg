@@ -32,6 +32,35 @@ const P = {
   therefore: '<circle cx="12" cy="6.5" r="1.4" fill="currentColor"/><circle cx="6.5" cy="17" r="1.4" fill="currentColor"/><circle cx="17.5" cy="17" r="1.4" fill="currentColor"/>',
   play: '<path fill="currentColor" d="M7.5 4.5l12 7.5-12 7.5z"/>',
   pause: '<path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>',
+  // the tower (attack sorts, hearts, keys, relics)
+  heart: '<path fill="currentColor" d="M12 20.5 3.2 11.7A5 5 0 0 1 12 5.6a5 5 0 0 1 8.8 6.1z"/>',
+  key: '<circle cx="7.5" cy="12" r="3.8"/><path d="M11.3 12H21M17.5 12v3.5M20.5 12v2.5"/>',
+  crown: '<path d="M3.5 18.5h17M4 16 3 7l5 4 4-6 4 6 5-4-1 9z"/>',
+  door: '<path d="M6 21V5a6 6 0 0 1 12 0v16M3.5 21h17"/><circle cx="14.5" cy="13" r="1" fill="currentColor"/>',
+  cloud: '<path d="M7 18h10.5a4 4 0 0 0 .4-8 6 6 0 0 0-11.6 1.5A3.3 3.3 0 0 0 7 18z"/>',
+  dice: '<rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/>',
+  rune: '<path d="M8 3v18M8 4l8 5-8 5M8 14l8 7"/>',
+  ritual: '<circle cx="12" cy="12" r="9"/><path d="M12 3.5l5 15.3L4 9.3h16L7 18.8z"/>',
+  swarm: '<circle cx="7" cy="8" r="2.2"/><circle cx="16.5" cy="7" r="1.8"/><circle cx="12" cy="13" r="2.6"/><circle cx="6" cy="17" r="1.6"/><circle cx="17.5" cy="16.5" r="2"/>',
+  ghost: '<path d="M5 21V10a7 7 0 0 1 14 0v11l-2.3-2-2.4 2-2.3-2-2.3 2-2.4-2z"/><circle cx="9.5" cy="10.5" r="1.2" fill="currentColor"/><circle cx="14.5" cy="10.5" r="1.2" fill="currentColor"/>',
+  portal: '<ellipse cx="12" cy="12" rx="6" ry="9"/><ellipse cx="12" cy="12" rx="2.5" ry="5"/>',
+  torch: '<path d="M10 11h4l-1 10h-2z"/><path d="M12 2.5c1.6 2 3 3.3 3 5.2a3 3 0 0 1-6 0c0-1.2.6-2 1.4-2.8.2 1 .7 1.6 1.4 1.7-.2-1.4-.3-2.7.2-4.1z"/>',
+  scroll: '<path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7"/><path d="M6 4a2 2 0 0 0-2 2v1h4V6a2 2 0 0 0-2-2zM7 20a2 2 0 0 0 2-2v-1H5v1a2 2 0 0 0 2 2zM10 9h6M10 13h6"/>',
+  skull: '<path d="M5 11a7 7 0 0 1 14 0c0 2.4-1 3.8-2 4.6V19H7v-3.4C6 14.8 5 13.4 5 11z"/><circle cx="9.3" cy="11.5" r="1.6" fill="currentColor"/><circle cx="14.7" cy="11.5" r="1.6" fill="currentColor"/><path d="M10 19v-2M14 19v-2"/>',
+  stairs: '<path d="M3 20h5v-4h4v-4h4V8h5"/>',
 };
+// The same icons drawn onto a 2D canvas (3D door plaques and signboards): path, circle, rect and ellipse elements of an icon,
+// stroked with the given colour (filled where the icon says fill="currentColor").
+export function drawIcon(g, name, x, y, size, color, lw = 2) {
+  const src = P[name] || ''; g.save(); g.translate(x, y); g.scale(size / 24, size / 24); g.lineWidth = lw * 24 / size; g.lineCap = 'round'; g.lineJoin = 'round';
+  g.strokeStyle = color; g.fillStyle = color;
+  for (const m of src.matchAll(/<(path|circle|rect|ellipse)([^>]*)\/>/g)) {
+    const a = Object.fromEntries([...m[2].matchAll(/([a-z-]+)="([^"]*)"/g)].map((x) => [x[1], x[2]])), p = new Path2D(), n = (k) => +(a[k] || 0);
+    if (m[1] === 'path') p.addPath(new Path2D(a.d)); else if (m[1] === 'circle') p.arc(n('cx'), n('cy'), n('r'), 0, Math.PI * 2);
+    else if (m[1] === 'ellipse') p.ellipse(n('cx'), n('cy'), n('rx'), n('ry'), 0, 0, Math.PI * 2); else p.rect(n('x'), n('y'), n('width'), n('height'));
+    if (a.fill === 'currentColor') g.fill(p); else g.stroke(p);
+  }
+  g.restore();
+}
 export const ic = (name, cls = '') => `<svg class="ic${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${P[name] || ''}</svg>`;
 export const ICON_NAMES = Object.keys(P);

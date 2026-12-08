@@ -1,0 +1,5 @@
+/* Fonts for the tower and the tarot look (SIL Open Font License 1.1, from Google Fonts; see fonts/OFL.txt):
+   Pixelify Sans (the pixel tower), Cinzel (titles, plaques), Libre Caslon Text (body text on plaques and cards). Latin subset. */
+@font-face { font-family: 'Pixelify Sans'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(pixelify-sans.woff2) format('woff2'); }
+@font-face { font-family: 'Cinzel'; font-style: normal; font-weight: 400 900; font-display: swap; src: url(cinzel.woff2) format('woff2'); }
+@font-face { font-family: 'Libre Caslon Text'; font-style: normal; font-weight: 400; font-display: swap; src: url(libre-caslon-text.woff2) format('woff2'); }

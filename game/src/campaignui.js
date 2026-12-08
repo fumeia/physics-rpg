@@ -25,7 +25,7 @@ export function createCampaign(ctx) {
   const { cfg, store } = ctx;
   let topicsCache = null, openTopic = null; // openTopic: 'course/topic' whose cards are unfolded
   // the campaign window is split into tabs instead of one long page; the tab is remembered per browser
-  const TABS = [['today', 'Today', 'play'], ['progress', 'Progress', 'list'], ['trophies', 'Trophies', 'sparkle'], ['dungeon', 'Exam dungeon', 'swords'], ['more', 'Extras', 'compass'], ['stats', 'Stats', 'target']];
+  const TABS = [['today', 'Today', 'play'], ['progress', 'Progress', 'list'], ['trophies', 'Trophies', 'sparkle'], ['tower', 'Tower', 'crown'], ['more', 'Extras', 'compass'], ['stats', 'Stats', 'target']];
   let tab = (() => { try { return localStorage.getItem('cp-tab') || 'today'; } catch { return 'today'; } })();
   const setTab = (t) => { tab = TABS.some(([k]) => k === t) ? t : 'today'; try { localStorage.setItem('cp-tab', tab); } catch { /* private mode */ } };
   // the topics of every course (topics.js): built once from the exam radar and the loaded cards
@@ -366,11 +366,10 @@ export function createCampaign(ctx) {
     onProgress(); return true;
   }
   function onProgress() {
-    settleDungeon(); syncReread();
+    syncReread();
     const r = store.val('run', null); if (!r || r.date !== todayStr() || !r.startedAt || r.summarized) return false;
     const st = r.stops.map((s) => stopState(r, s)); if (!r.ticked && (!r.stops.some((s) => !isBonus(s)) || !st.every((x, i) => x !== 'open' || isBonus(r.stops[i])))) return false;
     let bonus = 0; r.stops.forEach((s, i) => { if (s.risk && st[i] === 'done') bonus += s.bonus || 0; }); if (bonus) store.addXp(bonus); r.bonus = bonus;
-    settleDungeon();
     // resonance: two stops of this run sit in rooms that a cross-course connection links
     const roomsDone = new Set(r.stops.filter((s, i) => !s.action && st[i] === 'done').map((s) => { const ref = ctx.encIndex.get(s.id); return ref ? `${ref.course}/${ref.roomId}` : ''; }));
     const res = ctx.links().find((l) => roomsDone.has(l.a) && roomsDone.has(l.b)); if (res) { r.resonance = { title: res.title, a: res.a, b: res.b }; store.addXp(15); }
@@ -519,7 +518,6 @@ export function createCampaign(ctx) {
     const hero = h ? `<div class="cp-hero"><div class="cp-badge" title="Level ${h.lv}">${h.lv}</div><div class="cp-herobody"><div class="cp-rank"><b>${esc(h.rank)}</b><span class="src">${h.xp} XP${h.today ? ` \u00b7 <span class="cp-up">+${h.today} today</span>` : ''}</span></div><div class="cp-xpbar" title="${h.into} of ${h.need} XP to level ${h.lv + 1}"><i style="width:${Math.round(100 * h.into / Math.max(1, h.need))}%"></i><span>${h.need - h.into} XP to level ${h.lv + 1}</span></div></div>
       <div class="cp-herostats"><span title="Day streak">${ic('flame')} <b>${h.streak}</b></span><button class="cp-heroch" data-tab="trophies" title="Trophies">${ic('starFull')} <b>${h.trophies}</b>/${h.of}</button><span title="Days to the first exam">${ic('timer')} <b>${d}</b> d</span></div></div>` : '';
     const head = hero + `<div class="cp-head cp-head3"><div><b>${d}</b><span>days to the first exam${courses().every((c) => examDateKnown(c)) ? '' : ' (dates: Settings → Profile)'}</span></div><div title="Mastery of each course: its topics' cards passed, weighted by how often each topic came up in old exams (details: Progress tab)"><b class="cp-grades">${prog.map((x) => `<span>${x.pct}%</span>`).join(' ')}</b><span>mastered: ${prog.map((x) => short(x.cid)).join(' · ')}</span></div><div title="Cards passed in the last 7 days and today"><b>+${wk.size}</b><span>cards this week${td.size ? ` (${td.size} today)` : ''}</span></div></div>`;
-    settleDungeon();
     const tabs = `<div class="cp-tabs" role="tablist">${TABS.map(([k, l, i]) => `<button class="cp-tab${k === tab ? ' cur' : ''}" data-tab="${k}" role="tab">${ic(i)} ${l}</button>`).join('')}</div>`;
     const nx = opts.next ? opts.next() : [];
     const teaser = nx.length ? `<div class="cp-next"><span class="src">${ic('sparkle')} Trophies within reach:</span>${nx.map((x) => `<button class="cp-nexta" data-tab="trophies" title="${esc(x.a.desc)}"><b>${esc(x.a.title)}</b><span class="achbar"><i style="width:${Math.round(100 * x.f)}%"></i></span><span class="src">${x.h}/${x.need} · +${x.a.xp} XP</span></button>`).join('')}</div>` : '';
@@ -528,7 +526,7 @@ export function createCampaign(ctx) {
       progress: () => `<h3>${ic('list')} Done by course and kind of exercise</h3>${progressTableHtml()}<p class="src">Grade forecast (1–6, 4 passes; from exam-weighted material passed and still remembered): ${gr.map((g) => `${short(g.cid)} <b class="${g.grade >= 4 ? 'cp-ok' : ''}">${g.grade.toFixed(1)}</b>`).join(' · ')}</p>
         ${nextHtml()}<h3>${ic('book')} Topics</h3>${courses().map(topicTrackHtml).join('')}<p class="src">Topics in script order. The bar fills with the cards you passed (lighter: tried, not passed yet); the number is how many old exams asked the topic. The course total weighs every topic by that number. Tap a topic to see its cards and sheet questions.</p>`,
       trophies: () => (opts.trophies ? opts.trophies() : ''),
-      dungeon: () => dungeonHtml(),
+      tower: () => towerTabHtml(),
       more: () => extrasHtml() + planHtml(),
       stats: () => (opts.stats ? opts.stats() : ''),
     }[tab] || (() => runHtml());
@@ -569,42 +567,19 @@ export function createCampaign(ctx) {
     host.querySelectorAll('[data-unpark]').forEach((b) => (b.onclick = () => { unpark(b.dataset.unpark); ctx.openQueue([b.dataset.unpark], 'pile', b.dataset.unpark); }));
     host.querySelectorAll('[data-bdone]').forEach((b) => (b.onclick = (ev) => { ev.stopPropagation(); const r = run(); r.bonusDone = { ...(r.bonusDone || {}), [b.dataset.bdone]: Date.now() }; store.setVal('run', r); re(); }));
     host.querySelectorAll('[data-alt]').forEach((b) => (b.onclick = () => { const r = run(), i = +b.dataset.alt, s = r.stops[i], a = s.alt; r.stops[i] = a.back ? { ...a.orig } : { ...s, id: a.id, kind: a.kind, min: a.min, bonus: a.bonus, risk: true, alt: { id: s.id, back: true, orig: { ...s } }, why: 'You took the risk: a harder problem from the same room, for bonus XP' }; r.est = r.stops.reduce((x, y) => x + y.min, 0); store.setVal('run', r); re(); }));
-    host.querySelectorAll('[data-dungeon]').forEach((b) => (b.onclick = () => enterDungeon(b.dataset.dungeon)));
-    const dl = host.querySelector('#cp-dleave'); if (dl) dl.onclick = () => { leaveDungeon(); re(); };
+    host.querySelectorAll('[data-tower]').forEach((b) => (b.onclick = () => ctx.openTower?.(b.dataset.tower)));
     host.querySelectorAll('[data-rrstart]').forEach((b) => (b.onclick = () => { const c = b.dataset.rrstart, from = +(host.querySelector(`[data-rrfrom="${c}"]`)?.value || 1); store.setVal('reread', { ...rereadState(), [c]: { from, since: Date.now(), done: [] } }); replan(); re(); }));
     host.querySelectorAll('[data-rrstop]').forEach((b) => (b.onclick = () => { const rs = { ...rereadState() }; delete rs[b.dataset.rrstop]; store.setVal('reread', rs); replan(); re(); }));
     host.querySelectorAll('[data-hand]').forEach((b) => (b.onclick = () => { const c = b.dataset.hand; store.setVal('handIn', { ...(store.val('handIn', {}) || {}), [c]: !handIn(c) }); replan(); re(); }));
     host.querySelectorAll('[data-topic]').forEach((b) => (b.onclick = () => { openTopic = openTopic === b.dataset.topic ? null : b.dataset.topic; rerender(); }));
     host.querySelectorAll('[data-wopen]').forEach((b) => (b.onclick = () => ctx.openQueue([b.dataset.wopen], '', b.dataset.wopen)));
   }
-  // ---- exam dungeon: your armour per exam topic (holes = no practice or forgotten), and a gauntlet of old-exam problems
-  const coreOf = (cid, slugs) => (ctx.catalog.find((c) => c.id === cid)?.rooms || []).filter((r) => slugs.includes(r.slug)).flatMap((r) => r.encounters.filter((e) => !e.book && !e.sim && !e.sheet && e.type !== 'sandbox'));
-  function armour(cid) {
-    return ctx.radar().filter((t) => t.course === cid).sort((a, b) => b.count / (b.of || 1) - a.count / (a.of || 1)).map((t) => {
-      const es = coreOf(cid, t.rooms || []), p = es.filter((e) => passed(e.id)), kept = meanRetention(p.map((e) => e.id), mem(), store.snapshot.solved) ?? 0;
-      const exam = es.filter((e) => e.type === 'boss'), examP = exam.filter((e) => passed(e.id)).length;
-      return { label: t.label, freq: t.of ? t.count / t.of : 0, count: t.count, of: t.of, total: es.length, strength: es.length ? (p.length / es.length) * kept : 0, exam: exam.length, examP, none: !es.length, rooms: t.rooms || [] };
-    });
-  }
-  const dungeon = () => store.val('dungeon', null);
-  function dungeonState() { const d = dungeon(); if (!d) return null; const log = ((store.snapshot.flags || {}).activity || []).filter((x) => x.t >= d.startedAt - 1000); const st = d.ids.map((id) => { const h = log.filter((x) => x.id === id).pop(); return h ? (h.ok ? 'done' : 'failed') : 'open'; }); return { d, st, over: st.every((x) => x !== 'open'), left: Math.max(0, d.minutes * 60000 - (Date.now() - d.startedAt)) }; }
-  function enterDungeon(cid) {
-    const bosses = coreOf(cid, (ctx.catalog.find((c) => c.id === cid)?.rooms || []).map((r) => r.slug)).filter((e) => e.type === 'boss' && !ctx.isLockedId(e.id));
-    const wt = (e) => { const room = ctx.encIndex.get(e.id)?.roomId; return Math.max(0, ...ctx.radar().filter((t) => t.course === cid && (t.rooms || []).includes(room)).map((t) => (t.of ? t.count / t.of : 0))); };
-    const pick = bosses.sort((a, b) => (passed(a.id) - passed(b.id)) || (wt(b) - wt(a))).slice(0, 3); if (!pick.length) { ctx.toast('No exam problems available for this course yet.'); return; }
-    store.setVal('dungeon', { cid, ids: pick.map((e) => e.id), startedAt: Date.now(), minutes: pick.reduce((a, e) => a + (+e.minutes || 30), 0), paid: false }); ctx.setDungeon(true);
-    ctx.openQueue(pick.map((e) => e.id), 'Exam dungeon', pick[0].id);
-  }
-  function settleDungeon() { const s = dungeonState(); if (!s || !s.over || s.d.paid) return; const won = s.st.filter((x) => x === 'done').length; store.setVal('dungeon', { ...s.d, paid: true, finishedAt: Date.now() }); if (won) store.addXp(40 * won);
-    { const sv = store.val('stats', {}) || {}; store.setVal('stats', { ...sv, dungeons: (sv.dungeons || 0) + 1, dungeonClears: (sv.dungeonClears || 0) + (won === s.d.ids.length ? 1 : 0) }); } ctx.setDungeon(false); }
-  function leaveDungeon() { store.setVal('dungeon', null); ctx.setDungeon(false); }
-  function dungeonHtml() {
-    const s = dungeonState(), dec = new Date(new Date().getFullYear(), 11, 15), early = Date.now() < +dec && new Date().getMonth() >= 8;
-    const active = s && !s.d.paid ? `<div class="cp-boss soon"><div class="cp-bossinfo"><b>In the dungeon: ${ctx.courseName(s.d.cid)}</b><span class="src">${s.st.filter((x) => x === 'done').length} of ${s.d.ids.length} cleared \u00b7 ${Math.ceil(s.left / 60000)} min left of ${s.d.minutes} \u00b7 no hints, no cards</span></div><div class="cp-bossbtn">${s.st.includes('open') ? `<button class="chip btn" data-wopen="${s.d.ids[s.st.indexOf('open')]}">Continue</button>` : ''}<button class="chip btn" id="cp-dleave">Leave the dungeon</button></div></div>` : '';
-    const last = s && s.d.paid ? `<p class="msg ${s.st.filter((x) => x === 'done').length >= 2 ? 'good' : 'bad'}">Last dungeon (${ctx.courseName(s.d.cid)}): ${s.st.filter((x) => x === 'done').length} of ${s.d.ids.length} exam problems cleared in ${Math.round(((s.d.finishedAt || Date.now()) - s.d.startedAt) / 60000)} of ${s.d.minutes} min.</p>` : '';
-    const col = (cid) => { const a = armour(cid); if (!a.length) return '';
-      return `<div class="cp-arm"><div class="cp-armhead"><b>${ctx.courseName(cid)}</b><button class="chip btn" data-dungeon="${cid}">Enter: 3 exam problems, timed, no hints</button></div>${a.slice(0, 8).map((t) => `<div class="cp-armrow${t.none ? ' none' : t.strength < 0.3 ? ' hole' : ''}" title="${esc(t.label)}: in ${t.count} of ${t.of} old exams \u00b7 ${t.none ? 'no practice in the game yet' : `${Math.round(100 * t.strength)}% armour (passed and still remembered) \u00b7 exam problems ${t.examP}/${t.exam}`}"><span class="cp-armlabel">${esc(t.label)}</span><span class="cp-armfreq">${t.count}/${t.of}</span><span class="cp-armbar"><i style="width:${Math.round(100 * t.strength)}%"></i></span><span class="cp-armx">${t.none ? 'no practice' : t.strength < 0.3 ? 'hole' : ''}</span></div>`).join('')}</div>`; };
-    return `<div class="cp-dungeon"><h3>Exam dungeon and armour</h3><p class="src">Your armour per exam topic: how much of it you passed and still remember. The number is how many old exams had the topic. Holes are where the exam would hit you.${early ? ' The dungeon is meant for the weeks from 15 December; you can enter early.' : ''}</p>${active}${last}<div class="cp-arms">${courses().map(col).join('')}</div></div>`;
+  // ---- the Tower (towerui.js) replaced the exam dungeon: this tab is its door, one tower per course
+  function towerTabHtml() {
+    const tw = store.val('tower', null) || {}, keys = tw.keys || {}, wins = tw.bossWins || {};
+    const card = (cid) => { const list = TC()[cid] || [], m = courseM(cid), floors = list.filter((t) => !t.crown && t.ids.length), got = floors.filter((t) => keys[t.key]).length, bosses = Object.keys(wins).filter((k) => k.startsWith(cid + '/')).length;
+      return `<button class="cp-towercard c-${cid}" data-tower="${cid}"><span class="pt-ring">${ic('crown')}</span><b>${ctx.courseName(cid)}</b><span class="cp-tstat"><em>${m.pct}%</em> mastered</span><span class="cp-tstat">${ic('check')} ${got} of ${floors.length} floors cleared · ${ic('crown')} ${bosses} boss${bosses === 1 ? '' : 'es'}</span><span class="cp-tgo">${ic('play')} Climb</span></button>`; };
+    return `<div class="cp-towers"><p class="cp-tlead">Every topic is a floor, every card a sealed door; bosses guard every third floor with old-exam problems, and the crown is a full old exam. Key <b>U</b> opens the tower from anywhere.</p><div class="cp-tgrid">${courses().map(card).join('')}</div></div>`;
   }
   // What the notifier on the server needs (deploy/notify.py reads flags.campaignStat): no logic is duplicated there.
   function stat() {
@@ -624,6 +599,6 @@ export function createCampaign(ctx) {
   // for the Script tab of the study hub: second-pass state per course, and starting/stopping it from there
   function rereadInfo(cid) { const st = rereadState()[cid]; return st?.since ? { from: st.from, done: new Set(syncReread()[cid]?.done || []) } : null; }
   function setReread(cid, from) { const rs = { ...rereadState() }; if (from) rs[cid] = { from, since: Date.now(), done: [] }; else delete rs[cid]; store.setVal('reread', rs); replan(); }
-  return { setTab, coursePct, bonusOpen, doBonus, previewRuns, focusToday, setFocus, groundwork, unpark, parked, rereadInfo, setReread, html, wire, startRun, onProgress, roomOverdue, stat, armour, dungeonState, settleDungeon, pace, handIn, grades, fadingIds, weekInfo, runStreak, bosses, payBosses, chipText, behindText, startLine, runInfo, isSetup,
+  return { setTab, coursePct, bonusOpen, doBonus, previewRuns, focusToday, setFocus, groundwork, unpark, parked, rereadInfo, setReread, html, wire, startRun, onProgress, roomOverdue, stat, pace, handIn, grades, fadingIds, weekInfo, runStreak, bosses, payBosses, chipText, behindText, startLine, runInfo, isSetup,
     topics: T, topicOf, topicStatus: (t) => topicStatus(t, tState()), courseMastery: courseM, masteryAll, next, roomsOfTopicOf: (id) => { const t = topicOf(id); return t ? [...new Set(t.ids.map((x) => ctx.encIndex.get(x)?.roomId).filter(Boolean))] : []; }, reset: () => { topicsCache = null; } };
 }

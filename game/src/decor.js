@@ -27,7 +27,7 @@ const keep = (m) => { m.userData.keep = true; return m; };
 const std = (color, extra = {}) => keep(new THREE.MeshStandardMaterial({ color, flatShading: true, roughness: 0.8, metalness: 0.1, ...extra }));
 const emissive = (color, k = 1.4, extra = {}) => keep(new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: k, flatShading: true, roughness: 0.4, ...extra }));
 
-function canvasTex(w, h, draw, { repeat, srgb = true } = {}) {
+export function canvasTex(w, h, draw, { repeat, srgb = true } = {}) {
   const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
   // these textures have their own light palette: skip the light-mode colour remap of theme.js (raw setters it keeps as __fill / __stroke)
   const proto = CanvasRenderingContext2D.prototype;

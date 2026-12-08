@@ -28,6 +28,8 @@ import { renderDerivs, nextDeriv, runDeriv } from './derivui.js';
 import { configureFeedback, floatXp, pulse, sfx, watchAnswers } from './feedback.js';
 import { headers as apiHeaders, initSync, listProfiles, switchProfile, sync, onSyncStatus, push as pushNow } from './sync.js';
 import { createSideQuests } from './sidequest.js';
+import { createTower } from './towerui.js';
+import { buildCrypt } from './rooms/crypt.js';
 import { ACH, context as achContext, unlockedNow, achHtml, nextUp } from './achievements.js';
 import { buildMissions, examPlan, levelOf, todayStr, yesterdayStr, dayBeforeYesterdayStr, daysToExam, setExamDates, examDateOf, examDateKnown, EXAM_DATE } from './missions.js';
 
@@ -159,8 +161,9 @@ async function boot() {
   try { campaign = createCampaign({ cfg: await fetchJson('content/campaign.json'), store, catalog, sheetsByCourse, encIndex, isLockedId: (id) => { const e = encIndex.get(id)?.enc; return !e || isLocked(e); },
     openQueue: (ids, label, startId) => { queueLabel = label || 'pile'; pileQueue = label ? ids : []; closeOverlay(true); openById(startId); player.enabled = true; }, toast, courseName: (id) => findCourse(id)?.name || id, sheetDue, M, onChange: () => refresh(), openCampaign: () => openOverlay('campaign'), setDungeon: (on) => document.body.classList.toggle('dungeon', !!on), forgeDue: () => forgeDue(forgeItems).length, nextDeriv: () => runDeriv(derivItems), mistakes, openTab: (t, arg) => { derivStart = t === 'derivs' ? arg || null : null; summaryStart = t === 'summary' ? arg || null : null; openOverlay('pile'); renderStudy(t); derivStart = null; summaryStart = null; }, openExam: (c) => { if (c) store.setVal('exam-course', c); closeOverlay(true); openOverlay('exam'); }, openMissions: () => openOverlay('missions'), openConnection: (k) => { closeOverlay(true); openConnections(k); }, go: (k) => { closeOverlay(true); if (k === 'quick') startQuick(); else if (k === 'codex') openCodex(); else if (k === 'nexus') { loadNexus({ silent: false }); player.enabled = true; } else if (k === 'map') openOverlay('map'); },
     missions: () => { const day = store.missionsOf(todayStr()); return todays().map((m) => ({ title: String(m.title || '').replace(/<[^>]+>/g, ''), done: !!day.done[m.id] })); },
-    dayStreak: () => streakNow().count, radar: () => drillData.radar?.topics || (Array.isArray(drillData.radar) ? drillData.radar : []), links: () => linksData }); } catch (e) { console.warn('campaign unavailable', e); campaign = null; }
+    openTower: (cid) => { if (tower) { if (cid) tower.show(cid); openOverlay('tower'); } }, dayStreak: () => streakNow().count, radar: () => drillData.radar?.topics || (Array.isArray(drillData.radar) ? drillData.radar : []), links: () => linksData }); } catch (e) { console.warn('campaign unavailable', e); campaign = null; }
   try { initSideQuests(); } catch (e) { console.warn('side quests unavailable', e); }
+  try { if (campaign) initTower(); } catch (e) { console.warn('tower unavailable', e); tower = null; }
   // compact HUD (run, campaign, menu) unless the full chip row was chosen in the menu; tests keep the full row unless they ask for hud=compact
   if (params.get('hud') === 'compact' || (!params.has('test') && params.get('hud') !== 'full' && (store.val('settings', {}) || {}).hud !== 'full')) document.body.classList.add('hudc');
   progress(88, 'Building the 3D world...'); await nextFrame();
@@ -188,7 +191,15 @@ async function boot() {
   $('debug-reset').onclick = () => { store.reset(); refresh(); };
   wirePlaybackBar();
   window.addEventListener('keydown', onKey);
-  canvas.addEventListener('click', () => { if (!blocking() && !player.locked && player.enabled) player.lock(); });
+  let downAt = null; canvas.addEventListener('mousedown', (e) => { downAt = [e.clientX, e.clientY]; });
+  canvas.addEventListener('click', (e) => {
+    // in the tower's crypt a click on a door, a signboard or a portal opens it (a drag to look around is not a click)
+    if (inTowerFloor && set?.pick && !blocking() && !(downAt && Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 6)) {
+      const r = canvas.getBoundingClientRect(), ndc = player.locked ? { x: 0, y: 0 } : { x: ((e.clientX - r.left) / r.width) * 2 - 1, y: -((e.clientY - r.top) / r.height) * 2 + 1 };
+      const it = set.pick(ndc, world.camera); if (it) { tower.interact(it); return; }
+    }
+    if (!blocking() && !player.locked && player.enabled) player.lock();
+  });
   // zoom on a PC (phones pinch or use their + / - buttons): the mouse wheel over the 3D view, the keys + / - (0 resets), and the
   // small + / - buttons in the corner. The same zoom as on the phone, remembered across visits.
   const zoomBy = (f) => world.setZoom(world.zoom * f);
@@ -209,6 +220,7 @@ async function boot() {
   $('xp').onclick = () => { campaign?.setTab('stats'); openOverlay('campaign'); }; $('xp').title = 'Your stats (campaign, Stats tab)'; $('xp').style.cursor = 'pointer';
   $('btn-gear').onclick = () => (overlay === 'settings' ? closeOverlay() : openOverlay('settings'));
   $('btn-run').onclick = () => { if (campaign) campaign.startRun(); }; $('btn-campaign').onclick = () => openOverlay('campaign');
+  $('btn-tower').onclick = () => (overlay === 'tower' ? closeOverlay() : openOverlay('tower')); if (!tower) $('btn-tower').style.display = 'none';
   $('st-run').onclick = (ev) => { ev.stopPropagation(); requestStart(() => { player.enabled = true; if (campaign) campaign.startRun(); }); };
   // keys on the start screen: Enter (or Space) = the main button (today's run, or setting the campaign up), C = straight into the campaign
   document.addEventListener('keydown', (e) => {
@@ -241,7 +253,6 @@ async function boot() {
     } catch (e) { console.warn('deep link failed', e.message); }
   }
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || params.has('sw') || /PhysicsRPG-Desktop/.test(navigator.userAgent))) navigator.serviceWorker.register('sw.js').catch(() => {}); // makes the page installable as an app
-  if (campaign?.dungeonState() && !campaign.dungeonState().d.paid) document.body.classList.add('dungeon');
   if (campaign) { $('st-run').style.display = ''; $('st-run').textContent = campaign.isSetup() ? '\u25b6 Today\u2019s run' : '\u25b6 Set up my campaign'; document.querySelector('.st-card').classList.add('has-run'); $('st-go').textContent = 'Just walk around'; updateRunChips(); }
   try { const un = sessionStorage.getItem('rpg-updated'); if (un !== null) { sessionStorage.removeItem('rpg-updated'); setTimeout(() => toast(`Updated. ${un}`, 9000), 1500); } } catch { /* private mode */ }
   startReady = true; progress(100, ''); $('st-bar').classList.add('done'); $('st-status').textContent = '';
@@ -271,7 +282,7 @@ async function boot() {
         const dt = Math.max(0, Math.min(0.05, (now - lastT) / 1000)); lastT = now;
         stepRunner(dt, now);
         touchUI?.update({ promptText: promptTarget && !blocking() ? $('prompt').textContent : null, flying: inNexus });
-        tickStudy(dt); player.update(dt); world.update(dt); set?.update(dt, player.pos, world.camera); holos?.update(dt, player.pos); if (inNexus) updateNexusCard(); updatePrompt();
+        tickStudy(dt); player.update(dt); world.update(dt); set?.update(dt, player.pos, world.camera); if (inTowerFloor) tower?.tick(dt, player.pos, promptTarget); holos?.update(dt, player.pos); if (inNexus) updateNexusCard(); updatePrompt();
         if (!lite && !covered()) {
           // an exercise that is only being read (no simulation, no experiment) lets the 3D view idle at a few frames a second
           const reading = !!current?.enc && !(runner && !runner.finished) && !view.variant && !['lab', 'predict-observe', 'sandbox'].includes(current.enc.type) && !tut;
@@ -296,7 +307,7 @@ async function boot() {
 }
 const findCourse = (id) => catalog.find((c) => c.id === id);
 const findRoom = (cid, rid) => findCourse(cid)?.rooms.find((r) => r.slug === rid);
-const blocking = () => !!(current || overlay || tut);
+const blocking = () => !!(current || overlay || tut || tower?.modalOpen());
 
 function startPlay() { player.enabled = true; if (offerTour()) return; } // the mouse stays free: a click into the 3D view makes you the player
 // The tour used to open by itself and block the screen for 5 taps. Now it is a small offer on the first visit of the Nexus and of each room.
@@ -347,7 +358,7 @@ function roomsRecommended() {
   return s;
 }
 async function loadNexus({ silent = false } = {}) {
-  closePanel(true); closeOverlay(true); closeCodex();
+  closePanel(true); closeOverlay(true); closeCodex(); leaveTowerFloor();
   runner = null; view = { variant: null, sim: null };
   disposeSet();
   inNexus = true; nexusFocusKey = null;
@@ -401,7 +412,7 @@ function disposeSet() {
 }
 // ================================================================ rooms
 async function loadRoom(courseId, roomId, { silent = false } = {}) {
-  closePanel(true); closeOverlay(true);
+  closePanel(true); closeOverlay(true); leaveTowerFloor();
   runner = null; view = { variant: null, sim: null };
   inNexus = false; nexusFocusKey = null; player.flying = false; world.setMode('room'); $('nx-card').style.display = 'none'; document.body.classList.remove('nx-card-on');
   course = findCourse(courseId); room = findRoom(courseId, roomId);
@@ -447,7 +458,7 @@ function refresh() {
   $('reviews').textContent = `Respawns due: ${due.length}`;
   $('reviews').classList.toggle('review', due.length > 0);
   world.setPortalDue(due.length);
-  if (room && !inNexus) { // the room looks overrun until its exercises are done: darker and redder while reviews of its cards are due
+  if (room && !inNexus && !inTowerFloor) { // the room looks overrun until its exercises are done: darker and redder while reviews of its cards are due
     const cs = room.encounters.filter((e) => core(e) && e.type !== 'boss'), left = cs.length ? 1 - cs.filter(passed).length / cs.length : 0, key = `${course.id}/${room.slug}`;
     const overdue = !!campaign?.isSetup() && campaign.roomOverdue(course.id, room.slug);
     const kept = meanRetention(cs.filter(passed).map((e) => e.id), store.val('mem', {}) || {}, store.snapshot.solved); // what you passed here fades: the room is slowly overrun again
@@ -651,6 +662,7 @@ let derivItems = [], derivStart = null; // derivStart: {id, mode} the run asks t
 let unitsDuel = { items: [], seconds: 75 }; // content/units-duel.json
 let forgeItems = []; // QM formulas to know by heart (content/qm/forge.json)
 let campaign = null; // catch-up campaign and daily run (campaignui.js)
+let tower = null, inTowerFloor = false; // the Tower (towerui.js): overview, floor runs; inTowerFloor: the 3D crypt of a floor is loaded
 let sideq = null; // side quests and bounties around sheet / book questions (sidequest.js)
 function initSideQuests() {
   sideq = createSideQuests({ store, encIndex, catalog, radar: () => drillData.radar?.topics || (Array.isArray(drillData.radar) ? drillData.radar : []), links: () => linksData,
@@ -661,6 +673,36 @@ function initSideQuests() {
 window.addEventListener('encounter-done', (ev) => { if (sideq && ev.detail?.id) setTimeout(() => sideq.onDone(ev.detail.id, !!ev.detail.ok), 300); });
 // the position shown above an exercise in a queue; for today's run the run's own progress (all stops, also the practice ones
 // that are not exercises), so a long run does not look like "1 / 5"
+// ---- the Tower (towerui.js): its floors open in a 3D crypt corridor (rooms/crypt.js); the cards open in the usual panel
+function initTower() {
+  tower = createTower({ store, encIndex, campaign, M, toast, sfx, links: () => linksData, board: () => sideq?.board(sheetsByCourse, sheetDue, 40) || [],
+    readingFor: (enc) => readingFor(enc), readingsOf: (cid) => scriptCards(cid), isLocked: (id) => { const e = encIndex.get(id)?.enc; return !e || isLocked(e); },
+    units: () => unitsDuel.items || [], blitz: (cid) => banks[cid]?.questions || [],
+    formulas: (cid) => [...cards.deck(catalog, () => true).filter((c) => c.course === cid), ...(cid === 'qm' ? forgeItems.map((f) => ({ key: `forge:${f.id}`, label: f.name, tex: f.tex, roomTitle: 'Formula forge', room: '' })) : [])],
+    enterFloor: (spec) => enterTowerFloor(spec), leaveFloor: () => { inTowerFloor = false; player.bounds = null; loadNexus({ silent: true }); },
+    openCard: (id) => { const ref = encIndex.get(id); if (!ref) return; queueLabel = 'tower'; pileQueue = []; openEncounter(ref.enc); }, closeCard: () => closePanel(true),
+    openExam: (cid) => { if (cid) store.setVal('exam-course', cid); closeOverlay(true); openOverlay('exam'); }, openCodex: () => openCodex(), closeCodex: () => closeCodex(),
+    open: () => openOverlay('tower'), close: () => closeOverlay(), closeOverlay: () => closeOverlay(true), blocking: () => blocking(), flash: (ok) => flashWorld(ok), onModal: (on) => { if (on) player.unlock(); } });
+  battle.setHooks({ wrong: (id) => tower?.onWrong(id), hint: (id) => { const x0 = store.xp; setTimeout(() => tower?.onHint(id, Math.max(0, x0 - store.xp)), 0); } });
+}
+async function enterTowerFloor(spec) {
+  closePanel(true); closeOverlay(true); closeCodex();
+  runner = null; view = { variant: null, sim: null };
+  disposeSet(); inNexus = false; nexusFocusKey = null; $('nx-card').style.display = 'none'; document.body.classList.remove('nx-card-on');
+  world.clearTerminals(); world.setMode('hub'); world.setBridgeVisible(false);
+  groups = []; course = findCourse(spec.cid) || catalog[0];
+  // the floor is a room of its own: its cards in door order, so "Next" in a card goes to the next door
+  room = { id: `tower:${spec.key}`, slug: `tower:${spec.key}`, title: spec.title, encounters: spec.ids.map((id) => encIndex.get(id)?.enc).filter(Boolean), sources: [], intro: '', tutorial: [] };
+  setGlossaryCourse(course.id);
+  set = buildCrypt(world, spec); inTowerFloor = true;
+  player.flying = false; player.bounds = set.bounds; player.enabled = true; player.teleport(0, set.start, 0, 0);
+  $('region').textContent = 'The Tower'; $('room-title').textContent = spec.title; $('sources').textContent = '';
+  $('hint').textContent = 'WASD walk · E or click a door · Q leave the floor · U the tower · B formulas';
+  updateBar(); refresh();
+  return set;
+}
+// leaving the floor any other way (Nexus, a room, the map): the floor run ends quietly
+function leaveTowerFloor() { if (!inTowerFloor) return; inTowerFloor = false; player.bounds = null; tower?.detach(); }
 function queueText(qi) {
   if (queueLabel === 'Today\u2019s run' && campaign) { try { const { done, total, r } = campaign.runInfo(); return `Today\u2019s run${r.n > 1 ? ` #${r.n}` : ''}: ${done} of ${total} stops done`; } catch { /* fall back */ } }
   return `${queueLabel} ${qi + 1} / ${pileQueue.length}`;
@@ -939,7 +981,8 @@ function renderPlan(host) {
 function compactMenuHtml() {
   const d = store.dueReviews().length, open = mistakes().filter((x) => x.open).length;
   const big = (m, title, sub) => `<button class="bigbtn" data-m="${m}"><b>${title}</b><span>${sub}</span></button>`;
-  return `<div class="menu menu6">${campaign ? big('run', campaign.chipText(), `${campaign.startLine()} (R)`) + (campaign.isSetup() ? big('campaign', `Campaign: ${campaign.behindText()}`, 'today\u2019s run, progress, trophies and the exam dungeon (C)') : big('quick', 'Quick session', 'one exercise, about 10 minutes, without setting anything up (Q)')) : ''}
+  return `<div class="menu menu6">${campaign ? big('run', campaign.chipText(), `${campaign.startLine()} (R)`) + (campaign.isSetup() ? big('campaign', `Campaign: ${campaign.behindText()}`, 'today\u2019s run, progress, trophies and stats (C)') : big('quick', 'Quick session', 'one exercise, about 10 minutes, without setting anything up (Q)')) : ''}
+    ${tower ? big('tower', 'The Tower', 'climb the topics floor by floor: doors, bosses, the crown (U)') : ''}
     ${big('study', 'Practice', `sheets, drills, mistakes${open ? ` (${open} open)` : ''}, explain-it, your pile${d ? ` \u00b7 ${d} respawn${d > 1 ? 's' : ''} due` : ''} (V)`)}
     ${big('exam', 'Exam hall', 'old exams under the timer, with a grade (X)')}
     ${big('map', 'Map', 'rooms and route, the Nexus, connections between topics (Shift+M)')}
@@ -961,7 +1004,7 @@ function menuHtml() {
   const s = missionStatus(), d = store.dueReviews().length, n = nextRouteStep();
   const tdn = todayItems().filter((x) => !x.mission && x.ok).length;
   return `<div class="menu"><h4>Play now</h4>${campaign ? `<button class="bigbtn" data-m="run"><b>${campaign.chipText()}</b><span>${campaign.startLine()} (R)</span></button><button class="bigbtn" data-m="campaign"><b>Campaign: ${campaign.behindText()}</b><span>every topic of the three courses: mastery, exam weight and what is next (C)</span></button>` : ''}<button class="bigbtn" data-m="today"><b>Today: ${tdn} exercise${tdn === 1 ? '' : 's'}, ${goalInfo().min} min</b><span>what you did so far, with the exercises</span></button><button class="bigbtn" data-m="quick"><b>Quick session</b><span>${quickInfo()}: respawns first, then the next step</span></button>${n ? `<button class="bigbtn" data-m="goto:${n.key}"><b>Continue: ${n.room.title}</b><span>${n.why}</span></button>` : ''}
-    <h4>Study</h4><button class="bigbtn" data-m="missions"><b>Daily missions</b><span>${s.done} of ${s.total} done</span></button>
+    <h4>Study</h4>${tower ? '<button class="bigbtn" data-m="tower"><b>The Tower</b><span>climb the topics floor by floor: doors, bosses, the crown (U)</span></button>' : ''}<button class="bigbtn" data-m="missions"><b>Daily missions</b><span>${s.done} of ${s.total} done</span></button>
     <button class="bigbtn" data-m="sheets"><b>${sheetMenuLabel()}</b><span>this week's exercise sheet, question by question, with links into the game</span></button><button class="bigbtn" data-m="study"><b>Study hub</b><span>drills, mixed practice, pile, mistakes, Feynman${d ? `, ${d} respawn${d > 1 ? 's' : ''} due` : ''}</span></button>
     <button class="bigbtn" data-m="exam"><b>Exam hall</b><span>mock exams with grade</span></button>
     <h4>Explore</h4><button class="bigbtn" data-m="map"><b>Rooms and route</b><span>pick a room, then an exercise</span></button>
@@ -993,7 +1036,7 @@ function wireMenu() {
     else if (k === 'help') openOverlay('help'); else if (k === 'tutorial') { closeOverlay(true); startTutorial(); }
     else if (k === 'settings') openOverlay('settings');
     else if (k === 'update') { closeOverlay(true); try { await window.__game?.syncNow?.(); } catch { /* offline */ } updateNow((html, last) => toast(html, last ? 8000 : 600000)); }
-    else if (k === 'run') { closeOverlay(true); campaign.startRun(); } else if (k === 'campaign') openOverlay('campaign');
+    else if (k === 'run') { closeOverlay(true); campaign.startRun(); } else if (k === 'campaign') openOverlay('campaign'); else if (k === 'tower') openOverlay('tower');
     else if (k === 'hud') { const on = !document.body.classList.contains('hudc'); document.body.classList.toggle('hudc', on); store.setVal('settings', { ...(store.val('settings', {}) || {}), hud: on ? 'compact' : 'full' }); openOverlay('menu'); refresh(); }
     else if (k === 'theme') { setThemeChoice(isLight() ? 'dark' : 'light'); reloadWithout(); }
     else if (k === 'controls') { setControlsChoice(touch ? 'desktop' : 'touch'); reloadWithout('touch'); }
@@ -1301,6 +1344,7 @@ function updatePrompt() {
   if (t.type === 'portal') el.textContent = dueTarget ? '[E] Enter the review portal' : 'Review portal: nothing is due. Exercises you got wrong come back here after 1, 3, 7 and 16 days (use the Pile (V) for ones you just want to keep)';
   else if (t.type === 'door') el.textContent = '[E] Open the map: travel to another room';
   else if (t.type === 'labholo') el.textContent = `[E] Experiment: ${String(t.enc.title).replace(/\$/g, '')}`;
+  else if (String(t.type).startsWith('tw-')) el.textContent = '[E] open';
   else el.textContent = `[E] ${t.spec.label}: ${t.spec.blurb}`;
 }
 function onKey(e) {
@@ -1311,6 +1355,10 @@ function onKey(e) {
     if (overlay) { closeOverlay(); return; }
     if (current && !(runner && !runner.finished)) { closePanel(); return; }
   }
+  if (e.code === 'Escape' && tower?.modalOpen()) { tower.closeModal(); return; }
+  if (e.code === 'KeyU' && !tut && !current && tower) { overlay === 'tower' ? closeOverlay() : openOverlay('tower'); return; }
+  if (e.code === 'KeyQ' && !tut && !current && inTowerFloor && !overlay) { tower.endRun('left'); return; }
+  if (tower?.modalOpen()) return;
   if (e.code === 'KeyK' && !tut && !current) { connectionsHere(); return; }
   if (e.code === 'KeyP' && !tut && !current) { overlay === 'profile' ? closeOverlay() : openOverlay('profile'); return; }
   if (e.code === 'F1' && !tut) { e.preventDefault(); overlay === 'help' ? closeOverlay() : openOverlay('help'); return; }
@@ -1333,6 +1381,7 @@ function onKey(e) {
   if (e.code === 'BracketRight') setSpeed(pb.speed * 2);
 }
 async function interact(it) {
+  if (String(it.type).startsWith('tw-')) { tower?.interact(it); return; }
   if (it.type === 'nexuslink') { openLinkPanel(it.link); return; }
   if (it.type === 'nexus') { const n = it.node; warpTo(() => loadRoom(n.course, n.room.slug, { silent: false })); return; }
   if (it.type === 'portal') { if (dueTarget) await openById(dueTarget); return; }
@@ -1350,6 +1399,8 @@ async function openById(id) {
 // Back inside menus: every overlay opened from another one remembers where it came from; the menu is the root for everything else.
 const ovStack = [];
 function openOverlay(kind, { back = false } = {}) {
+  if (kind === 'tower') { if (!tower) return; if (stopExam) { stopExam(); stopExam = null; } $('overlay').style.display = 'none'; ovStack.length = 0; overlay = 'tower'; player.unlock(); tower.show(); return; }
+  tower?.hide();
   if (!back) { if (overlay && overlay !== kind && ovStack[ovStack.length - 1] !== overlay) ovStack.push(overlay); else if (!overlay) ovStack.length = 0; }
   const prev = ovStack[ovStack.length - 1] || (['menu', 'suggest', 'roomMenu'].includes(kind) ? null : 'menu');
   const bb = $('ov-back'); bb.style.display = prev ? '' : 'none'; bb.textContent = `\u2190 ${prev === 'menu' ? 'Menu' : 'Back'}`;
@@ -1385,6 +1436,7 @@ let pendingOverlay = null;
 function openOverlayWhenFree(kind) { if (current) pendingOverlay = kind; else openOverlay(kind); }
 function closeOverlay(silent) {
   if (stopExam) { stopExam(); stopExam = null; }
+  tower?.hide();
   overlay = null; ovStack.length = 0; $('overlay').style.display = 'none';
   // (no automatic pointer lock: a click into the 3D view takes the mouse)
 }
@@ -1438,6 +1490,7 @@ function filterCodex(q) {
   document.querySelectorAll('.cxg').forEach((h) => { let n = h.nextElementSibling, any = false; while (n && n.classList.contains('cxe')) { if (n.style.display !== 'none') any = true; n = n.nextElementSibling; } h.style.display = any ? '' : 'none'; });
 }
 function openCodex() {
+  if (tower?.codexBlocked()) { toast('Exam assist: no formula sheet on this floor (switch the assist level in the tower).'); return; }
   codexOpen = true; if (codexBuiltFor !== course.id) buildCodex();
   $('cx').classList.remove('hidden'); $('cx').scrollLeft = 0; player.unlock();
 }
@@ -1655,6 +1708,7 @@ function closePanel(silent) {
   if (runner && !runner.finished && !runner.done) { /* a replay keeps running */ }
   else if (runner && runner.done) runner = null; // a first run that was abandoned
   const had = !!current; current = null;
+  if (inTowerFloor) setTimeout(() => tower?.onPanelClosed(), 0);
   if (pendingOverlay && !silent) { const k = pendingOverlay; pendingOverlay = null; setTimeout(() => openOverlay(k), 0); updateBar(); return; }
   // (no automatic pointer lock: a click into the 3D view takes the mouse)
   updateBar();
@@ -1761,6 +1815,8 @@ function exposeTestApi() {
     finish: (id, ok, xp) => { finishEncounter(encIndex.get(id).enc, ok, xp); refresh(); }, reason: () => reasonLine(), previewRuns: (n, m) => campaign?.previewRuns(n, m), reach: () => { const r = examReach(); return { reach: r.reach, bosses: r.bosses, next: r.next && { boss: r.next.boss.id, need: r.next.need.map((e) => e.id) } }; }, nextStep: () => { const n = nextRouteStep(); return n ? { key: n.key, enc: n.enc?.id || null } : null; }, quickIds: () => quickIds(), weekStats: () => weekStats(), goal: () => goalInfo(), streak: () => streakNow(),
     quality: () => quality?.info(), battle: () => battle.current(),
     setSpeed: (s) => setSpeed(s), sim: () => view.sim, world: () => world, set: () => set, scale: SCALE,
+    tower: tower && { ...tower.test, open: (cid) => { if (cid) tower.show(cid); openOverlay('tower'); }, enter: (key, mode, o) => tower.enter(key, mode, o), inFloor: () => inTowerFloor, end: (why) => tower.endRun(why || 'left'),
+      interact: (id) => { const it = world.interactables.find((x) => x.id === id); if (it) tower.interact(it); return !!it; }, its: () => world.interactables.filter((x) => String(x.type).startsWith('tw-')).map((x) => ({ id: x.id, type: x.type, pos: [x.pos.x, x.pos.z] })) },
   };
 }
 

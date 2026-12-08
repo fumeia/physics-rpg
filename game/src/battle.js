@@ -63,6 +63,9 @@ export function expectedHits(enc) {
 }
 
 let cur = null; // the fight of the open panel
+// listeners outside the fight (the tower: a wrong answer costs a heart, a hint may be free or cost a heart): {wrong(id), hint(id)}
+let hooks = {};
+export function setHooks(h) { hooks = h || {}; }
 export function begin(enc, panel, { course, onChange, cards = null, recharge = null, M = (x) => x } = {}) {
   end();
   if (!enc || enc.synthetic || enc.type === 'sandbox') return;
@@ -99,8 +102,8 @@ export function begin(enc, panel, { course, onChange, cards = null, recharge = n
   const pop = (text, cls) => { const p = bar.querySelector('.bt-pop'); p.textContent = text; p.className = `bt-pop ${cls}`; void p.offsetWidth; p.classList.add('go'); };
   const anim = (cls) => { bar.classList.remove('hit', 'crit', 'hurt'); void bar.offsetWidth; bar.classList.add(cls); };
   st.right = (firstTry) => { if (st.done) return; st.hits++; st.combo++; const dmg = 92 / st.n; st.hp = Math.max(8, st.hp - dmg); if (firstTry && st.combo >= 3) setFocus(focus() + GAIN.combo); pop(firstTry ? `critical hit${st.combo >= 3 ? ` · combo ×${st.combo} · +${GAIN.combo} focus` : ''}` : 'hit', firstTry ? 'crit' : 'hit'); anim(firstTry ? 'crit' : 'hit'); paint(); };
-  st.bad = () => { if (st.done) return; const now = Date.now(); if (now - st.lastWrongAt < 150) return; st.lastWrongAt = now; st.wrong++; st.combo = 0; const f0 = focus(); setFocus(f0 - WRONG_COST); pop(f0 > 0 ? `−${WRONG_COST} focus` : lesson ? 'out of focus · read the card again' : 'out of focus · grade capped at C', 'hurt'); anim('hurt'); paint(); st.onChange?.(); };
-  st.hint = () => { if (st.done) return; st.hints++; setFocus(focus() - HINT_COST_FOCUS); pop(`hint · −${HINT_COST_FOCUS} focus`, 'hurt'); paint(); };
+  st.bad = () => { if (st.done) return; const now = Date.now(); if (now - st.lastWrongAt < 150) return; st.lastWrongAt = now; st.wrong++; try { hooks.wrong?.(enc.id); } catch { /* a listener must not break the fight */ } st.combo = 0; const f0 = focus(); setFocus(f0 - WRONG_COST); pop(f0 > 0 ? `−${WRONG_COST} focus` : lesson ? 'out of focus · read the card again' : 'out of focus · grade capped at C', 'hurt'); anim('hurt'); paint(); st.onChange?.(); };
+  st.hint = () => { if (st.done) return; st.hints++; try { hooks.hint?.(enc.id); } catch { /* ignore */ } setFocus(focus() - HINT_COST_FOCUS); pop(`hint · −${HINT_COST_FOCUS} focus`, 'hurt'); paint(); };
   st.finish = (ok) => {
     if (st.done) return; st.done = true; let g = gradeOf(st.wrong, st.hints + (st.cardsPlayed || 0), ok); if (ok && st.cap && g !== 'D' && g !== 'C') g = 'C';
     if (ok && nem) { const n = (nem.beaten || 0) + 1; updateMistake(nem.id, { beaten: n, open: n < 3 }); }

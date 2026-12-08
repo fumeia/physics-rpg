@@ -90,7 +90,8 @@ export class Player {
     this.apply();
   }
   collide() {
-    const p = this.pos;
+    const p = this.pos, b = this.bounds; // bounds: a set piece with its own floor plan (the tower's crypt corridor) instead of the gallery
+    if (b) { p.x = Math.max(b.xmin, Math.min(b.xmax, p.x)); p.z = Math.max(b.zmin, Math.min(b.zmax, p.z)); return; }
     p.x = Math.max(GALLERY.xmin, Math.min(GALLERY.xmax, p.x));
     p.z = Math.max(GALLERY.zmin + 0.5, Math.min(GALLERY.zmax, p.z));
     for (const it of this.world.interactables) {

@@ -13,7 +13,7 @@ const strength = (id, now = Date.now()) => retention(fmem()[id], now);
 // the formulas of the forge that are due: never written, or probably forgotten (below 70 %), weakest first
 export function forgeDue(items, now = Date.now()) { return items.map((it) => ({ it, r: strength(it.id, now), seen: !!fmem()[it.id] })).filter((x) => x.r < 0.7).sort((a, b) => a.seen - b.seen || a.r - b.r).map((x) => x.it); }
 export const forgeStats = (items) => ({ total: items.length, solid: items.filter((it) => strength(it.id) >= 0.7).length, due: forgeDue(items).length });
-function grade(id, had) { const m = fmem(); store.setVal('forge', had ? notePass(m, id) : { ...m, [id]: { n: 1, t: Date.now() - 5 * 86400000 } }); } // a miss: back soon
+export function grade(id, had) { const m = fmem(); store.setVal('forge', had ? notePass(m, id) : { ...m, [id]: { n: 1, t: Date.now() - 5 * 86400000 } }); } // a miss: back soon
 
 // ---- summary: pinned formulas per course on five pages, plus a free note per page
 const LINES = 34; // formulas per page that stay readable in two columns

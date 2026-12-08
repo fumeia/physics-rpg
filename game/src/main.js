@@ -24,7 +24,7 @@ import * as battle from './battle.js';
 import { createQuality } from './quality.js';
 import { notePass, noteFail, meanRetention } from './memory.js';
 import * as cards from './cards.js';
-import { renderForge, renderSummary, renderUnits, forgeDue, pinned, pin, summaryOf } from './forgeui.js';
+import { renderForge, renderSummary, renderUnits, forgeDue, pinned, pin, summaryOf, grade as forgeGrade } from './forgeui.js';
 import { renderDerivs, nextDeriv, runDeriv } from './derivui.js';
 import { configureFeedback, floatXp, pulse, sfx, watchAnswers } from './feedback.js';
 import { headers as apiHeaders, initSync, listProfiles, switchProfile, sync, onSyncStatus, push as pushNow } from './sync.js';
@@ -680,7 +680,13 @@ function initTower() {
     enterFloor: (spec) => enterTowerFloor(spec), leaveFloor: () => { inTowerFloor = false; player.bounds = null; loadNexus({ silent: true }); },
     openCard: (id) => { const ref = encIndex.get(id); if (!ref) return; queueLabel = 'tower'; pileQueue = []; openEncounter(ref.enc); }, closeCard: () => closePanel(true),
     openExam: (cid) => { if (cid) store.setVal('exam-course', cid); closeOverlay(true); openOverlay('exam'); }, openCodex: () => openCodex(), closeCodex: () => closeCodex(),
-    open: () => openOverlay('tower'), close: () => openOverlay('hub'), closeOverlay: () => closeOverlay(true), openPortal: (k) => campaign?.openPortal(k), blocking: () => blocking(), flash: (ok) => flashWorld(ok), onModal: (on) => { if (on) player.unlock(); } });
+    open: () => openOverlay('tower'), close: () => openOverlay('hub'), closeOverlay: () => closeOverlay(true), openPortal: (k) => campaign?.openPortal(k), blocking: () => blocking(), flash: (ok) => flashWorld(ok), onModal: (on) => { if (on) player.unlock(); },
+    // Phase 5: the content the quest stops are made of (quests.js buildPools) and the pages some stops open
+    questData: () => ({ drills: drillData.items, units: unitsDuel.items || [], forge: forgeItems, formulas: cards.deck(catalog, () => true), blitz: Object.fromEntries(Object.entries(banks).map(([c, b]) => [c, b?.questions || []])), derivs: derivItems }),
+    openQueue: (ids, label, startId) => { queueLabel = label; pileQueue = ids; closeOverlay(true); openById(startId); player.enabled = true; },
+    openTab: (t, arg) => { derivStart = t === 'derivs' ? arg || null : null; summaryStart = t === 'summary' ? arg || null : null; openOverlay('pile'); renderStudy(t); derivStart = null; summaryStart = null; }, openMissions: () => openOverlay('missions'), missionsDone: () => Object.keys(store.missionsOf(todayStr()).done || {}).length,
+    weakCards: () => { const out = []; for (const w of weakSpots(encIndex, 4)) { const [c, sl] = w.key.split('/'), r = findRoom(c, sl); for (const e of r?.encounters || []) if (core(e) && store.isSolved(e.id) && !store.isPassed(e.id)) out.push(e.id); for (const e of r?.encounters || []) if (core(e) && !store.isPassed(e.id) && !isLocked(e) && !out.includes(e.id) && out.length < 6) out.push(e.id); } return out; },
+    forgeGrade: (id, ok) => forgeGrade(id, ok), onChange: () => { refresh(); hub?.render(); } });
   battle.setHooks({ wrong: (id) => tower?.onWrong(id), hint: (id) => { const x0 = store.xp; setTimeout(() => tower?.onHint(id, Math.max(0, x0 - store.xp)), 0); } });
 }
 // ---- the hub (hub.js, Phase 3): the start screen and the root of every page

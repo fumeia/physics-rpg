@@ -94,16 +94,18 @@ export function buildTowers(topics, encOf) {
 }
 
 // ---- progress of a floor: done = passed cards / counted cards; a floor is cleared at 70 %
-export function floorStatus(f, isPassed, isDue = () => false) {
-  const n = f.doors.length, done = f.doors.filter(isPassed).length, due = f.doors.filter(isDue).length;
-  return { n, done, due, pct: n ? done / n : 0, clear: n > 0 && done / n >= CLEAR - 1e-9, opt: f.optional.filter(isPassed).length };
+// extra(f) -> {n, done}: the floor's mode stops (Phase 5, quests.js): a drill dummy, a units trap, a shrine... count like doors.
+export function floorStatus(f, isPassed, isDue = () => false, extra = null) {
+  const x = (extra && extra(f)) || { n: 0, done: 0 }, cards = f.doors.filter(isPassed).length;
+  const n = f.doors.length + x.n, done = cards + x.done, due = f.doors.filter(isDue).length;
+  return { n, done, due, pct: n ? done / n : 0, clear: f.doors.length > 0 && done / n >= CLEAR - 1e-9, opt: f.optional.filter(isPassed).length, cards, stops: x.n, stopsDone: x.done };
 }
 // A boss floor opens once two thirds of the floors it guards are cleared (keys collected); a floor and the crown are always open.
 export function bossOpen(boss, keys) { const need = Math.ceil(boss.floors.length * 2 / 3); return boss.floors.filter((k) => keys?.[k]).length >= need; }
 // the floor to climb next: the lowest floor that is not cleared (boss floors only when open)
-export function currentFloor(tower, isPassed, keys) {
-  return tower.floors.find((f) => f.kind === 'floor' && !floorStatus(f, isPassed).clear)
-    || tower.floors.find((f) => f.kind === 'boss' && bossOpen(f, keys) && !floorStatus(f, isPassed).clear)
+export function currentFloor(tower, isPassed, keys, extra = null) {
+  return tower.floors.find((f) => f.kind === 'floor' && !keys?.[f.key] && !floorStatus(f, isPassed, undefined, extra).clear)
+    || tower.floors.find((f) => f.kind === 'boss' && bossOpen(f, keys) && !keys?.[f.key] && !floorStatus(f, isPassed, undefined, extra).clear)
     || tower.floors[tower.floors.length - 1];
 }
 

@@ -136,7 +136,7 @@ export function buildCrypt(world, spec) {
       const leafM = std({ map: leafTex(d) }), leaf = new THREE.Mesh(leafGeo, leafM); leaf.position.set(0.62, 0, 0); hinge.add(leaf);
       const seal = new THREE.Mesh(new THREE.CircleGeometry(0.33, 24), basic({ color: d.color, transparent: true, opacity: 0 })); seal.position.set(0.62, 0.06, 0.06); hinge.add(seal); // the glow that pulses on due doors
       const plM = basic({ map: plaqueTex(d) }), pl = new THREE.Mesh(new THREE.PlaneGeometry(1.62, 0.63), plM); pl.position.set(0, 3.2, 0.03); g.add(pl);
-      const it = { id: `tw-door:${d.id}`, type: 'tw-door', ref: d, pos: new THREE.Vector3(x - side * 0.4, 0, z), radius: 0.9 };
+      const it = { id: `${d.stop ? 'tw-stop' : 'tw-door'}:${d.id}`, type: d.stop ? 'tw-stop' : 'tw-door', ref: d, pos: new THREE.Vector3(x - side * 0.4, 0, z), radius: 0.9 };
       for (const m of [leaf, pl, inner]) { m.userData.it = it; meshes.push(m); }
       its.push(it); doorMap.set(d.id, { d, hinge, leaf, leafM, pl, plM, seal, pool, open: d.state === 'open' ? 1 : 0, target: d.state === 'open' ? 1 : 0 });
     } else {

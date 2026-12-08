@@ -522,7 +522,7 @@ export function createCampaign(ctx) {
     const nx = opts.next ? opts.next() : [];
     const teaser = nx.length ? `<div class="cp-next"><span class="src">${ic('sparkle')} Trophies within reach:</span>${nx.map((x) => `<button class="cp-nexta" data-tab="trophies" title="${esc(x.a.desc)}"><b>${esc(x.a.title)}</b><span class="achbar"><i style="width:${Math.round(100 * x.f)}%"></i></span><span class="src">${x.h}/${x.need} · +${x.a.xp} XP</span></button>`).join('')}</div>` : '';
     const body = {
-      today: () => bountyHtml(opts.board ? opts.board() : []) + runHtml() + teaser,
+      today: () => runHtml() + bountyHtml(opts.board ? opts.board() : []) + teaser, // the run first (Phase 3: the Today card opens this)
       progress: () => `<h3>${ic('list')} Done by course and kind of exercise</h3>${progressTableHtml()}<p class="src">Grade forecast (1–6, 4 passes; from exam-weighted material passed and still remembered): ${gr.map((g) => `${short(g.cid)} <b class="${g.grade >= 4 ? 'cp-ok' : ''}">${g.grade.toFixed(1)}</b>`).join(' · ')}</p>
         ${nextHtml()}<h3>${ic('book')} Topics</h3>${courses().map(topicTrackHtml).join('')}<p class="src">Topics in script order. The bar fills with the cards you passed (lighter: tried, not passed yet); the number is how many old exams asked the topic. The course total weighs every topic by that number. Tap a topic to see its cards and sheet questions.</p>`,
       trophies: () => (opts.trophies ? opts.trophies() : ''),

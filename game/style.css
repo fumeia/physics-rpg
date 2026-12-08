@@ -1030,7 +1030,7 @@ html[data-theme=light] #hub { background-image: radial-gradient(rgba(60,40,10,.0
 .hb-tool .ic { width: 22px; height: 22px; } .hb-tool:hover { border-color: var(--hb-gold) !important; color: var(--hb-gold); }
 /* the spread: six cards, fanned */
 .hb-spread { flex: 1; display: flex; justify-content: center; align-items: center; gap: clamp(12px, 1.6vw, 26px); padding: 10px 24px; min-height: 0; }
-.hb-card { --h: clamp(250px, 44vh, 360px); position: relative; width: calc(var(--h) * .6); height: var(--h); flex: none; padding: 8px !important; background: var(--hb-card) !important; color: var(--hb-ink) !important;
+.hb-card { --h: clamp(250px, 42vh, 350px); position: relative; width: calc(var(--h) * .6); height: var(--h); flex: none; padding: 8px !important; background: var(--hb-card) !important; color: var(--hb-ink) !important;
   transform: rotate(var(--r)) translateY(var(--y)); box-shadow: 0 10px 0 rgba(0,0,0,.28); transition: transform .18s ease, box-shadow .18s ease; }
 .hb-card:hover, .hb-card:focus-visible { transform: rotate(0deg) translateY(calc(var(--y) - 16px)); box-shadow: 0 22px 0 rgba(0,0,0,.22); z-index: 2; outline: none; }
 .hb-card:focus-visible .hb-in { outline-color: var(--hb-gold); }
@@ -1045,12 +1045,12 @@ html[data-theme=light] #hub { background-image: radial-gradient(rgba(60,40,10,.0
 .hb-card.c-qm { --acc: var(--hb-qm); } .hb-card.c-solid-state { --acc: var(--hb-ss); } .hb-card.c-astrophysics { --acc: var(--hb-astro); } .hb-card.c-today { --acc: var(--hb-gold); } .hb-card.c-codex { --acc: #2f6f5a; } .hb-card.c-stats { --acc: var(--hb-crimson); }
 .hb-card .hb-num { color: var(--acc); } .hb-card .hb-arc { color: var(--hb-ink); }
 .hb-ring { width: 100%; height: 100%; max-height: 150px; overflow: visible; }
-.hb-ring path { fill: none; stroke-width: 11; stroke: #d9ccab; } .hb-ring path.e { stroke: #e8dfc8; stroke-width: 5; }
-.hb-ring path.m1 { stroke: color-mix(in srgb, var(--acc) 30%, #f3e9d2); } .hb-ring path.m2 { stroke: color-mix(in srgb, var(--acc) 62%, #f3e9d2); } .hb-ring path.m3 { stroke: var(--acc); }
-.hb-ring path.due { stroke-dasharray: 3 2; }
+.hb-ring > path { fill: none; stroke-width: 11; stroke: #d9ccab; } .hb-ring > path.e { stroke: #e8dfc8; stroke-width: 5; }
+.hb-ring > path.m1 { stroke: color-mix(in srgb, var(--acc) 30%, #f3e9d2); } .hb-ring > path.m2 { stroke: color-mix(in srgb, var(--acc) 62%, #f3e9d2); } .hb-ring > path.m3 { stroke: var(--acc); }
+.hb-ring > path.due { stroke-dasharray: 3 2; }
 .hb-ring .hb-spin { fill: none; stroke: var(--acc); stroke-width: 1.6; stroke-dasharray: 2 6 14 6; transform-origin: 60px 60px; animation: pt-spin 22s linear infinite; }
 .hb-card:hover .hb-spin { animation-duration: 4s; }
-.hb-ring .hb-glyph { fill: none; stroke: var(--acc); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; } .hb-ring .hb-glyph [fill="currentColor"] { fill: var(--acc); }
+.hb-ring .hb-glyph, .hb-ring .hb-glyph * { fill: none; stroke: var(--acc); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; } .hb-ring .hb-glyph [fill="currentColor"] { fill: var(--acc); }
 .hb-sunring circle:not(.hb-spin) { fill: #e8dfc8; stroke: var(--hb-ink); stroke-width: 1.2; } .hb-sunring circle.on { fill: var(--hb-gold); }
 .hb-glyphbig { display: grid; place-items: center; color: var(--acc, var(--hb-ink)); } .hb-glyphbig .ic { width: 88px !important; height: 88px !important; stroke-width: 1.5; }
 .hb-medal { width: 120px; height: 120px; border-radius: 50%; border: 4px double var(--hb-crimson); display: grid; place-items: center; font-family: Cinzel, serif; font-weight: 900; font-size: 56px; color: var(--hb-crimson); position: relative; }
@@ -1075,7 +1075,7 @@ html[data-theme=light] .hb-plinth { background: var(--hb-card); }
 html[data-theme=light] .hb-places { --dk: 1; } html[data-theme=light] .hb-place { filter: saturate(1.2) brightness(.78); }
 /* the codex spread: ten smaller cards in two rows */
 .hb-codex { flex-wrap: wrap; align-content: center; max-width: 1240px; margin: 0 auto; row-gap: 26px; }
-.hb-mini { --h: clamp(200px, 31vh, 270px); }
+.hb-mini { --h: clamp(200px, 31vh, 270px); width: min(calc(var(--h) * .62), calc((100vw - 160px) / 5)); }
 .hb-mini .hb-glyphbig { flex: 1; width: 100%; border-top: 1px solid var(--hb-ink); border-bottom: 1px solid var(--hb-ink); margin: 8px 0 6px; color: #2f5d4c; } .hb-mini .hb-glyphbig .ic { width: 64px !important; height: 64px !important; }
 .hb-mini .hb-arc { font-size: 16px; } .hb-mini .hb-sub { font-size: 14.5px; }
 @media (max-width: 1000px), (max-height: 620px) { #hub { overflow-y: auto; } .hb-spread { flex-wrap: wrap; } .hb-top { grid-template-columns: 1fr auto; } .hb-next { display: none; } }
@@ -1106,6 +1106,13 @@ details.cp-settings { margin-top: 18px; } details.cp-settings > summary { cursor
 .gl-list dt { font-size: 18px; text-align: right; } .gl-list dd { margin: 0; font-size: 16px; line-height: 1.4; }
 /* tower: side doors of the courtyard on a floor card */
 .tw-side { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 4px; }
-.tw-sidedoor { flex: 1 1 140px; display: grid !important; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center; text-align: left; padding: 8px 10px; background: var(--tw-ink) !important; color: var(--tw-cream) !important; border: 0; }
-.tw-sidedoor .pt-ring { grid-row: 1 / 3; width: 44px; height: 44px; --c1: var(--tw-gold); --c2: var(--tw-crimson); }
-.tw-sidedoor b { font-family: Cinzel, serif; font-size: 16px; } .tw-sidedoor small { font-size: 14px; color: #bfae7c; }
+.tw-sidedoor { flex: 1 1 0; display: flex !important; align-items: center; gap: 10px; padding: 6px 10px; background: var(--tw-ink) !important; color: var(--tw-cream) !important; border: 0; min-width: 0; }
+.tw-sidedoor .pt-ring { width: 38px; height: 38px; --c1: var(--tw-gold); --c2: var(--tw-crimson); } .tw-sidedoor .pt-ring .ic { width: 18px !important; height: 18px !important; }
+.tw-sidedoor b { font-family: Cinzel, serif; font-size: 15px; white-space: nowrap; } .tw-sidedoor:hover { outline: 2px solid var(--tw-gold); }
+.hb-codex { display: grid; grid-template-columns: repeat(5, auto); justify-content: center; column-gap: clamp(14px, 2vw, 30px); }
+.hb-mini .hb-arc { font-size: 15px; letter-spacing: .05em; } .hb-mini .hb-in { padding-left: 6px; padding-right: 6px; }
+.hb-codex .hb-mini:nth-child(1) { --acc: #2f5d4c; } .hb-codex .hb-mini:nth-child(2) { --acc: #3d55c9; } .hb-codex .hb-mini:nth-child(3) { --acc: #8a5a1c; } .hb-codex .hb-mini:nth-child(4) { --acc: #9b2335; } .hb-codex .hb-mini:nth-child(5) { --acc: #b8692f; }
+.hb-codex .hb-mini:nth-child(6) { --acc: #2f8a80; } .hb-codex .hb-mini:nth-child(7) { --acc: #7a5c10; } .hb-codex .hb-mini:nth-child(8) { --acc: #5b3a9e; } .hb-codex .hb-mini:nth-child(9) { --acc: #2f6f9a; } .hb-codex .hb-mini:nth-child(10) { --acc: #4f8a2f; }
+.hb-mini .hb-glyphbig { color: var(--acc); } .hb-mini .hb-num { color: var(--acc); }
+@media (max-width: 1000px) { .hb-codex { grid-template-columns: repeat(auto-fill, minmax(150px, auto)); } }
+#hud .tr .hud-btn.touch-only { display: none; } body.touch #hud .tr .hud-btn.touch-only { display: inline-flex; }

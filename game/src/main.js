@@ -1430,9 +1430,9 @@ function renderCampaign() { if (!campaign) { $('ov-body').innerHTML = '<p>The ca
   $('ov-title').textContent = LEDGER[campaign.tab()] || 'Today';
   if (campaign.tab() === 'log') { wireToday(b); const wq = $('week-quick'); if (wq) wq.onclick = () => startQuick(); const wp = $('week-plan'); if (wp) wp.onclick = () => { campaign.setTab('today'); renderCampaign(); }; } }
 function updateRunChips() {
-  if (!campaign) return; const r = $('btn-run'), c = $('btn-campaign'); if (!r || !c) return;
-  r.innerHTML = campaign.chipText(); r.classList.toggle('done', campaign.isSetup() && (campaign.runInfo().complete || !campaign.runInfo().total)); c.textContent = campaign.isSetup() ? `Campaign \u00b7 ${campaign.behindText()}` : 'Campaign'; c.style.display = campaign.isSetup() ? '' : 'none'; // before the setup it would open the same thing as the gold button next to it
+  if (!campaign) return; // the run and campaign chips moved to the hub (Today card); the start screen still carries the plan
   const sp = $('st-plan'); if (sp) sp.textContent = campaign.startLine();
+  try { if (hub?.isOpen()) hub.render(); } catch { /* hub not set up yet */ }
 }
 // the run summary must not tear the result of the last exercise away: show it when the panel is closed (or right away if none is open)
 let pendingOverlay = null;

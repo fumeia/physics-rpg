@@ -13,7 +13,7 @@ await p.evaluate(()=>window.__game.open('qm-tunnel-c1'));await p.waitForTimeout(
 ck('keep button shown in an exercise panel',await p.evaluate(()=>!!document.querySelector('.pilebtn')));
 await p.click('.pilebtn');await p.waitForTimeout(200);
 ck('exercise is in the pile',await p.evaluate(()=>document.querySelector('.pilebtn').classList.contains('on')));
-ck('Keep for later shows the kept state',await p.evaluate(()=>/Kept|kept|later/.test(document.querySelector('.pilebtn').textContent)));
+ck('Keep for later shows the kept state',await p.evaluate(()=>/In my pile|Kept|kept/.test(document.querySelector('.pilebtn').textContent)));
 await p.fill('.pilenote','useful step: kappa');await p.press('.pilenote','Tab');
 await p.evaluate(()=>window.__game.open('qm-tunnel-b1'));await p.waitForTimeout(400);await p.screenshot({path:'/tmp/shots/pile-boss.png'});await p.click('.pilebtn');
 ck('second exercise kept too',await p.evaluate(()=>document.querySelector('.pilebtn').classList.contains('on')));

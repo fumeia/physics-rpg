@@ -29,7 +29,7 @@ await p.context().close();
 
 // light via the stored choice
 p = await page(desk); await p.goto(url('?test=1')); await p.evaluate(() => localStorage.setItem('physics-rpg-theme', 'light')); await p.reload(); await ready(p);
-ck('light theme from the stored choice', await p.evaluate(() => document.documentElement.dataset.theme === 'light' && getComputedStyle(document.body).backgroundColor === 'rgb(238, 242, 247)'));
+ck('light theme from the stored choice', await p.evaluate(() => document.documentElement.dataset.theme === 'light' && getComputedStyle(document.body).backgroundColor === 'rgb(233, 223, 198)'));
 ck('3D view has its own light palette (no CSS invert)', await p.evaluate(() => !getComputedStyle(document.getElementById('view')).filter.includes('invert')));
 await p.evaluate(() => window.__game.loadRoom('astrophysics', 'photometry-radiation')); await p.waitForTimeout(600); await p.evaluate(() => document.getElementById('tut')?.style.display !== 'none' && document.getElementById('tut-skip')?.click());
 await p.evaluate(() => window.__game.open('lab-astro-blackbody')); await p.waitForTimeout(800);
@@ -62,7 +62,7 @@ p = await page(desk); await p.goto(url('?test=1')); await ready(p);
 ck('a PC does not show the Touch view button', await p.evaluate(() => getComputedStyle(document.getElementById('back-to-touch')).display === 'none'));
 await p.context().close();
 // the Menu switches (and remembers) the controls
-p = await page(phone); await p.goto(url('?test=1')); await ready(p); await p.click('#btn-menu'); await p.waitForTimeout(300);
+p = await page(phone); await p.goto(url('?test=1')); await ready(p); await p.click('#btn-gear'); await p.waitForTimeout(300);
 ck('menu offers theme, controls and sideways', await p.evaluate(() => { const t = document.getElementById('ov-body').innerText; return t.includes('Theme:') && t.includes('Controls:') && t.includes('Play sideways'); }));
 await Promise.all([p.waitForNavigation(), p.click('[data-m="controls"]')]); await ready(p);
 ck('menu: switching controls reloads in the keyboard layout', await p.evaluate(() => localStorage.getItem('physics-rpg-controls') === 'desktop' && !document.body.classList.contains('touch')));

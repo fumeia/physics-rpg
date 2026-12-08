@@ -260,7 +260,9 @@ Earlier feedback on the mockups (in `docs/mockups/`):
   (`.pt-card/.pt-grid/.pt-badge/.pt-txt`), `.menu-only/.menu-set(s)`, `.ex-tab`, `.scout`, rules for the removed top-bar buttons
   (`#btn-run/#btn-campaign/#btn-tower/...`); also the unused hero code in `campaignui.js` and `heroData` in `main.js`. Kept: classes built
   at runtime (`c-${cid}`, `p-${k}`, `l${n}`), `img.fig` (content), `has-ch7` (reading pack).
-- **Tests:** `pile-smoke` now uses the courtyard (Well, Graveyard, Infirmary, Shrine) instead of `#btn-pile` and the study tab row.
+- **Tests:** hub, tower, extras, campaign, progress, xp-overlap pass; theme and pile pass except the known resource-404 "no page errors" check.
+  `theme-smoke` expects the parchment background and opens settings via `#btn-gear` (`#btn-menu` went in Phase 3); `pile-smoke` expects
+  "In my pile" and now uses the courtyard (Well, Graveyard, Infirmary, Shrine) instead of `#btn-pile` and the study tab row.
 - **Screenshots** (`docs/shots/style/`, 2x): `1-card-fight`, `1a-corridor`, `1d-plaque-close`, `1e-plaque-close-left`, `1b-floor-open-door`,
   `1c-tower-boss-icons`, `2-battle`, `3-ledger-progress`, `3b-ledger-run`, `4-formulas`, `5-forge`, `6-exam-hall`, `7-settings`,
   `8-room-hud-question`, `9-hub-phone`, `9b-hub-phone-yard`, `10-light-battle`, `11-light-ledger`, plus the XP proofs `xp-1` … `xp-7`.

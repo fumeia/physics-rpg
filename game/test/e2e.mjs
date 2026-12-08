@@ -231,7 +231,7 @@ check('map overlay opens with all courses', await waitFor(() => document.querySe
 await shot('10-map');
 await page.evaluate(() => document.querySelector('.maprow[data-goto="solid-state/lattice-gate"]').click());
 check('travel to solid state', await waitFor(() => window.__game.currentRoom() === 'solid-state/lattice-gate'));
-await page.evaluate(() => document.getElementById('help').click()); // the room tutorial no longer starts by itself (a tour is offered instead): open it
+await page.evaluate(() => document.getElementById('btn-gear').click()); await page.waitForTimeout(200); await page.evaluate(() => document.querySelector('[data-m="tutorial"]').click()); // the room tutorial no longer starts by itself: open it from the gear (Replay the tutorial)
 check('the room tutorial opens', await waitFor(() => document.getElementById('tut').style.display !== 'none'));
 await page.waitForTimeout(400); await shot('11-room-tutorial');
 await page.click('#tut-skip');
@@ -247,7 +247,6 @@ await page.waitForSelector('.maprow');
 await page.evaluate(() => document.querySelector('.maprow[data-goto="astrophysics/stellar-forge"]').click());
 check('travel to astro', await waitFor(() => window.__game.currentRoom() === 'astrophysics/stellar-forge'));
 await waitFor(() => document.getElementById('tut').style.display !== 'none'); await page.click('#tut-skip');
-check('formula button shown for astro', await page.isVisible('#btn-codex'));
 await page.keyboard.press('KeyB');
 check('codex opens with entries', await waitFor(() => document.querySelectorAll('.cxe').length >= 70));
 await page.fill('#cx-search', 'parallax');
@@ -276,7 +275,7 @@ await page.evaluate(() => window.__game.loadRoom('qm', 'tunneling-bridge'));
 check('leaving the Nexus restores the room (no Nexus left in the scene)', await page.evaluate(() => !window.__game.world().scene.getObjectByName('nexus') && window.__game.nexus() === null));
 // ================= daily missions =================
 await page.evaluate(() => { const t = document.getElementById('tut'); if (t && t.style.display !== 'none') document.getElementById('tut-skip').click(); });
-await page.evaluate(() => document.getElementById('btn-missions').click());
+await page.keyboard.press('KeyT'); // the Notice board (the top-bar button moved to the hub courtyard)
 check('missions screen lists the day\'s missions', await waitFor(() => document.querySelectorAll('.maprow.msn').length >= 4));
 check('exam countdown and streak shown', /Exam in \d+ days/.test(await text('#ov-body')) && /Streak/.test(await text('#ov-body')));
 await shot('16-missions');
@@ -285,7 +284,8 @@ check('connect-the-dots quiz starts', await waitFor(() => !!document.querySelect
 for (let i = 0; i < 8; i++) { if (!(await page.$('#qbox .opt'))) break; const c = await page.$eval('#qbox', (el) => el.dataset.correct); await page.click(`#qbox .opt[data-orig="${c}"]`); await page.click('#qnext'); }
 check('quiz result shown', await waitFor(() => /correct \(/.test(document.getElementById('result').textContent)));
 check('mission completes with a toast', await waitFor(() => /Mission complete/.test(document.getElementById('toast').textContent)));
-check('mission counter and streak update', /Missions 1\/\d · streak 1/.test(await text('#btn-missions')), await text('#btn-missions'));
+await page.evaluate(() => window.__game.close()); await page.waitForTimeout(300); await page.keyboard.press('KeyC'); await page.waitForTimeout(300); await page.evaluate(() => document.querySelector('.cp-suit[data-tab="log"]')?.click()); await page.waitForTimeout(300);
+check('mission counter and streak update (ledger Log)', /1 of \d+ missions done, streak 1 day/.test(await text('#ov-body')), (await text('#ov-body')).slice(0, 200));
 check('no respawn entries for synthetic mission quizzes', await page.evaluate(() => !Object.keys(JSON.parse(localStorage.getItem('physics-rpg-v1')).reviews).some((k) => k.startsWith('mission-'))));
 check('no browser errors', errors.length === 0, errors.join(' | '));
 await browser.close(); server.close();

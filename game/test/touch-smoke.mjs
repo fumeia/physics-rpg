@@ -19,7 +19,7 @@ await p.goto(`http://127.0.0.1:${port}/index.html`); await p.evaluate(() => loca
 await p.waitForFunction(() => !!window.__game); await sleep(600);
 ck('touch mode is on by default on a phone', await p.evaluate(() => document.body.classList.contains('touch') && !document.body.classList.contains('lite')));
 ck('on-screen stick exists', !!(await box('#joy')));
-ck('menu button visible', !!(await box('#btn-menu')));
+ck('hub button visible', !!(await box('#btn-hub')));
 ck('no menu overlay is forced open', await p.evaluate(() => document.getElementById('overlay').style.display === 'none'));
 await p.touchscreen.tap(195, 400); await sleep(1000); // tap the start screen; a new profile gets the profile picker first
 if (await box('#overlay')) { await p.click('#ov-close'); await sleep(300); }
@@ -74,8 +74,8 @@ const lj = await box('#joy'); ck('stick still on screen in landscape', lj && lj.
 // closing one panel leaves the other
 await p.click('#cx-close'); await sleep(300); ck('closing formulas keeps the exercise', !(await box('#cx')) && !!(await box('#side')));
 await p.click('#close'); await sleep(300);
-await p.touchscreen.tap(...(await (async () => { const c = await box('#btn-menu'); return [c.x + c.w / 2, c.y + c.h / 2]; })())); await sleep(400);
-ck('menu opens', await p.evaluate(() => getComputedStyle(document.getElementById('overlay')).display !== 'none' && !!document.querySelector('#ov-body .menu') && document.querySelectorAll('#ov-body .bigbtn').length >= 4));
+await p.touchscreen.tap(...(await (async () => { const c = await box('#btn-hub'); return [c.x + c.w / 2, c.y + c.h / 2]; })())); await sleep(400);
+ck('the hub opens with its six cards', await p.evaluate(() => window.__game.hub.isOpen() && document.querySelectorAll('#hub .hb-spread > .hb-card').length === 6));
 await p.screenshot({ path: `${shots}/touch-5-menu.png` });
 ck('no page errors', errs.length === 0); if (errs.length) console.log(errs.slice(0, 5));
 await b.close(); srv.kill(); console.log(fails ? `${fails} FAILED` : 'ALL PASSED'); process.exit(fails ? 1 : 0);

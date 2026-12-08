@@ -74,7 +74,8 @@ for (const [w, h] of [[844, 390], [740, 360], [667, 375], [390, 780], [360, 640]
 // ---- formulas on a phone: the panel never drifts sideways; a wide equation scrolls inside its own box and can be scrolled back
 for (const [name, opts] of [['upright', upright], ['sideways', phone]]) {
   const p = await open(opts); await p.evaluate(() => window.__game.loadRoom('qm', 'tunneling-bridge')); await p.waitForTimeout(800); await p.evaluate(() => document.getElementById('tut')?.style.display !== 'none' && document.getElementById('tut-skip')?.click());
-  await p.evaluate(() => document.getElementById('btn-codex').click()); await p.waitForTimeout(700);
+  const formulas = () => p.evaluate(() => { window.__game.hub.open('codex'); document.querySelector('#hub [data-portal="codex"]').click(); }); // the Formulas card of the hub Codex (the toolbar button is gone)
+  await formulas(); await p.waitForTimeout(700);
   const w = await p.evaluate(() => ({ sw: document.getElementById('cx').scrollWidth, cw: document.getElementById('cx').clientWidth }));
   ck(`${name}: the formula panel has no sideways overflow (${w.sw} <= ${w.cw})`, w.sw <= w.cw + 1);
   const cdp = await p.context().newCDPSession(p);
@@ -90,21 +91,22 @@ for (const [name, opts] of [['upright', upright], ['sideways', phone]]) {
   // even if something pushes the panel sideways (focus, selection), it snaps back, and a reopened panel starts at the left
   await p.evaluate(() => { document.getElementById('cx').scrollLeft = 150; }); await p.waitForTimeout(250);
   ck(`${name}: a panel pushed sideways snaps back`, await p.evaluate(() => document.getElementById('cx').scrollLeft === 0));
-  await p.evaluate(() => { const c = document.getElementById('cx'); c.style.scrollBehavior = 'auto'; c.scrollLeft = 150; document.getElementById('btn-codex').click(); }); await p.waitForTimeout(250); await p.evaluate(() => document.getElementById('btn-codex').click()); await p.waitForTimeout(300);
+  await p.evaluate(() => { const c = document.getElementById('cx'); c.style.scrollBehavior = 'auto'; c.scrollLeft = 150; }); await p.keyboard.press('KeyB'); await p.waitForTimeout(250); await formulas(); await p.waitForTimeout(300);
   ck(`${name}: closed and reopened, the formulas start at the left`, await p.evaluate(() => document.getElementById('cx').scrollLeft === 0));
   await p.context().close();
 }
 
-// ---- connections: the button is on the phone toolbar, in rooms and in the Nexus (all topics, or the star you face), also from the menu and the Nexus card
+// ---- connections: the card is in the hub Codex, in rooms and in the Nexus (all topics, or the star you face), also from the menu and the Nexus card
 for (const [name, opts] of [['sideways', phone], ['upright', upright]]) {
   const p = await open(opts); await p.evaluate(() => window.__game.loadRoom('qm', 'tunneling-bridge')); await p.waitForTimeout(800); await p.evaluate(() => document.getElementById('tut')?.style.display !== 'none' && document.getElementById('tut-skip')?.click());
   const vis = (s) => p.evaluate((q) => { const e = document.querySelector(q); return !!e && getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().width > 30; }, s);
-  ck(`${name}: the Connections button is on the toolbar`, await vis('#btn-conn'));
-  await p.touchscreen.tap(...(await centre(p, '#btn-conn'))); await p.waitForTimeout(600);
+  const conn = async () => { await p.touchscreen.tap(...(await centre(p, '#btn-hub'))); await p.waitForTimeout(300); await p.evaluate(() => window.__game.hub.open('codex')); await p.waitForTimeout(200); await p.touchscreen.tap(...(await centre(p, '#hub [data-portal="connections"]'))); await p.waitForTimeout(600); };
+  ck(`${name}: the hub button is on the minimal HUD`, await vis('#btn-hub'));
+  await p.touchscreen.tap(...(await centre(p, '#btn-gear'))); await p.waitForTimeout(300); await p.evaluate(() => document.querySelector('[data-m="connections"]').click()); await p.waitForTimeout(600); // gear: Connections here
   const room = await p.evaluate(() => ({ open: window.__game.state().panelOpen, text: document.getElementById('panel').innerText.slice(0, 160), n: document.querySelectorAll('#panel details[data-lk]').length }));
   ck(`${name}: in a room it lists that room's connections (${room.n})`, room.open && room.text.includes('Connections of') && room.n >= 2);
-  await p.evaluate(() => window.__game.close()); await p.click('#btn-menu'); await p.waitForTimeout(300);
-  ck(`${name}: the menu offers both connection views`, await p.evaluate(() => { const t = document.getElementById('ov-body').innerText; return t.includes('Connections of this room') && t.includes('All connections'); }));
+  await p.evaluate(() => window.__game.close()); await p.keyboard.press('Shift+KeyM'); await p.waitForTimeout(300);
+  ck(`${name}: the map offers both connection views`, await p.evaluate(() => { const t = document.getElementById('ov-body').innerText; return t.includes('Connections of this room') && t.includes('All connections'); }));
   await p.evaluate(() => document.querySelector('[data-m="allconn"]').click()); await p.waitForTimeout(700);
   const all = await p.evaluate(() => ({ head: document.getElementById('panel').innerText.slice(0, 60), n: document.querySelectorAll('#panel details[data-lk]').length, empty: document.querySelector('#panel .lk-body').innerHTML === '' }));
   ck(`${name}: "All connections" lists every link of all topics (${all.n}), cards typeset when opened`, all.head.includes('All connections') && all.n >= 40 && all.empty);
@@ -112,7 +114,7 @@ for (const [name, opts] of [['sideways', phone], ['upright', upright]]) {
   ck(`${name}: opening one shows the equations and the dictionary`, await p.evaluate(() => document.querySelector('#panel .lk-body').innerHTML.length > 200));
   // in the Nexus
   await p.evaluate(() => window.__game.close()); await p.evaluate(() => window.__game.enterNexus()); await p.waitForTimeout(900);
-  await p.touchscreen.tap(...(await centre(p, '#btn-conn'))); await p.waitForTimeout(700);
+  await conn(); await p.waitForTimeout(100);
   ck(`${name}: in the Nexus the button opens the overview of all topics`, await p.evaluate(() => document.getElementById('panel').innerText.includes('All connections') && document.querySelectorAll('#panel details[data-lk]').length >= 40));
   await p.evaluate(() => window.__game.close()); await p.waitForTimeout(300);
   // facing a star: the card's connections are buttons, and "Open all" lists that star's connections
@@ -139,11 +141,11 @@ for (const [name, opts] of [['sideways', phone], ['upright', upright]]) {
   const p = await ctx.newPage(); p.on('pageerror', (e) => errs.push(e.message)); await p.goto(url); await p.evaluate(() => localStorage.setItem('physics-rpg-landscape', '1')); await p.reload(); await p.waitForFunction(() => !!window.__game); await p.waitForTimeout(800);
   await p.touchscreen.tap(400, 200); await p.waitForTimeout(300); await p.touchscreen.tap(300, 250); await p.waitForTimeout(300);
   ck('a stored "lock sideways" choice from the old version does nothing and is forgotten', await p.evaluate(() => window.__rot.length === 0 && localStorage.getItem('physics-rpg-landscape') === '0'));
-  await p.click('#btn-menu'); await p.waitForTimeout(300);
-  ck('menu has both: Play sideways and Let the screen rotate', await p.evaluate(() => { const t = document.getElementById('ov-body').innerText; return t.includes('Play sideways') && t.includes('Let the screen rotate'); }));
+  await p.click('#btn-gear'); await p.waitForTimeout(300);
+  ck('the gear has both: Play sideways and Let the screen rotate', await p.evaluate(() => { const t = document.getElementById('ov-body').innerText; return t.includes('Play sideways') && t.includes('Let the screen rotate'); }));
   await p.evaluate(() => document.querySelector('[data-m="landscape"]').click()); await p.waitForTimeout(400);
   ck('Play sideways locks to landscape', await p.evaluate(() => window.__rot.join() === 'lock landscape'));
-  await p.click('#btn-menu'); await p.waitForTimeout(300); await p.evaluate(() => document.querySelector('[data-m="unlock"]').click()); await p.waitForTimeout(300);
+  await p.click('#btn-gear'); await p.waitForTimeout(300); await p.evaluate(() => document.querySelector('[data-m="unlock"]').click()); await p.waitForTimeout(300);
   ck('Let the screen rotate unlocks it', await p.evaluate(() => window.__rot.join() === 'lock landscape,unlock'));
   await p.reload(); await p.waitForFunction(() => !!window.__game); await p.waitForTimeout(600); await p.touchscreen.tap(400, 200);
   ck('after a reload nothing locks again by itself', await p.evaluate(() => window.__rot.length === 0));
@@ -164,8 +166,8 @@ ck(`quick session opens the first exercise (${q1.bar.replace(/\n/g, ' ')})`, q1.
 ck('and offers the next one', await p.evaluate(() => !!document.querySelector('.pilenext')));
 await p.evaluate(() => document.querySelector('.pilenext').click()); await p.waitForFunction(() => /Quick session 2 \/ \d/.test(document.querySelector('.pilebar')?.innerText || ''), null, { timeout: 20000 }).catch(() => {});
 ck('next goes to exercise 2', await p.evaluate(() => /Quick session 2 \/ \d/.test(document.querySelector('.pilebar')?.innerText || '')));
-await p.evaluate(() => window.__game.close()); await p.keyboard.press('KeyV'); await p.waitForTimeout(400);
-await p.evaluate(() => document.querySelector('[data-stab="week"]').click()); await p.waitForTimeout(300);
+await p.evaluate(() => window.__game.close()); await p.keyboard.press('KeyC'); await p.waitForTimeout(400); // the week lives in the ledger's Log suit
+await p.evaluate(() => document.querySelector('.cp-suit[data-tab="log"]').click()); await p.waitForTimeout(300);
 const wk = await p.evaluate(() => document.getElementById('ov-body').innerText);
 ck('week view: minutes, exercises, courses', /35 min/.test(wk) && wk.includes('exercises passed') && wk.includes('Progress per course') && wk.includes('Strongest'));
 ck('week view: shows 2 respawns due', wk.includes('2 respawns'));

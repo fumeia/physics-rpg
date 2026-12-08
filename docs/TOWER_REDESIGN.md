@@ -168,3 +168,54 @@ Earlier feedback on the mockups (in `docs/mockups/`):
   corridor. Open ends: no sound design of its own, the overview tower shows ~10 floors at a time (it scrolls), mobile layout is basic
   (single column under 900 px), the crown hall's exam sets are plain doors (no special crown scene). Pre-existing smoke failures (404 on
   optional `guides.json` in exam-smoke and pile-smoke) are unrelated.
+
+### Phase 3: one hub, no menus (2026-12-08)
+- **Where:** `game/src/hub.js` (the hub: tarot spread, courtyard of practice places, Codex), hub/HUD/suits CSS in the Phase 3 block at
+  the end of `game/style.css` (`.hb-*`, `.hud-btn`, `.cp-suit*`, `.tw-side*`, `.gl-list`), new icons in `icons.js` (anvil, trap, shrine,
+  dummy, grave, oracle, cauldron, hourglass, board, cross, well, sigma, alpha, quill, journal, map, stars, bridge, flask, sun, spread,
+  medal). Smoke: `node game/test/hub-smoke.mjs`; screenshots: `node game/test/hub-shots.mjs` writes `docs/shots/hub/`.
+- **Hub:** the start screen leads into it, and H, M, the HUD "Hub" button, Esc from the root overlay and the tower's close button all
+  come back to it. Six cards: Today (run pips ring, due count), the three towers (one ring segment per topic, coloured by mastery,
+  red tick = due, spinning dashed ring), Codex, Stats (level medal). Below: the courtyard (13 practice places as plinths, a live
+  ring when something waits there). Header: days to the exam, a "Next" button from `campaign.next()`, Walk and gear.
+- **Minimal HUD:** Hub button, level/XP (opens Stats), hearts in a tower run, due-reviews chip (opens the due card), gear
+  (settings and help). `?test=1&hub=1` opens the hub in tests; `window.__game.hub = {open(view), isOpen, view}`.
+- **Campaign overlay = the ledger:** five suits (Run, Progress, Trophies, Stats, Log); run settings fold under the run
+  (`details.cp-settings`); the Tower tab moved to the hub tower cards, Extras moved to the courtyard, the Codex Simulations card and
+  the run settings fold. The study hub has no tab rows any more: each tab is a place with its own title.
+
+| Old place | New place |
+|---|---|
+| Top bar Tower (`#btn-tower`) | Hub tower cards · U |
+| Top bar Today's run (`#btn-run`) | Hub Today card · R starts it |
+| Top bar Campaign (`#btn-campaign`) | Today / Stats cards → ledger suits · C |
+| Top bar Menu (`#btn-menu`), compact/long menu | The hub · M (H toggles) |
+| Map (`#btn-map`) | Codex → Map · Shift+M |
+| Formulas (`#btn-codex`) | Codex → Formulas · B |
+| Exam hall (`#btn-exam`) | Courtyard Crown · X |
+| Study hub (`#btn-pile`) with 11 tabs + More | Courtyard places · V (last place) |
+| Missions (`#btn-missions`) | Courtyard Notice board · T |
+| Nexus (`#btn-nexus`) | Codex → Nexus · N |
+| Connections (`#btn-conn`) | Codex → Connections (all) · gear "Connections here" · map · K |
+| Profile (`#btn-profile`) | Gear → Profile · P |
+| Help (`#btn-help`), tutorial (`#help`) | Gear → Controls and help · F1; gear → Replay the tutorial |
+| Guide toggle (`#btn-guide`) | Gear → Guide on/off |
+| "Full top bar" toggle (`hud`) | Removed (the HUD is always minimal) |
+| Campaign tabs Today/Progress/Trophies/Stats | Ledger suits Run/Progress/Trophies/Stats |
+| Campaign tab Tower | Hub tower cards |
+| Campaign tab Extras | Courtyard + Codex Simulations + Run settings fold |
+| Study tabs today/week | Ledger Log suit |
+| Study tabs script, sheets, summary, radar | Codex cards Script, Sheets, Summary, Radar |
+| Study tabs drills, mix, units, forge, derivs, feynman, calib, mistakes, weak, pile | Courtyard: dummy, cauldron, trap, anvil, altar, shrine, oracle, graveyard, infirmary, well |
+| PORTALS quick, missions, exam | Courtyard hourglass, notice board, crown |
+| PORTALS codex, nexus, connections, map | Codex cards |
+| (new) | Codex Glossary page (per course + constants); tower side doors (drills, forge, graveyard, shrine) on floor cards |
+
+  All 21 `PORTALS` are reachable from the hub (13 courtyard places + 8 Codex cards); `extras-smoke` and `hub-smoke` open each one.
+- **Tests updated:** tower-, extras-, campaign-, progress-, desktop-, e2e, features- and touch-smoke use the hub/HUD instead of the
+  removed buttons. Still failing for old reasons only: the 404 on optional `guides.json` (desktop-, touch-, pile-, exam-smoke page-error
+  checks) and the start/heatmap/rooms/theme smokes listed in the brief. `pile-smoke` still clicks `#btn-pile` and the study tab row.
+- **For Phase 4:** the hub is tarot-styled, but the overlay card, ledger suits' contents, study pages, battle/card panels, settings
+  big buttons and stats page still use the old style; `.cp-hero*` CSS is dead now. On phones the hub works but is a plain
+  scroll (no dedicated layout), and formulas in a room take three taps (Hub → Codex → Formulas): add a contextual formulas
+  button to the exercise panel. Pixel fonts are still the vendored ones from Phase 2.

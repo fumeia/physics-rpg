@@ -22,7 +22,7 @@ const key = async (p, k) => { await p.keyboard.press(k); await p.waitForTimeout(
 
 let p = await open(1280, 800, '?test=1', seeded);
 ck('PC: keyboard-and-mouse layout (no stick, no touch classes)', await p.evaluate(() => !document.body.classList.contains('touch') && !document.getElementById('touch') && !document.getElementById('joy')));
-ck('PC: the full toolbar is there (Study, Exam hall, Missions, Map, Formulas, Nexus)', (await Promise.all(['#btn-pile', '#btn-exam', '#btn-missions', '#btn-map', '#btn-codex', '#btn-nexus'].map((s) => vis(p, s)))).every(Boolean));
+ck('PC: the minimal HUD is there (hub, level/XP, gear); the places live on the hub', (await Promise.all(['#btn-hub', '#xp', '#btn-gear'].map((s) => vis(p, s)))).every(Boolean));
 ck('PC: the touch-only buttons and the rotate hint are hidden', !(await vis(p, '#btn-fs')) && !(await vis(p, '#side-max')) && !(await vis(p, '#rotate-hint')));
 ck('PC: the key hint line mentions the quick session', (await p.textContent('#hint')).includes('Q quick session'));
 // walking with WASD
@@ -30,9 +30,10 @@ const p0 = (await st(p)).pos; await p.keyboard.down('KeyW'); for (let i = 0; i <
 ck(`PC: W walks (${Math.hypot(p1[0] - p0[0], p1[2] - p0[2]).toFixed(2)} m)`, Math.hypot(p1[0] - p0[0], p1[2] - p0[2]) > 0.8);
 // every shortcut
 await key(p, 'KeyB'); ck('PC: B opens the formulas', (await st(p)).codex); await key(p, 'KeyB'); ck('PC: B closes them', !(await st(p)).codex);
-await key(p, 'KeyM'); ck('PC: M opens the menu', (await st(p)).overlay === 'menu'); await key(p, 'Escape'); await key(p, 'Shift+KeyM'); ck('PC: Shift+M opens the map', (await st(p)).overlay === 'map'); await key(p, 'Escape'); ck('PC: Esc closes it', (await st(p)).overlay === null);
+await key(p, 'KeyM'); ck('PC: M opens the hub', await p.evaluate(() => window.__game.hub.isOpen())); await key(p, 'Escape'); await key(p, 'Shift+KeyM'); ck('PC: Shift+M opens the map', (await st(p)).overlay === 'map'); await key(p, 'Escape'); ck('PC: Esc closes it', (await st(p)).overlay === null);
 await key(p, 'KeyT'); ck('PC: T opens the missions (freeze, quick button, no daily goal)', await p.evaluate(() => { const t = document.getElementById('ov-body').innerText; return !t.includes('Daily goal') && t.includes('Weekly freeze ready') && !!document.getElementById('quick-go'); })); await key(p, 'Escape');
-await key(p, 'KeyV'); await p.evaluate(() => document.querySelector('[data-stab="week"]').click()); await p.waitForTimeout(300); ck('PC: V opens the study hub (This week)', (await p.evaluate(() => document.getElementById('ov-body').innerText)).includes('Progress per course')); await key(p, 'Escape');
+await key(p, 'KeyV'); ck('PC: V opens a practice place', await p.evaluate(() => !!document.querySelector('#study-body'))); await key(p, 'Escape');
+await key(p, 'KeyC'); await p.evaluate(() => document.querySelector('.cp-suit[data-tab="log"]').click()); await p.waitForTimeout(300); ck('PC: C opens the ledger, its Log has the week (Progress per course)', (await p.evaluate(() => document.getElementById('ov-body').innerText)).includes('Progress per course')); await key(p, 'Escape');
 await key(p, 'KeyX'); ck('PC: X opens the exam hall', (await st(p)).overlay === 'exam'); await key(p, 'Escape');
 await key(p, 'KeyP'); ck('PC: P opens the profile with theme, controls, sound and vibration', await p.evaluate(() => ['set-theme', 'set-ctl', 'set-sound', 'set-haptics'].every((i) => !!document.getElementById(i)))); await key(p, 'Escape');
 await key(p, 'F1'); ck('PC: F1 help lists the Q shortcut', (await p.evaluate(() => document.getElementById('ov-body').innerText)).includes('Q quick session')); await key(p, 'Escape');

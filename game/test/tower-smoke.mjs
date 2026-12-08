@@ -44,9 +44,22 @@ ck('a failed card costs a heart', await T(() => window.__game.tower.run().hearts
 await T((id) => window.__game.finish(id, false, 0), plain.id); await p.waitForTimeout(300);
 ck('the same card costs at most one heart per run', await T(() => window.__game.tower.run().hearts) === h0 - 1);
 await T((id) => window.__game.finish(id, true, 10), plain.id); await p.waitForTimeout(600);
-ck('clearing the card unseals its door', await T((id) => window.__game.tower.crypt().doorState(id) === 'open', plain.id));
+await T(() => window.__game.close?.()); await p.waitForTimeout(150);
+ck('clearing the card unseals its door the moment the panel closes, with a burst', await T((id) => window.__game.tower.crypt().doorState(id) === 'open' && window.__game.tower.crypt().bursts() > 0, plain.id));
+await p.waitForTimeout(1200); ck('the door swings open', await T((id) => window.__game.tower.crypt().doorOpen(id) > 0.8, plain.id));
 ck('the HUD counts the cleared door', /1 of \d+/.test(await p.textContent('#tw-hud .tw-htl')));
-await T(() => window.__game.close?.()); await p.waitForTimeout(300);
+// bug: cards finished by a path that sends no 'encounter-done' (reading marked done, sheet solved, skip, on paper) left the door sealed
+{ const others = doors.filter((d) => d.id !== plain.id && !['duel', 'boss'].includes(d.sort));
+  if (others.length >= 2) {
+    const [q, a] = others;
+    await T((id) => window.__game.tower.interact(`tw-door:${id}`), q.id); await p.waitForTimeout(600);
+    await T((id) => window.__game.quietPass(id), q.id); await T((id) => window.__game.setVal('derivs', { [id]: { lv: 2 } }), a.id);
+    await T(() => window.__game.close?.()); await p.waitForTimeout(300);
+    ck('a card passed without the event still unseals its door on close', await T((id) => window.__game.tower.crypt().doorState(id) === 'open', q.id));
+    ck('the HUD counter follows (2 cleared)', /2 of \d+/.test(await p.textContent('#tw-hud .tw-htl')));
+    ck('a partly done card shows its door ajar', await T((id) => window.__game.tower.crypt().doorState(id) === 'ajar', a.id));
+    await T(() => window.__game.setVal('derivs', {}));
+  } else ck('enough doors for the silent-path check', false, others.length); }
 // Phase 5: the floor is a quest chain, card doors and mode stops of its topic (drill dummy, units trap, shrine, oracle...)
 { const stops = await T(() => window.__game.tower.stops());
   ck('the floor quest has mode stops between its doors', stops.length >= 1 && await T(() => window.__game.world().interactables.filter((x) => x.type === 'tw-stop').length) === stops.length, JSON.stringify(stops.map((s) => s.mode)));

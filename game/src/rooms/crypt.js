@@ -98,7 +98,7 @@ export function buildCrypt(world, spec) {
       g.fillStyle = P.plaque; g.fillRect(0, 0, w, h); g.strokeStyle = '#e2c27a'; g.lineWidth = 6; g.strokeRect(10, 10, w - 20, h - 20); g.lineWidth = 2; g.strokeRect(20, 20, w - 40, h - 40);
       drawIcon(g, d.icon, 34, 36, 54, d.color, 3.2);
       // the sort name shrinks to stay clear of the stamp; the title wraps to two lines, or three smaller ones, before it is ever cut
-      const stamp = d.state === 'open' || d.state === 'due' || d.state === 'echo' || d.bounty, nameW = w - 100 - (stamp ? 150 : 36);
+      const stamp = d.state === 'open' || d.state === 'due' || d.state === 'echo' || d.state === 'ajar' || d.bounty, nameW = w - 100 - (stamp ? 150 : 36);
       let fs = 40; g.font = `700 ${fs}px Cinzel, Georgia, serif`; while (fs > 22 && g.measureText(d.name.toUpperCase()).width > nameW) g.font = `700 ${--fs}px Cinzel, Georgia, serif`;
       g.fillStyle = d.color; g.textAlign = 'left'; g.fillText(d.name.toUpperCase(), 100, 76);
       g.fillStyle = P.plaqueInk; const t = plain(d.title);
@@ -107,6 +107,7 @@ export function buildCrypt(world, spec) {
       lines.forEach((l, i) => g.fillText(l, 34, y0 + i * lh));
       if (d.state === 'open') { g.save(); g.translate(w - 84, 64); g.rotate(-0.25); g.fillStyle = '#2f6b3a'; g.beginPath(); g.arc(0, 0, 44, 0, 7); g.fill(); g.fillStyle = '#f3e9d2'; g.font = '700 20px Cinzel, Georgia, serif'; g.textAlign = 'center'; g.fillText('CLEARED', 0, 7); g.restore(); }
       else if (d.state === 'due' || d.state === 'echo') { g.save(); g.translate(w - 84, 64); g.rotate(-0.25); g.fillStyle = '#9b2335'; g.beginPath(); g.arc(0, 0, 44, 0, 7); g.fill(); g.fillStyle = '#f3e9d2'; g.font = '700 20px Cinzel, Georgia, serif'; g.textAlign = 'center'; g.fillText(d.state === 'echo' ? 'ECHO' : 'DUE', 0, 7); g.restore(); }
+      else if (d.state === 'ajar') { g.save(); g.translate(w - 84, 64); g.rotate(-0.25); g.strokeStyle = '#2f6b3a'; g.lineWidth = 6; g.beginPath(); g.arc(0, 0, 40, 0, 7); g.stroke(); g.fillStyle = '#2f6b3a'; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 40, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(0.95, Math.max(0.15, d.frac || 0.5))); g.closePath(); g.fill(); g.fillStyle = '#1e1a16'; g.font = '700 17px Cinzel, Georgia, serif'; g.textAlign = 'center'; g.fillText(d.part || 'BEGUN', 0, 62); g.restore(); }
       else if (d.bounty) { g.save(); g.translate(w - 84, 64); g.rotate(-0.2); g.fillStyle = '#c9a227'; g.fillRect(-52, -22, 104, 44); g.fillStyle = '#1b1b1b'; g.font = '700 22px Cinzel, Georgia, serif'; g.textAlign = 'center'; g.fillText(`+${d.bounty} XP`, 0, 8); g.restore(); }
     }));
   }
@@ -154,7 +155,7 @@ export function buildCrypt(world, spec) {
       const plM = basic({ map: plaqueTex(d) }), pl = new THREE.Mesh(new THREE.PlaneGeometry(1.62, 0.63), plM); pl.position.set(0, 3.2, 0.03); g.add(pl);
       const it = { id: `${d.stop ? 'tw-stop' : 'tw-door'}:${d.id}`, type: d.stop ? 'tw-stop' : 'tw-door', ref: d, pos: new THREE.Vector3(x - side * 0.4, 0, z), radius: 0.9 };
       for (const m of [leaf, pl, inner]) { m.userData.it = it; meshes.push(m); }
-      its.push(it); doorMap.set(d.id, { d, hinge, leaf, leafM, pl, plM, seal, pool, open: d.state === 'open' ? 1 : 0, target: d.state === 'open' ? 1 : 0 });
+      its.push(it); doorMap.set(d.id, { d, hinge, leaf, leafM, pl, plM, seal, pool, open: d.state === 'open' ? 1 : d.state === 'ajar' ? 0.22 : 0, target: d.state === 'open' ? 1 : d.state === 'ajar' ? 0.22 : 0 });
     } else {
       const d = s.d, bd = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.05, 0.08), std({ color: 0x4a2c16 })); bd.position.set(0, 1.75, 0.04); g.add(bd);
       const tex = T(canvasTex(512, 360, (gg, w, h) => { gg.fillStyle = P.parchment; gg.fillRect(0, 0, w, h); gg.strokeStyle = '#6b4b2a'; gg.lineWidth = 8; gg.strokeRect(6, 6, w - 12, h - 12);
@@ -227,13 +228,35 @@ export function buildCrypt(world, spec) {
     lightT -= dt; if (playerPos && lightT <= 0) { lightT = 0.25; nearest = torches.filter((x) => x.f.visible).map((x) => [x, x.pos.distanceToSquared(playerPos)]).sort((a, b) => a[1] - b[1]).slice(0, lights.length); } // re-sorted 4x a second, not every frame
     if (nearest) lights.forEach((l, i) => { const n = nearest[i]; if (!n) { l.intensity = 0; return; } l.position.copy(n[0].pos); l.intensity = (spec.light ? 5 : 9) * (1 + 0.15 * Math.sin(t * 11 + n[0].seed)); });
     for (const d of doorMap.values()) { d.open += (d.target - d.open) * Math.min(1, dt * 2.2); d.hinge.rotation.y = -d.open * 1.75; d.pool.material.opacity = d.open * (spec.light ? 0.35 : 0.22) * (1 + 0.08 * Math.sin(t * 7 + d.open)); d.pool.visible = d.open > 0.01; d.seal.material.opacity = d.target ? 0 : (d.d.state === 'due' ? 0.25 + 0.25 * Math.sin(t * 4) : 0); d.seal.visible = d.seal.material.opacity > 0.01; } // invisible planes cost no draw call
+    if (bursts.length) updBursts(dt);
     for (const r of rings) { r.r1.rotation.z += dt * 1.6; r.r2.rotation.z -= dt * 2.4; }
     dustT -= dt; const pos = dg.attributes.position; if (N && dustT <= 0) { dustT = 1 / 20; for (let i = 0; i < N; i++) { pos.array[i * 3] = base[i * 3] + 0.25 * Math.sin(t * 0.3 + i); pos.array[i * 3 + 1] = (base[i * 3 + 1] + t * 0.05 * (1 + (i % 3))) % H; pos.array[i * 3 + 2] = base[i * 3 + 2] + 0.2 * Math.cos(t * 0.2 + i); } pos.needsUpdate = true; } // the dust drifts slowly: 20 updates a second are plenty
     tmp.set(0, 0, 0);
   }
-  function setDoor(id, state) {
-    const d = doorMap.get(id); if (!d) return; if (d.d.state === state) return; d.d = { ...d.d, state }; d.target = state === 'open' ? 1 : 0;
+  // state: 'open' (swung wide, lit doorway, CLEARED seal), 'ajar' (a partly done card: opened a crack, a part-filled seal),
+  // 'sealed' or 'due'. extra = { frac, part } for 'ajar'; burst: a flash of sparks at the doorway (the moment a card is finished)
+  function setDoor(id, state, extra = {}, burst = false) {
+    const d = doorMap.get(id); if (!d) return; if (d.d.state === state && d.d.part === extra.part) return;
+    d.d = { ...d.d, state, frac: extra.frac, part: extra.part }; d.target = state === 'open' ? 1 : state === 'ajar' ? 0.22 : 0;
+    d.plM.map?.dispose(); d.leafM.map?.dispose();
     d.plM.map = plaqueTex(d.d); d.plM.needsUpdate = true; d.leafM.map = leafTex(d.d); d.leafM.needsUpdate = true;
+    if (burst) doBurst(d);
+  }
+  const bursts = [];
+  function doBurst(d) { // a ring of sparks that flies out of the doorway and fades in a second: one draw call, removed afterwards
+    const n = 36, geo = new THREE.BufferGeometry(), pos = new Float32Array(n * 3), vel = [];
+    for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2; vel.push(new THREE.Vector3(Math.cos(a) * 1.4, 1.2 + Math.sin(a) * 1.4, 0.9 + (i % 3) * 0.3)); }
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const m = new THREE.PointsMaterial({ color: 0x8fe39a, size: 0.09, transparent: true, opacity: 1, depthWrite: false }), pts = new THREE.Points(geo, m);
+    pts.position.set(0, 1.3, 0.3); d.pl.parent.add(pts); bursts.push({ pts, vel, t: 0 });
+  }
+  function updBursts(dt) {
+    for (let k = bursts.length - 1; k >= 0; k--) {
+      const b = bursts[k]; b.t += dt; const a = b.pts.geometry.attributes.position;
+      b.vel.forEach((v, i) => { a.array[i * 3] = v.x * b.t; a.array[i * 3 + 1] = v.y * b.t - 1.6 * b.t * b.t; a.array[i * 3 + 2] = v.z * b.t; }); a.needsUpdate = true;
+      b.pts.material.opacity = Math.max(0, 1 - b.t / 1.1);
+      if (b.t > 1.1) { b.pts.parent.remove(b.pts); b.pts.geometry.dispose(); b.pts.material.dispose(); bursts.splice(k, 1); }
+    }
   }
   function setSign(id, lit) { const s = signMap.get(id); if (s) { s.torch.f.visible = !!lit; s.d.lit = !!lit; } }
   function setEcho(id, gone) { const it = its.find((x) => x.id === `tw-echo:${id}`); if (it) { it.gone = gone; if (gone) world.interactables = world.interactables.filter((x) => x !== it); } }
@@ -246,5 +269,5 @@ export function buildCrypt(world, spec) {
     for (const t of textures) t.dispose?.();
   }
   const bounds = { xmin: -W / 2 + 0.45, xmax: W / 2 - 0.45, zmin: zEnd + 0.9, zmax: z0 - 0.5 };
-  return { group, update, dispose, setDoor, setSign, setEcho, pick, bounds, start: z0 - 1.0, length: L, its, doorIds: () => [...doorMap.keys()], doorState: (id) => doorMap.get(id)?.d.state, crypt: true };
+  return { group, update, dispose, setDoor, setSign, setEcho, pick, bounds, start: z0 - 1.0, length: L, its, doorIds: () => [...doorMap.keys()], doorState: (id) => doorMap.get(id)?.d.state, doorOpen: (id) => doorMap.get(id)?.open, bursts: () => bursts.length, crypt: true };
 }

@@ -10,6 +10,7 @@ import * as TW from './tower.js';
 import * as QS from './quests.js';
 import { mountCard } from './drills.js';
 import { LEVELS, recordConf } from './confidence.js';
+import { readPartCount, readPartsDone } from './campaign.js';
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const plain = (s) => String(s || '').replace(/<[^>]+>/g, '').replace(/&#8217;/g, '’').replace(/&amp;/g, '&');
@@ -198,9 +199,40 @@ export function createTower(ctx) {
     const ids = TW.mixedDoors(T(), s.keys, passed, store.dueReviews().filter((id) => ctx.encIndex.has(id)), seed, 8);
     return { key: 'mixed', kind: 'mixed', cid: 'mixed', n: 0, label: 'The Mixed Hall', short: 'Mixed hall', doors: ids, optional: [], signs: new Set(), freq: 1 };
   }
+  // how far a card that is not finished yet has come: reading parts done, or rungs of a derivation climbed (null: not begun)
+  function partial(id) {
+    const e = encOf(id); if (!e) return null;
+    const k = readPartCount(e), rd = k > 1 ? readPartsDone(e) : 0; if (rd > 0) return { frac: rd / k, part: `PART ${rd}/${k}` };
+    const lv = (store.val('derivs', {}) || {})[id]?.lv || 0; if (lv > 0 && lv < 4) return { frac: lv / 4, part: `RUNG ${lv}/4` };
+    return null;
+  }
+  function doorStateOf(id) {
+    const due = store.hasReview(id) && store.dueReviews().includes(id);
+    if (passed(id) && !due) return ['open', {}]; if (due) return ['due', {}];
+    const p = partial(id); return p ? ['ajar', p] : ['sealed', {}];
+  }
   function doorSpec(id, extra = {}) {
-    const e = encOf(id), so = TW.SORTS[TW.sortOf(e)], due = store.hasReview(id) && store.dueReviews().includes(id);
-    return { id, sort: TW.sortOf(e), icon: so.icon, color: so.color, name: so.name, title: plain(e?.title || id), state: passed(id) && !due ? 'open' : due ? 'due' : 'sealed', ...extra };
+    const e = encOf(id), so = TW.SORTS[TW.sortOf(e)], [state, ex] = doorStateOf(id);
+    return { id, sort: TW.sortOf(e), icon: so.icon, color: so.color, name: so.name, title: plain(e?.title || id), state, ...ex, ...extra };
+  }
+  // Bring every door of this floor in line with the store, whatever path finished the card (a reading marked done, a sheet
+  // question marked solved, a derivation, a skip, "did it on paper", the review queue): called when the panel closes and after
+  // every card. A door that just opened swings wide with a burst of sparks and a chime; the HUD counter follows.
+  function syncDoors() {
+    if (!crypt || !floorNow) return 0; const r = run(); const opened = [];
+    for (const id of crypt.doorIds()) {
+      if (!encOf(id) || floorNow.signs?.has(id)) continue; // quest stops and signboards keep their own state
+      const [st, ex] = doorStateOf(id), cur = crypt.doorState(id);
+      if (cur === 'echo') continue;
+      if (st !== cur || (st === 'ajar')) { crypt.setDoor(id, st, ex, st === 'open' && cur !== 'open'); if (st === 'open' && cur !== 'open') opened.push(id); }
+    }
+    if (opened.length) {
+      if (r) patchRun((x) => { x.cleared = [...new Set([...(x.cleared || []), ...opened.filter((id) => x.ids.includes(id))])]; });
+      ctx.sfx?.right?.();
+      ctx.toast(`${ic('check')} ${opened.length === 1 ? `Door unsealed: <b>${esc(plain(encOf(opened[0])?.title || opened[0]))}</b>` : `${opened.length} doors unsealed`}`);
+      settle(); 
+    }
+    paintHud(); return opened.length;
   }
   async function enter(key, mode = 'full', { open = null, force = false } = {}) {
     const f = floorOf(key); if (!f) return;
@@ -312,7 +344,7 @@ export function createTower(ctx) {
     }));
   }
   function openModal(html, cls = '') { closeModal(); modal = document.createElement('div'); modal.className = `tw-modal ${cls}`; modal.innerHTML = `<div class="tw-mcard">${ctx.M(html)}</div>`; document.body.appendChild(modal); ctx.onModal?.(true); return modal; }
-  function closeModal() { if (modal) { modal.remove(); modal = null; ctx.onModal?.(false); } }
+  function closeModal() { if (modal) { modal.remove(); modal = null; ctx.onModal?.(false); setTimeout(() => { if (!modal) syncDoors(); }, 0); } }
 
   // ---- results of the cards: unseal doors, hearts, XP, keys
   window.addEventListener('encounter-done', (ev) => {
@@ -326,14 +358,14 @@ export function createTower(ctx) {
       if (bonus) store.addXp(bonus);
       patchRun((x) => { x.cleared = [...new Set([...(x.cleared || []), id])]; });
       if (echo) crypt?.setEcho(id, true); else if (floorNow.signs?.has(id) && r.mode !== 'one') { crypt?.setSign(id, true); patchRun((x) => { x.free = (x.free || 0) + 1; }); ctx.toast(`${ic('torch')} The torch by the signboard lights up: one free hint on this floor.`); }
-      else crypt?.setDoor(id, 'open');
+      else if (!ctx.blocking()) syncDoors(); // with the card panel open the door opens the moment it closes (onPanelClosed)
       setTimeout(() => { settle(); paintHud(); }, 400);
       if (r.mode === 'one') setTimeout(() => { if (!ctx.blocking()) endRun('one'); else pendingEnd = 'one'; }, 1500);
     } else loseHeart(id, 'failed');
     paintHud();
   });
   let pendingEnd = null;
-  function onPanelClosed() { if (pendingEnd) { const k = pendingEnd; pendingEnd = null; endRun(k); } paintFocus(); }
+  function onPanelClosed() { syncDoors(); if (pendingEnd) { const k = pendingEnd; pendingEnd = null; endRun(k); } paintFocus(); }
   function loseHeart(key, why) {
     const r = run(); if (!r || r.lost[key]) return;
     const s = S();
@@ -656,7 +688,7 @@ export function createTower(ctx) {
 
   return {
     detach: () => { if (!floorNow) return; endRun('left', true); leaveFloor(true); },
-    show, hide, isOpen, enter, interact, tick, onWrong, onHint, onPanelClosed, endRun, leaveFloor, settle,
+    show, hide, isOpen, enter, interact, tick, onWrong, onHint, onPanelClosed, endRun, leaveFloor, settle, syncDoors,
     // Phase 5: quest stops, bounties and the courtyard's "used by"
     runStop, bounties, startBounty, usedBy, stopDone, heartsInfo: () => { const s = S(); return { max: TW.maxHearts(s.relics), relics: TW.RELICS.filter((r) => s.relics[r.id]) }; }, modes: QS.MODES, pending: () => pending && { kind: pending.kind, mode: pending.step.mode },
     select: (key) => { const f = floorOf(key); if (!f || f.kind === 'mixed') return; patch((s) => { s.cur = f.cid; s.sel[f.cid] = key; }); lastResult = null; if (isOpen()) render(); },

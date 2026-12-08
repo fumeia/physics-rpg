@@ -1,6 +1,8 @@
-// The hub (Phase 3): one screen instead of the top-bar buttons and menus. A tarot spread on felt: the three course towers (each
-// with a mastery ring, one segment per topic), Today (the run and the due reviews), the Codex (formulas, glossary, notes, the map)
-// and Stats. Around it the courtyard: every practice mode is a place (anvil, trap, shrine, training dummy, graveyard, oracle...).
+// The Camp (Phase 3 hub, renamed in Phase 5): the place you return to between tower floors. One screen instead of the top-bar
+// buttons and menus. A tarot spread on felt: the three course towers (each with a mastery ring, one segment per topic), Today (the
+// run and the due reviews), the Codex (formulas, glossary, notes, the map) and the Logbook (level, streak, today's time, hearts and
+// relics). Below: the bounty board (Phase 5: each bounty combines 2-3 practice modes across topics) and a small free-practice row:
+// every practice mode is a place (anvil, trap, shrine, drill yard, graveyard, oracle...) that names the quest or bounty using it now.
 // The Codex card turns the table to a second spread: the library cards. Every place opens its mode through the same portal keys
 // the campaign used (campaign.openPortal), so all 21 former practice portals live here as places or codex cards.
 // main.js owns the overlays; this file only draws the hub and calls ctx hooks.
@@ -52,8 +54,8 @@ function arc(cx, cy, r, a0, a1) {
 }
 
 export function createHub(ctx) {
-  // ctx: { campaign, store, tower (summary), level(), streak(), days(), trophies(), dueCount(), badge(k), open(k), openTower(cid),
-  //        openLedger(tab), walk(), gear(), close(), M }
+  // ctx: { campaign, store, tower (summary, bounties, startBounty, usedBy), level(), streak(), days(), trophies(), dueCount(), badge(k),
+  //        open(k), openTower(cid), openLedger(tab), walk(), gear(), close(), M, todayMin(), hearts() -> {max, relics: [{name, icon}]} }
   let root = null, view = 'spread';
   function ensure() {
     if (root) return root;
@@ -91,29 +93,45 @@ export function createHub(ctx) {
     return card('today', 'c-today', '☉', art, 'Today', big, [complete ? 'run done' : total ? 'stops of the run' : 'nothing due', due ? `<b class="hb-due">${due} due</b>` : ''].filter(Boolean).join(' · '), 0, -8, 'Today: the run and what is due (C, R starts it)');
   }
   function codexCard() { return card('codex-spread', 'c-codex', '✦', `<span class="hb-glyphbig">${ic('shelf')}</span>`, 'Codex', '', 'formulas · glossary · map', 2, 0, 'The Codex: formulas, glossary, notes and the map'); }
-  function statsCard() {
-    const lv = ctx.level(), sk = ctx.streak();
-    const art = `<span class="hb-medal"><b>${lv.lv}</b></span>`;
-    return card('stats', 'c-stats', '⚖', art, esc(lv.rank), '', `${ic('flame')} ${sk} · ${ic('starFull')} ${ctx.trophies()}`, 6, 16, 'Stats, progress by topic, trophies');
+  // the Logbook (Phase 5: it replaced the Stats card named after the rank): level, streak, today's study time, hearts and relics.
+  // The rank is a flavour line inside it; the card opens the ledger's Stats suit.
+  function logbookCard() {
+    const lv = ctx.level(), sk = ctx.streak(), mins = ctx.todayMin?.() || 0, h = ctx.hearts?.() || { max: 3, relics: [] };
+    const art = `<span class="hb-log"><span class="hb-lvl"><small>level</small><b>${lv.lv}</b></span><span class="hb-glyphbig">${ic('book')}</span></span>`;
+    const time = mins >= 60 ? `${Math.floor(mins / 60)} h ${mins % 60}` : `${mins} min`;
+    const sub = `<span class="hb-logrow"><span title="streak">${ic('flame')} ${sk}</span><span title="studied today">${ic('timer')} ${time}</span><span title="hearts per floor">${ic('heart')} ${h.max}</span>${h.relics.map((r) => `<span class="hb-relic" title="${esc(r.name)}">${ic(r.icon)}</span>`).join('')}</span><i class="hb-rank">${esc(lv.rank)}</i>`;
+    return card('stats', 'c-stats c-log', '✎', art, 'Logbook', '', sub, 6, 16, 'Logbook: level, streak, study time, hearts and relics (progress, trophies)');
+  }
+  // the bounty board (Phase 5): three bounties a day, each 2-3 practice modes across topics
+  function bountyBoard() {
+    let list = []; try { list = ctx.tower?.bounties?.() || []; } catch { /* no tower */ }
+    if (!list.length) return '';
+    const M = ctx.tower.modes || {};
+    const one = (b, i) => { const steps = b.steps.map((st, k) => { const m = M[st.mode] || {}; return `<span class="hb-bstep${k < b.step || b.done ? ' done' : k === b.step ? ' cur' : ''}" style="--pc:${m.color || '#c9a227'}" title="${esc(m.name)}: ${esc(m.verb)}">${ic(m.icon || 'swords')}</span>`; }).join('<i class="hb-barrow"></i>');
+      return `<button class="hb-bounty${b.done ? ' done' : ''}" data-bounty="${esc(b.id)}" style="--r:${[-1, 0.6, -0.4][i % 3]}deg" title="${esc(b.line)}"><span class="hb-bsteps">${steps}</span><span class="hb-btxt"><b>${esc(b.title)}</b><span>${esc(b.line)}</span></span><em class="hb-bxp">${b.done ? `${ic('check')} claimed` : `+${b.xp} XP`}</em></button>`; };
+    return `<section class="hb-board" aria-label="Bounty board"><h4><span>${ic('swords')} Bounties</span></h4><div class="hb-bounties">${list.map(one).join('')}</div></section>`;
   }
   // ---- the courtyard: each practice mode is a place; a place with something waiting spins its portal ring and carries a seal
+  // Phase 5: each place says which floor quest or bounty uses it right now (free practice is still one click away)
   function place([k, icon, name, desc]) {
-    const b = ctx.badge(k);
-    return `<button class="hb-place p-${k}${b ? ' live' : ''}" data-portal="${k}" title="${esc(desc)}"><span class="hb-plinth">${ic(icon)}</span><span class="hb-pname">${name}</span>${b ? `<em class="hb-seal">${esc(b)}</em>` : ''}</button>`;
+    const b = ctx.badge(k); let used = []; try { used = ctx.tower?.usedBy?.(k) || []; } catch { /* none */ }
+    const u = used[0], cap = u ? (u.kind === 'bounty' ? 'bounty' : u.label) : 'free';
+    return `<button class="hb-place p-${k}${b ? ' live' : ''}${u ? ' used' : ''}" data-portal="${k}" title="${esc(desc)}${used.length ? ` · used by ${esc(used.map((x) => x.kind === 'bounty' ? `the bounty ${x.label}` : x.long || x.label).join(', '))}` : ''}"><span class="hb-plinth">${ic(icon)}</span><span class="hb-pname">${name}</span><span class="hb-used">${esc(cap)}${used.length > 1 ? ` +${used.length - 1}` : ''}</span>${b ? `<em class="hb-seal">${esc(b)}</em>` : ''}</button>`;
   }
   function spreadHtml() {
     const d = ctx.days(), nx = (() => { try { return ctx.campaign.next(); } catch { return null; } })();
-    return `<header class="hb-top"><div class="hb-title"><b>Physics RPG</b>${d > 0 && d < 500 ? `<span>${d} days to the exam</span>` : ''}</div>
+    return `<header class="hb-top"><div class="hb-title"><b>${ic('flame')} The Camp</b>${d > 0 && d < 500 ? `<span>${d} days to the exam</span>` : ''}</div>
       ${nx ? `<button class="hb-next" data-hbopen="${esc(nx.id)}" title="The suggested next card: ${esc(nx.why || '')}">${ic('target')}<span><small>Next</small>${esc(plain(nx.topic.label))}</span></button>` : '<span></span>'}
       <div class="hb-tools"><button class="hb-tool" data-hb="walk" title="Walk the halls (Esc)">${ic('door')}<span>Walk</span></button><button class="hb-tool" data-hb="gear" title="Settings, theme, sync, help">${ic('gear')}</button></div></header>
-      <main class="hb-spread">${todayCard()}${COURSES.map(towerCard).join('')}${codexCard()}${statsCard()}</main>
-      <section class="hb-yard" aria-label="The courtyard"><h4><span>The courtyard</span></h4><div class="hb-places">${PLACES.map(place).join('')}</div></section>`;
+      <main class="hb-spread">${todayCard()}${COURSES.map(towerCard).join('')}${codexCard()}${logbookCard()}</main>
+      ${bountyBoard()}
+      <section class="hb-yard" aria-label="Free practice"><h4><span>Free practice</span></h4><div class="hb-places">${PLACES.map(place).join('')}</div></section>`;
   }
   function codexHtml() {
     const cardsHtml = CODEX.map(([k, icon, name, line], i) => { const portal = !['glossary', 'sims'].includes(k);
       return `<button class="hb-card hb-mini" ${portal ? `data-portal="${k}"` : `data-hb="${k}"`} style="--r:${[-3, -1, 1, 3, -2][i % 5]}deg;--y:0px" title="${esc(name)}: ${esc(line)}"><span class="hb-in"><span class="hb-num">${ROMAN[i]}</span><span class="hb-glyphbig">${ic(icon)}</span><span class="hb-arc">${name}</span><span class="hb-sub">${line}</span></span></button>`; }).join('');
     return `<header class="hb-top"><div class="hb-title"><b>The Codex</b><span>formulas, glossary, notes and the map</span></div><span></span>
-      <div class="hb-tools"><button class="hb-tool" data-hb="spread" title="Back to the hub (H)">${ic('spread')}<span>Hub</span></button></div></header>
+      <div class="hb-tools"><button class="hb-tool" data-hb="spread" title="Back to the Camp (H)">${ic('spread')}<span>Camp</span></button></div></header>
       <main class="hb-spread hb-codex">${cardsHtml}</main>`;
   }
   function render() {
@@ -124,6 +142,7 @@ export function createHub(ctx) {
   function onClick(ev) {
     const b = ev.target.closest('button'); if (!b) return;
     if (b.dataset.portal) { ctx.open(b.dataset.portal); return; }
+    if (b.dataset.bounty) { ctx.startBounty?.(b.dataset.bounty); return; }
     if (b.dataset.hbopen) { ctx.openCard(b.dataset.hbopen); return; }
     const k = b.dataset.hb; if (!k) return;
     if (k.startsWith('tower:')) ctx.openTower(k.slice(6));

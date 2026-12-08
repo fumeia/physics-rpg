@@ -24,6 +24,7 @@ import * as battle from './battle.js';
 import { createQuality } from './quality.js';
 import { notePass, noteFail, meanRetention } from './memory.js';
 import * as cards from './cards.js';
+import { buildPools, modesOf, MODES as QMODES } from './quests.js';
 import { renderForge, renderSummary, renderUnits, forgeDue, pinned, pin, summaryOf, grade as forgeGrade } from './forgeui.js';
 import { renderDerivs, nextDeriv, runDeriv } from './derivui.js';
 import { configureFeedback, floatXp, pulse, sfx, watchAnswers } from './feedback.js';
@@ -159,7 +160,8 @@ async function boot() {
   try { forgeItems = (await fetchJson('content/qm/forge.json')).items; } catch { forgeItems = []; }
   try { unitsDuel = await fetchJson('content/units-duel.json'); } catch { /* optional */ }
   try { derivItems = (await fetchJson('content/qm/derivations.json')).items; } catch { derivItems = []; }
-  try { campaign = createCampaign({ cfg: await fetchJson('content/campaign.json'), store, catalog, sheetsByCourse, encIndex, isLockedId: (id) => { const e = encIndex.get(id)?.enc; return !e || isLocked(e); },
+  try { campaign = createCampaign({ runMode: (step, done) => tower?.runStop(step, done), modesFor: (key) => { try { const p = questPools().byTopic.get(key); return p ? modesOf(p, key.split('/')[0]) : []; } catch { return []; } }, modeName: (m) => QMODES[m]?.name || m, modeVerb: (m) => QMODES[m]?.verb || '', blocking: () => blocking(),
+    cfg: await fetchJson('content/campaign.json'), store, catalog, sheetsByCourse, encIndex, isLockedId: (id) => { const e = encIndex.get(id)?.enc; return !e || isLocked(e); },
     openQueue: (ids, label, startId) => { queueLabel = label || 'pile'; pileQueue = label ? ids : []; closeOverlay(true); openById(startId); player.enabled = true; }, toast, courseName: (id) => findCourse(id)?.name || id, sheetDue, M, onChange: () => refresh(), openCampaign: () => openOverlay('campaign'), setDungeon: (on) => document.body.classList.toggle('dungeon', !!on), forgeDue: () => forgeDue(forgeItems).length, nextDeriv: () => runDeriv(derivItems), mistakes, openTab: (t, arg) => { derivStart = t === 'derivs' ? arg || null : null; summaryStart = t === 'summary' ? arg || null : null; openOverlay('pile'); renderStudy(t); derivStart = null; summaryStart = null; }, openExam: (c) => { if (c) store.setVal('exam-course', c); closeOverlay(true); openOverlay('exam'); }, openMissions: () => openOverlay('missions'), openConnection: (k) => { closeOverlay(true); openConnections(k); }, go: (k) => { closeOverlay(true); if (k === 'quick') startQuick(); else if (k === 'codex') openCodex(); else if (k === 'nexus') { loadNexus({ silent: false }); player.enabled = true; } else if (k === 'map') openOverlay('map'); },
     missions: () => { const day = store.missionsOf(todayStr()); return todays().map((m) => ({ title: String(m.title || '').replace(/<[^>]+>/g, ''), done: !!day.done[m.id] })); },
     openTower: (cid) => { if (tower) { if (cid) tower.show(cid); openOverlay('tower'); } }, dayStreak: () => streakNow().count, radar: () => drillData.radar?.topics || (Array.isArray(drillData.radar) ? drillData.radar : []), links: () => linksData }); } catch (e) { console.warn('campaign unavailable', e); campaign = null; }
@@ -661,6 +663,10 @@ let unitsDuel = { items: [], seconds: 75 }; // content/units-duel.json
 let forgeItems = []; // QM formulas to know by heart (content/qm/forge.json)
 let campaign = null; // catch-up campaign and daily run (campaignui.js)
 let tower = null, inTowerFloor = false; // the Tower (towerui.js): overview, floor runs; inTowerFloor: the 3D crypt of a floor is loaded
+// Phase 5: what each topic offers per practice mode (quests.js), shared by the tower (floor quests, bounties) and the campaign (runs)
+let qpools = null;
+function questPools() { return (qpools ||= buildPools({ drills: drillData.items, units: unitsDuel.items || [], forge: forgeItems, formulas: cards.deck(catalog, () => true), blitz: Object.fromEntries(Object.entries(banks).map(([c, b]) => [c, b?.questions || []])), derivs: derivItems,
+  topics: campaign.topics().courses, topicOf: campaign.topics().topicOf, encOf: (id) => encIndex.get(id)?.enc })); }
 let sideq = null; // side quests and bounties around sheet / book questions (sidequest.js)
 function initSideQuests() {
   sideq = createSideQuests({ store, encIndex, catalog, radar: () => drillData.radar?.topics || (Array.isArray(drillData.radar) ? drillData.radar : []), links: () => linksData,
@@ -682,7 +688,7 @@ function initTower() {
     openExam: (cid) => { if (cid) store.setVal('exam-course', cid); closeOverlay(true); openOverlay('exam'); }, openCodex: () => openCodex(), closeCodex: () => closeCodex(),
     open: () => openOverlay('tower'), close: () => openOverlay('hub'), closeOverlay: () => closeOverlay(true), openPortal: (k) => campaign?.openPortal(k), blocking: () => blocking(), flash: (ok) => flashWorld(ok), onModal: (on) => { if (on) player.unlock(); },
     // Phase 5: the content the quest stops are made of (quests.js buildPools) and the pages some stops open
-    questData: () => ({ drills: drillData.items, units: unitsDuel.items || [], forge: forgeItems, formulas: cards.deck(catalog, () => true), blitz: Object.fromEntries(Object.entries(banks).map(([c, b]) => [c, b?.questions || []])), derivs: derivItems }),
+    pools: () => questPools(),
     openQueue: (ids, label, startId) => { queueLabel = label; pileQueue = ids; closeOverlay(true); openById(startId); player.enabled = true; },
     openTab: (t, arg) => { derivStart = t === 'derivs' ? arg || null : null; summaryStart = t === 'summary' ? arg || null : null; openOverlay('pile'); renderStudy(t); derivStart = null; summaryStart = null; }, openMissions: () => openOverlay('missions'), missionsDone: () => Object.keys(store.missionsOf(todayStr()).done || {}).length,
     weakCards: () => { const out = []; for (const w of weakSpots(encIndex, 4)) { const [c, sl] = w.key.split('/'), r = findRoom(c, sl); for (const e of r?.encounters || []) if (core(e) && store.isSolved(e.id) && !store.isPassed(e.id)) out.push(e.id); for (const e of r?.encounters || []) if (core(e) && !store.isPassed(e.id) && !isLocked(e) && !out.includes(e.id) && out.length < 6) out.push(e.id); } return out; },
@@ -699,7 +705,8 @@ function initHub() {
     openTower: (cid) => { if (!tower) return; tower.show(cid); openOverlay('tower'); },
     openLedger: (tab) => openLedger(tab), openCard: (id) => { closeOverlay(true); openById(id); player.enabled = true; },
     walk: async () => { closeOverlay(true); player.enabled = true; const l = store.last; if (inNexus && l && findRoom(l.course, l.room)) await loadRoom(l.course, l.room, { silent: false }); },
-    gear: () => openOverlay('settings') });
+    gear: () => openOverlay('settings'),
+    todayMin: () => Math.round((studyToday() + studyAcc) / 60), hearts: () => tower?.heartsInfo() || { max: 3, relics: [] }, startBounty: (id) => tower?.startBounty(id) });
 }
 // the glossary of the Codex: every symbol with its meaning, per course (content/glossary.json)
 let glossCourse = null;
@@ -746,7 +753,7 @@ function pileBar(enc) {
     bar.innerHTML = `<button class="chip btn pilebtn${on ? ' on' : ''}" title="Keep this exercise in your personal pile, to look at again whenever you want (V opens the pile)">${on ? `${ic('starFull')} In my pile` : `${ic('star')} Keep for later`}</button>${on ? `<input class="pilenote" maxlength="140" placeholder="why keep it? (optional note)" value="${(p.note || '').replace(/"/g, '&quot;')}">` : ''}${qi >= 0 ? `<span class="src">${queueText(qi)}</span> ${qi + 1 < pileQueue.length ? '<button class="go pilenext">Next →</button>' : '<span class="src">last one</span>'}${runBonusHtml()}` : ''}`;
     bar.querySelector('.pilebtn').onclick = () => { togglePile(enc.id); render(); };
     const note = bar.querySelector('.pilenote'); if (note) { note.onkeydown = (e) => e.stopPropagation(); note.onchange = () => { const q = { ...pile() }; if (q[enc.id]) { q[enc.id] = { ...q[enc.id], note: note.value }; store.setVal('pile', q); } }; }
-    const nx = bar.querySelector('.pilenext'); if (nx) nx.onclick = () => openFromPile(pileQueue[qi + 1], true);
+    const nx = bar.querySelector('.pilenext'); if (nx) nx.onclick = () => { if (queueLabel === 'Today\u2019s run' && campaign?.questAfter(enc.id)) { closePanel(true); campaign.playAfter(enc.id); return; } openFromPile(pileQueue[qi + 1], true); };
     bar.querySelectorAll('[data-rbonus]').forEach((b) => (b.onclick = () => { closePanel(true); campaign?.doBonus(b.dataset.rbonus); }));
   };
   render(); return bar;

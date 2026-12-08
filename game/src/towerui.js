@@ -428,7 +428,7 @@ export function createTower(ctx) {
   // what you do: stops in a floor quest (doors in the corridor), steps of a bounty, stops of today's run. One player for all of them:
   // runStop(step, done). step: { mode, n, topic?, cid?, ids?, floor?, key?, label? }; done(ok, note) is called once the step is played.
   let pools = null, pending = null, pollIv = 0;
-  const P = () => (pools ||= QS.buildPools({ ...(ctx.questData?.() || {}), topics: ctx.campaign.topics().courses, topicOf: ctx.campaign.topics().topicOf, encOf }));
+  const P = () => (pools ||= ctx.pools ? ctx.pools() : QS.buildPools({ ...(ctx.questData?.() || {}), topics: ctx.campaign.topics().courses, topicOf: ctx.campaign.topics().topicOf, encOf }));
   const QST = () => { const q = store.val('quests', null) || {}; return { stops: { ...(q.stops || {}) }, done: { ...(q.done || {}) }, prog: { ...(q.prog || {}) }, oracle: { ...(q.oracle || {}) } }; };
   const saveQ = (fn) => { const q = QST(); fn(q); store.setVal('quests', q); return q; };
   const STOP_FRESH = 7 * 86400e3; // a mode stop stays cleared for a week, then it comes back (spaced, like the reviews)
@@ -629,7 +629,7 @@ export function createTower(ctx) {
     const out = [];
     for (const cid of ORDER) { const t = T()[cid]; if (!t) continue; const f = TW.currentFloor(t, passed, S().keys, xtra); if (!f) continue;
       const modes = f.kind === 'crown' ? ['exam'] : staticStops(f).map((k) => k.split(':').pop()).concat(f.doors.map((id) => QS.SORT_MODE[sortId(id)]).filter(Boolean));
-      if (modes.includes(mode)) out.push({ kind: 'floor', label: `${COURSE[cid].short} ${f.kind === 'boss' ? 'boss' : f.kind === 'crown' ? 'crown' : `floor ${f.n}`}`, cid, floor: f.key }); }
+      if (modes.includes(mode)) out.push({ kind: 'floor', label: `${COURSE[cid].short} ${f.kind === 'boss' ? 'boss' : f.kind === 'crown' ? 'crown' : f.n}`, long: `${COURSE[cid].name}, ${f.kind === 'boss' ? 'boss floor' : f.kind === 'crown' ? 'the crown' : `floor ${f.n}`}`, cid, floor: f.key }); }
     for (const b of bounties()) if (!b.done && b.steps.some((s) => s.mode === mode)) out.push({ kind: 'bounty', label: b.title, id: b.id });
     return out;
   }
@@ -641,7 +641,7 @@ export function createTower(ctx) {
     detach: () => { if (!floorNow) return; endRun('left', true); leaveFloor(true); },
     show, hide, isOpen, enter, interact, tick, onWrong, onHint, onPanelClosed, endRun, leaveFloor, settle,
     // Phase 5: quest stops, bounties and the courtyard's "used by"
-    runStop, bounties, startBounty, usedBy, stopDone, modes: QS.MODES, pending: () => pending && { kind: pending.kind, mode: pending.step.mode },
+    runStop, bounties, startBounty, usedBy, stopDone, heartsInfo: () => { const s = S(); return { max: TW.maxHearts(s.relics), relics: TW.RELICS.filter((r) => s.relics[r.id]) }; }, modes: QS.MODES, pending: () => pending && { kind: pending.kind, mode: pending.step.mode },
     floorStops: (key) => { const f = floorOf(key); return f ? staticStops(f) : []; }, poolFor: (topicKey) => { try { return P().byTopic.get(topicKey) || null; } catch { return null; } },
     loseHeartTest: (why) => loseHeart(`tut:${Date.now()}`, why || 'wrong'), quickFight: (it, o) => quickFight(it, o), lightSign: () => { const r = run(), f = floorNow; if (!r || !f) return false; const id = r.ids.find((x) => f.signs?.has(x)); if (id) crypt?.setSign(id, true); patchRun((x) => { x.free = (x.free || 0) + 1; }); paintHud(); return true; },
     runePick: () => { const r = run(); const id = r?.ids.find((x) => TW.WEAK_SORTS.includes(sortId(x))); if (!id) return false; openDoor(id); return true; }, sampleQuiz: (cid) => { const it = ambushItems(cid || floorNow?.cid || 'qm').find((x) => x.sort === 'swarm' || x.sort === 'trap'); return it || null; },

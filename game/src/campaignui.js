@@ -10,8 +10,8 @@ import { EST_MIN, estMin, setPace, isCoreEnc, setReadParts } from './campaign.js
 import { meanRetention, fading, forecast } from './memory.js';
 
 const ACT_ICON = { hunt: ic('search'), explain: ic('speech'), blitz: ic('zap') };
-const ICON = { deriv: ic('therefore'), forge: ic('hammer'), hunt: ic('search'), explain: ic('speech'), blitz: ic('zap'), warmup: ic('review'), theory: ic('list'), sheet: ic('pencil'), boss: ic('swords'), defend: ic('shield'), read: ic('book'), reread: ic('again'), pre: ic('bricks'), exam: ic('scale'), extra: ic('sparkle'), summary: ic('pen'), mix: ic('shuffle'), mock: ic('timer') };
-const KIND = { deriv: 'Derivation', forge: 'Forge', hunt: 'Mistake hunt', explain: 'Explain it', blitz: 'Blitz', warmup: 'Review', theory: 'Theory', sheet: 'Exercise', boss: 'Finisher', defend: 'Defend', read: 'Script reading', reread: 'Second pass', pre: 'Groundwork', exam: 'Old exam', extra: 'More', summary: 'My summary', mix: 'Mixed practice', mock: 'Mock exam' };
+const ICON = { deriv: ic('therefore'), forge: ic('hammer'), hunt: ic('search'), explain: ic('speech'), blitz: ic('zap'), warmup: ic('review'), theory: ic('list'), sheet: ic('pencil'), boss: ic('swords'), defend: ic('shield'), read: ic('book'), reread: ic('again'), pre: ic('bricks'), exam: ic('scale'), extra: ic('sparkle'), summary: ic('pen'), mix: ic('shuffle'), mock: ic('timer'), quest: ic('swords') };
+const KIND = { deriv: 'Derivation', forge: 'Forge', hunt: 'Mistake hunt', explain: 'Explain it', blitz: 'Blitz', warmup: 'Review', theory: 'Theory', sheet: 'Exercise', boss: 'Finisher', defend: 'Defend', read: 'Script reading', reread: 'Second pass', pre: 'Groundwork', exam: 'Old exam', extra: 'More', summary: 'My summary', mix: 'Mixed practice', mock: 'Mock exam', quest: 'Quest stop' };
 // Run lengths follow the finish plan: the minutes a day still needed to be done by the target date (perDay). Short is half of it,
 // Normal all of it, Long one and a half times it, Auto what is left of it today. Older profiles stored minutes: mapped below.
 const LENGTHS = [['auto', 'Auto'], ['short', 'Short'], ['normal', 'Normal'], ['long', 'Long']];
@@ -252,7 +252,9 @@ export function createCampaign(ctx) {
       if (alt) { s.alt = { id: alt.id, min: EST_MIN[alt.type] || 15, kind: alt.type === 'boss' ? 'boss' : 'sheet', bonus: Math.round((alt.xp || 30) * 0.5) }; forks++; }
     }
     // guided practice (the study hub inside the run): a blitz to warm up when nothing is due, a mistake hunt, an explain-it round
-    const act = (id, kind, action, why, at, arg) => r.stops.splice(at, 0, { id, kind, action, min: kind === 'deriv' ? 10 : 5, why, ...(arg ? { arg } : {}) });
+    // Phase 5: these practice acts are quest stops (towerui runStop), played in place and counted like the cards (interleaving)
+    const MODE_OF = { blitz: null, hunt: 'mistakes', deriv: 'derivs', forge: 'forge', explain: 'feynman', mix: 'mix' };
+    const act = (id, kind, action, why, at, arg) => r.stops.splice(at, 0, { id, kind, action, min: kind === 'deriv' ? 10 : 5, why, ...(arg ? { arg } : {}), ...(ctx.runMode && (MODE_OF[kind] || (kind === 'blitz' && action)) ? { mode: MODE_OF[kind] || action } : {}) });
     if (!r.stops.some((s) => s.kind === 'warmup' || s.kind === 'defend') && r.stops.length) act('@blitz', 'blitz', new Date().getDate() % 2 ? 'units' : 'drills', new Date().getDate() % 2 ? 'Warm up with the units duel: which expression can be right by its units?' : 'Nothing is due: one minute of quick recall to warm up', 0);
     const openM = ctx.mistakes().filter((m) => m.open).length; if (openM && minutes >= 40) act('@hunt', 'hunt', 'mistakes', `${openM} open mistake${openM === 1 ? '' : 's'} in your log: look at one and say what went wrong`, Math.min(1, r.stops.length));
     const nd = minutes >= 40 && ctx.nextDeriv(); if (nd) { act('@deriv', 'deriv', 'derivs', `QM derivation, ${nd.label}: \u201c${String(nd.title).replace(/<[^>]+>|\$|\\[a-zA-Z]+/g, '')}\u201d`, Math.min(2, r.stops.length), { id: nd.id, mode: nd.mode }); }
@@ -264,7 +266,14 @@ export function createCampaign(ctx) {
     // interleaving: every fourth day on runs from 40 min, the mixed practice (questions from your rooms, shuffled)
     if (minutes >= 40 && Math.floor(Date.now() / 86400000) % 4 === 0) act('@mix', 'mix', 'mix', 'Mixed practice: questions from rooms you worked in, shuffled (interleaving makes it stick)', r.stops.length);
     // final phase (the last 14 days before the target): one timed mock exam per course, the course whose last mock is oldest first
-    const mk = mockDue(); if (mk) r.stops.push({ id: `@mock-${mk}`, kind: 'mock', action: 'exam', arg: mk, min: MOCK_MIN, why: `Final phase: a timed mock exam in ${ctx.courseName(mk)} (exam hall, ${MOCK_MIN} min, graded like the real one)` });
+    const mk = mockDue(); if (mk) r.stops.push({ id: `@mock-${mk}`, kind: 'mock', action: 'exam', arg: mk, ...(ctx.runMode ? { mode: 'exam', cid: mk } : {}), min: MOCK_MIN, why: `Final phase: a timed mock exam in ${ctx.courseName(mk)} (exam hall, ${MOCK_MIN} min, graded like the real one)` });
+    // interleaving (Phase 5): after every second card a quest stop on the topic of that card: a drill dummy, a units trap, rune
+    // stones, the anvil or the shrine, rotating so a run mixes modes, not just cards (quests.js; a topic without items is skipped)
+    if (ctx.modesFor) { let cardsSeen = 0, added = 0; const used = new Set(r.stops.map((x) => x.mode).filter(Boolean)), day = Math.floor(Date.now() / 86400000);
+      const ROT = ['drills', 'units', 'runes', 'forge', 'feynman'].map((m, i, a) => a[(i + day) % a.length]);
+      for (let i = 0; i < r.stops.length && added < 3; i++) { const x = r.stops[i]; if (x.action || !ctx.encIndex.has(x.id)) continue; if (++cardsSeen % 2) continue;
+        const t = topicOf(x.id); if (!t) continue; const have = ctx.modesFor(t.key) || [], m = ROT.find((k) => have.includes(k) && !used.has(k)) || ROT.find((k) => have.includes(k)); if (!m) continue;
+        used.add(m); added++; r.stops.splice(i + 1, 0, { id: `@q-${m}-${i}`, kind: 'quest', action: 'quest', mode: m, topic: t.key, cid: t.course, min: 4, why: `${ctx.modeName?.(m) || m} on ${String(t.label).replace(/<[^>]+>/g, '').split(/[,;(]/)[0].trim()}: ${ctx.modeVerb?.(m) || ''}` }); i++; } }
     // no trimming: the run is composed from the shares of the work left (campaign.js buildRun), whole cards only
     const total = () => r.stops.reduce((a, s) => a + s.min, 0);
     r.minutes = total();
@@ -302,6 +311,7 @@ export function createCampaign(ctx) {
     return r;
   }
   function stopState(r, s) { // done / failed today since the run started, else open
+    if (s.mode) return r.bonusDone?.[s.id] ? 'done' : 'open'; // a quest stop is done when it was played through (towerui runStop)
     if (s.action) return r.bonusDone?.[s.id] ? 'done' : r.acted?.[s.id] ? 'started' : 'open'; // opened is not done: you confirm it on the node
     if (!r.startedAt) return 'open';
     const hit = store.activityOn(todayStr()).filter((x) => x.id === s.id && x.t >= r.startedAt - 1000).pop();
@@ -309,10 +319,14 @@ export function createCampaign(ctx) {
   }
   // bonus stops: the short practice acts (blitz, Forge, derivation drill, explain-it, mistake hunt, summary, mixed practice). Bonus is
   // bonus: they are not counted in the run's minutes and stops, and a run is complete without them. A mock exam is a real stop.
-  const isBonus = (s) => (!!s.action && s.kind !== 'mock') || !!s.optional; // optional: core mode's theory / exam / review extras
+  const isBonus = (s) => (!!s.action && !s.mode && s.kind !== 'mock') || !!s.optional; // quest stops (s.mode) count like cards // optional: core mode's theory / exam / review extras
   const runInfo = () => { const r = run(), st = r.stops.map((s) => stopState(r, s)), core = r.stops.map((s, i) => [s, st[i]]).filter(([s]) => !isBonus(s));
     return { r, st, done: core.filter(([, x]) => x !== 'open').length, total: core.length, complete: (core.length > 0 && core.every(([, x]) => x !== 'open')) || !!r.ticked,
       coreMin: core.reduce((a, [s2]) => a + s2.min, 0), openMin: core.filter(([, x]) => x === 'open').reduce((a, [s2]) => a + s2.min, 0), bonusMin: r.stops.filter(isBonus).reduce((a, s2) => a + s2.min, 0), bonusN: r.stops.filter(isBonus).length }; };
+  // the quest stop that follows a card in the run, if it is still open ("Next" in the card plays it: the run interleaves modes and cards)
+  function questAfter(id) { const r = run(), i = r.stops.findIndex((x) => x.id === id); const nx = i >= 0 ? r.stops[i + 1] : null; return nx && nx.mode && stopState(r, nx) === 'open' ? nx : null; }
+  function playAfter(id) { const nx = questAfter(id); if (!nx) return false; doAction(nx, true); return true; }
+  function markStop(id) { const r2 = run(); r2.bonusDone = { ...(r2.bonusDone || {}), [id]: Date.now() }; store.setVal('run', r2); onProgress(); ctx.onChange(); }
   function startRun(skipId) {
     if (!isSetup()) { ctx.openCampaign(); return; }
     const { r, st, complete } = runInfo();
@@ -323,10 +337,13 @@ export function createCampaign(ctx) {
     // the next open real stop (bonus stops are optional: they are clicked, not walked through)
     const nextOpen = (from) => st.findIndex((x, k) => k >= from && x === 'open' && !isBonus(r.stops[k]));
     let i = nextOpen(0); if (i < 0) { ctx.openCampaign(); return; } if (skipId && r.stops[i]?.id === skipId) { const j = nextOpen(i + 1); if (j >= 0) i = j; }
-    const nx = r.stops[i]; if (nx.action) { doAction(nx); return; }
+    const nx = r.stops[i]; if (nx.action) { doAction(nx, true); return; }
     ctx.openQueue(r.stops.filter((s) => !s.action && !s.optional).map((s) => s.id), `Today\u2019s run`, nx.id);
   }
-  function doAction(s) { const r = run(); if (!r.startedAt) { r.startedAt = Date.now(); r.xp0 = store.xp; r.m0 = masteryAll(); } r.acted = { ...(r.acted || {}), [s.id]: Date.now() }; store.setVal('run', r);
+  function doAction(s, flow = false) { const r = run(); if (!r.startedAt) { r.startedAt = Date.now(); r.xp0 = store.xp; r.m0 = masteryAll(); } r.acted = { ...(r.acted || {}), [s.id]: Date.now() }; store.setVal('run', r);
+    if (s.mode && ctx.runMode) { // a quest stop: played in place; done when played through, then the run goes on (when walked with R / Start)
+      ctx.runMode({ mode: s.mode, n: s.n, topic: s.topic || null, cid: s.cid || (s.kind === 'mock' ? s.arg : null), label: 'Today\u2019s run' }, () => { markStop(s.id); if (flow) setTimeout(() => { if (!ctx.blocking?.()) startRun(); }, 900); });
+      return; }
     if (s.kind === 'summary' && s.arg?.course) store.setVal('summaryTopics', { ...(store.val('summaryTopics', {}) || {}), [s.arg.course]: s.arg.topics });
     if (s.action === 'exam') ctx.openExam(s.arg); else ctx.openTab(s.action, s.kind === 'summary' ? s.arg?.course : s.arg); ctx.toast(`${KIND[s.kind]}: ${s.why}. Press R to go on with the run.`); onProgress(); ctx.onChange(); }
   // Settings changed (hand-ins, focus, length): plan again. A run that is under way keeps its finished stops and
@@ -456,7 +473,7 @@ export function createCampaign(ctx) {
     const foe = (id) => { const ref = ctx.encIndex.get(id); return ref ? spriteSvg(enemyOf(ref.enc, ref.course), 30) : ''; };
     const nodes = r.stops.map((s, i) => { const open = st[i] === 'open';
       const fork = open && s.alt && ctx.encIndex.has(s.alt.id) ? `<button class="cp-alt" data-alt="${i}" title="Swap this stop for ${s.alt.back ? 'the safe one' : 'a harder one from the same room'}"><span class="cp-altk">${s.alt.back ? 'or go back to the safe stop' : `or take the risk · +${s.alt.bonus} XP`}</span><span class="cp-altt">${foe(s.alt.id)} ${esc(title(s.alt.id))}</span></button>` : '';
-      return `<div class="cp-stop"><button class="cp-node ${s.kind} ${st[i]}${isBonus(s) ? ' bonus' : ''}${open && st.indexOf('open') === i ? ' next' : ''}${s.risk ? ' risk' : ''}" data-stop="${s.id}" title="${esc(s.why)}"><span class="cp-dot">${st[i] === 'done' ? (grades[s.id] || ic('check')) : st[i] === 'failed' ? ic('x') : open && !s.action ? foe(s.id) || ICON[s.kind] : ICON[s.kind]}</span><span class="cp-nk">${s.risk ? 'Risk · ' : ''}${isBonus(s) ? 'Bonus · ' : ''}${KIND[s.kind]}${s.course ? ` · ${cfg.courses[s.course]?.short || ''}` : ''}</span><span class="cp-nt">${s.action ? esc(s.why) : esc(title(s.id))}</span></button>${isBonus(s) && st[i] === 'started' ? `<button class="chip btn cp-bdone" data-bdone="${s.id}" title="Only when you really did it: opening it is not enough">${ic('check')} I did it</button>` : ''}${fork}</div>`; }).join('<span class="cp-link"></span>');
+      return `<div class="cp-stop"><button class="cp-node ${s.kind} ${st[i]}${isBonus(s) ? ' bonus' : ''}${open && st.indexOf('open') === i ? ' next' : ''}${s.risk ? ' risk' : ''}" data-stop="${s.id}" title="${esc(s.why)}"><span class="cp-dot">${st[i] === 'done' ? (grades[s.id] || ic('check')) : st[i] === 'failed' ? ic('x') : open && !s.action ? foe(s.id) || ICON[s.kind] : ICON[s.kind]}</span><span class="cp-nk">${s.risk ? 'Risk · ' : ''}${isBonus(s) ? 'Bonus · ' : ''}${s.mode ? esc(ctx.modeName?.(s.mode) || KIND[s.kind]) : KIND[s.kind]}${s.course ? ` · ${cfg.courses[s.course]?.short || ''}` : ''}</span><span class="cp-nt">${s.action ? esc(s.why) : esc(title(s.id))}</span></button>${isBonus(s) && st[i] === 'started' ? `<button class="chip btn cp-bdone" data-bdone="${s.id}" title="Only when you really did it: opening it is not enough">${ic('check')} I did it</button>` : ''}${fork}</div>`; }).join('<span class="cp-link"></span>');
     const sum = complete && r.summarized ? `<p class="msg good">Run complete: ${st.filter((x) => x === 'done').length} of ${total} passed, ${r.xp1 - r.xp0 >= 0 ? '+' : '−'}${Math.abs(r.xp1 - r.xp0)} XP${r.bonus ? ` (risk bonus +${r.bonus})` : ''}${(r.m1 ?? 0) - (r.m0 ?? 0) > 0.05 ? `, mastery +${((r.m1 ?? 0) - (r.m0 ?? 0)).toFixed(1)} points` : ''}. ${st.includes('failed') ? 'The missed ones come back as respawns.' : ''}</p>${r.resonance ? `<p class="msg good">Resonance (+15 XP): <b>${esc(r.resonance.title)}</b> \u2014 two stops of this run are the same physics in two courses. <button class="link" data-reso="${r.resonance.a}">show the connection</button></p>` : ''}` : '';
     return `<div class="cp-run"><div class="cp-runhead"><div><h3>Today’s run${r.n > 1 ? ` #${r.n}` : ''}</h3><span class="src">${total ? `${done} of ${total} stops${ri.bonusN ? ` (+ ${ri.bonusN} optional bonus stop${ri.bonusN === 1 ? '' : 's'})` : ''} · run streak ${runStreak()} day${runStreak() === 1 ? '' : 's'}` : 'nothing open'}</span></div>${total && !complete ? `<button class="go cp-go cp-go-top" data-cpstart>${r.startedAt ? 'Continue' : 'Start the run'} ${ic('play')}</button>` : ''}
       <div class="row cp-focus"><span class="src">Today's focus:</span><button class="chip btn${focusToday().length ? '' : ' cur'}" data-focus="" title="Automatic: the course with the most to gain (low mastery of frequent exam topics) comes first">Auto</button>${courses().map((c) => { const i = focusToday().indexOf(c); return `<button class="chip btn${i >= 0 ? ' cur' : ''}" data-focus="${c}" title="Tap the courses in the order you want them today; tap again to remove">${i >= 0 ? `<b>${i + 1}</b> ` : ''}${ctx.courseName(c)}</button>`; }).join('')}${focusToday().length ? '<span class="src">other courses: only sheets due within 3 days</span>' : ''}</div>
@@ -588,6 +605,6 @@ export function createCampaign(ctx) {
   // for the Script tab of the study hub: second-pass state per course, and starting/stopping it from there
   function rereadInfo(cid) { const st = rereadState()[cid]; return st?.since ? { from: st.from, done: new Set(syncReread()[cid]?.done || []) } : null; }
   function setReread(cid, from) { const rs = { ...rereadState() }; if (from) rs[cid] = { from, since: Date.now(), done: [] }; else delete rs[cid]; store.setVal('reread', rs); replan(); }
-  return { setTab, tab: () => tab, openPortal, portalBadge, PORTALS, simsHtml, coursePct, bonusOpen, doBonus, previewRuns, focusToday, setFocus, groundwork, unpark, parked, rereadInfo, setReread, html, wire, startRun, onProgress, roomOverdue, stat, pace, handIn, grades, fadingIds, weekInfo, runStreak, bosses, payBosses, chipText, behindText, startLine, runInfo, isSetup,
+  return { markStop, questAfter, playAfter, setTab, tab: () => tab, openPortal, portalBadge, PORTALS, simsHtml, coursePct, bonusOpen, doBonus, previewRuns, focusToday, setFocus, groundwork, unpark, parked, rereadInfo, setReread, html, wire, startRun, onProgress, roomOverdue, stat, pace, handIn, grades, fadingIds, weekInfo, runStreak, bosses, payBosses, chipText, behindText, startLine, runInfo, isSetup,
     topics: T, topicOf, topicStatus: (t) => topicStatus(t, tState()), courseMastery: courseM, masteryAll, next, roomsOfTopicOf: (id) => { const t = topicOf(id); return t ? [...new Set(t.ids.map((x) => ctx.encIndex.get(x)?.roomId).filter(Boolean))] : []; }, reset: () => { topicsCache = null; } };
 }

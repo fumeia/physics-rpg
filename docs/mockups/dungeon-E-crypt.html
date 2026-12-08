@@ -1,0 +1,76 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Crypt</title><link rel="stylesheet" href="fonts/fonts.css">
+<script type="importmap">{ "imports": { "three": "./three.module.js" } }</script>
+<style>*{box-sizing:border-box;margin:0;padding:0} html,body{width:1280px;height:800px;overflow:hidden;background:#000}
+canvas{position:absolute;inset:0}
+.hud{position:absolute;inset:0;pointer-events:none;color:#e8dcc0;font-family:'Cinzel'}
+.tl{position:absolute;left:34px;top:28px;font-size:15px;letter-spacing:.18em;text-transform:uppercase;text-shadow:0 2px 4px #000}
+.tl b{display:block;font-size:30px;font-weight:900;letter-spacing:.08em}
+.tr{position:absolute;right:34px;top:28px;text-align:right;text-shadow:0 2px 4px #000}
+.tr .time{font-size:44px;font-weight:700;letter-spacing:.06em}.tr small{display:block;font-size:13px;letter-spacing:.2em}
+.hearts{display:flex;gap:10px;margin-top:12px;justify-content:flex-end}
+.hearts i{width:26px;height:24px;background:#a3171c;clip-path:polygon(50% 100%,0 42%,0 18%,18% 0,40% 0,50% 14%,60% 0,82% 0,100% 18%,100% 42%);outline:0;filter:drop-shadow(0 0 4px #ff3b2f)}
+.hearts i.lost{background:#3a3028;filter:none}
+.scroll{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:820px;background:#e9dcbc;color:#2a1d0e;padding:16px 30px 14px;font-family:'Libre Caslon Text';font-size:15px;line-height:1.5;border-top:5px solid #6b4b2a;border-bottom:5px solid #6b4b2a}
+.scroll h4{font-family:Cinzel;font-weight:700;font-size:15px;letter-spacing:.12em;color:#7c1a12;margin-bottom:4px}
+.scroll .keys{display:flex;gap:22px;white-space:nowrap;margin-top:8px;font-family:Cinzel;font-size:12px;letter-spacing:.12em;color:#5a4528}
+.scroll .keys b{border:1px solid #5a4528;padding:0 5px;margin-right:4px}
+.cross{position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;background:#e8dcc0;border-radius:50%;opacity:.8}
+.relics{position:absolute;left:34px;top:120px;display:grid;gap:8px;font-family:'Libre Caslon Text';font-size:13px;text-shadow:0 1px 3px #000}
+.relics span{display:flex;gap:8px;align-items:center}.relics i{width:22px;height:22px;border:1.5px solid #c9a65a;transform:rotate(45deg);display:inline-block}
+.label{position:absolute;left:34px;bottom:4px;font:12px Inter;color:#8a7a60}
+</style></head><body>
+<div class="hud"><div class="tl">FS26 · Quantum Mechanics<b>Crypt of Fine Structure</b>Chamber 4 of 4 · 60 of 80 points</div>
+<div class="tr"><div class="time">31:48</div><small>of 42 minutes for this chamber</small><div class="hearts"><i></i><i></i><i class="lost"></i></div></div>
+<div class="relics"><span><i></i> Ladder of Operators</span><span><i></i> Second Wind</span></div>
+<div class="cross"></div>
+<div class="scroll"><h4>The sealed door · Question 4 · 21 points</h4>Typical speeds of the electron in hydrogen are v/c ≈ 0.007. (i) Expand T = √(p²c² + m²c⁴) − mc² to show H = H₀ − p⁴/(8m³c²). Which symmetries survive? (ii) Use them to show the first-order correction is diagonal in |n, l, m⟩ …
+<div class="keys"><span><b>E</b> type a final answer</span><span><b>R</b> read the whole question</span><span><b>Q</b> leave the crypt</span></div></div>
+<div class="label">Dungeon E · The Crypt: a real 3D dungeon in the game's engine; one crypt per old exam, a sealed door per question, torches, hearts and a countdown</div></div>
+<script type="module">
+import * as THREE from 'three';
+await Promise.all([document.fonts.load('700 54px Cinzel'), document.fonts.load('34px "Libre Caslon Text"')]);
+const W = 1280, H = 800, r = new THREE.WebGLRenderer({ antialias: true }); r.setSize(W, H); r.setPixelRatio(window.devicePixelRatio || 1); document.body.prepend(r.domElement);
+r.outputColorSpace = THREE.SRGBColorSpace;
+const sc = new THREE.Scene(); sc.background = new THREE.Color(0x050302); sc.fog = new THREE.FogExp2(0x050302, 0.045);
+const cam = new THREE.PerspectiveCamera(68, W / H, 0.05, 100); cam.position.set(0, 1.65, 3.5); cam.lookAt(0, 1.55, -12);
+let seed = 9; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+function tex(w, h, draw, rep) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...rep); t.anisotropy = 8; return t; }
+const stone = tex(256, 256, (g, w, h) => { g.fillStyle = '#2a2420'; g.fillRect(0, 0, w, h); for (let row = 0; row < 8; row++) { let x = -rnd() * 40; const y = row * 32; while (x < w) { const bw = 40 + rnd() * 40, l = 28 + rnd() * 18; g.fillStyle = `hsl(28 ${8 + rnd() * 8}% ${l}%)`; g.fillRect(x + 2, y + 2, bw - 4, 28); for (let k = 0; k < 30; k++) { g.fillStyle = `rgba(0,0,0,${rnd() * .25})`; g.fillRect(x + rnd() * bw, y + rnd() * 30, 2, 2); } x += bw; } } }, [6, 2]);
+const floorT = tex(256, 256, (g, w, h) => { g.fillStyle = '#1b1714'; g.fillRect(0, 0, w, h); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { g.fillStyle = `hsl(30 6% ${18 + rnd() * 10}%)`; g.fillRect(i * 64 + 2, j * 64 + 2, 60, 60); } }, [2, 10]);
+const wallM = new THREE.MeshStandardMaterial({ map: stone, roughness: .95 }), floorM = new THREE.MeshStandardMaterial({ map: floorT, roughness: .9 });
+const L = 19, Wd = 4, Ht = 3.4;
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(Wd, L), floorM); floor.rotation.x = -Math.PI / 2; floor.position.z = -L / 2 + 4; sc.add(floor);
+const ceil = new THREE.Mesh(new THREE.PlaneGeometry(Wd, L), wallM); ceil.rotation.x = Math.PI / 2; ceil.position.set(0, Ht, -L / 2 + 4); sc.add(ceil);
+for (const sx of [-1, 1]) { const w = new THREE.Mesh(new THREE.PlaneGeometry(L, Ht), wallM); w.rotation.y = -sx * Math.PI / 2; w.position.set(sx * Wd / 2, Ht / 2, -L / 2 + 4); sc.add(w); }
+// arches (ribs) along the corridor
+const ribM = new THREE.MeshStandardMaterial({ color: 0x3b3029, roughness: .9 });
+for (let z = 2; z > -L + 4; z -= 4) { for (const sx of [-1, 1]) { const p = new THREE.Mesh(new THREE.BoxGeometry(.35, Ht, .45), ribM); p.position.set(sx * (Wd / 2 - .17), Ht / 2, z); sc.add(p); } const b = new THREE.Mesh(new THREE.BoxGeometry(Wd, .35, .45), ribM); b.position.set(0, Ht - .17, z); sc.add(b); }
+// plaque texture
+function plaque(lines, sealed) { return tex(512, 256, (g, w, h) => { g.fillStyle = '#6b4b20'; g.fillRect(0, 0, w, h); g.strokeStyle = '#e2c27a'; g.lineWidth = 8; g.strokeRect(12, 12, w - 24, h - 24); g.fillStyle = '#f1d998'; g.textAlign = 'center';
+  g.font = '700 54px Cinzel'; g.fillText(lines[0], w / 2, 92); g.font = '400 34px "Libre Caslon Text"'; g.fillText(lines[1], w / 2, 148); g.font = '700 30px Cinzel'; g.fillText(lines[2], w / 2, 206);
+  if (sealed) { g.save(); g.translate(w - 90, h - 70); g.rotate(-.3); g.fillStyle = '#8f1a14'; g.beginPath(); g.arc(0, 0, 46, 0, 7); g.fill(); g.fillStyle = '#f1d998'; g.font = '700 22px Cinzel'; g.fillText('SOLVED', 0, 8); g.restore(); } }, [1, 1]); }
+const doorWood = tex(128, 256, (g, w, h) => { g.fillStyle = '#3b2414'; g.fillRect(0, 0, w, h); for (let i = 0; i < 6; i++) { g.fillStyle = `hsl(25 40% ${12 + rnd() * 8}%)`; g.fillRect(i * 21 + 1, 0, 19, h); } g.fillStyle = '#1a1410'; g.fillRect(0, 40, w, 10); g.fillRect(0, 200, w, 10); }, [1, 1]);
+function door(x, z, rotY, lines, sealed, big) { const g = new THREE.Group(); const dw = big ? 2.2 : 1.3, dh = big ? 2.8 : 2.3;
+  const d = new THREE.Mesh(new THREE.PlaneGeometry(dw, dh), new THREE.MeshStandardMaterial({ map: doorWood, roughness: .8 })); d.position.y = dh / 2; g.add(d);
+  const fr = new THREE.Mesh(new THREE.BoxGeometry(dw + .3, .25, .2), ribM); fr.position.set(0, dh + .12, .02); g.add(fr);
+  const pl = new THREE.Mesh(new THREE.PlaneGeometry(big ? 1.5 : 1.0, big ? .75 : .5), new THREE.MeshStandardMaterial({ map: plaque(lines, sealed), roughness: .5, metalness: .3 })); pl.position.set(0, dh * .66, .02); g.add(pl);
+  g.position.set(x, 0, z); g.rotation.y = rotY; sc.add(g); }
+door(-Wd / 2 + .01, -1, Math.PI / 2, ['Q1', 'Angular momentum', '20 POINTS'], true);
+door(Wd / 2 - .01, -5, -Math.PI / 2, ['Q2', 'Particle in the box', '20 POINTS'], true);
+door(-Wd / 2 + .01, -9, Math.PI / 2, ['Q3', 'Rotational symmetry', '19 POINTS'], true);
+door(0, -L + 4.02, 0, ['Q4', 'Fine structure', '21 POINTS'], false, true);
+// torches
+const flameT = tex(64, 128, (g, w, h) => { const gr = g.createRadialGradient(32, 90, 2, 32, 80, 50); gr.addColorStop(0, 'rgba(255,240,180,1)'); gr.addColorStop(.3, 'rgba(255,160,40,.9)'); gr.addColorStop(1, 'rgba(255,60,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }, [1, 1]);
+const flames = [];
+for (const [x, z] of [[-1.85, 1], [1.85, -3], [-1.85, -7], [1.85, -11], [-1.85, -13.5]]) {
+  const st = new THREE.Mesh(new THREE.CylinderGeometry(.05, .03, .5, 6), new THREE.MeshStandardMaterial({ color: 0x2a1a10 })); st.position.set(x, 1.95, z); st.rotation.z = x < 0 ? -.4 : .4; sc.add(st);
+  const f = new THREE.Sprite(new THREE.SpriteMaterial({ map: flameT, blending: THREE.AdditiveBlending, depthWrite: false })); f.scale.set(.35, .7, 1); f.position.set(x + (x < 0 ? .12 : -.12), 2.4, z); sc.add(f); flames.push(f);
+  const l = new THREE.PointLight(0xff9a3c, 6, 8, 1.7); l.position.set(x + (x < 0 ? .3 : -.3), 2.4, z); sc.add(l); }
+// a faint blue glow behind the final door seam
+const seam = new THREE.PointLight(0x6fa8ff, 7, 6, 2); seam.position.set(0, 1.2, -L + 4.5); sc.add(seam);
+sc.add(new THREE.HemisphereLight(0x302820, 0x080404, .6));
+// dust motes
+const n = 300, pos = new Float32Array(n * 3); for (let i = 0; i < n; i++) { pos[i * 3] = (rnd() - .5) * 3.6; pos[i * 3 + 1] = rnd() * 3.2; pos[i * 3 + 2] = 3 - rnd() * 24; }
+const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pos, 3)); sc.add(new THREE.Points(pg, new THREE.PointsMaterial({ color: 0xffc890, size: .025, transparent: true, opacity: .6 })));
+document.fonts.ready.then(() => { r.render(sc, cam); window.__done = true; });
+</script></body></html>

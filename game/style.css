@@ -1446,3 +1446,5 @@ body.tt-on .tw-modal .tw-mcard { max-height: calc(100vh - 330px); }
 .bt-pop.go { width: max-content; max-width: 100%; margin: 0 auto; padding: 3px 10px; background: #f3e9d2 !important; color: #8a5600 !important; border: 2px solid #1b1b1b; box-shadow: 3px 3px 0 rgba(0,0,0,.3); font: 700 14px var(--f-title); letter-spacing: .04em; }
 .bt-pop.go.hit { color: #2a6b3a !important; } .bt-pop.go.hurt { color: #9b2335 !important; }
 @media (max-width: 620px) { .battle { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+/* a card the old exams rarely ask (topics.js RELEVANCE 'low') */
+.tag.lowrel { color: var(--muted, #8a7f6a); font-size: 12px; vertical-align: middle; margin-left: 8px; white-space: nowrap; }

@@ -312,13 +312,28 @@ export function buildTopics(radar, catalog, sheetsByCourse = {}) {
   return { courses, byKey, topicOf, via, unassigned };
 }
 
+// Exam relevance of single cards, where the topic's exam frequency overclaims it: 'low' = a card that is mostly maths and
+// carries little exam weight (it still counts, but it comes after the other cards of its topic in every suggestion and run,
+// and weighs less in mastery), 'high' = a card that the old exams ask almost word for word. Anything not listed is 'normal'.
+export const RELEVANCE = {
+  'qm-sheet-s7q3': 'low', // Degeneracies: generating functions / counting of oscillator states, a maths exercise
+};
+export const RELEVANCE_WEIGHT = { low: 0.3, normal: 1, high: 1.5 };
+export const LOW_RELEVANCE_TAG = 'mostly maths, low exam weight';
+export const relevanceOf = (id) => RELEVANCE[id] || 'normal';
+export const relWeight = (id) => RELEVANCE_WEIGHT[relevanceOf(id)] ?? 1;
+export const isLowRelevance = (id) => relevanceOf(id) === 'low';
+// the same ids with the low-relevance cards moved to the end (stable otherwise)
+export const lowLast = (ids) => { const lo = ids.filter(isLowRelevance); return lo.length ? [...ids.filter((id) => !isLowRelevance(id)), ...lo] : ids; };
+
 // Mastery of one topic. st: { isPassed(id), isSeen(id) (tried at least once), isDue(id) (a review is due) }.
-// done = passed cards that count; seen = passed or tried; due = reviews due; mastery = done / counted (0..1).
+// done = passed cards that count; seen = passed or tried; due = reviews due; mastery = passed share of the counted cards,
+// each weighted by its exam relevance (RELEVANCE: a low card weighs 0.3), 0..1.
 export function topicStatus(t, st) {
-  const n = t.counted.length; let done = 0, seen = 0, due = 0;
-  for (const id of t.counted) { const p = st.isPassed(id); if (p) done++; if (p || st.isSeen?.(id)) seen++; }
+  const n = t.counted.length; let done = 0, seen = 0, due = 0, w = 0, wd = 0;
+  for (const id of t.counted) { const p = st.isPassed(id), k = relWeight(id); w += k; if (p) { done++; wd += k; } if (p || st.isSeen?.(id)) seen++; }
   for (const id of t.ids) if (st.isDue?.(id)) due++;
-  return { n, done, seen, due, mastery: n ? done / n : 0, empty: n === 0 };
+  return { n, done, seen, due, mastery: w ? wd / w : 0, empty: n === 0 };
 }
 // Exam weight of a topic for the course totals and the suggestion: a topic no old exam asked still counts a little.
 export const weightOf = (t) => 0.15 + (t.freq || 0);
@@ -335,14 +350,15 @@ export function topicPriority(t, s) { return (1 - s.mastery) * weightOf(t) + 0.1
 export function rankTopics(courses, st, only = null) {
   const out = [];
   for (const [cid, list] of Object.entries(courses)) { if (only && !only.includes(cid)) continue;
-    for (const t of list) { const s = topicStatus(t, st); if (s.empty || (s.done === s.n && !s.due)) continue; out.push({ t, s, prio: topicPriority(t, s) }); } }
+    for (const t of list) { const s = topicStatus(t, st); if (s.empty || (s.done === s.n && !s.due)) continue; const onlyLow = !s.due && t.counted.every((id) => st.isPassed(id) || isLowRelevance(id)); out.push({ t, s, prio: topicPriority(t, s) * (onlyLow ? RELEVANCE_WEIGHT.low : 1) }); } }
   return out.sort((a, b) => b.prio - a.prio || a.t.n - b.t.n);
 }
 // The next card inside a topic: a due review first, then the script reading, theory, sheet questions, other practice, old exams.
 export function nextInTopic(t, st, skip = () => false) {
   const due = t.ids.find((id) => st.isDue?.(id) && !skip(id)); if (due) return { id: due, kind: 'review' };
-  for (const b of ['reading', 'theory', 'sheet', 'practice', 'exam']) { const id = t[b].find((x) => !st.isPassed(x) && !skip(x)); if (id) return { id, kind: b }; }
-  return null;
+  let low = null; // a low-relevance card only when nothing else of the topic is open
+  for (const b of ['reading', 'theory', 'sheet', 'practice', 'exam']) for (const id of t[b]) { if (st.isPassed(id) || skip(id)) continue; if (!isLowRelevance(id)) return { id, kind: b }; low ||= { id, kind: b, low: true }; }
+  return low;
 }
 // "What should I do next?": the best topic and its next card, with a reason in words.
 export function suggestNext(courses, st, { only = null, skip = () => false } = {}) {

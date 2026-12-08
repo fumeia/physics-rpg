@@ -1,6 +1,6 @@
 // Daily run (pure logic, no DOM): what today's run should contain, chosen by topic (topics.js): the topics with the lowest
 // mastery and the highest exam frequency first, plus the reviews that are due. Tested by test/campaign-check.mjs.
-import { topicStatus, weightOf, courseMastery } from './topics.js';
+import { topicStatus, weightOf, courseMastery, lowLast, isLowRelevance, RELEVANCE_WEIGHT } from './topics.js';
 // Your own pace: a factor per kind of card (measured active time / planned time, main.js keeps it in flags.pace), so the runs plan
 // with the minutes you really need. estMin(e) is the planned length of one card everywhere (runs, finish plan, run lengths).
 let PACE = {};
@@ -45,7 +45,7 @@ export function buildRun({ topics, isPassed, due = [], minutes = 45, encOf, isLo
   // per course: its topics by priority (skipping finished ones), and the course's own priority (what is left, weighted, x urgency)
   const order = Object.keys(topics).map((cid) => {
     const ranked = topics[cid].map((t) => ({ t, s: topicStatus(t, st) })).filter((x) => !x.s.empty && (x.s.done < x.s.n || x.s.due))
-      .map((x) => ({ ...x, prio: (1 - x.s.mastery) * weightOf(x.t) + 0.12 * Math.min(3, x.s.due) })).sort((a, b) => b.prio - a.prio || a.t.n - b.t.n);
+      .map((x) => ({ ...x, prio: ((1 - x.s.mastery) * weightOf(x.t) + 0.12 * Math.min(3, x.s.due)) * (!x.s.due && x.t.counted.every((id) => st.isPassed(id) || isLowRelevance(id)) ? RELEVANCE_WEIGHT.low : 1) })).sort((a, b) => b.prio - a.prio || a.t.n - b.t.n);
     return { cid, ranked, prio: (1.05 - courseMastery(topics[cid], st).weighted) * urgency(cid) };
   }).sort((a, b) => b.prio - a.prio).sort((a, b) => (fo.includes(a.cid) ? fo.indexOf(a.cid) : 99) - (fo.includes(b.cid) ? fo.indexOf(b.cid) : 99));
   const label = (t, cid) => `${t.label} (in ${t.count} of ${t.of} old exams${examDays && Number.isFinite(examDays[cid]) ? `, exam in ${examDays[cid]} days` : ''})`;
@@ -78,7 +78,7 @@ export function buildRun({ topics, isPassed, due = [], minutes = 45, encOf, isLo
       if (!r) continue; const t = r.t, why = label(t, cid);
       const rd = t.reading.find(open);
       if (rd) { if (!fits(rd)) continue; const k = readPartCount(encOf(rd)); any = cAdd(rd, 'read', `${why}: ${k > 1 ? `part ${readPartsDone(encOf(rd)) + 1} of ${k} of this reading (about 5 pages)` : 'read this part of the script first'}`, cid) || any; }
-      const th = t.theory.find(open), pr = [...t.sheet, ...t.practice].find((id) => open(id) && pk(id));
+      const th = t.theory.find(open), pr = lowLast([...t.sheet, ...t.practice]).find((id) => open(id) && pk(id)); // low-relevance cards last
       if (th && !core && fits(th)) any = cAdd(th, 'theory', `${why}: read this first`, cid) || any;
       if (pr && fits(pr)) any = cAdd(pr, 'sheet', `${why}: ${th || rd ? 'then the exercise that uses it' : 'next open exercise'}`, cid) || any;
       if (!rd && !(th && !core) && !pr) cursor[cid]++;

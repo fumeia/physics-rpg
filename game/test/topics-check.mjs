@@ -2,7 +2,7 @@
 // quizzes, derivations, calculations, labs, old-exam problems, script readings, sheet and book exercises) sits in exactly one topic.
 // Usage: node test/topics-check.mjs [--list]   (--list prints every topic with its cards)
 import { readFileSync } from 'node:fs';
-import { buildTopics, topicStatus, courseMastery, rankTopics, suggestNext, TOPIC_ORDER, isCounted, weightOf } from '../src/topics.js';
+import { buildTopics, topicStatus, courseMastery, rankTopics, suggestNext, TOPIC_ORDER, isCounted, weightOf, nextInTopic, RELEVANCE, relevanceOf } from '../src/topics.js';
 let fails = 0, n = 0; const ok = (name, c, x = '') => { n++; if (!c) { fails++; console.log(`FAIL ${name} ${x}`); } };
 const J = (p) => JSON.parse(readFileSync(new URL('../content/' + p, import.meta.url)));
 // load the catalog the way main.js does: rooms, labs placed into rooms, extras (items, sheets), sheet questions that reuse a card
@@ -46,5 +46,13 @@ const dueOne = lat.counted[0], withDue = { ...latDone, isDue: (id) => id === due
 ok('a done topic with a due review comes back into the ranking', rankTopics({ 'solid-state': ss }, withDue).some((r) => r.t === lat) && !rankTopics({ 'solid-state': ss }, latDone).some((r) => r.t === lat));
 ok('due reviews are picked first inside a topic', suggestNext({ 'solid-state': [lat] }, withDue)?.id === dueOne);
 ok('counted cards exclude simulations and the sandbox', [...encOf.values()].filter((e) => e.type === 'sandbox' || e.sim).every((e) => !isCounted(e)));
+// exam relevance: a 'low' card (mostly maths) weighs less in mastery and comes after the other open cards of its topic
+{ const lowId = 'qm-sheet-s7q3', t = T.courses.qm.find((x) => x.ids.includes(lowId));
+  ok('RELEVANCE marks qm-sheet-s7q3 low and every listed id is a real card', relevanceOf(lowId) === 'low' && Object.keys(RELEVANCE).every((id) => allIds.has(id)) && Object.values(RELEVANCE).every((v) => ['low', 'normal', 'high'].includes(v)));
+  if (t) { const onlyLow = { isPassed: (id) => id === lowId }, allButLow = { isPassed: (id) => id !== lowId };
+    ok('a low card weighs less in mastery', t.counted.includes(lowId) && topicStatus(t, onlyLow).mastery < 1 / t.counted.length && topicStatus(t, allButLow).mastery > 1 - 1 / t.counted.length, t.key);
+    const nx = nextInTopic(t, { isPassed: () => false }); ok('the low card is never the first suggestion of its topic', nx && nx.id !== lowId, nx?.id);
+    const rest = { isPassed: (id) => id !== lowId }; ok('the low card still comes when nothing else is open', nextInTopic(t, rest)?.id === lowId);
+  } else ok('qm-sheet-s7q3 has a topic', false); }
 if (process.argv.includes('--list')) for (const [cid, list] of Object.entries(T.courses)) { console.log(`\n== ${cid}`); for (const t of list) { console.log(`${t.n}. ${t.id} (${t.count}/${t.of}) ${t.counted.length}/${t.ids.length}`); for (const id of t.ids) console.log(`     ${id} ${String(encOf.get(id).title || '').replace(/<[^>]+>/g, '').slice(0, 90)}`); } }
 console.log(`${n} checks`); console.log(fails ? `${fails} FAILED` : 'ALL OK'); process.exit(fails ? 1 : 0);

@@ -222,3 +222,40 @@ Earlier feedback on the mockups (in `docs/mockups/`):
   big buttons and stats page still use the old style; `.cp-hero*` CSS is dead now. On phones the hub works but is a plain
   scroll (no dedicated layout), and formulas in a room take three taps (Hub → Codex → Formulas): add a contextual formulas
   button to the exercise panel. Pixel fonts are still the vendored ones from Phase 2.
+
+### Phase 4: the tarot art direction everywhere (2026-12-08)
+- **Where:** the Phase 4 layer at the end of `game/style.css` (after the Phase 3 hub block). It re-themes through the CSS variables, so
+  every older panel follows: dark = the felt table (`--panel` #16291f, cream ink #efe5c8, gold `--gold-ink`, rules `--rule`), light =
+  parchment (cream #f8f1df, ink #1b1b1b, dark gold, ink-blue links). Tokens: `--gold --cream --crimson --felt --felt2 --inkk --rule --tint
+  --f-title (Cinzel) --f-body (Libre Caslon Text)`. Screenshots: `node game/test/style-shots.mjs [prefix]` writes `docs/shots/style/`.
+- **Fonts:** Libre Caslon Text bold and italic are now vendored too (`game/fonts/libre-caslon-text-{bold,italic}.woff2`, OFL, Google Fonts),
+  so bold body text is no longer faux-bold. Base text 17 px (Caslon); headings Cinzel.
+- **Shapes and colour, by script over the pre-tower CSS:** every `border-radius` (not `%`, not the touch stick/buttons) set to 0 (144 rules),
+  every linear/radial gradient flattened to its first colour (30; the portal ring disc and the felt dot texture kept), and font sizes under
+  17 px raised one step (151 rules: 12 → 15, 13 → 15.5, 14 → 16.5, …). No `backdrop-filter` anywhere.
+- **Components:** the overlay is a big card (7 px double gold rule, hard shadow, sticky Cinzel title band); buttons are gold plates with a
+  hard ink shadow; chips are square tags; answer options are cards with a gold edge bar (right = green bar, wrong = crimson bar); rows,
+  settings buttons, run/course boxes and bounty cards are "minor cards" (one rule plus an outline at 3 px, as in the mockup); the exercise
+  panel and the formula drawer have a double gold edge; the battle bar is a cream tarot card in both themes (crimson HP, ink-blue focus);
+  the room HUD is a felt plaque, the interact prompt a cream label, the crosshair a small diamond; toasts and the tutorial are cream cards;
+  the exam hall timer is a Cinzel brass figure; settings buttons each carry a symbol (`SYM` in `settingsHtml`).
+- **Tower:** boss floors show a horned skull (`horns`, new in `icons.js`) instead of the crown, a won boss shows a medal; the crown stays on
+  the top floor only. Opened doors in the crypt show a lit doorway (`innerTex` in `rooms/crypt.js`: a warm room, the sort's colour on the
+  lintel, a cream card with the sort's symbol on a stand) and a pool of light spills onto the corridor floor as the door swings open. The
+  attack-sort suits on the floor card are full size again. With the card panel open, the floor HUD (hearts, assist, Tower/Leave) moves
+  left of the panel; the foe's name and subtitle wrap instead of being cut.
+- **Formulas in one tap:** a Σ Formulas button in the room HUD (`#btn-fx`, also on touch), next to Hub; B still works.
+- **Phone hub (390 × 844):** a header row, the Next card as a full-width plaque, the six cards as a 2 × 3 grid with alternating tilt, the
+  courtyard as a 3-column plinth grid (the last odd plinth centred), the Codex as a 2-column grid.
+- **XP pop:** `floatXp` (feedback.js) now tries spots next to the readout of the current screen (right of the hub title, under the tower
+  level, under the room HUD bar) and checks the pop's whole drift path against every visible button and readout, falling back to a scan
+  of the upper screen. The pop is a cream tag. The HUD bar moves left of the exercise panel on desktop, so `#xp` never sits under the
+  panel's buttons. `node game/test/xp-overlap-smoke.mjs` checks room, room + panel, hub (1440, 1024, 820, 390 wide), tower overview,
+  tower floor and the phone room HUD, and writes `docs/shots/style/xp-*.png`.
+- **Dead CSS removed** (grep-checked against `src/`, `index.html`, `print.html`, content): `.cp-hero*`, `.cp-badge`, `.cp-rank`, `.cp-xpbar`,
+  `.cp-up`, the old dungeon armour (`.cp-arm*`, `.cp-boss*`, `.cp-dungeon`), `.cp-box`, `.cp-fbar/.cp-fhead/.cp-finish`, `.cp-head4`,
+  `.cp-tabs`, `.cp-towers/.cp-towercard/.cp-tgrid/.cp-tgo/.cp-tlead/.cp-tstat`, `.cp-triage`, `.cp-week`, `.cp-behind`, the old portal cards
+  (`.pt-card/.pt-grid/.pt-badge/.pt-txt`), `.menu-only/.menu-set(s)`, `.ex-tab`, `.scout`, rules for the removed top-bar buttons
+  (`#btn-run/#btn-campaign/#btn-tower/...`); also the unused hero code in `campaignui.js` and `heroData` in `main.js`. Kept: classes built
+  at runtime (`c-${cid}`, `p-${k}`, `l${n}`), `img.fig` (content), `has-ch7` (reading pack).
+- **Tests:** `pile-smoke` now uses the courtyard (Well, Graveyard, Infirmary, Shrine) instead of `#btn-pile` and the study tab row.

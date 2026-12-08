@@ -80,3 +80,10 @@ export function whereHtml(tex, ctx = '') {
   return `<div class="where"><b>where</b> ${list.map(([s, t]) => `$${s}$ = ${t}`).join('; ')}</div>`;
 }
 export const whereRendered = (tex, ctx) => M(whereHtml(tex, ctx));
+
+/** Every entry of one section (a course id or 'global') for the glossary page of the Codex: [[latex, meaning]] (context-dependent
+ *  meanings list all their variants). */
+export function glossaryEntries(sect) {
+  const d = data?.[sect] || {};
+  return Object.values(d).map((e) => [display(e.display), typeof e.meaning === 'string' ? e.meaning : e.meaning.map((r) => r.text).join(' · ')]);
+}

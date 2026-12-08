@@ -78,7 +78,7 @@ export function createTower(ctx) {
       ${heartsHtml(run ? run.hearts : max, max)}
       <div class="tw-relics">${relics.length ? relics.map((r) => `<span class="tw-relic" title="${esc(r.name)}: ${esc(r.desc)}">${ic(r.icon)}</span>`).join('') : '<span class="tw-norelic" title="Relics come from bosses">no relics yet</span>'}</div>
       <div class="tw-assist" role="radiogroup" title="Assist level">${Object.entries(TW.ASSIST).map(([k, a]) => `<button data-assist="${k}" class="${s.assist === k ? 'cur' : ''}" title="${esc(a.desc)}">${ic(a.icon)}${a.name}</button>`).join('')}</div>
-      <button class="tw-x" data-twx title="Close (Esc)">${ic('x')}</button></header>`;
+      <button class="tw-x" data-twx title="Back to the hub (H)">${ic('spread')}</button></header>`;
   }
   function windowsHtml(f, due) {
     const ids = f.doors.slice(0, 30); return ids.map((id) => `<i class="${passed(id) ? 'lit' : due.has(id) ? 'due' : store.isSolved(id) ? 'tried' : ''}"></i>`).join('');
@@ -123,7 +123,12 @@ export function createTower(ctx) {
     // interleaving around the tower: the mixed floor, echoes due, bounties
     const dueN = store.dueReviews().filter((id) => ctx.encIndex.has(id)).length, nKeys = Object.keys(s.keys).length;
     const board = (ctx.board?.() || []).filter((x) => x.cid === cid).slice(0, 3);
-    const extras = `<div class="tw-extra"><button class="tw-mini" data-twgo="full" data-twf="mixed" ${nKeys || dueN ? '' : 'disabled'} title="Due cards of all courses and cards of your cleared floors, shuffled"><span class="pt-ring mix">${ic('shuffle')}</span><b>Mixed hall</b><small>${nKeys ? `${nKeys} cleared floor${nKeys === 1 ? '' : 's'}` : 'clear a floor first'}${dueN ? ` · ${dueN} due` : ''}</small></button>
+    // side doors of the courtyard, where they fit this floor: the drill yard always, the anvil on QM floors (the forge is QM), the
+    // graveyard when cards of this floor failed or are due again (Phase 3: the practice modes as places, not a menu)
+    const failedHere = f.kind === 'crown' ? 0 : [...f.doors, ...(f.optional || [])].filter((id) => store.isSolved(id) && !passed(id)).length;
+    const side = [['drills', 'dummy', 'Drill yard', 'spot the error'], cid === 'qm' ? ['forge', 'anvil', 'Anvil', 'formulas by heart'] : null, failedHere || st.due ? ['mistakes', 'grave', 'Graveyard', `${failedHere + st.due} fallen here`] : null, f.kind === 'boss' ? ['feynman', 'shrine', 'Shrine', 'explain it first'] : null].filter(Boolean);
+    const sideHtml = side.length ? `<div class="tw-side">${side.map(([k, i, n, d]) => `<button class="tw-sidedoor" data-twportal="${k}" title="${n}: ${d}"><span class="pt-ring">${ic(i)}</span><b>${n}</b><small>${d}</small></button>`).join('')}</div>` : '';
+    const extras = sideHtml + `<div class="tw-extra"><button class="tw-mini" data-twgo="full" data-twf="mixed" ${nKeys || dueN ? '' : 'disabled'} title="Due cards of all courses and cards of your cleared floors, shuffled"><span class="pt-ring mix">${ic('shuffle')}</span><b>Mixed hall</b><small>${nKeys ? `${nKeys} cleared floor${nKeys === 1 ? '' : 's'}` : 'clear a floor first'}${dueN ? ` · ${dueN} due` : ''}</small></button>
       ${board.length ? `<div class="tw-bounty"><b>${ic('swords')} Bounties</b>${board.map((x) => { const fl = T()[cid].floors.find((g) => g.doors.includes(x.enc.id)); return fl ? `<button data-twbounty="${x.enc.id}" data-twf="${fl.key}" title="${esc(plain(x.enc.title))}">${ic('shield')}<span>${esc(plain(x.enc.title)).replace(/^Sheet \d+ Q\d+:\s*/, '').slice(0, 46)}</span><em>+${x.b.xp}</em></button>` : ''; }).join('')}</div>` : ''}</div>`;
     return `<aside class="tw-card c-${cid}">${res}${body}${extras}</aside>`;
   }
@@ -138,6 +143,7 @@ export function createTower(ctx) {
     if (b.dataset.twc) { patch((s) => { s.cur = b.dataset.twc; }); lastResult = null; render(); requestAnimationFrame(() => root.querySelector('.tw-fl.sel, .tw-fl.cur')?.scrollIntoView({ block: 'center' })); return; }
     if (b.dataset.assist) { patch((s) => { s.assist = b.dataset.assist; }); render(); return; }
     if (b.dataset.twexam) { ctx.openExam(b.dataset.twexam); return; }
+    if (b.dataset.twportal) { ctx.openPortal?.(b.dataset.twportal); return; }
     if (b.dataset.twbounty) { enter(b.dataset.twf, 'full', { open: b.dataset.twbounty }); return; }
     if (b.dataset.twgo) { enter(b.dataset.twf, b.dataset.twgo, { force: !!b.dataset.twforce }); return; }
     if (b.dataset.twsel) { const f = floorOf(b.dataset.twf); if (f) { patch((s) => { s.cur = f.cid; s.sel[f.cid] = f.key; }); render(); } return; }
@@ -402,6 +408,9 @@ export function createTower(ctx) {
   return {
     detach: () => { if (!floorNow) return; endRun('left', true); leaveFloor(true); },
     show, hide, isOpen, enter, interact, tick, onWrong, onHint, onPanelClosed, endRun, leaveFloor, settle,
+    // for the hub's tower cards: the floor you are on, keys and bosses won
+    summary: (cid) => { const t = T()[cid]; if (!t) return null; const s = S(), cur = TW.currentFloor(t, passed, s.keys), fl = t.floors.filter((f) => f.kind === 'floor');
+      return { name: COURSE[cid].tower, cur: cur ? { n: cur.n, kind: cur.kind, label: cur.short || cur.label } : null, keys: fl.filter((f) => s.keys[f.key]).length, floors: fl.length, bosses: t.floors.filter((f) => f.kind === 'boss' && s.bossWins[f.key]).length }; },
     inFloor: () => !!floorNow, floor: () => floorNow, codexBlocked: () => !!floorNow && S().assist === 'exam', reset: () => { towers = null; },
     modalOpen: () => !!modal, closeModal,
     test: { towers: () => Object.fromEntries(Object.entries(T()).map(([c, t]) => [c, t.floors.map((f) => ({ key: f.key, kind: f.kind, n: f.n, doors: f.doors.length, label: f.label }))])), state: () => S(), run, ambush: (sort) => ambush(sort || 'swarm'), crypt: () => crypt, focus: () => focusIt && { id: focusIt.id, type: focusIt.type } },

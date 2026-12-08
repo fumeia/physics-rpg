@@ -25,8 +25,10 @@ export function createCampaign(ctx) {
   const { cfg, store } = ctx;
   let topicsCache = null, openTopic = null; // openTopic: 'course/topic' whose cards are unfolded
   // the campaign window is split into tabs instead of one long page; the tab is remembered per browser
-  const TABS = [['today', 'Today', 'play'], ['progress', 'Progress', 'list'], ['trophies', 'Trophies', 'sparkle'], ['tower', 'Tower', 'crown'], ['more', 'Extras', 'compass'], ['stats', 'Stats', 'target']];
-  let tab = (() => { try { return localStorage.getItem('cp-tab') || 'today'; } catch { return 'today'; } })();
+  // Phase 3: no tabs any more. The campaign is a ledger opened from the hub's Today and Stats cards; its sections are suits (as in the
+  // tarot mockup): the run, progress by topic, trophies, stats and the log. The tower and the extras moved to the hub (towers, courtyard, codex).
+  const TABS = [['today', 'Run', 'sun'], ['progress', 'Progress', 'list'], ['trophies', 'Trophies', 'starFull'], ['stats', 'Stats', 'scale'], ['log', 'Log', 'pen']];
+  let tab = (() => { try { const t = localStorage.getItem('cp-tab'); return TABS.some(([k]) => k === t) ? t : 'today'; } catch { return 'today'; } })();
   const setTab = (t) => { tab = TABS.some(([k]) => k === t) ? t : 'today'; try { localStorage.setItem('cp-tab', tab); } catch { /* private mode */ } };
   // the topics of every course (topics.js): built once from the exam radar and the loaded cards
   const T = () => (topicsCache ||= buildTopics(ctx.radar(), ctx.catalog, ctx.sheetsByCourse));
@@ -148,20 +150,18 @@ export function createCampaign(ctx) {
     } catch { /* a badge is optional */ }
     return '';
   }
-  function extrasHtml() {
+  // the simulation gallery (Codex > Simulations): free play, the ones of the topics you are working on first
+  function simsHtml() {
     const short = (c) => cfg.courses[c]?.short || c, now = [], rest = [];
     for (const cid of courses()) {
       const c = ctx.catalog.find((x) => x.id === cid); if (!c) continue;
       const top = rankTopics({ [cid]: TC()[cid] }, clearedState()).slice(0, 2), cur = new Set(top.flatMap((x) => x.t.ids.map((id) => ctx.encIndex.get(id)?.roomId)));
       for (const r of c.rooms) for (const e of r.encounters) if (e.sim || e.type === 'sandbox') (cur.has(r.slug) ? now : rest).push({ cid, e, room: r.title });
     }
-    const portal = (wing) => ([k, icon, title, desc]) => { const b = portalBadge(k); return `<button class="pt-card ${wing}" data-portal="${k}"><span class="pt-ring">${ic(icon)}</span><span class="pt-txt"><b>${title}</b><span>${desc}</span></span>${b ? `<em class="pt-badge">${b}</em>` : ''}</button>`; };
     const sim = (x) => `<button class="pt-sim ${x.cid}" data-wopen="${x.e.id}"><span class="pt-simk">${short(x.cid)}</span><b>${esc(String(x.e.title || x.e.id).replace(/<[^>]+>/g, '').replace(/^PhET:\s*/, ''))}</b><span class="src">${esc(x.room)}</span></button>`;
-    return `<div class="pt-wings cp-extras">${PORTALS.map(([wing, name, sub, list]) => `<section class="pt-wing ${wing}"><h3><span>${name}</span><small>${sub}</small></h3><div class="pt-grid">${list.map(portal(wing)).join('')}</div></section>`).join('')}
-      <section class="pt-wing sims"><h3><span>Simulation gallery</span><small>free play, no pass or fail: try what the formulas say</small></h3>
+    return `<div class="pt-wings cp-extras"><section class="pt-wing sims"><h3><span>Simulation gallery</span><small>free play, no pass or fail: try what the formulas say</small></h3>
         ${now.length ? `<p class="src">For the topics you are working on:</p><div class="pt-sims">${now.map(sim).join('')}</div>` : ''}
-        ${rest.length ? `<details><summary class="src">All other simulations and the sandbox (${rest.length})</summary><div class="pt-sims">${rest.map(sim).join('')}</div></details>` : ''}</section></div>
-      <p class="src">Mock exams also come into the runs by themselves in the last 14 days before your target; mixed practice every fourth day.</p>`;
+        ${rest.length ? `<details><summary class="src">All other simulations and the sandbox (${rest.length})</summary><div class="pt-sims">${rest.map(sim).join('')}</div></details>` : ''}</section></div>`;
   }
   // what used to be the finish plan: only the settings and the overdue sheet questions; no minutes-a-day or hours-left arithmetic
   function planHtml() {
@@ -518,7 +518,7 @@ export function createCampaign(ctx) {
     const hero = h ? `<div class="cp-hero"><div class="cp-badge" title="Level ${h.lv}">${h.lv}</div><div class="cp-herobody"><div class="cp-rank"><b>${esc(h.rank)}</b><span class="src">${h.xp} XP${h.today ? ` \u00b7 <span class="cp-up">+${h.today} today</span>` : ''}</span></div><div class="cp-xpbar" title="${h.into} of ${h.need} XP to level ${h.lv + 1}"><i style="width:${Math.round(100 * h.into / Math.max(1, h.need))}%"></i><span>${h.need - h.into} XP to level ${h.lv + 1}</span></div></div>
       <div class="cp-herostats"><span title="Day streak">${ic('flame')} <b>${h.streak}</b></span><button class="cp-heroch" data-tab="trophies" title="Trophies">${ic('starFull')} <b>${h.trophies}</b>/${h.of}</button><span title="Days to the first exam">${ic('timer')} <b>${d}</b> d</span></div></div>` : '';
     const head = hero + `<div class="cp-head cp-head3"><div><b>${d}</b><span>days to the first exam${courses().every((c) => examDateKnown(c)) ? '' : ' (dates: Settings → Profile)'}</span></div><div title="Mastery of each course: its topics' cards passed, weighted by how often each topic came up in old exams (details: Progress tab)"><b class="cp-grades">${prog.map((x) => `<span>${x.pct}%</span>`).join(' ')}</b><span>mastered: ${prog.map((x) => short(x.cid)).join(' · ')}</span></div><div title="Cards passed in the last 7 days and today"><b>+${wk.size}</b><span>cards this week${td.size ? ` (${td.size} today)` : ''}</span></div></div>`;
-    const tabs = `<div class="cp-tabs" role="tablist">${TABS.map(([k, l, i]) => `<button class="cp-tab${k === tab ? ' cur' : ''}" data-tab="${k}" role="tab">${ic(i)} ${l}</button>`).join('')}</div>`;
+    const tabs = `<nav class="cp-suits" role="tablist">${TABS.map(([k, l, i]) => `<button class="cp-suit${k === tab ? ' cur' : ''}" data-tab="${k}" role="tab">${ic(i)}<span>${l}</span></button>`).join('')}</nav>`;
     const nx = opts.next ? opts.next() : [];
     const teaser = nx.length ? `<div class="cp-next"><span class="src">${ic('sparkle')} Trophies within reach:</span>${nx.map((x) => `<button class="cp-nexta" data-tab="trophies" title="${esc(x.a.desc)}"><b>${esc(x.a.title)}</b><span class="achbar"><i style="width:${Math.round(100 * x.f)}%"></i></span><span class="src">${x.h}/${x.need} · +${x.a.xp} XP</span></button>`).join('')}</div>` : '';
     const body = {
@@ -526,11 +526,11 @@ export function createCampaign(ctx) {
       progress: () => `<h3>${ic('list')} Done by course and kind of exercise</h3>${progressTableHtml()}<p class="src">Grade forecast (1–6, 4 passes; from exam-weighted material passed and still remembered): ${gr.map((g) => `${short(g.cid)} <b class="${g.grade >= 4 ? 'cp-ok' : ''}">${g.grade.toFixed(1)}</b>`).join(' · ')}</p>
         ${nextHtml()}<h3>${ic('book')} Topics</h3>${courses().map(topicTrackHtml).join('')}<p class="src">Topics in script order. The bar fills with the cards you passed (lighter: tried, not passed yet); the number is how many old exams asked the topic. The course total weighs every topic by that number. Tap a topic to see its cards and sheet questions.</p>`,
       trophies: () => (opts.trophies ? opts.trophies() : ''),
-      tower: () => towerTabHtml(),
-      more: () => extrasHtml() + planHtml(),
       stats: () => (opts.stats ? opts.stats() : ''),
+      log: () => (opts.log ? opts.log() : ''),
     }[tab] || (() => runHtml());
-    return `${head}${tabs}<div class="cp-pane">${body()}</div>`;
+    void hero; // the player card lives on the hub now (Stats card)
+    return `${tabs}${tab === 'progress' ? head : ''}<div class="cp-pane">${body()}${tab === 'today' ? `<details class="cp-settings"><summary>${ic('gear')} Run settings</summary>${planHtml()}<p class="src">Mock exams come into the runs by themselves in the last 14 days before your target; mixed practice every fourth day.</p></details>` : ''}</div>`;
   }
   function nextHtml() {
     const nx = next(); if (!nx) return '';
@@ -574,13 +574,6 @@ export function createCampaign(ctx) {
     host.querySelectorAll('[data-topic]').forEach((b) => (b.onclick = () => { openTopic = openTopic === b.dataset.topic ? null : b.dataset.topic; rerender(); }));
     host.querySelectorAll('[data-wopen]').forEach((b) => (b.onclick = () => ctx.openQueue([b.dataset.wopen], '', b.dataset.wopen)));
   }
-  // ---- the Tower (towerui.js) replaced the exam dungeon: this tab is its door, one tower per course
-  function towerTabHtml() {
-    const tw = store.val('tower', null) || {}, keys = tw.keys || {}, wins = tw.bossWins || {};
-    const card = (cid) => { const list = TC()[cid] || [], m = courseM(cid), floors = list.filter((t) => !t.crown && t.ids.length), got = floors.filter((t) => keys[t.key]).length, bosses = Object.keys(wins).filter((k) => k.startsWith(cid + '/')).length;
-      return `<button class="cp-towercard c-${cid}" data-tower="${cid}"><span class="pt-ring">${ic('crown')}</span><b>${ctx.courseName(cid)}</b><span class="cp-tstat"><em>${m.pct}%</em> mastered</span><span class="cp-tstat">${ic('check')} ${got} of ${floors.length} floors cleared · ${ic('crown')} ${bosses} boss${bosses === 1 ? '' : 'es'}</span><span class="cp-tgo">${ic('play')} Climb</span></button>`; };
-    return `<div class="cp-towers"><p class="cp-tlead">Every topic is a floor, every card a sealed door; bosses guard every third floor with old-exam problems, and the crown is a full old exam. Key <b>U</b> opens the tower from anywhere.</p><div class="cp-tgrid">${courses().map(card).join('')}</div></div>`;
-  }
   // What the notifier on the server needs (deploy/notify.py reads flags.campaignStat): no logic is duplicated there.
   function stat() {
     const { r, st, done, total, complete } = runInfo(), w = weekInfo();
@@ -599,6 +592,6 @@ export function createCampaign(ctx) {
   // for the Script tab of the study hub: second-pass state per course, and starting/stopping it from there
   function rereadInfo(cid) { const st = rereadState()[cid]; return st?.since ? { from: st.from, done: new Set(syncReread()[cid]?.done || []) } : null; }
   function setReread(cid, from) { const rs = { ...rereadState() }; if (from) rs[cid] = { from, since: Date.now(), done: [] }; else delete rs[cid]; store.setVal('reread', rs); replan(); }
-  return { setTab, coursePct, bonusOpen, doBonus, previewRuns, focusToday, setFocus, groundwork, unpark, parked, rereadInfo, setReread, html, wire, startRun, onProgress, roomOverdue, stat, pace, handIn, grades, fadingIds, weekInfo, runStreak, bosses, payBosses, chipText, behindText, startLine, runInfo, isSetup,
+  return { setTab, tab: () => tab, openPortal, portalBadge, PORTALS, simsHtml, coursePct, bonusOpen, doBonus, previewRuns, focusToday, setFocus, groundwork, unpark, parked, rereadInfo, setReread, html, wire, startRun, onProgress, roomOverdue, stat, pace, handIn, grades, fadingIds, weekInfo, runStreak, bosses, payBosses, chipText, behindText, startLine, runInfo, isSetup,
     topics: T, topicOf, topicStatus: (t) => topicStatus(t, tState()), courseMastery: courseM, masteryAll, next, roomsOfTopicOf: (id) => { const t = topicOf(id); return t ? [...new Set(t.ids.map((x) => ctx.encIndex.get(x)?.roomId).filter(Boolean))] : []; }, reset: () => { topicsCache = null; } };
 }

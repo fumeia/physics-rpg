@@ -10,7 +10,8 @@ import { initBreaks, checkBreak, onBreak, breakSecondsOn, breaksOn, offerBreak }
 import { store, setXpHook, localDate, weekKey } from './store.js';
 import { M, prettyText } from './math.js';
 import katex from '../vendor/katex/katex.mjs';
-import { loadGlossary, setGlossaryCourse, whereHtml } from './glossary.js';
+import { loadGlossary, setGlossaryCourse, whereHtml, glossaryEntries } from './glossary.js';
+import { createHub } from './hub.js';
 import { buildNexus, STYLE as NEXUS_STYLE } from './rooms/nexus.js';
 import { mountExamHall } from './exam.js';
 import { buildLabHolos } from './labholo.js';
@@ -164,8 +165,9 @@ async function boot() {
     openTower: (cid) => { if (tower) { if (cid) tower.show(cid); openOverlay('tower'); } }, dayStreak: () => streakNow().count, radar: () => drillData.radar?.topics || (Array.isArray(drillData.radar) ? drillData.radar : []), links: () => linksData }); } catch (e) { console.warn('campaign unavailable', e); campaign = null; }
   try { initSideQuests(); } catch (e) { console.warn('side quests unavailable', e); }
   try { if (campaign) initTower(); } catch (e) { console.warn('tower unavailable', e); tower = null; }
-  // compact HUD (run, campaign, menu) unless the full chip row was chosen in the menu; tests keep the full row unless they ask for hud=compact
-  if (params.get('hud') === 'compact' || (!params.has('test') && params.get('hud') !== 'full' && (store.val('settings', {}) || {}).hud !== 'full')) document.body.classList.add('hudc');
+  try { initHub(); } catch (e) { console.warn('hub unavailable', e); hub = null; }
+  // Phase 3: one minimal HUD for everyone (hub button, level and XP, the gear); the old chip rows are gone
+  document.body.classList.add('hudc');
   progress(88, 'Building the 3D world...'); await nextFrame();
   world = new World(canvas);
   player = new Player(canvas, world);
@@ -184,8 +186,9 @@ async function boot() {
   $('st-profile').onclick = (ev) => { ev.stopPropagation(); requestStart(() => { player.enabled = true; openOverlay('profile'); }); };
   $('st-go').onclick = (ev) => { ev.stopPropagation(); requestStart(); };
   startEl.onclick = (ev) => { if (!ev.target.closest('#st-profile, #resume, #st-go, #st-run')) requestStart(); };
-  $('help').onclick = () => startTutorial(); $('btn-nexus').onclick = () => goNexus(); $('btn-profile').onclick = () => openOverlay('profile'); $('btn-help').onclick = () => openOverlay('help'); $('btn-missions').onclick = () => openOverlay('missions'); $('btn-exam').onclick = () => openOverlay('exam'); $('btn-pile').onclick = () => openOverlay('pile'); $('btn-conn').onclick = () => connectionsHere(); $('btn-guide').onclick = () => { store.setFlag('guide-off', guideOn()); refresh(); if (inNexus) goNexus(); };
-  $('btn-map').onclick = () => openOverlay('map'); $('btn-codex').onclick = () => toggleCodex(); $('side-cx').onclick = () => toggleCodex(); $('cx-close').onclick = () => closeCodex();
+  // the top bar keeps only the hub button, level / XP and the gear (Phase 3); everything else is on the hub or behind a key
+  $('btn-hub').onclick = () => (overlay === 'hub' ? closeOverlay() : openOverlay('hub'));
+  $('side-cx').onclick = () => toggleCodex(); $('cx-close').onclick = () => closeCodex();
   $('ov-close').onclick = () => closeOverlay();
   $('debug-due').onclick = () => { store.makeAllDue(); refresh(); };
   $('debug-reset').onclick = () => { store.reset(); refresh(); };
@@ -215,27 +218,24 @@ async function boot() {
   if (params.has('test') && !params.has('nexus')) await loadRoom(start.course, start.room, { silent: true });
   else await loadNexus({ silent: true });
   exposeTestApi();
-  if (params.has('test')) { $('start').style.display = 'none'; player.enabled = true; if (params.has('tutorial')) startTutorial(); }
-  $('btn-menu').onclick = () => openOverlay('menu');
-  $('xp').onclick = () => { campaign?.setTab('stats'); openOverlay('campaign'); }; $('xp').title = 'Your stats (campaign, Stats tab)'; $('xp').style.cursor = 'pointer';
+  if (params.has('test')) { $('start').style.display = 'none'; player.enabled = true; if (params.has('tutorial')) startTutorial(); if (params.has('hub')) openOverlay('hub'); }
+  $('xp').onclick = () => openLedger('stats'); $('xp').title = 'Your stats'; $('xp').style.cursor = 'pointer';
   $('btn-gear').onclick = () => (overlay === 'settings' ? closeOverlay() : openOverlay('settings'));
-  $('btn-run').onclick = () => { if (campaign) campaign.startRun(); }; $('btn-campaign').onclick = () => openOverlay('campaign');
-  $('btn-tower').onclick = () => (overlay === 'tower' ? closeOverlay() : openOverlay('tower')); if (!tower) $('btn-tower').style.display = 'none';
+  $('reviews').onclick = () => { closeOverlay(true); if (dueTarget) openById(dueTarget); }; $('reviews').title = 'Open the first card that is due again';
   $('st-run').onclick = (ev) => { ev.stopPropagation(); requestStart(() => { player.enabled = true; if (campaign) campaign.startRun(); }); };
   // keys on the start screen: Enter (or Space) = the main button (today's run, or setting the campaign up), C = straight into the campaign
   document.addEventListener('keydown', (e) => {
     if (startEntered || startEl.style.display === 'none' || document.getElementById('theme-pick') || e.repeat || e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.code === 'Enter' || e.code === 'NumpadEnter' || e.code === 'Space') { e.preventDefault(); e.stopPropagation(); ($('st-run').style.display !== 'none' ? $('st-run') : $('st-go')).click(); }
-    else if (e.code === 'KeyC') { e.preventDefault(); e.stopPropagation(); requestStart(() => { player.enabled = true; openOverlay('campaign'); }); }
+    else if (e.code === 'KeyC') { e.preventDefault(); e.stopPropagation(); requestStart(() => { player.enabled = true; openLedger('today'); }); }
   }, true);
   // the keyboard-and-mouse layout on a device that has a touch screen: always offer the way back
   if (!touch && !lite && (matchMedia('(pointer: coarse)').matches || (navigator.maxTouchPoints > 0 && innerWidth < 1000))) {
     const bt = $('back-to-touch'); bt.style.display = ''; bt.onclick = () => { setControlsChoice('touch'); reloadWithout('touch', 'controls'); };
   }
-  if (lite) { document.body.classList.add('lite'); $('start').style.display = 'none'; player.enabled = true; if (!inNexus) await loadNexus({ silent: true }); setTimeout(() => openOverlay('menu'), 200); }
+  if (lite) { document.body.classList.add('lite'); $('start').style.display = 'none'; player.enabled = true; if (!inNexus) await loadNexus({ silent: true }); setTimeout(() => openOverlay('hub'), 200); }
   else if (touch) {
     touchUI = initTouch({ player, canvas, act: () => { if (promptTarget && !blocking()) interact(promptTarget); }, fullscreen: toggleFullscreen, zoom: { get: () => world.zoom, set: (z) => world.setZoom(z) } });
-    $('btn-map').textContent = 'Map'; $('btn-codex').textContent = 'Formulas'; $('btn-nexus').textContent = 'Nexus'; $('btn-conn').textContent = 'Connections';
     $('pb-replay').textContent = 'Replay';
     setupRotateHint();
   }
@@ -256,7 +256,7 @@ async function boot() {
   if (campaign) { $('st-run').style.display = ''; $('st-run').textContent = campaign.isSetup() ? '\u25b6 Today\u2019s run' : '\u25b6 Set up my campaign'; document.querySelector('.st-card').classList.add('has-run'); $('st-go').textContent = 'Just walk around'; updateRunChips(); }
   try { const un = sessionStorage.getItem('rpg-updated'); if (un !== null) { sessionStorage.removeItem('rpg-updated'); setTimeout(() => toast(`Updated. ${un}`, 9000), 1500); } } catch { /* private mode */ }
   startReady = true; progress(100, ''); $('st-bar').classList.add('done'); $('st-status').textContent = '';
-  if (startWanted || window.__want) enterGame();
+  if (startWanted || window.__want || (hub && !params.has('test') && !lite)) enterGame(); // Phase 3: no extra tap, the hub is the start screen
   // The frame loop must never stop: the next frame is scheduled first, an error in one frame is logged and skipped, and a watchdog restarts the loop if frames stop
   // while the page is visible. While a maximized panel (or a hidden tab) covers the 3D view nothing is drawn, which spares the phone's graphics memory.
   let lastT = performance.now(), loopId = 0, lastFrameAt = performance.now(), frameErrors = 0;
@@ -309,7 +309,7 @@ const findCourse = (id) => catalog.find((c) => c.id === id);
 const findRoom = (cid, rid) => findCourse(cid)?.rooms.find((r) => r.slug === rid);
 const blocking = () => !!(current || overlay || tut || tower?.modalOpen());
 
-function startPlay() { player.enabled = true; if (offerTour()) return; } // the mouse stays free: a click into the 3D view makes you the player
+function startPlay() { player.enabled = true; if (hub && !(params.has('test') && !params.has('hub'))) { openOverlay('hub'); return; } if (offerTour()) return; } // the hub is the start screen (Phase 3) // the mouse stays free: a click into the 3D view makes you the player
 // The tour used to open by itself and block the screen for 5 taps. Now it is a small offer on the first visit of the Nexus and of each room.
 function offerTour() {
   const chip = $('tour-chip'); clearTimeout(offerTour.t); chip.style.display = 'none';
@@ -451,7 +451,7 @@ const isLocked = (enc) => !!enc.requires && !store.isPassed(enc.requires);
 const passed = (enc) => store.isPassed(enc.id);
 const roomProgress = (r) => { const es = r.encounters.filter((e) => core(e)); return { done: es.filter((e) => store.isPassed(e.id)).length, total: es.length }; };
 function refresh() {
-  $('xp').innerHTML = `${ic('flame')} ${streakNow().count} \u00b7 XP ${store.xp}`;
+  { const lv = levelOf(store.xp); $('xp').innerHTML = `<b class="hx-lv">${lv.lv}</b><span class="hx-xp">${store.xp} XP</span><span class="hx-st">${ic('flame')} ${streakNow().count}</span>`; }
   if (campaign) { try { const cs = JSON.stringify(campaign.stat()); if (cs !== JSON.stringify(store.val('campaignStat', null))) store.setVal('campaignStat', JSON.parse(cs)); } catch (e) { console.warn('campaign stat', e); } }
   if (campaign) { if (campaign.onProgress() && (store.markActiveDay(todayStr(), yesterdayStr(), dayBeforeYesterdayStr()), true)) setTimeout(() => { if (!current || $('panel').querySelector('#result .msg')) { toast('Run complete. Well done.'); sfx.goal(); } openOverlayWhenFree('campaign'); setTimeout(runAchievements, 2500); }, 900); updateRunChips(); }
   const due = store.dueReviews();
@@ -478,8 +478,7 @@ function refresh() {
   const next = room.encounters.find((e) => core(e) && !store.isSolved(e.id) && !isLocked(e));
   const gs = guideOn() ? nextRouteStep() : null;
   updateProfileChip(); updatePileChip();
-  $('btn-guide').textContent = `Guide: ${guideOn() ? 'on' : 'off'}`;
-  { const s = missionStatus(), sk = streakNow(); $('btn-missions').textContent = `Missions ${s.done}/${s.total} · streak ${sk.count}`; $('btn-missions').classList.toggle('review', s.done < s.total); }
+  if (hub?.isOpen() && overlay === 'hub') hub.render();
   for (const g of groups) g.terminal.guide = !!(gs && gs.slug === room.slug && gs.course === course.id && gs.enc && g.items.includes(gs.enc));
   // with a campaign the guide follows today's run (the fixed route would contradict it)
   const runGuide = (() => { try { if (!campaign?.isSetup?.()) return null; const { r, st, complete } = campaign.runInfo(); if (complete) return 'Today\u2019s run is done. Anything more is a bonus: the campaign (C) offers another run.';
@@ -1356,18 +1355,19 @@ function onKey(e) {
   }
   if (e.code === 'Escape' && tower?.modalOpen()) { tower.closeModal(); return; }
   if (e.code === 'KeyU' && !tut && !current && tower) { overlay === 'tower' ? closeOverlay() : openOverlay('tower'); return; }
+  if (e.code === 'KeyH' && !tut && !current && hub) { if (overlay === 'hub' && hub.view() === 'spread') closeOverlay(); else openOverlay('hub'); return; } // H: the hub (from anywhere)
   if (e.code === 'KeyQ' && !tut && !current && inTowerFloor && !overlay) { tower.endRun('left'); return; }
   if (tower?.modalOpen()) return;
   if (e.code === 'KeyK' && !tut && !current) { connectionsHere(); return; }
   if (e.code === 'KeyP' && !tut && !current) { overlay === 'profile' ? closeOverlay() : openOverlay('profile'); return; }
   if (e.code === 'F1' && !tut) { e.preventDefault(); overlay === 'help' ? closeOverlay() : openOverlay('help'); return; }
-  if (e.code === 'KeyC' && !tut && !current) { overlay === 'campaign' ? closeOverlay() : openOverlay('campaign'); return; }
+  if (e.code === 'KeyC' && !tut && !current) { overlay === 'campaign' ? closeOverlay() : openOverlay('campaign'); return; } // C: the run ledger (Today, Progress, Trophies, Stats, Log)
   if ((e.code === 'KeyR' && !e.shiftKey || e.code === 'KeyG') && !tut && !current && campaign) { closeOverlay(true); campaign.startRun(); return; } // R: today's run (G still works)
-  if (e.code === 'KeyV' && !tut && !current) { overlay === 'pile' ? closeOverlay() : openOverlay('pile'); return; }
+  if (e.code === 'KeyV' && !tut && !current) { overlay === 'pile' ? closeOverlay() : openOverlay('pile'); return; } // V: the last practice place you used
   if (e.code === 'KeyX' && !tut && !current) { overlay === 'exam' ? closeOverlay() : openOverlay('exam'); return; }
   if (e.code === 'KeyT' && !tut && !current) { overlay === 'missions' ? closeOverlay() : openOverlay('missions'); return; }
   if (e.code === 'KeyM' && e.shiftKey && !tut && !current) { overlay === 'map' ? closeOverlay() : openOverlay('map'); return; } // Shift+M: map
-  if (e.code === 'KeyM' && !tut && !current) { overlay === 'menu' ? closeOverlay() : openOverlay('menu'); return; } // M: menu
+  if (e.code === 'KeyM' && !tut && !current) { overlay === 'hub' ? closeOverlay() : openOverlay('hub'); return; } // M: the hub (it replaced the menu)
   if (e.code === 'KeyB' && !tut) { toggleCodex(); return; }
   if (e.code === 'KeyE' && promptTarget && !blocking()) interact(promptTarget);
   if (e.code === 'KeyQ' && !tut && !current) { closeOverlay(true); startQuick(); return; }
@@ -1398,22 +1398,28 @@ async function openById(id) {
 // Back inside menus: every overlay opened from another one remembers where it came from; the menu is the root for everything else.
 const ovStack = [];
 function openOverlay(kind, { back = false } = {}) {
+  if (kind === 'menu') kind = hub ? 'hub' : 'settings'; // the long menu is gone (Phase 3): the hub replaced it
+  if (kind === 'hub' && hub) { if (stopExam) { stopExam(); stopExam = null; } tower?.hide(); $('overlay').style.display = 'none'; ovStack.length = 0; overlay = 'hub'; player.unlock(); hub.show(back ? hub.view() : 'spread'); return; }
+  hub?.hide();
   if (kind === 'tower') { if (!tower) return; if (stopExam) { stopExam(); stopExam = null; } $('overlay').style.display = 'none'; ovStack.length = 0; overlay = 'tower'; player.unlock(); tower.show(); return; }
   tower?.hide();
   if (!back) { if (overlay && overlay !== kind && ovStack[ovStack.length - 1] !== overlay) ovStack.push(overlay); else if (!overlay) ovStack.length = 0; }
-  const prev = ovStack[ovStack.length - 1] || (['menu', 'suggest', 'roomMenu'].includes(kind) ? null : 'menu');
-  const bb = $('ov-back'); bb.style.display = prev ? '' : 'none'; bb.textContent = `\u2190 ${prev === 'menu' ? 'Menu' : 'Back'}`;
-  bb.onclick = () => { const to = ovStack.pop() || 'menu'; openOverlay(to, { back: true }); };
+  const root = hub ? 'hub' : 'settings', prev = ovStack[ovStack.length - 1] || (['suggest', 'roomMenu'].includes(kind) ? null : root);
+  const bb = $('ov-back'); bb.style.display = prev ? '' : 'none'; bb.innerHTML = prev === 'hub' ? `${ic('spread')} Hub` : '\u2190 Back';
+  bb.onclick = () => { const to = ovStack.pop() || root; openOverlay(to, { back: true }); };
   overlay = kind; player.unlock();
   $('overlay').style.display = '';
-  $('ov-title').textContent = { stats: 'Your stats', settings: 'Settings and help', campaign: 'Campaign: topic by topic', missions: 'Daily missions', profile: 'Profile, settings and achievements', exam: 'Exam hall: pure exam training', pile: 'Study hub', menu: 'Menu', roomMenu: room?.title || 'Room', help: 'Controls and help', suggest: 'Ready?' }[kind] || 'Map: choose a room';
+  $('ov-title').textContent = { stats: 'Your stats', settings: 'Settings and help', campaign: 'Today', missions: 'Daily missions', profile: 'Profile, settings and achievements', exam: 'Exam hall: pure exam training', pile: 'Practice', roomMenu: room?.title || 'Room', help: 'Controls and help', suggest: 'Ready?', glossary: 'Glossary', sims: 'Simulation gallery' }[kind] || 'Map: choose a room';
+  $('overlay').dataset.kind = kind;
   if (stopExam) { stopExam(); stopExam = null; }
   if (kind === 'exam') { $('ov-body').innerHTML = ''; stopExam = mountExamHall($('ov-body'), { catalog, banks, store, onGoto: (k) => { const [c, r] = k.split('/'); closeOverlay(true); loadRoom(c, r, { silent: false }); player.enabled = true; } }); return; }
-  if (kind === 'pile') { if (document.body.classList.contains('hudc') && studyTab === 'today' && !studyOpened) studyTab = 'sheets'; studyOpened = true; renderStudy(); return; }
+  if (kind === 'pile') { if (studyTab === 'today' && !studyOpened) studyTab = 'sheets'; studyOpened = true; renderStudy(); return; }
+  if (kind === 'glossary') { renderGlossary(); return; }
+  if (kind === 'sims') { $('ov-body').innerHTML = M(campaign ? campaign.simsHtml() : '<p class="src">No simulations loaded.</p>'); $('ov-body').querySelectorAll('[data-wopen]').forEach((b) => (b.onclick = () => { closeOverlay(true); openById(b.dataset.wopen); player.enabled = true; })); return; }
   if (kind === 'campaign') { renderCampaign(); return; }
   if (kind === 'stats') { $('ov-body').innerHTML = M(statsHtml()); return; }
   if (kind === 'suggest') { $('ov-body').innerHTML = M(suggestion.html); wireSuggest(); return; }
-  if (kind === 'menu' || kind === 'roomMenu' || kind === 'settings') { $('ov-body').innerHTML = kind === 'menu' ? menuHtml() : kind === 'settings' ? settingsHtml() : roomMenuHtml(); wireMenu(); return; }
+  if (kind === 'roomMenu' || kind === 'settings') { $('ov-body').innerHTML = kind === 'settings' ? settingsHtml() : roomMenuHtml(); wireMenu(); return; }
   $('ov-body').innerHTML = kind === 'missions' ? missionsHtml() : kind === 'profile' ? profileHtml() : kind === 'help' ? helpHtml() : mapHtml();
   if (kind === 'missions') { wireMissions(); return; }
   if (kind === 'profile') { wireProfile(); return; }
@@ -1424,7 +1430,14 @@ function openOverlay(kind, { back = false } = {}) {
   document.querySelectorAll('[data-goto]').forEach((b) => (b.onclick = async () => { const [c, r] = b.dataset.goto.split('/'); if (lite) { await loadRoom(c, r, { silent: true }); openOverlay('roomMenu'); return; } loadRoom(c, r, { silent: false }); if (!player.enabled) player.enabled = true; }));
 }
 let stopExam = null;
-function renderCampaign() { if (!campaign) { $('ov-body').innerHTML = '<p>The campaign could not be loaded.</p>'; return; } const b = $('ov-body'), y = b.scrollTop; b.innerHTML = M(campaign.html({ stats: () => `<div class="cp-stats" id="cp-stats">${statsHtml()}</div>`, trophies: trophiesHtml, next: nextTrophies, board: () => sideq?.board(sheetsByCourse, sheetDue) || [], hero: heroData })); campaign.wire(b, renderCampaign); b.scrollTop = y; }
+// the ledger (the campaign overlay): its suits are the run, progress by topic, trophies, stats and the log of today and this week
+const LEDGER = { today: 'Today', progress: 'Progress by topic', trophies: 'Trophies', stats: 'Your stats', log: 'Your log' };
+function openLedger(tab) { campaign?.setTab(tab); openOverlay('campaign'); }
+function renderCampaign() { if (!campaign) { $('ov-body').innerHTML = '<p>The campaign could not be loaded.</p>'; return; } const b = $('ov-body'), y = b.scrollTop;
+  b.innerHTML = M(campaign.html({ stats: () => `<div class="cp-stats" id="cp-stats">${statsHtml()}</div>`, trophies: trophiesHtml, next: nextTrophies, board: () => sideq?.board(sheetsByCourse, sheetDue) || [], hero: heroData,
+    log: () => `<div class="cp-log">${todayHtml()}<h3>${ic('list')} The last 7 days</h3>${weekHtml()}</div>` })); campaign.wire(b, renderCampaign); b.scrollTop = y;
+  $('ov-title').textContent = LEDGER[campaign.tab()] || 'Today';
+  if (campaign.tab() === 'log') { wireToday(b); const wq = $('week-quick'); if (wq) wq.onclick = () => startQuick(); const wp = $('week-plan'); if (wp) wp.onclick = () => { campaign.setTab('today'); renderCampaign(); }; } }
 function updateRunChips() {
   if (!campaign) return; const r = $('btn-run'), c = $('btn-campaign'); if (!r || !c) return;
   r.innerHTML = campaign.chipText(); r.classList.toggle('done', campaign.isSetup() && (campaign.runInfo().complete || !campaign.runInfo().total)); c.textContent = campaign.isSetup() ? `Campaign \u00b7 ${campaign.behindText()}` : 'Campaign'; c.style.display = campaign.isSetup() ? '' : 'none'; // before the setup it would open the same thing as the gold button next to it
@@ -1435,7 +1448,7 @@ let pendingOverlay = null;
 function openOverlayWhenFree(kind) { if (current) pendingOverlay = kind; else openOverlay(kind); }
 function closeOverlay(silent) {
   if (stopExam) { stopExam(); stopExam = null; }
-  tower?.hide();
+  tower?.hide(); hub?.hide();
   overlay = null; ovStack.length = 0; $('overlay').style.display = 'none';
   // (no automatic pointer lock: a click into the 3D view takes the mouse)
 }

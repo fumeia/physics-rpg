@@ -213,10 +213,11 @@ Earlier feedback on the mockups (in `docs/mockups/`):
 
 - **Keys:** at the user's request the tower key is now **T** (U still works as an alias) and the daily missions moved from T to
   **J** (journal). Help text, the floor hint line, the floor HUD key strip, hub tooltips and the smokes were updated.
+- **XP pop:** with the hub open, the floating "+N XP" rises from the hub's Stats card (it used to land on the Walk button).
   All 21 `PORTALS` are reachable from the hub (13 courtyard places + 8 Codex cards); `extras-smoke` and `hub-smoke` open each one.
 - **Tests updated:** tower-, extras-, campaign-, progress-, desktop-, e2e, features- and touch-smoke use the hub/HUD instead of the
-  removed buttons. Still failing for old reasons only: the 404 on optional `guides.json` (desktop-, touch-, pile-, exam-smoke page-error
-  checks) and the start/heatmap/rooms/theme smokes listed in the brief. `pile-smoke` still clicks `#btn-pile` and the study tab row.
+  removed buttons. Still failing for old reasons only: the 404 on optional `guides.json` (desktop-, touch-, features-, e2e, pile-, exam-smoke
+  page-error checks) and the start/heatmap/rooms/theme smokes listed in the brief. `pile-smoke` still clicks `#btn-pile` and the study tab row.
 - **For Phase 4:** the hub is tarot-styled, but the overlay card, ledger suits' contents, study pages, battle/card panels, settings
   big buttons and stats page still use the old style; `.cp-hero*` CSS is dead now. On phones the hub works but is a plain
   scroll (no dedicated layout), and formulas in a room take three taps (Hub → Codex → Formulas): add a contextual formulas

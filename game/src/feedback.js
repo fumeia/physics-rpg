@@ -24,17 +24,37 @@ export const sfx = {
   goal() { [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.09, 0.22)); buzz([25, 50, 25, 50, 60]); },
 };
 
-// floating "+N XP" next to the XP counter (or in the middle of the screen when that is hidden)
+// floating "+N XP": it lands next to the level / XP readout of the screen you are on (hub title, tower top bar, room HUD) and
+// never on a button or on the readout itself. Each candidate spot is checked with the pop's whole travel path against every
+// visible control; the first free one wins, else the first free spot of a coarse scan of the upper screen.
+const shown = (e) => { const st = getComputedStyle(e); if (st.display === 'none' || st.visibility === 'hidden') return null; const r = e.getBoundingClientRect(); return r.width && r.height && r.bottom > 0 && r.top < innerHeight ? r : null; };
+function obstacles() {
+  const out = [];
+  for (const e of document.querySelectorAll('button, a[href], input, select, textarea, .hud-btn, #xp, .tw-lv, .hb-title, #reviews.review')) {
+    const r = shown(e); if (!r) continue;
+    const h = document.elementFromPoint(Math.min(innerWidth - 1, Math.max(0, r.left + r.width / 2)), Math.min(innerHeight - 1, Math.max(0, r.top + r.height / 2)));
+    if (h && !e.contains(h) && !h.contains(e)) continue; // covered by a panel: not visible, not in the way
+    out.push(r);
+  }
+  return out;
+}
 export function floatXp(n) {
   if (!n) return;
   const el = document.createElement('div'); el.className = `xpfloat ${n > 0 ? 'up' : 'down'}`; el.textContent = `${n > 0 ? '+' : '−'}${Math.abs(n)} XP`;
-  // with the hub open the HUD XP sits under the hub header (Walk/gear), so float from the hub's Stats card instead
-  const hub = document.getElementById('hub'), hubOn = hub && getComputedStyle(hub).display !== 'none';
-  const anchor = hubOn ? hub.querySelector('[data-hb="stats"]') : document.getElementById('xp'), r = anchor?.getBoundingClientRect();
-  if (hubOn && r && r.width) { el.style.left = `${r.left + r.width / 2}px`; el.style.top = `${r.top + r.height * 0.4}px`; }
-  else if (hubOn) { el.style.left = '50%'; el.style.top = '40%'; }
-  else if (r && r.width) { el.style.left = `${r.left + r.width / 2}px`; el.style.top = `${r.bottom + 4}px`; } else { el.style.left = '50%'; el.style.top = '40%'; }
-  document.body.appendChild(el); setTimeout(() => el.remove(), 1400);
+  el.style.visibility = 'hidden'; el.style.left = '0px'; el.style.top = '0px'; document.body.appendChild(el);
+  const w = el.offsetWidth, h = el.offsetHeight, $ = (q) => document.querySelector(q), c = [];
+  const hub = $('#hub'), tower = $('#tower');
+  if (hub && shown(hub)) { const t = $('.hb-title'), r = t && shown(t); if (r) c.push([r.right + 18, r.top + r.height / 2 - h / 2, -16], [r.left, r.bottom + 10, 16]); }
+  else if (tower && shown(tower)) { const lv = $('.tw-lv'), r = lv && shown(lv); if (r) c.push([r.left, r.bottom + 14, 22], [r.right + 14, r.top, 0]); }
+  else { const xp = $('#xp'), bar = $('#hud .tr'), r = xp && shown(xp), b = bar && shown(bar); if (r && b) c.push([r.left + r.width / 2 - w / 2, b.bottom + 10, 28], [b.left - w - 14, b.top + b.height / 2 - h / 2, 0]); }
+  c.push([innerWidth / 2 - w / 2, innerHeight * 0.3, -30]);
+  const obs = obstacles(), hit = (x, y, dy) => { const a = { l: x - 4, r: x + w + 4, t: Math.min(y, y + dy) - 4, b: Math.max(y, y + dy) + h + 4 };
+    return a.l < 0 || a.t < 0 || a.r > innerWidth || a.b > innerHeight || obs.some((o) => a.l < o.right && o.left < a.r && a.t < o.bottom && o.top < a.b); };
+  let pick = c.find(([x, y, dy]) => !hit(x, y, dy));
+  for (let y = 70; !pick && y < innerHeight * 0.6; y += 24) for (let x = innerWidth / 2 - w / 2, k = 0; !pick && k < 12; k++) { const xx = x + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 60; if (!hit(xx, y, -20)) pick = [xx, y, -20]; }
+  const [x, y, dy] = pick || c[c.length - 1];
+  el.style.left = `${Math.round(x)}px`; el.style.top = `${Math.round(y)}px`; el.style.setProperty('--dy', `${dy}px`); el.style.visibility = '';
+  setTimeout(() => el.remove(), 1400);
   if (n > 0) sfx.xp();
 }
 

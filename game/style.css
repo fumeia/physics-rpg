@@ -1304,3 +1304,16 @@ input[type=checkbox], input[type=radio], input[type=range] { accent-color: var(-
 #tower .tw-sort .ic { width: 40px; height: 40px; padding: 7px; }
 .tw-sort { grid-template-columns: 40px 1fr; padding: 6px 10px 6px 6px; } .tw-sort b { font-size: 16px; } .tw-sort small { font-size: 18px; }
 #tower .tw-btn .ic { width: 28px; height: 28px; } #tower .tw-badge .ic { width: 18px; height: 18px; }
+/* the +XP pop: a gold Cinzel figure in a cream tag; it drifts along --dy (set by feedback.js, away from every button) */
+.xpfloat, html[data-theme=light] .xpfloat { transform: none; font: 900 20px/1 var(--f-title); letter-spacing: .04em; padding: 5px 10px; background: #f3e9d2; color: #1b1b1b; border: 2px solid #c9a227; box-shadow: 3px 3px 0 rgba(0,0,0,.45); text-shadow: none; animation: xpdrift 1.3s ease-out forwards; white-space: nowrap; }
+.xpfloat.up { color: #2a6b3a; } .xpfloat.down { color: #9b2335; border-color: #9b2335; }
+@keyframes xpdrift { 0% { opacity: 0; transform: translateY(0) scale(.85); } 14% { opacity: 1; transform: translateY(0) scale(1.05); } 30% { transform: translateY(calc(var(--dy, -30px) * .2)) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(var(--dy, -30px)); } }
+@media (prefers-reduced-motion: reduce) { .xpfloat { animation: xpfade 1.3s forwards; } @keyframes xpfade { 0%, 80% { opacity: 1; } 100% { opacity: 0; } } }
+/* the level / XP readout steps aside when the exercise panel is open on a desktop, so it never sits under the panel's buttons */
+body.p-side:not(.touch) #hud .tr { right: calc(min(560px, 100vw) + 14px); }
+@media (max-width: 760px) { body.p-side:not(.touch) #hud .tr { visibility: hidden; } }
+/* tower floor: with the card panel open the floor HUD (hearts, assist, Tower/Leave) sits left of the panel (now 560 px wide) */
+body.p-side:not(.touch) .tw-htr { right: calc(min(560px, 100vw) + 24px); }
+@media (max-width: 1100px) { body.p-side:not(.touch) .tw-htl { max-width: calc(100vw - min(560px, 100vw) - 300px); } body.p-side:not(.touch) .tw-htl b { font-size: 24px; } }
+/* the foe's subtitle (kind, elite, rematch) wraps instead of being cut off */
+.bt-name span, .bt-foe .bt-name span { white-space: normal; overflow: visible; text-overflow: clip; max-width: 100%; line-height: 1.25; }

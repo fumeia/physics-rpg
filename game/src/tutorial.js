@@ -28,7 +28,7 @@ export function createTutorial(ctx) {
     { id: 'card', title: 'A card', target: '#panel',
       html: '<p>Behind every door is a <b>card</b>: a lesson, a quiz, a calculation, a sheet question. Answer it; a right answer opens the door for good and pays XP.</p>',
       leave: () => ctx.closePanel() },
-    { id: 'heart', title: 'A wrong answer costs a heart', target: '#tw-hud .tw-hearts', setup: () => { ctx.closePanel(); mark.h0 = runNow()?.hearts ?? 3; mark.answered = false; const q = T()?.sampleQuiz?.(); mark.q = q; if (q) T().quickFight(q, { costly: true, head: '<div class="tw-mhead tt-head"><span class="tw-stopic">' + ic('heart') + '</span><div><small>Tutorial · a swarm</small><b>Answer it. Try a wrong one!</b><span>In a floor run each wrong answer costs a heart.</span></div></div>', onEnd: () => { mark.answered = true; T().closeModal(); } }); else mark.answered = true; },
+    { id: 'heart', title: 'A wrong answer costs a heart', target: '#tw-hud .tw-hearts', setup: () => { ctx.closePanel(); mark.h0 = runNow()?.hearts ?? 3; mark.answered = false; const q = T()?.sampleQuiz?.(); mark.q = q; if (q) T().quickFight(q, { costly: true, head: '<div class="tw-mhead tw-stophead tt-head" style="--sc:#9b2335"><span class="tw-stopic">' + ic('heart') + '</span><div><small>Tutorial · a swarm</small><b>Answer it. Try a wrong one!</b><span>In a floor run each wrong answer costs a heart.</span></div></div>', onEnd: () => { mark.answered = true; T().closeModal(); } }); else mark.answered = true; },
       html: '<p>You have <b>3 hearts</b> per floor. A wrong final answer costs one; at 0 you retreat to the tower, and the doors you opened stay open.</p><p class="tt-small">Answer the swarm: pick a wrong option on purpose and watch a heart go.</p>',
       wait: () => mark.answered || (runNow()?.hearts ?? 3) < mark.h0,
       auto: () => { const w = mark.q ? (mark.q.correct + 1) % mark.q.options.length : 1; document.querySelector(`.tw-modal [data-o="${w}"]`)?.click(); setTimeout(() => document.querySelector('.tw-modal [data-close]')?.click(), 900); }, leave: () => T()?.closeModal?.() },
@@ -88,6 +88,7 @@ export function createTutorial(ctx) {
       const below = r.top + r.height / 2 < innerHeight / 2, right = r.left + r.width / 2 < innerWidth / 2;
       card.classList.toggle('at-bottom', below); card.classList.toggle('at-right', right && r.width < innerWidth * 0.6); card.classList.toggle('at-left', !right && r.width < innerWidth * 0.6); }
     else { hl.style.display = 'none'; card.classList.remove('at-left', 'at-right'); card.classList.add('at-bottom'); }
+    const md = !!document.querySelector('.tw-modal'); hl.classList.toggle('nodim', md); // a fight is open: no dimming over it
     if (document.querySelector('.tw-modal')) { card.classList.remove('at-left', 'at-right'); card.classList.add('at-bottom'); } // a fight or a stop is open: the card waits below it
   }
   function start() {

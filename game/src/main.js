@@ -1315,7 +1315,7 @@ function streakNow() {
 const streakMult = () => 1 + 0.05 * Math.min(10, streakNow().count);
 function missionStatus() { const day = store.missionsOf(todayStr()), ms = todays(); return { done: ms.filter((m) => day.done[m.id]).length, total: ms.length, day }; }
 // a toast can be dismissed with its small x (long ones are often read faster than they time out)
-function toast(html, ms = 4200) { const t = $('toast'); t.innerHTML = `<button class="toast-x" aria-label="Dismiss" title="Dismiss">×</button>${M(html)}`; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), ms);
+function toast(html, ms = 4200) { const t = $('toast'); t.innerHTML = `<button class="toast-x" aria-label="Dismiss" title="Dismiss">×</button>${M(html)}`; t.classList.toggle('low', $('overlay').style.display !== 'none' && !!overlay); t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), ms);
   t.querySelector('.toast-x').onclick = (ev) => { ev.stopPropagation(); clearTimeout(toast.h); t.classList.remove('on'); }; }
 function completeMission(m) {
   const date = todayStr(); if (!store.completeMission(date, m.id, m.xp, yesterdayStr(), dayBeforeYesterdayStr())) return;

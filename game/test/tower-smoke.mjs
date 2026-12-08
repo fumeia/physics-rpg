@@ -19,7 +19,7 @@ const qm = await T(() => window.__game.tower.towers().qm);
 ck('one floor per topic, boss floors between, a crown on top', qm.filter((f) => f.kind === 'floor').length >= 15 && qm.some((f) => f.kind === 'boss') && qm.at(-1).kind === 'crown', qm.length);
 ck('three course tabs, three hearts, the assist toggle', await T(() => document.querySelectorAll('#tower [data-twc]').length === 3 && document.querySelectorAll('#tower .tw-top .tw-hearts i:not(.lost)').length === 3 && document.querySelectorAll('#tower [data-assist]').length === 3));
 ck('every floor has a row in the tower', await T((n) => document.querySelectorAll('#tower [data-fl]').length === n, qm.length));
-ck('the floor card shows attack sorts and session options', await T(() => document.querySelectorAll('#tower .tw-sort').length >= 1 && !!document.querySelector('#tower [data-twgo="full"]') && !!document.querySelector('#tower [data-twgo="one"]')));
+ck('the floor card shows attack sorts (in its quest chain) and session options', await T(() => document.querySelectorAll('#tower .tw-sort, #tower .tw-qs:not(.stop)').length >= 1 && document.querySelectorAll('#tower .tw-qs.stop').length >= 1 && !!document.querySelector('#tower [data-twgo="full"]') && !!document.querySelector('#tower [data-twgo="one"]')));
 await p.click('#tower [data-twc="astrophysics"]'); await p.waitForTimeout(200);
 ck('switching course redraws the tower', await T(() => document.getElementById('tower').classList.contains('c-astrophysics')));
 await p.click('#tower [data-twc="qm"]'); await p.waitForTimeout(200);

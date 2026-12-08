@@ -101,6 +101,22 @@ export function createTower(ctx) {
     const by = {}; for (const id of [...f.doors, ...f.optional]) { const k = TW.sortOf(encOf(id)); (by[k] ||= { n: 0, d: 0 }); by[k].n++; if (passed(id)) by[k].d++; }
     return `<div class="tw-sorts">${TW.SORT_ORDER.filter((k) => by[k]).map((k) => { const so = TW.SORTS[k]; return `<span class="tw-sort" style="--sc:${so.color}" title="${so.name}: ${so.verb}">${ic(so.icon)}<b>${so.name}</b><small>${by[k].d}/${by[k].n}</small></span>`; }).join('')}</div>`;
   }
+  // Phase 5: the floor quest as a chain: runs of card doors (by attack sort) and the mode stops of the floor's topic, in walking order
+  function questChain(f) {
+    if (f.kind === 'crown') return '';
+    let chain; try { chain = chainOf(f, TW.sessionDoors(f, f.kind === 'boss' ? 'boss' : 'full', () => false), f.kind === 'boss' ? 'boss' : 'full'); } catch { return ''; }
+    if (!chain.some((c) => c.kind === 'stop')) return '';
+    const parts = [];
+    for (const c of chain) {
+      if (c.kind === 'stop') { const m = QS.MODES[c.mode]; if (m) parts.push({ stop: true, icon: m.icon, color: m.color, name: m.name, verb: m.verb, done: stopDone(c.key) }); continue; }
+      const k = sortId(c.id), so = TW.SORTS[k] || TW.SORTS.swarm, last = parts[parts.length - 1];
+      if (last && !last.stop && last.k === k) { last.n++; last.d += passed(c.id) ? 1 : 0; } else parts.push({ k, n: 1, d: passed(c.id) ? 1 : 0, icon: so.icon, color: so.color, name: so.name });
+    }
+    const nS = parts.filter((x) => x.stop).length, dS = parts.filter((x) => x.stop && x.done).length;
+    return `<div class="tw-quest"><b class="tw-qh">${ic('scroll')} Floor quest <small>${dS}/${nS} stops</small></b><div class="tw-qchain">${parts.map((x) => x.stop
+      ? `<span class="tw-qs stop${x.done ? ' done' : ''}" style="--pc:${x.color}" title="${esc(x.name)}: ${esc(x.verb || '')}${x.done ? ' (done)' : ''}">${ic(x.done ? 'check' : x.icon)}<small>${esc(x.name)}</small></span>`
+      : `<span class="tw-qs" style="--pc:${x.color}" title="${x.n} ${esc(x.name)}${x.n === 1 ? '' : 's'}, ${x.d} cleared">${ic(x.icon)}<small>${esc(x.name)}${x.n > 1 ? ` ×${x.n}` : ''}</small></span>`).join('<i class="tw-qa"></i>')}</div></div>`;
+  }
   function segBar(pct) { const n = 10, on = Math.round(pct * n); return `<span class="tw-seg">${Array.from({ length: n }, (_, i) => `<i class="${i < on ? 'on' : ''}${i === 6 ? ' mark' : ''}"></i>`).join('')}</span>`; }
   function cardHtml(cid) {
     const t = T()[cid], f = selected(cid), s = S(), due = dueSet(), st = TW.floorStatus(f, passed, (id) => due.has(id), xtra);
@@ -121,7 +137,8 @@ export function createTower(ctx) {
       const go = !open ? `<p class="tw-lock">${ic('key')} Sealed: clear ${Math.ceil(f.floors.length * 2 / 3)} of the ${f.floors.length} floors below it to open the gate.</p><div class="tw-go"><button class="tw-btn" data-twgo="boss" data-twf="${f.key}" data-twforce="1">${ic('skull')}<b>Challenge it anyway</b><small>${pick.length} problem${pick.length === 1 ? '' : 's'} · ${mins} min</small></button></div>`
         : boss ? `<div class="tw-go"><button class="tw-btn big crimson" data-twgo="boss" data-twf="${f.key}">${ic('skull')}<b>Boss attempt</b><small>${pick.length} problem${pick.length === 1 ? '' : 's'} · ${mins} min</small></button><button class="tw-btn" data-twgo="one" data-twf="${f.key}">${ic('timer')}<b>One problem</b><small>${TW.bossMinutes(pick.slice(0, 1))} min</small></button></div>`
         : `<div class="tw-go"><button class="tw-btn big gold" data-twgo="full" data-twf="${f.key}">${ic('play')}<b>Full floor</b><small>${f.doors.length + f.optional.length} doors</small></button><button class="tw-btn" data-twgo="one" data-twf="${f.key}">${ic('door')}<b>One door</b><small>the best next one</small></button><button class="tw-btn" data-twgo="lazy" data-twf="${f.key}" ${f.signs.size ? '' : 'disabled'}>${ic('cloud')}<b>Lazy day</b><small>signboards and runes</small></button></div>`;
-      body = head + state + sortTiles(f) + links + go;
+      const qc = questChain(f); // the quest chain names the door sorts in walking order; the sort tiles only where a floor has no stops
+      body = head + state + (qc || sortTiles(f)) + links + go;
     }
     // interleaving around the tower: the mixed floor, echoes due, bounties
     const dueN = store.dueReviews().filter((id) => ctx.encIndex.has(id)).length, nKeys = Object.keys(s.keys).length;
@@ -366,7 +383,7 @@ export function createTower(ctx) {
   const ambLog = () => store.val('towerAmb', {}) || {};
   function noteAmb(id, ok) { const l = { ...ambLog() }, x = l[id] || { w: 0 }; l[id] = { w: Math.max(0, (x.w || 0) + (ok ? -1 : 1)), t: Date.now() }; const keys = Object.keys(l); if (keys.length > 300) for (const k of keys.sort((a, b) => l[a].t - l[b].t).slice(0, keys.length - 300)) delete l[k]; store.setVal('towerAmb', l); }
   // quick items as fight cards: a units trap, a swarm quiz, a drill (limiting case), a formula rune
-  const unitsQ = (id, it) => ({ id, sort: 'trap', q: `Which expression has the units of <b>${esc(it.q)}</b> ($\\mathrm{${it.unit}}$)?`, options: it.options.map((o) => `$${o}$`), correct: it.correct, why: it.why || '', src: it.ref || '' });
+  const unitsQ = (id, it) => ({ id, sort: 'trap', q: `Which expression has the units of <b>${esc(it.q)}</b> <span class="nw">($\\mathrm{${it.unit}}$)?</span>`, options: it.options.map((o) => `$${o}$`), correct: it.correct, why: it.why || '', src: it.ref || '' });
   const blitzQ = (q) => ({ id: q.id, sort: 'swarm', q: q.q, options: q.options, correct: q.correct, why: q.explain || '', src: q.source || '' });
   const drillQ = (id, d) => ({ id, sort: 'swarm', q: `${d.formula ? `<p>${d.formula}</p>` : ''}<b>${d.prompt || d.title}</b>`, options: d.options, correct: d.correct, why: d.explain || '', src: d.source || '' });
   const runeQ = (id, c) => ({ id, sort: 'rune', label: c.label, tex: c.tex, src: c.roomTitle || '', room: c.room });

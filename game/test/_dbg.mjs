@@ -8,4 +8,4 @@ p.on('pageerror', (e) => console.log('pageerror', e.message)); p.on('console', (
 await p.goto(`http://127.0.0.1:${server.address().port}/index.html?test=1&hub=1`); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForFunction(() => !!window.__game); await p.waitForTimeout(400);
 const T = (f, a) => p.evaluate(f, a);
 const mod = await import(process.argv[2]); await mod.default({ p, T, b });
-await b.close(); server.close();
+await b.close().catch(() => {}); server.close();

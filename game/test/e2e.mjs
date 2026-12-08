@@ -275,7 +275,7 @@ await page.evaluate(() => window.__game.loadRoom('qm', 'tunneling-bridge'));
 check('leaving the Nexus restores the room (no Nexus left in the scene)', await page.evaluate(() => !window.__game.world().scene.getObjectByName('nexus') && window.__game.nexus() === null));
 // ================= daily missions =================
 await page.evaluate(() => { const t = document.getElementById('tut'); if (t && t.style.display !== 'none') document.getElementById('tut-skip').click(); });
-await page.keyboard.press('KeyT'); // the Notice board (the top-bar button moved to the hub courtyard)
+await page.keyboard.press('KeyJ'); // the Notice board (the top-bar button moved to the hub courtyard)
 check('missions screen lists the day\'s missions', await waitFor(() => document.querySelectorAll('.maprow.msn').length >= 4));
 check('exam countdown and streak shown', /Exam in \d+ days/.test(await text('#ov-body')) && /Streak/.test(await text('#ov-body')));
 await shot('16-missions');

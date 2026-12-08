@@ -227,7 +227,7 @@ export function createTower(ctx) {
     hud.className = `c-${cid}${f.kind === 'boss' ? ' boss' : ''}`;
     document.body.classList.toggle('dungeon', f.kind === 'boss'); document.body.classList.toggle('tw-exam', s.assist === 'exam');
     hud.innerHTML = `<div class="tw-htl"><small>${f.kind === 'mixed' ? 'All three towers' : `${COURSE[cid]?.name} · ${f.kind === 'boss' ? 'boss floor' : `floor ${f.n}`}`}${r?.mode && r.mode !== 'full' ? ` · ${{ one: 'one door', boss: 'boss attempt', lazy: 'lazy day' }[r.mode] || ''}` : ''}</small><b>${esc(f.short || f.label)}</b><span>${done} of ${r ? r.ids.length : 0} doors cleared</span></div>
-      <div class="tw-htr"><div class="tw-time" ${r?.deadline ? '' : 'hidden'}></div>${heartsHtml(r ? r.hearts : 0, r ? r.max : 3)}<span class="tw-hassist">${ic(TW.ASSIST[s.assist].icon)} ${TW.ASSIST[s.assist].name}${r?.free ? ` · ${r.free} free hint${r.free === 1 ? '' : 's'}` : ''}</span><span class="tw-hbtns"><button data-twh="tower" title="The tower overview (U)">${ic('stairs')} Tower</button><button data-twh="leave" title="End this floor run (Q)">${ic('x')} Leave</button></span></div>
+      <div class="tw-htr"><div class="tw-time" ${r?.deadline ? '' : 'hidden'}></div>${heartsHtml(r ? r.hearts : 0, r ? r.max : 3)}<span class="tw-hassist">${ic(TW.ASSIST[s.assist].icon)} ${TW.ASSIST[s.assist].name}${r?.free ? ` · ${r.free} free hint${r.free === 1 ? '' : 's'}` : ''}</span><span class="tw-hbtns"><button data-twh="tower" title="The tower overview (T)">${ic('stairs')} Tower</button><button data-twh="leave" title="End this floor run (Q)">${ic('x')} Leave</button></span></div>
       ${relics.length ? `<div class="tw-hrel">${relics.map((x) => `<span title="${esc(x.desc)}">${ic(x.icon)} ${esc(x.name)}</span>`).join('')}</div>` : ''}
       <div class="tw-scrollbar" hidden></div>`;
     tickTimer(); paintFocus();
@@ -250,7 +250,7 @@ export function createTower(ctx) {
     else if (it.type === 'tw-portal') { h4 = `${ic('portal')} Side portal · ${esc(it.ref.title)}`; p = `to ${COURSE[it.ref.cid]?.short} floor: <b>${esc(it.ref.label)}</b>`; key = 'step through'; }
     else if (it.type === 'tw-exit') { h4 = `${ic('stairs')} The stairs`; p = 'Back up to the tower; your progress on this floor is kept.'; key = 'climb'; }
     else if (it.type === 'tw-shrine') { h4 = `${ic('rune')} Rune shrine`; p = 'Formula flashcards: say the formula, then turn the card.'; key = 'touch the rune'; }
-    el.innerHTML = ctx.M(`<h4>${h4}</h4><p>${p}</p><div class="keys"><span><b>E</b> or click: ${key}</span><span><b>Q</b> leave</span><span><b>U</b> tower</span></div>`);
+    el.innerHTML = ctx.M(`<h4>${h4}</h4><p>${p}</p><div class="keys"><span><b>E</b> or click: ${key}</span><span><b>Q</b> leave</span><span><b>T</b> tower</span></div>`);
   }
   function interact(it) {
     if (!it || modal) return;

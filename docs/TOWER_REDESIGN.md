@@ -186,7 +186,7 @@ Earlier feedback on the mockups (in `docs/mockups/`):
 
 | Old place | New place |
 |---|---|
-| Top bar Tower (`#btn-tower`) | Hub tower cards · U |
+| Top bar Tower (`#btn-tower`) | Hub tower cards · T (U kept as an alias) |
 | Top bar Today's run (`#btn-run`) | Hub Today card · R starts it |
 | Top bar Campaign (`#btn-campaign`) | Today / Stats cards → ledger suits · C |
 | Top bar Menu (`#btn-menu`), compact/long menu | The hub · M (H toggles) |
@@ -194,7 +194,7 @@ Earlier feedback on the mockups (in `docs/mockups/`):
 | Formulas (`#btn-codex`) | Codex → Formulas · B |
 | Exam hall (`#btn-exam`) | Courtyard Crown · X |
 | Study hub (`#btn-pile`) with 11 tabs + More | Courtyard places · V (last place) |
-| Missions (`#btn-missions`) | Courtyard Notice board · T |
+| Missions (`#btn-missions`) | Courtyard Notice board · J (journal; was T) |
 | Nexus (`#btn-nexus`) | Codex → Nexus · N |
 | Connections (`#btn-conn`) | Codex → Connections (all) · gear "Connections here" · map · K |
 | Profile (`#btn-profile`) | Gear → Profile · P |
@@ -211,6 +211,8 @@ Earlier feedback on the mockups (in `docs/mockups/`):
 | PORTALS codex, nexus, connections, map | Codex cards |
 | (new) | Codex Glossary page (per course + constants); tower side doors (drills, forge, graveyard, shrine) on floor cards |
 
+- **Keys:** at the user's request the tower key is now **T** (U still works as an alias) and the daily missions moved from T to
+  **J** (journal). Help text, the floor hint line, the floor HUD key strip, hub tooltips and the smokes were updated.
   All 21 `PORTALS` are reachable from the hub (13 courtyard places + 8 Codex cards); `extras-smoke` and `hub-smoke` open each one.
 - **Tests updated:** tower-, extras-, campaign-, progress-, desktop-, e2e, features- and touch-smoke use the hub/HUD instead of the
   removed buttons. Still failing for old reasons only: the 404 on optional `guides.json` (desktop-, touch-, pile-, exam-smoke page-error

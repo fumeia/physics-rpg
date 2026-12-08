@@ -15,7 +15,7 @@ const busy = async (ms) => { const t0 = Date.now(); let i = 0; while (Date.now()
 
 // 1. menus, maps, the formula drawer, lists: nothing counts, even with constant activity
 await p.keyboard.press('KeyM'); await busy(6000); await p.keyboard.press('Escape'); await p.keyboard.press('KeyB'); await busy(5000); await p.keyboard.press('KeyB');
-await p.keyboard.press('KeyT'); await busy(4000); await p.keyboard.press('Escape');
+await p.keyboard.press('KeyJ'); await busy(4000); await p.keyboard.press('Escape');
 const menus = await secs(); ck(`15 s in the map, the formulas and the missions list count for nothing (${menus} s)`, menus === 0);
 // 2. an exercise is open and you use the screen: counts
 await p.evaluate(() => window.__game.loadRoom('qm', 'wave-mechanics-basics')); await p.waitForTimeout(700); await p.evaluate(() => document.getElementById('tut')?.style.display !== 'none' && document.getElementById('tut-skip')?.click());
@@ -45,7 +45,7 @@ await p.evaluate(() => window.__game.finish('qm-wm-b1', true, 5)); await p.waitF
 ck('4 finished exercises are counted', g.ex === 4);
 await p.evaluate(() => { for (const id of ['qm-wm-L2', 'qm-wm-D2', 'qm-wm-b1', 'qm-wm-L2']) window.__game.finish(id, true, 5); }); await p.waitForTimeout(400);
 ck('after a few exercises a motivation message appears', await p.evaluate(() => /exercises/.test(document.getElementById('toast')?.innerText || '')));
-await p.keyboard.press('KeyT'); await p.waitForTimeout(400);
+await p.keyboard.press('KeyJ'); await p.waitForTimeout(400);
 ck('the missions screen has no daily goal any more', await p.evaluate(() => !document.getElementById('ov-body').innerText.includes('Daily goal')));
 ck('no page errors', errs.length === 0); if (errs.length) console.log(errs.slice(0, 4));
 await b.close(); srv.kill(); console.log(fails ? `${fails} FAILED` : 'ALL PASSED'); process.exit(fails ? 1 : 0);

@@ -39,6 +39,10 @@ await p.click('#ov-back'); await p.waitForTimeout(200); await p.click('#hub [dat
 ck('the Hub button of the codex returns to the spread', await p.evaluate(() => window.__game.hub.view() === 'spread'));
 await p.keyboard.press('Escape'); await p.waitForTimeout(200); ck('Esc leaves the hub for the world', !(await hubOn()) && await st() === null);
 await p.keyboard.press('KeyM'); await p.waitForTimeout(200); ck('M opens the hub (it replaced the menu)', await hubOn());
+await p.keyboard.press('Escape'); await p.waitForTimeout(150); await p.keyboard.press('KeyT'); await p.waitForTimeout(400); ck('T opens the tower', await p.isVisible('#tower .tw-col'));
+await p.keyboard.press('KeyT'); await p.waitForTimeout(300); await p.keyboard.press('Escape'); await p.waitForTimeout(150); await p.keyboard.press('KeyU'); await p.waitForTimeout(400); ck('U still opens the tower (alias)', await p.isVisible('#tower .tw-col'));
+await p.keyboard.press('KeyU'); await p.waitForTimeout(300); await p.keyboard.press('Escape'); await p.waitForTimeout(150); await p.keyboard.press('KeyJ'); await p.waitForTimeout(300); ck('J opens the daily missions (journal)', await st() === 'missions');
+await p.keyboard.press('Escape'); await p.waitForTimeout(150); await p.keyboard.press('KeyM'); await p.waitForTimeout(200);
 await p.keyboard.press('Escape'); await p.click('#btn-hub'); await p.waitForTimeout(200); ck('the HUD hub button opens the hub', await hubOn());
 await p.click('#hub [data-hb="gear"]'); await p.waitForTimeout(200); ck('the gear opens the settings', await st() === 'settings' && await p.evaluate(() => !!document.querySelector('[data-m="theme"]') && !!document.querySelector('[data-m="profile"]') && !!document.querySelector('[data-m="guide"]')));
 // every former practice portal is reachable as a place (courtyard) or a codex card, and opens something

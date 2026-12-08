@@ -15,7 +15,7 @@ const COURSES = [
 export const PLACES = [
   ['exam', 'crown', 'Crown', 'Mock exam: a full old exam, timed and graded'],
   ['quick', 'hourglass', 'Hourglass', 'Quick session: whatever is due, a few cards'],
-  ['missions', 'board', 'Notice board', 'Daily missions'],
+  ['missions', 'board', 'Notice board', 'Daily missions (J)'],
   ['mix', 'cauldron', 'Cauldron', 'Mixed practice: shuffled questions from all rooms'],
   ['drills', 'dummy', 'Drill yard', 'Drills: spot the error, limiting cases'],
   ['units', 'trap', 'Trap', 'Units duel: dimensions against the clock'],
@@ -78,7 +78,7 @@ export function createHub(ctx) {
   function towerCard(c, i) {
     let pct = 0, due = 0, sum = null; try { const m = ctx.campaign.courseMastery(c.id); pct = m.pct; due = m.due; } catch { /* none */ } try { sum = ctx.tower?.summary(c.id); } catch { /* no tower */ }
     const floor = sum?.cur ? (sum.cur.kind === 'crown' ? 'at the crown' : sum.cur.kind === 'boss' ? 'boss floor' : `floor ${sum.cur.n}`) : '';
-    return card(`tower:${c.id}`, `c-${c.id}`, c.num, ringSvg(c.id), c.name, `${pct}<small>%</small>`, [floor, due ? `<b class="hb-due">${due} due</b>` : ''].filter(Boolean).join(' · '), [-6, -2, 2][i], [16, 4, 0][i], `${c.full}: climb its tower (U)`);
+    return card(`tower:${c.id}`, `c-${c.id}`, c.num, ringSvg(c.id), c.name, `${pct}<small>%</small>`, [floor, due ? `<b class="hb-due">${due} due</b>` : ''].filter(Boolean).join(' · '), [-6, -2, 2][i], [16, 4, 0][i], `${c.full}: climb its tower (T)`);
   }
   function card(key, cls, num, art, name, big, sub, r, y, title) {
     return `<button class="hb-card ${cls}" data-hb="${key}" style="--r:${r}deg;--y:${y}px" title="${esc(title)}"><span class="hb-in"><span class="hb-num">${num}</span><span class="hb-art">${art}</span><span class="hb-arc">${name}</span>${big ? `<span class="hb-big">${big}</span>` : ''}<span class="hb-sub">${sub || '&nbsp;'}</span></span></button>`;

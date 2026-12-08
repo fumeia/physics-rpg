@@ -13,8 +13,8 @@ await p.evaluate(() => document.getElementById('tut-skip')?.click()); await p.cl
 const T = (f, a) => p.evaluate(f, a);
 
 // overview
-await p.keyboard.press('KeyU'); await p.waitForTimeout(500);
-ck('the U key opens the tower overview', await p.isVisible('#tower .tw-col'));
+await p.keyboard.press('KeyT'); await p.waitForTimeout(500);
+ck('the T key opens the tower overview', await p.isVisible('#tower .tw-col'));
 const qm = await T(() => window.__game.tower.towers().qm);
 ck('one floor per topic, boss floors between, a crown on top', qm.filter((f) => f.kind === 'floor').length >= 15 && qm.some((f) => f.kind === 'boss') && qm.at(-1).kind === 'crown', qm.length);
 ck('three course tabs, three hearts, the assist toggle', await T(() => document.querySelectorAll('#tower [data-twc]').length === 3 && document.querySelectorAll('#tower .tw-top .tw-hearts i:not(.lost)').length === 3 && document.querySelectorAll('#tower [data-assist]').length === 3));

@@ -644,9 +644,9 @@ function helpHtml() {
   const t = touch ? `<h3>On the phone</h3><p><b>Left stick</b> walks (in the Nexus it flies where you look; the ▲ ▼ » buttons fly up, down and fast). <b>Drag</b> anywhere on the 3D view to look. The big <b>button at the bottom right</b> does what <b>E</b> does: it appears when you stand at a console, a star or an experiment.</p>
     <p>The <b>hub</b> button at the top has everything: the towers, today, the codex, stats and the courtyard of practice places. <b>Formulas</b> opens the formula drawer; with an exercise open too, both show side by side (phone held sideways) or one above the other (upright). The <b>⤢</b> button of a panel makes it fill the screen, tap it again to go back. Add the page to your home screen for full screen.</p>` : '';
   return `<div class="cols"><div>${t}<h3>Moving</h3><p><b>W A S D</b> walk (in the Nexus: fly; <b>Space</b> up, <b>C</b> down, <b>Shift</b> faster). Mouse looks around; with a panel open drag with the mouse. <b>E</b> interacts with the console or star you face. <b>Esc</b> frees the mouse or closes a panel.</p>
-    <h3>Keys</h3><p><b>H</b> or <b>M</b> the hub · <b>R</b> today's run · <b>C</b> today, progress, stats · <b>U</b> the tower · <b>Q</b> quick session · <b>N</b> Nexus · <b>Shift+M</b> map and route · <b>T</b> daily missions · <b>X</b> exam hall · <b>V</b> the last practice place · <b>B</b> formulas · <b>K</b> connections of this room · <b>P</b> profile · <b>F1</b> this help · <b>L</b> labels · QM bridge: <b>Space</b> pause, <b>Shift+R</b> replay, <b>O</b> loop, <b>[ ]</b> speed.</p></div>
+    <h3>Keys</h3><p><b>H</b> or <b>M</b> the hub · <b>R</b> today's run · <b>C</b> today, progress, stats · <b>T</b> the tower · <b>J</b> missions (journal) · <b>Q</b> quick session · <b>N</b> Nexus · <b>Shift+M</b> map and route · <b>X</b> exam hall · <b>V</b> the last practice place · <b>B</b> formulas · <b>K</b> connections of this room · <b>P</b> profile · <b>F1</b> this help · <b>L</b> labels · QM bridge: <b>Space</b> pause, <b>Shift+R</b> replay, <b>O</b> loop, <b>[ ]</b> speed.</p></div>
     <div><h3>The consoles of a room</h3><p><b>Library</b>: theory and intuition. <b>Experiments</b>: interactive simulations, change things and see what happens. <b>Quiz hall</b>: exam-style multiple choice. <b>Derivation desk</b>: show-that problems on paper. <b>Stations</b>: predict, watch, explain. <b>Fights</b>: calculations; afterwards a "What if?" explorer opens. <b>Boss gate</b>: a real old-exam problem on paper.</p>
-    <h3>How to use it</h3><p>Follow the <b>Guide</b>. Do the daily missions (T): they mix question types like the exam. Wrong answers come back as <b>respawns</b> after 1, 3, 7, 16 days. Your progress is saved in your <b>profile</b> (P).</p></div></div>`;
+    <h3>How to use it</h3><p>Follow the <b>Guide</b>. Do the daily missions (J): they mix question types like the exam. Wrong answers come back as <b>respawns</b> after 1, 3, 7, 16 days. Your progress is saved in your <b>profile</b> (P).</p></div></div>`;
 }
 // ================================================================ "look later again" pile (bookmarks, never timed)
 const pile = () => store.val('pile', {}) || {};
@@ -718,7 +718,7 @@ async function enterTowerFloor(spec) {
   set = buildCrypt(world, spec); inTowerFloor = true;
   player.flying = false; player.bounds = set.bounds; player.enabled = true; player.teleport(0, set.start, 0, 0);
   $('region').textContent = 'The Tower'; $('room-title').textContent = spec.title; $('sources').textContent = '';
-  $('hint').textContent = 'WASD walk · E or click a door · Q leave the floor · U the tower · B formulas';
+  $('hint').textContent = 'WASD walk · E or click a door · Q leave the floor · T the tower · B formulas';
   updateBar(); refresh();
   return set;
 }
@@ -1345,7 +1345,7 @@ function onKey(e) {
     if (current && !(runner && !runner.finished)) { closePanel(); return; }
   }
   if (e.code === 'Escape' && tower?.modalOpen()) { tower.closeModal(); return; }
-  if (e.code === 'KeyU' && !tut && !current && tower) { overlay === 'tower' ? closeOverlay() : openOverlay('tower'); return; }
+  if ((e.code === 'KeyT' || e.code === 'KeyU') && !tut && !current && tower) { overlay === 'tower' ? closeOverlay() : openOverlay('tower'); return; } // T: the tower (U kept as an alias)
   if (e.code === 'KeyH' && !tut && !current && hub) { if (overlay === 'hub' && hub.view() === 'spread') closeOverlay(); else openOverlay('hub'); return; } // H: the hub (from anywhere)
   if (e.code === 'KeyQ' && !tut && !current && inTowerFloor && !overlay) { tower.endRun('left'); return; }
   if (tower?.modalOpen()) return;
@@ -1356,7 +1356,7 @@ function onKey(e) {
   if ((e.code === 'KeyR' && !e.shiftKey || e.code === 'KeyG') && !tut && !current && campaign) { closeOverlay(true); campaign.startRun(); return; } // R: today's run (G still works)
   if (e.code === 'KeyV' && !tut && !current) { overlay === 'pile' ? closeOverlay() : openOverlay('pile'); return; } // V: the last practice place you used
   if (e.code === 'KeyX' && !tut && !current) { overlay === 'exam' ? closeOverlay() : openOverlay('exam'); return; }
-  if (e.code === 'KeyT' && !tut && !current) { overlay === 'missions' ? closeOverlay() : openOverlay('missions'); return; }
+  if (e.code === 'KeyJ' && !tut && !current) { overlay === 'missions' ? closeOverlay() : openOverlay('missions'); return; }
   if (e.code === 'KeyM' && e.shiftKey && !tut && !current) { overlay === 'map' ? closeOverlay() : openOverlay('map'); return; } // Shift+M: map
   if (e.code === 'KeyM' && !tut && !current) { overlay === 'hub' ? closeOverlay() : openOverlay('hub'); return; } // M: the hub (it replaced the menu)
   if (e.code === 'KeyB' && !tut) { toggleCodex(); return; }

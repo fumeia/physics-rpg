@@ -155,7 +155,7 @@ for (const [name, opts] of [['sideways', phone], ['upright', upright]]) {
 // ---- seeded profile on a desktop: quick session, week, missions
 let p = await open(desk, seeded);
 const ids = await p.evaluate(() => window.__game.quickIds()); ck(`quick session starts with the due respawns, most overdue first (${ids})`, ids[0] === 'qm-tunnel-L1' && ids[1] === 'qm-wm-Q1' && ids.length <= 3);
-await p.keyboard.press('KeyT'); await p.waitForTimeout(400);
+await p.keyboard.press('KeyJ'); await p.waitForTimeout(400);
 const mis = await p.evaluate(() => document.getElementById('ov-body').innerText);
 ck('missions: streak 4 and freeze ready', mis.includes('Streak: 4 days') && mis.includes('Weekly freeze ready'));
 ck('missions: no daily goal bar any more', !mis.includes('Daily goal'));
@@ -186,18 +186,18 @@ await p.evaluate(() => document.querySelector('.cp-suit[data-tab="log"]').click(
 const td2 = await p.evaluate(() => document.getElementById('ov-body').innerText);
 ck('Today: an exercise finished a moment ago shows up (passed, +15 XP), a failed one too', td2.includes('+15 XP') && td2.includes('+50 XP') && /3 exercises/.test(td2) && /2 to retry/.test(td2));
 ck('Today: clicking an exercise opens it', await (async () => { await p.evaluate(() => document.querySelector('[data-todayopen="qm-wm-L2"]').click()); await p.waitForTimeout(700); return p.evaluate(() => window.__game.state().panelOpen); })());
-await p.evaluate(() => window.__game.close()); await p.keyboard.press('KeyT'); await p.waitForTimeout(400);
+await p.evaluate(() => window.__game.close()); await p.keyboard.press('KeyJ'); await p.waitForTimeout(400);
 ck('Missions screen links to it with the numbers', await p.evaluate(() => { const t = document.getElementById('ov-body').innerText; return t.includes('Done today: 3 exercises') && !!document.getElementById('msn-today'); }));
 await p.context().close();
 
 // ---- streak saved only by the freeze (last mission two days ago)
 p = await open(desk, { ...seeded, streak: { last: day(-2), count: 6 }, missions: {} });
-await p.keyboard.press('KeyT'); await p.waitForTimeout(400);
+await p.keyboard.press('KeyJ'); await p.waitForTimeout(400);
 const fz = await p.evaluate(() => document.getElementById('ov-body').innerText);
 ck('missed day: streak 6 still alive, with a warning that only the freeze keeps it', fz.includes('Streak: 6 days') && fz.includes('only your weekly freeze'));
 await p.context().close();
 p = await open(desk, { ...seeded, streak: { last: day(-3), count: 6 }, missions: {} });
-await p.keyboard.press('KeyT'); await p.waitForTimeout(400);
+await p.keyboard.press('KeyJ'); await p.waitForTimeout(400);
 ck('two missed days: streak is gone', (await p.evaluate(() => document.getElementById('ov-body').innerText)).includes('Streak: 0 days'));
 await p.context().close();
 

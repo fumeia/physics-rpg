@@ -31,7 +31,7 @@ ck(`PC: W walks (${Math.hypot(p1[0] - p0[0], p1[2] - p0[2]).toFixed(2)} m)`, Mat
 // every shortcut
 await key(p, 'KeyB'); ck('PC: B opens the formulas', (await st(p)).codex); await key(p, 'KeyB'); ck('PC: B closes them', !(await st(p)).codex);
 await key(p, 'KeyM'); ck('PC: M opens the hub', await p.evaluate(() => window.__game.hub.isOpen())); await key(p, 'Escape'); await key(p, 'Shift+KeyM'); ck('PC: Shift+M opens the map', (await st(p)).overlay === 'map'); await key(p, 'Escape'); ck('PC: Esc closes it', (await st(p)).overlay === null);
-await key(p, 'KeyT'); ck('PC: T opens the missions (freeze, quick button, no daily goal)', await p.evaluate(() => { const t = document.getElementById('ov-body').innerText; return !t.includes('Daily goal') && t.includes('Weekly freeze ready') && !!document.getElementById('quick-go'); })); await key(p, 'Escape');
+await key(p, 'KeyJ'); ck('PC: J opens the missions (freeze, quick button, no daily goal)', await p.evaluate(() => { const t = document.getElementById('ov-body').innerText; return !t.includes('Daily goal') && t.includes('Weekly freeze ready') && !!document.getElementById('quick-go'); })); await key(p, 'Escape');
 await key(p, 'KeyV'); ck('PC: V opens a practice place', await p.evaluate(() => !!document.querySelector('#study-body'))); await key(p, 'Escape');
 await key(p, 'KeyC'); await p.evaluate(() => document.querySelector('.cp-suit[data-tab="log"]').click()); await p.waitForTimeout(300); ck('PC: C opens the ledger, its Log has the week (Progress per course)', (await p.evaluate(() => document.getElementById('ov-body').innerText)).includes('Progress per course')); await key(p, 'Escape');
 await key(p, 'KeyX'); ck('PC: X opens the exam hall', (await st(p)).overlay === 'exam'); await key(p, 'Escape');
@@ -64,7 +64,7 @@ ck('PC: the Nexus room card scrolls with the mouse wheel', scrolled); await p.co
 // light theme on the PC
 p = await open(1280, 800, '?test=1', seeded, 'light');
 ck('PC light: light grey page, 3D view has its own light palette (no invert), dark text', await p.evaluate(() => getComputedStyle(document.body).backgroundColor === 'rgb(238, 242, 247)' && !getComputedStyle(document.getElementById('view')).filter.includes('invert') && getComputedStyle(document.getElementById('hud')).color !== 'rgb(255, 255, 255)'));
-await key(p, 'KeyT'); await p.screenshot({ path: '/tmp/shots/pc-light-missions.png' }); await key(p, 'Escape');
+await key(p, 'KeyJ'); await p.screenshot({ path: '/tmp/shots/pc-light-missions.png' }); await key(p, 'Escape');
 await p.evaluate(() => window.__game.loadRoom('astrophysics', 'photometry-radiation')); await p.waitForTimeout(700); await p.evaluate(() => document.getElementById('tut')?.style.display !== 'none' && document.getElementById('tut-skip')?.click());
 await p.evaluate(() => window.__game.open('lab-astro-blackbody')); await p.waitForTimeout(900); await p.screenshot({ path: '/tmp/shots/pc-light-lab.png' });
 await p.context().close();

@@ -59,7 +59,10 @@ export function createTutorial(ctx) {
     { id: 'end', title: 'Ready', target: null, setup: () => ctx.openHub('spread'),
       html: '<p>That is the game: climb the towers, clear the stops, take the bounties, come back to the Camp. Your real progress is back as it was.</p><p class="tt-small">Replay this any time: gear, <i>Play the tutorial</i>.</p>' },
   ];
-  function onKey(e) { if (!on) return; if (['KeyT', 'KeyJ', 'KeyH'].includes(e.code) && !/INPUT|TEXTAREA/.test(e.target?.tagName || '')) keysSeen.add(e.code); }
+  function onKey(e) { if (!on) return;
+    // Esc closes what is open on top first (a popup, the card panel, an overlay); with nothing else open it ends the tutorial
+    if (e.code === 'Escape' && !document.querySelector('.tw-modal') && document.getElementById('side')?.classList.contains('hidden') !== false && document.getElementById('overlay')?.style.display === 'none' && document.getElementById('cx')?.classList.contains('hidden') !== false) { e.preventDefault(); e.stopPropagation(); end(true); return; }
+    if (['KeyT', 'KeyJ', 'KeyH'].includes(e.code) && !/INPUT|TEXTAREA/.test(e.target?.tagName || '')) keysSeen.add(e.code); }
   function build() {
     card = document.createElement('div'); card.id = 'tt'; card.setAttribute('role', 'dialog'); card.setAttribute('aria-live', 'polite');
     hl = document.createElement('div'); hl.id = 'tt-hl'; document.body.append(hl, card);
@@ -67,7 +70,7 @@ export function createTutorial(ctx) {
   }
   function render() {
     const s = STEPS[i], last = i === STEPS.length - 1, waiting = s.wait && !ok;
-    card.innerHTML = ctx.M(`<div class="tt-top"><span class="tt-n">${i + 1} / ${STEPS.length}</span><button class="tt-skip" data-tt="skip">skip the tutorial</button></div>
+    card.innerHTML = ctx.M(`<div class="tt-top"><span class="tt-n">${i + 1} / ${STEPS.length}</span><span class="tt-tr"><button class="tt-skip" data-tt="skip">skip the tutorial</button><button class="tt-x" data-tt="skip" title="Close the tutorial (Esc)" aria-label="Close the tutorial">×</button></span></div>
       <h3>${s.title}</h3>${s.html}${ok && s.wait ? `<p class="tt-ok">${ic('check')} Done!</p>` : ''}
       <div class="tt-nav">${i > 0 && !last ? `<button class="tt-btn" data-tt="back">${ic('again')} Back</button>` : '<span></span>'}${s.auto && waiting ? `<button class="tt-btn" data-tt="show">${ic('play')} Show me</button>` : ''}<button class="tt-btn gold" data-tt="next" ${waiting ? 'disabled title="Do it first, or press Show me"' : ''}>${last ? 'Finish' : 'Next'} ${ic('play')}</button></div>`);
   }

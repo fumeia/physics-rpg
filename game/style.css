@@ -1448,3 +1448,11 @@ body.tt-on .tw-modal .tw-mcard { max-height: calc(100vh - 330px); }
 @media (max-width: 620px) { .battle { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 /* a card the old exams rarely ask (topics.js RELEVANCE 'low') */
 .tag.lowrel { color: var(--muted, #8a7f6a); font-size: 12px; vertical-align: middle; margin-left: 8px; white-space: nowrap; }
+/* the × of every tower popup (bounty, stops, duels) and of the tutorial card: the same square close as the card panel's #close */
+.tw-mcard { position: relative; }
+.tw-mx, #tt .tt-x { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; background: transparent; border: 2px solid var(--tw-ink, #1b1b1b); color: var(--tw-ink, #1b1b1b); font: 400 26px/1 var(--f-title, Cinzel, serif); border-radius: 0; cursor: pointer; }
+.tw-mx { position: absolute; top: 8px; right: 8px; z-index: 2; }
+.tw-mx:hover, #tt .tt-x:hover { background: rgba(0, 0, 0, .08); }
+.tw-mcard > .tw-mhead { padding-right: 44px; }
+#tt .tt-tr { display: inline-flex; align-items: center; gap: 12px; }
+#tt .tt-x { width: 34px; height: 34px; font-size: 22px; }

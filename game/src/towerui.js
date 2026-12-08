@@ -343,7 +343,14 @@ export function createTower(ctx) {
       const me = modal; setTimeout(() => { if (modal !== me) return; closeModal(); go(); }, hit ? 900 : 1900); // not when something else (the tutorial, a stop) replaced it
     }));
   }
-  function openModal(html, cls = '') { closeModal(); modal = document.createElement('div'); modal.className = `tw-modal ${cls}`; modal.innerHTML = `<div class="tw-mcard">${ctx.M(html)}</div>`; document.body.appendChild(modal); ctx.onModal?.(true); return modal; }
+  // every tower popup (bounty steps, mode stops, duels and their rune pick, ambushes, the oracle) has a × in its top-right corner,
+  // closes with Esc (main.js) and with a click on the dimmed backdrop around the card
+  function openModal(html, cls = '') {
+    closeModal(); modal = document.createElement('div'); modal.className = `tw-modal ${cls}`;
+    modal.innerHTML = `<div class="tw-mcard"><button class="tw-mx" type="button" title="Close (Esc)" aria-label="Close">×</button>${ctx.M(html)}</div>`;
+    const me = modal; me.addEventListener('click', (ev) => { if (modal !== me) return; if (ev.target === me || ev.target.closest('.tw-mx')) closeModal(); });
+    document.body.appendChild(modal); ctx.onModal?.(true); return modal;
+  }
   function closeModal() { if (modal) { modal.remove(); modal = null; ctx.onModal?.(false); setTimeout(() => { if (!modal) syncDoors(); }, 0); } }
 
   // ---- results of the cards: unseal doors, hearts, XP, keys

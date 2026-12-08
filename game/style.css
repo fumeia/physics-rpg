@@ -1317,3 +1317,6 @@ body.p-side:not(.touch) .tw-htr { right: calc(min(560px, 100vw) + 24px); }
 @media (max-width: 1100px) { body.p-side:not(.touch) .tw-htl { max-width: calc(100vw - min(560px, 100vw) - 300px); } body.p-side:not(.touch) .tw-htl b { font-size: 24px; } }
 /* the foe's subtitle (kind, elite, rematch) wraps instead of being cut off */
 .bt-name span, .bt-foe .bt-name span { white-space: normal; overflow: visible; text-overflow: clip; max-width: 100%; line-height: 1.25; }
+@media (max-width: 640px) { .xpfloat, html[data-theme=light] .xpfloat { font-size: 16px; padding: 3px 7px; box-shadow: 2px 2px 0 rgba(0,0,0,.45); } }
+/* the hub header keeps a free line under "N days to the exam" for the +XP pop (feedback.js places it there when the title row is full) */
+@media (min-width: 641px) { .hb-title { padding-bottom: 38px; } .hb-top { align-items: start; } .hb-next, .hb-tools { margin-top: 6px; } }

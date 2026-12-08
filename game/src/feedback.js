@@ -27,11 +27,12 @@ export const sfx = {
 // floating "+N XP": it lands next to the level / XP readout of the screen you are on (hub title, tower top bar, room HUD) and
 // never on a button or on the readout itself. Each candidate spot is checked with the pop's whole travel path against every
 // visible control; the first free one wins, else the first free spot of a coarse scan of the upper screen.
+const textBox = (e) => { const g = document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect(); }; // the text itself, not its block
 const shown = (e) => { const st = getComputedStyle(e); if (st.display === 'none' || st.visibility === 'hidden') return null; const r = e.getBoundingClientRect(); return r.width && r.height && r.bottom > 0 && r.top < innerHeight ? r : null; };
 function obstacles() {
   const out = [];
   for (const e of document.querySelectorAll('button, a[href], input, select, textarea, .hud-btn, #xp, .tw-lv, .hb-title b, .hb-title span, #reviews.review')) {
-    const r = shown(e); if (!r) continue;
+    let r = shown(e); if (!r) continue; if (e.closest('.hb-title')) r = textBox(e);
     const h = document.elementFromPoint(Math.min(innerWidth - 1, Math.max(0, r.left + r.width / 2)), Math.min(innerHeight - 1, Math.max(0, r.top + r.height / 2)));
     if (h && !e.contains(h) && !h.contains(e)) continue; // covered by a panel: not visible, not in the way
     out.push(r);
@@ -44,11 +45,11 @@ export function floatXp(n) {
   el.style.visibility = 'hidden'; el.style.left = '0px'; el.style.top = '0px'; document.body.appendChild(el);
   const w = el.offsetWidth, h = el.offsetHeight, $ = (q) => document.querySelector(q), c = [];
   const hub = $('#hub'), tower = $('#tower');
-  if (hub && shown(hub)) { for (const q of ['.hb-title span', '.hb-title b']) { const t = $(q), r = t && shown(t); if (r) c.push([r.right + 16, r.top + r.height / 2 - h / 2, -8]); } }
+  if (hub && shown(hub)) { const sp = $('.hb-title span'), r = sp && shown(sp) && textBox(sp); if (r) c.push([r.right + 14, r.top + 1, 0], [r.left, r.bottom + 5, 0]); }
   else if (tower && shown(tower)) { const lv = $('.tw-lv'), r = lv && shown(lv); if (r) c.push([r.left, r.bottom + 14, 22], [r.right + 14, r.top, 0]); }
   else { const xp = $('#xp'), bar = $('#hud .tr'), r = xp && shown(xp), b = bar && shown(bar); if (r && b) c.push([r.left + r.width / 2 - w / 2, b.bottom + 10, 28], [b.left - w - 14, b.top + b.height / 2 - h / 2, 0]); }
   c.push([innerWidth / 2 - w / 2, innerHeight * 0.3, -30]);
-  const obs = obstacles(), hit = (x, y, dy) => { const a = { l: x - 4, r: x + w + 4, t: Math.min(y, y + dy) - 4, b: Math.max(y, y + dy) + h + 4 };
+  const obs = obstacles(), hit = (x, y, dy) => { const a = { l: x - 2, r: x + w + 2, t: Math.min(y, y + dy) - 2, b: Math.max(y, y + dy) + h + 2 };
     return a.l < 0 || a.t < 0 || a.r > innerWidth || a.b > innerHeight || obs.some((o) => a.l < o.right && o.left < a.r && a.t < o.bottom && o.top < a.b); };
   let pick = c.find(([x, y, dy]) => !hit(x, y, dy));
   for (let y = 70; !pick && y < innerHeight * 0.6; y += 24) for (let x = innerWidth / 2 - w / 2, k = 0; !pick && k < 12; k++) { const xx = x + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 60; if (!hit(xx, y, -20)) pick = [xx, y, -20]; }

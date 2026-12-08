@@ -76,6 +76,10 @@ ck('played-through quest stops and "I did it" tick their stops', await p.evaluat
 await p.click('#cp-start'); await p.waitForTimeout(700);
 ck('the run opens its first exercise with a progress bar of the whole run', await p.evaluate(() => /Today’s run: \d+ of \d+ stops done/.test(document.querySelector('.pilebar')?.innerText || '')), await p.evaluate(() => document.querySelector('.pilebar')?.innerText));
 ck('the exercise is a fight: enemy with HP and your focus', await p.evaluate(() => !!document.querySelector('.battle .bt-hp') && !!document.querySelector('.battle .bt-fo')));
+// regression: a combo pop ("critical hit · combo ×3 · +1 focus") must not blow the bar up into a half-panel frame with FOCUS set vertically
+{ const r = await p.evaluate(() => { const b = document.querySelector('.battle'); b.querySelector('.bt-combo').textContent = 'combo \u00d73'; const pp = b.querySelector('.bt-pop'); pp.textContent = 'critical hit \u00b7 combo \u00d73 \u00b7 +1 focus'; pp.className = 'bt-pop crit go';
+    const w = (s) => b.querySelector(s).getBoundingClientRect(); return { h: b.getBoundingClientRect().height, foe: w('.bt-foe').width, you: w('.bt-you').width, fv: w('.bt-you .bt-name b').height }; });
+  ck('after a combo the battle bar stays one compact row', r.h < 140 && r.foe > 120 && r.you > 120 && r.fv < 40, JSON.stringify(r)); }
 for (const id of encs) { await p.evaluate((x) => window.__game.finish(x, true, 10), id); await p.waitForTimeout(120); }
 await p.evaluate(() => window.__game.close()); await p.waitForTimeout(1300); await p.keyboard.press('Escape');
 { const t = await todayCard(); ck('the hub Today card counts the stops (run done)', /run done/i.test(t), t); }

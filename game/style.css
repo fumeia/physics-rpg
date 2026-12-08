@@ -1433,3 +1433,16 @@ body.tt-on .tw-modal .tw-mcard { max-height: calc(100vh - 330px); }
    specific than the old #side.max and only shifted the panel to the left edge */
 #side.max, html[data-theme=light] #side.max, body.touch #side.max, #cx.max, html[data-theme=light] #cx.max, body.touch #cx.max { top: 0 !important; bottom: 0 !important; left: 0 !important; right: 0 !important; width: 100% !important; max-width: none !important; height: auto !important; border-left: 0 !important; border-right: 0 !important; border-radius: 0; box-shadow: none !important; z-index: 12 !important; }
 #side.max #panel, #cx.max > *:not(button) { max-width: 960px; margin-left: auto; margin-right: auto; }
+/* the battle bar stays one compact row (foe + HP | combo | focus). The "critical hit · combo ×3 · +1 focus" pop used to sit in the
+   auto-width middle column and squeezed the two sides to a letter's width (FOCUS set vertically, a half-panel-high frame). Now the
+   middle column is capped, the pop floats as a tag under the bar, and nothing in the bar breaks words anywhere. */
+.battle { grid-template-columns: minmax(0, 1.4fr) minmax(0, 110px) minmax(150px, 1fr); overflow-wrap: normal; word-break: normal; }
+.battle .bt-foe, .battle .bt-you { min-width: 0; }
+.bt-mid { min-width: 0; position: static; }
+.bt-combo { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bt-pop { position: absolute; left: 0; right: 0; top: calc(100% + 4px); min-height: 0; text-align: center; white-space: nowrap; pointer-events: none; z-index: 4; }
+.bt-pop > * { display: inline; }
+.bt-pop.go { display: block; } .bt-pop:not(.go) { display: none; }
+.bt-pop.go { width: max-content; max-width: 100%; margin: 0 auto; padding: 3px 10px; background: #f3e9d2 !important; color: #8a5600 !important; border: 2px solid #1b1b1b; box-shadow: 3px 3px 0 rgba(0,0,0,.3); font: 700 14px var(--f-title); letter-spacing: .04em; }
+.bt-pop.go.hit { color: #2a6b3a !important; } .bt-pop.go.hurt { color: #9b2335 !important; }
+@media (max-width: 620px) { .battle { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }

@@ -268,3 +268,29 @@ Earlier feedback on the mockups (in `docs/mockups/`):
   `8-room-hud-question`, `9-hub-phone`, `9b-hub-phone-yard`, `10-light-battle`, `11-light-ledger`, plus the XP proofs `xp-1` … `xp-7`.
 - **Open:** the hub name / "Nobel Candidate" card / courtyard stay for the next phase as agreed; 3D room canvases (room signs, posters)
   keep their own neon palettes; the known `guides.json` / `private/ch7` 404s still fail the "no page errors" checks.
+
+## Phase 5 progress log (2026-12-08): the Camp, the Logbook, practice modes as quest steps, the playable tutorial
+
+- **Hub → Camp** in every visible text (header, top-bar button, page back buttons, key hints, help, room menu, tower ✕ tooltip). Code
+  identifiers (`hub`, `#hub`, `data-hb`) stay.
+- **Logbook** replaces "Nobel Candidate": level plate and open book, streak / study time today / hearts / relics, the rank as a small
+  italic line (`logbookCard` in `hub.js`). Click opens the ledger's Stats suit.
+- **Practice modes are quest steps** (`src/quests.js`, pure): 17 modes, pools per topic from real content (`buildPools`, via the topics
+  API), `floorChain` turns a floor into doors + mode stops (signboard → drill dummy → swarm → units trap → … → shrine → forge/runes →
+  altar → oracle → duels), a stop is skipped when its mode has nothing for the topic. Stops are doors in the crypt (`tw-stop`), count in
+  the HUD ("N of M stops cleared"), the floor %, the clear, and pay XP. The tower floor card shows the chain (`questChain`).
+  Old → new: courtyard place → quest stop (drills → drill dummy, units → units trap, feynman → shrine, calib → oracle, forge → anvil,
+  derivs → altar, mistakes → graveyard, pile → well, mix → cauldron, fermi/sheets/labs → their card sorts, exam → crown).
+- **Bounties:** 9 templates, each 2–3 modes across topics (`buildBounties`), three a day on the Camp's bounty board.
+- **Today's run interleaves** a quest stop after every second card (max 3), played in place; the mock exam is a mode stop.
+- **Echoes and ambushes** draw first from the floor topic's units, blitz, limit drills and runes.
+- **Free practice** is a small row under the board; each place names the floor quest or bounty that uses it.
+- **Playable tutorial** (`src/tutorial.js`, 16 steps) in a store sandbox (nothing saved, progress restored on end/skip): Camp → tower →
+  floor → door/E → card → a wrong answer costs a heart → signboard/free hint → weakness rune → a units-trap stop → bounty board → boss
+  timer → assist levels → Codex/B → Logbook → T/J/H. Gold highlight on the real element, "Show me" does a step, auto-advance when done.
+  Settings checkbox "Play the tutorial"; also on first launch; `?tour=1`.
+- **Minor:** room signs and hall labels in the tarot palette (`TAROT` in `mathtex.js`); the Camp scrolls instead of squeezing cards on
+  short screens; toasts sit at the bottom while a page is open; a rune-pick timer no longer closes a modal that replaced it.
+- **Tests:** `quest-mix-check` (1199 checks), `tutorial-smoke` (new), hub/tower/extras/campaign-smoke updated; progress and xp-overlap pass.
+- **Screenshots** (`docs/shots/camp/`, 2x): `1-camp`, `2-logbook-opened`, `3a-floor-quest-chain`, `3b-floor-quest-in-the-crypt`,
+  `3c-mode-stop-drills`, `4-bounty`, `5a`–`5e` tutorial steps, `6-settings-tutorial-checkbox`.

@@ -180,7 +180,7 @@ await page.keyboard.press('Escape');
 await page.evaluate(() => document.getElementById('debug-due').click());
 check('respawn shows as due', (await text('#reviews')) === 'Respawns due: 1');
 await page.evaluate(() => window.__game.teleport(-12.5, 7.6, Math.PI / 2, 0)); await page.waitForTimeout(300);
-check('portal prompt', /review portal/i.test((await state()).prompt));
+check('portal prompt', /review portal/i.test((await state()).prompt), JSON.stringify(await state()).slice(0, 400));
 await page.keyboard.press('KeyE');
 check('portal opens the failed encounter', await waitFor(() => !!document.querySelector('.opt')));
 await page.keyboard.press('Escape');

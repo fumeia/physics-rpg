@@ -282,23 +282,43 @@ export function createCampaign(ctx) {
     return { v: 2, date: todayStr(), minutes, stops: r.stops, est: r.minutes, startedAt: 0, xp0: store.xp, m0: masteryAll(), n: (() => { const pr = store.val('run', null); return pr?.date === todayStr() ? (pr.n || 1) + (pr.summarized ? 1 : 0) : 1; })() };
   }
   // ---- groundwork: a card that needs earlier material first is parked; its groundwork takes its place in the run
-  // "Not today": a stop you do not have the energy for is swapped for a lighter card; the card is skipped by the planner for two
-  // days and then comes back (never failed, never removed, no XP lost)
-  const SNOOZE_DAYS = 2, today0 = () => Math.floor(Date.now() / 86400000);
+  // "Not today": a stop you do not have the energy (or time) for is swapped for a lighter card; the card is moved to tomorrow:
+  // left out of any further run today, and tomorrow's run starts with it (never failed, never removed, no XP lost)
+  const SNOOZE_DAYS = 1, today0 = () => Math.floor(Date.now() / 86400000);
   const snoozed = () => ({ ...(store.val('snoozed', {}) || {}) });
   const snoozedNow = (id) => { const d = snoozed()[id]; return Number.isFinite(d) && today0() - d < SNOOZE_DAYS; };
   function notToday(i) {
     const r = run(), s = r.stops[i]; if (!s) return null;
-    const sz = snoozed(); sz[s.id] = today0(); for (const [k, d] of Object.entries(sz)) if (today0() - d >= SNOOZE_DAYS) delete sz[k]; store.setVal('snoozed', sz);
+    const sz = snoozed(); sz[s.id] = today0(); carryAdd(s); for (const [k, d] of Object.entries(sz)) if (today0() - d >= SNOOZE_DAYS) delete sz[k]; store.setVal('snoozed', sz);
     const inRun = new Set(r.stops.map((x) => x.id)), ok = (id) => id && !inRun.has(id) && !cleared(id) && !ctx.isLockedId(id) && !snoozedNow(id) && ctx.encIndex.has(id);
     const t = topicOf(s.id), light = (tt) => tt ? [...tt.theory, ...lowLast(tt.practice.filter((id) => !ctx.encIndex.get(id)?.enc?.sheet)), ...tt.reading] : [];
     // lighter first: a theory card or a short practice card of the same topic, then the same from the nearest topics of the course
     let alt = light(t).find(ok);
     if (!alt && t) for (const tt of (TC()[t.course] || []).filter((x) => x.key !== t.key).sort((a, b) => Math.abs(a.n - t.n) - Math.abs(b.n - t.n))) { alt = light(tt).find(ok); if (alt) break; }
-    if (alt) { const at = topicOf(alt); r.stops[i] = { id: alt, kind: ctx.encIndex.get(alt).enc.type === 'lesson' ? 'theory' : 'extra', course: at?.course || s.course, min: s.min, why: `Not today for the other one: a lighter card${at ? ` on ${at.label}` : ''} instead (the skipped one comes back in ${SNOOZE_DAYS} days)` }; }
+    if (alt) { const at = topicOf(alt); r.stops[i] = { id: alt, kind: ctx.encIndex.get(alt).enc.type === 'lesson' ? 'theory' : 'extra', course: at?.course || s.course, min: s.min, why: `Not today for the other one: a lighter card${at ? ` on ${at.label}` : ''} instead (the other one moves to tomorrow)` }; }
     else r.stops.splice(i, 1);
     r.est = r.stops.reduce((a, y) => a + (y.min || 0), 0); store.setVal('run', r);
     return alt;
+  }
+  // carry-over: cards moved with "Not today", and cards of an earlier day's run that you opened or failed but did not pass, open
+  // the next run (first stops), so an exam problem you did not finish is there again tomorrow
+  const carried = () => ({ ...(store.val('carry', {}) || {}) });
+  function carryAdd(s, why = 'moved', day = today0()) { if (!s || s.action || s.mode) return; const c = carried(); c[s.id] = { kind: s.kind, course: s.course, min: s.min, why, day }; store.setVal('carry', c); }
+  function touch(id) { const r = store.val('run', null); if (!r || !r.stops?.some((x) => x.id === id)) return; r.touched = { ...(r.touched || {}), [id]: Date.now() }; store.setVal('run', r); }
+  function withCarry(fresh, old) {
+    // an earlier day's run: its stops you opened or failed but did not pass count as unfinished
+    if (old && old.date !== todayStr() && old.stops) for (const x of old.stops) { if (x.action || x.mode || cleared(x.id)) continue;
+      const failed = store.activityOn(old.date).some((a) => a.id === x.id && !a.ok); if (old.touched?.[x.id] || failed) carryAdd(x, failed ? 'failed' : 'started', today0() - 1); }
+    const c = carried(), keep = {}, lead = [];
+    for (const [id, v] of Object.entries(c)) {
+      if (cleared(id) || !ctx.encIndex.has(id)) continue; // passed in the meantime: done with it
+      if (v.day >= today0()) { keep[id] = v; continue; } // moved today: it opens tomorrow's run, not a second run today
+      if (fresh.stops.some((x) => x.id === id)) fresh.stops = fresh.stops.filter((x) => x.id !== id);
+      lead.push({ id, kind: v.kind || 'sheet', course: v.course, min: v.min || 20, why: v.why === 'moved' ? 'You moved it here yesterday ("Not today"): it opens today\u2019s run' : v.why === 'failed' ? 'Carried over: you tried it yesterday and it did not work out yet' : 'Carried over: you started it yesterday and did not finish it' });
+    }
+    store.setVal('carry', keep);
+    if (lead.length) { fresh.stops = [...lead, ...fresh.stops]; fresh.est = fresh.stops.reduce((a, y) => a + (y.min || 0), 0); }
+    return fresh;
   }
   const parked = () => ({ ...(store.val('parked', {}) || {}) });
   const preStop = (id, title) => { const e = ctx.encIndex.get(id)?.enc; return { id, kind: 'pre', min: estMin(e), why: `Groundwork for \u201c${title}\u201d: the earlier part it builds on` }; };
@@ -323,7 +343,7 @@ export function createCampaign(ctx) {
       <p class="src">A parked card comes back into a run by itself once its groundwork is passed.${(store.val('unclear', []) || []).length ? ' Cards you marked as badly explained are kept in a list (flag <code>unclear</code>); tell Claude in a session, and they get rewritten.' : ''}</p></div>`;
   }
   function run() {
-    let r = store.val('run', null); if (!r || r.date !== todayStr()) { r = freshRun(); r.n = 1; store.setVal('run', r); return r; }
+    let r = store.val('run', null); if (!r || r.date !== todayStr()) { const old = r; r = withCarry(freshRun(), old); r.n = 1; store.setVal('run', r); return r; }
     // a run not started yet whose new material is already dealt with (e.g. missed and now scheduled for review): plan it again
     if (!r.startedAt && !r.summarized && r.stops.some((s) => ['read', 'theory', 'sheet'].includes(s.kind) && cleared(s.id))) { r = { ...freshRun(r.minutes > 0 ? runMinutes() : undefined), n: r.n || 1 }; store.setVal('run', r); }
     // a run planned before core mode (version 2: script, sheets, old exams; reading parts) with nothing done yet: plan it again
@@ -358,7 +378,7 @@ export function createCampaign(ctx) {
     const nextOpen = (from) => st.findIndex((x, k) => k >= from && x === 'open' && !isBonus(r.stops[k]));
     let i = nextOpen(0); if (i < 0) { ctx.openCampaign(); return; } if (skipId && r.stops[i]?.id === skipId) { const j = nextOpen(i + 1); if (j >= 0) i = j; }
     const nx = r.stops[i]; if (nx.action) { doAction(nx, true); return; }
-    ctx.openQueue(r.stops.filter((s) => !s.action && !s.optional).map((s) => s.id), `Today\u2019s run`, nx.id);
+    touch(nx.id); ctx.openQueue(r.stops.filter((s) => !s.action && !s.optional).map((s) => s.id), `Today\u2019s run`, nx.id);
   }
   function doAction(s, flow = false) { const r = run(); if (!r.startedAt) { r.startedAt = Date.now(); r.xp0 = store.xp; r.m0 = masteryAll(); } r.acted = { ...(r.acted || {}), [s.id]: Date.now() }; store.setVal('run', r);
     if (s.mode && ctx.runMode) { // a quest stop: played in place; done when played through, then the run goes on (when walked with R / Start)
@@ -492,7 +512,7 @@ export function createCampaign(ctx) {
     const grades = Object.fromEntries(fightsToday().map((f) => [f.id, f.grade]));
     const foe = (id) => { const ref = ctx.encIndex.get(id); return ref ? spriteSvg(enemyOf(ref.enc, ref.course), 30) : ''; };
     const nodes = r.stops.map((s, i) => { const open = st[i] === 'open';
-      const skip = open && s.kind !== 'warmup' && !s.action && !/^(Due|Review|Respawn)/i.test(s.why || '') ? `<button class="cp-skip" data-nt="${i}" title="Not in the mood for this one: swap it for a lighter card. It is not failed; it comes back in two days.">Not today \u21b7</button>` : '';
+      const skip = open && s.kind !== 'warmup' && !s.action && !/^(Due|Review|Respawn)/i.test(s.why || '') ? `<button class="cp-skip" data-nt="${i}" title="Not in the mood for this one: move it to tomorrow (it opens tomorrow\u2019s run) and do a lighter card now. It is not failed.">Not today \u21b7</button>` : '';
       const fork = open && s.alt && ctx.encIndex.has(s.alt.id) ? `<button class="cp-alt" data-alt="${i}" title="Swap this stop for ${s.alt.back ? 'the safe one' : 'a harder one from the same room'}"><span class="cp-altk">${s.alt.back ? 'or go back to the safe stop' : `or take the risk · +${s.alt.bonus} XP`}</span><span class="cp-altt">${foe(s.alt.id)} ${esc(title(s.alt.id))}</span></button>` : '';
       return `<div class="cp-stop"><button class="cp-node ${s.kind} ${st[i]}${isBonus(s) ? ' bonus' : ''}${open && st.indexOf('open') === i ? ' next' : ''}${s.risk ? ' risk' : ''}" data-stop="${s.id}" title="${esc(s.why)}"><span class="cp-dot">${st[i] === 'done' ? (grades[s.id] || ic('check')) : st[i] === 'failed' ? ic('x') : open && !s.action ? foe(s.id) || ICON[s.kind] : ICON[s.kind]}</span><span class="cp-nk">${s.risk ? 'Risk · ' : ''}${isBonus(s) ? 'Bonus · ' : ''}${s.mode ? esc(ctx.modeName?.(s.mode) || KIND[s.kind]) : KIND[s.kind]}${s.course ? ` · ${cfg.courses[s.course]?.short || ''}` : ''}</span><span class="cp-nt">${s.action ? esc(s.why) : esc(title(s.id))}</span></button>${isBonus(s) && st[i] === 'started' ? `<button class="chip btn cp-bdone" data-bdone="${s.id}" title="Only when you really did it: opening it is not enough">${ic('check')} I did it</button>` : ''}${fork}${skip}</div>`; }).join('<span class="cp-link"></span>');
     const sum = complete && r.summarized ? `<p class="msg good">Run complete: ${st.filter((x) => x === 'done').length} of ${total} passed, ${r.xp1 - r.xp0 >= 0 ? '+' : '−'}${Math.abs(r.xp1 - r.xp0)} XP${r.bonus ? ` (risk bonus +${r.bonus})` : ''}${(r.m1 ?? 0) - (r.m0 ?? 0) > 0.05 ? `, mastery +${((r.m1 ?? 0) - (r.m0 ?? 0)).toFixed(1)} points` : ''}. ${st.includes('failed') ? 'The missed ones come back as respawns.' : ''}</p>${r.resonance ? `<p class="msg good">Resonance (+15 XP): <b>${esc(r.resonance.title)}</b> \u2014 two stops of this run are the same physics in two courses. <button class="link" data-reso="${r.resonance.a}">show the connection</button></p>` : ''}` : '';
@@ -596,10 +616,10 @@ export function createCampaign(ctx) {
     const ag = host.querySelector('#cp-again'); if (ag) ag.onclick = () => { newRun(runMinutes()); re(); };
     const un = host.querySelector('#cp-undo'); if (un) un.onclick = () => { if (undoNewRun()) { ctx.toast('Back to your finished run.'); ctx.onChange(); } re(); };
     host.querySelectorAll('[data-reso]').forEach((b) => (b.onclick = () => ctx.openConnection(b.dataset.reso)));
-    host.querySelectorAll('[data-stop]').forEach((b) => (b.onclick = () => { const r = run(); const as = r.stops.find((s) => s.id === b.dataset.stop && s.action); if (as) { doAction(as); return; } if (!r.startedAt) { r.startedAt = Date.now(); r.xp0 = store.xp; r.m0 = masteryAll(); store.setVal('run', r); } ctx.openQueue(r.stops.filter((s) => !s.action).map((s) => s.id), 'Today\u2019s run', b.dataset.stop); }));
+    host.querySelectorAll('[data-stop]').forEach((b) => (b.onclick = () => { const r = run(); const as = r.stops.find((s) => s.id === b.dataset.stop && s.action); if (as) { doAction(as); return; } if (!r.startedAt) { r.startedAt = Date.now(); r.xp0 = store.xp; r.m0 = masteryAll(); store.setVal('run', r); } touch(b.dataset.stop); ctx.openQueue(r.stops.filter((s) => !s.action).map((s) => s.id), 'Today\u2019s run', b.dataset.stop); }));
     host.querySelectorAll('[data-unpark]').forEach((b) => (b.onclick = () => { unpark(b.dataset.unpark); ctx.openQueue([b.dataset.unpark], 'pile', b.dataset.unpark); }));
     host.querySelectorAll('[data-bdone]').forEach((b) => (b.onclick = (ev) => { ev.stopPropagation(); const r = run(); r.bonusDone = { ...(r.bonusDone || {}), [b.dataset.bdone]: Date.now() }; store.setVal('run', r); re(); }));
-    host.querySelectorAll('[data-nt]').forEach((b) => (b.onclick = (ev) => { ev.stopPropagation(); const alt = notToday(+b.dataset.nt); ctx.toast?.(alt ? `${ic('coffee')} Swapped for a lighter card. The skipped one comes back in two days, nothing lost.` : `${ic('coffee')} Dropped from today\u2019s run. It comes back in two days, nothing lost.`, 3600); re(); }));
+    host.querySelectorAll('[data-nt]').forEach((b) => (b.onclick = (ev) => { ev.stopPropagation(); const alt = notToday(+b.dataset.nt); ctx.toast?.(alt ? `${ic('coffee')} Swapped for a lighter card. The other one moves to tomorrow and opens tomorrow\u2019s run, nothing lost.` : `${ic('coffee')} Moved to tomorrow: it opens tomorrow\u2019s run, nothing lost.`, 3600); re(); }));
     host.querySelectorAll('[data-alt]').forEach((b) => (b.onclick = () => { const r = run(), i = +b.dataset.alt, s = r.stops[i], a = s.alt; r.stops[i] = a.back ? { ...a.orig } : { ...s, id: a.id, kind: a.kind, min: a.min, bonus: a.bonus, risk: true, alt: { id: s.id, back: true, orig: { ...s } }, why: 'You took the risk: a harder problem from the same room, for bonus XP' }; r.est = r.stops.reduce((x, y) => x + y.min, 0); store.setVal('run', r); re(); }));
     host.querySelectorAll('[data-tower]').forEach((b) => (b.onclick = () => ctx.openTower?.(b.dataset.tower)));
     host.querySelectorAll('[data-rrstart]').forEach((b) => (b.onclick = () => { const c = b.dataset.rrstart, from = +(host.querySelector(`[data-rrfrom="${c}"]`)?.value || 1); store.setVal('reread', { ...rereadState(), [c]: { from, since: Date.now(), done: [] } }); replan(); re(); }));

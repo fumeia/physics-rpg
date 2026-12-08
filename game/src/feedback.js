@@ -28,8 +28,12 @@ export const sfx = {
 export function floatXp(n) {
   if (!n) return;
   const el = document.createElement('div'); el.className = `xpfloat ${n > 0 ? 'up' : 'down'}`; el.textContent = `${n > 0 ? '+' : '−'}${Math.abs(n)} XP`;
-  const anchor = document.getElementById('xp'), r = anchor?.getBoundingClientRect();
-  if (r && r.width) { el.style.left = `${r.left + r.width / 2}px`; el.style.top = `${r.bottom + 4}px`; } else { el.style.left = '50%'; el.style.top = '40%'; }
+  // with the hub open the HUD XP sits under the hub header (Walk/gear), so float from the hub's Stats card instead
+  const hub = document.getElementById('hub'), hubOn = hub && getComputedStyle(hub).display !== 'none';
+  const anchor = hubOn ? hub.querySelector('[data-hb="stats"]') : document.getElementById('xp'), r = anchor?.getBoundingClientRect();
+  if (hubOn && r && r.width) { el.style.left = `${r.left + r.width / 2}px`; el.style.top = `${r.top + r.height * 0.4}px`; }
+  else if (hubOn) { el.style.left = '50%'; el.style.top = '40%'; }
+  else if (r && r.width) { el.style.left = `${r.left + r.width / 2}px`; el.style.top = `${r.bottom + 4}px`; } else { el.style.left = '50%'; el.style.top = '40%'; }
   document.body.appendChild(el); setTimeout(() => el.remove(), 1400);
   if (n > 0) sfx.xp();
 }

@@ -96,7 +96,17 @@ Earlier feedback on the mockups (in `docs/mockups/`):
 - Light mode: keep it working; a parchment variant is fine.
 
 ## Inspiration
-(to be filled in during Phase 2)
+
+- **Project LRNJ / Slime Forest Adventure** (lrnj.com): in this retro RPG, monsters attack by throwing a character at you. You answer by typing it, and the fight happens while you walk around.
+  - Adopted **Ambushes**: walking the floor corridor can trigger short random encounters (quick quiz, unit or formula-recall items). They are weighted towards items you got wrong or that are due, which gives spaced repetition without opening a menu.
+  - Adopted **Speed = damage**: a fast correct answer on a quick item is a critical hit that gives bonus XP. Slow answers still count; you just don't get the crit. Exam problems are never sped up beyond the boss timer.
+- **Shujinkou** (Steam 1386630): a turn-based dungeon crawler. Grammar lessons sit on *Kanban signboards* scattered through the labyrinth, and a display toggle (English / Furigana / Japanese) scaffolds the difficulty. Enemies have elemental weaknesses.
+  - Adopted **Signboards**: the topic's theory and lesson cards are plaques on the corridor walls (Fog doors). Reading one lights a torch, and a lit plaque gives a free hint in that floor's fights.
+  - Adopted **Assist level**: a per-tower toggle with three levels.
+    - *Training*: formula sheet open and hints cheap.
+    - *Standard*.
+    - *Exam*: no formula sheet, hints cost hearts, and XP is doubled.
+  - Adopted **Weakness**: before a Duel or Boss, pick the governing principle or formula (a rune) from 3 options. Picking the right one is a "weakness hit" that gives bonus XP. This trains choosing the approach, a classic exam skill.
 
 ## Progress log
 (each phase appends what was done, and what was moved where)

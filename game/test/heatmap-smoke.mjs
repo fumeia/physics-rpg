@@ -15,7 +15,7 @@ await p.evaluate(([y]) => { const k = 'physics-rpg-v1', s = JSON.parse(localStor
   s.flags = { ...(s.flags || {}), active: { [y]: 2820 }, 'active-since': y, activeBy: { [y]: { 'qm|calc': 1800, 'solid-state|read': 1020 } }, activity: [{ t: Date.parse(y + 'T10:00:00'), id: 'qm-wm-L1', title: 'x', type: 'lesson', ok: true }, { t: Date.parse(y + 'T11:00:00'), id: 'qm-wm-Q1', title: 'y', type: 'quiz', ok: false }] };
   localStorage.setItem(k, JSON.stringify(s)); }, [y]);
 await p.reload(); await p.waitForFunction(() => !!window.__game);
-await p.evaluate(() => document.getElementById('tut-skip')?.click()); await p.keyboard.press('KeyC'); await p.waitForTimeout(500); await p.evaluate(() => document.getElementById('cp-setup-ok')?.click()); await p.waitForTimeout(600);
+await p.evaluate(() => document.getElementById('tut-skip')?.click()); await p.keyboard.press('KeyC'); await p.waitForTimeout(500); await p.waitForTimeout(300);
 ck('the heatmap starts with today', /\(today\)/.test(await p.evaluate(() => document.getElementById('st-dayinfo')?.innerText || '')));
 await p.evaluate((y) => document.querySelector(`.st-c[data-day="${y}"]`).click(), y); await p.waitForTimeout(200);
 const t = await p.evaluate(() => document.getElementById('st-dayinfo').innerText); console.log('   ', t.replace(/\n/g, ' | '));

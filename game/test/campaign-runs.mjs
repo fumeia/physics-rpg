@@ -11,7 +11,7 @@ let fails = 0; const ck = (n, c, x = '') => { if (!c) fails++; console.log(`${c 
 
 await p.evaluate(() => document.getElementById('tut-skip')?.click());
 await p.click('#st-go').catch(() => {}); await p.waitForTimeout(600); await p.evaluate(() => document.getElementById('tut-skip')?.click()); await p.keyboard.press('Escape');
-await p.keyboard.press('KeyC'); await p.waitForTimeout(300); await p.click('#cp-setup-ok'); await p.waitForTimeout(300);
+await p.keyboard.press('KeyC'); await p.waitForTimeout(300);
 const ids = new Set(await p.evaluate(() => window.__game.catalog().flatMap((c) => c.rooms.flatMap((r) => r.encounters.map((e) => e.id)))));
 for (let round = 0; round < 12; round++) {
   const stops = await p.evaluate(() => [...document.querySelectorAll('.cp-node')].map((x) => ({ id: x.dataset.stop, open: !/ done| failed/.test(x.className) && !/\bbonus\b/.test(x.className) })) /* bonus stops are optional (they need 'I did it'), a run is complete without them */.filter(Boolean));

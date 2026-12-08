@@ -1,7 +1,8 @@
-// Catch-up campaign and daily run: the screen that answers "what do I do now?". One tile per lecture week and course
-// (done, partly done, open, and where the lecture is), a daily run laid out as a path of stops, and the run summary.
-// Logic lives in campaign.js; this file only renders and stores (flags: campaignKnown, campaignSetup, run, runLog).
-import { buildWeeks, weekStatus, position, lectureWeek, taughtWeeks, buildRun, catchUpDate } from './campaign.js';
+// Campaign and daily run: the screen that answers "what do I do now?". Progress by topic (topics.js: every course's topics in
+// script order, with exam frequency and mastery), a daily run laid out as a path of stops, and the run summary.
+// Logic lives in campaign.js and topics.js; this file only renders and stores (flags: run, runLog, runsPrev, reread, handIn).
+import { buildRun } from './campaign.js';
+import { buildTopics, topicStatus, courseMastery, rankTopics, suggestNext } from './topics.js';
 import { ic } from './icons.js';
 import { todayStr, daysToExam, examDateOf, examDateKnown } from './missions.js';
 import { fightsToday, enemyOf, spriteSvg, gradeBook } from './battle.js';
@@ -9,8 +10,8 @@ import { EST_MIN, estMin, setPace, isCoreEnc, setReadParts } from './campaign.js
 import { meanRetention, fading, forecast } from './memory.js';
 
 const ACT_ICON = { hunt: ic('search'), explain: ic('speech'), blitz: ic('zap') };
-const ICON = { deriv: ic('therefore'), forge: ic('hammer'), scout: ic('compass'), hunt: ic('search'), explain: ic('speech'), blitz: ic('zap'), warmup: ic('review'), theory: ic('list'), sheet: ic('pencil'), boss: ic('swords'), defend: ic('shield'), read: ic('book'), reread: ic('again'), pre: ic('bricks'), exam: ic('scale'), extra: ic('sparkle'), summary: ic('pen'), mix: ic('shuffle'), mock: ic('timer') };
-const KIND = { deriv: 'Derivation', forge: 'Forge', scout: 'Scout', hunt: 'Mistake hunt', explain: 'Explain it', blitz: 'Blitz', warmup: 'Review', theory: 'Theory', sheet: 'Exercise', boss: 'Finisher', defend: 'Defend', read: 'Script reading', reread: 'Second pass', pre: 'Groundwork', exam: 'Old exam', extra: 'More', summary: 'My summary', mix: 'Mixed practice', mock: 'Mock exam' };
+const ICON = { deriv: ic('therefore'), forge: ic('hammer'), hunt: ic('search'), explain: ic('speech'), blitz: ic('zap'), warmup: ic('review'), theory: ic('list'), sheet: ic('pencil'), boss: ic('swords'), defend: ic('shield'), read: ic('book'), reread: ic('again'), pre: ic('bricks'), exam: ic('scale'), extra: ic('sparkle'), summary: ic('pen'), mix: ic('shuffle'), mock: ic('timer') };
+const KIND = { deriv: 'Derivation', forge: 'Forge', hunt: 'Mistake hunt', explain: 'Explain it', blitz: 'Blitz', warmup: 'Review', theory: 'Theory', sheet: 'Exercise', boss: 'Finisher', defend: 'Defend', read: 'Script reading', reread: 'Second pass', pre: 'Groundwork', exam: 'Old exam', extra: 'More', summary: 'My summary', mix: 'Mixed practice', mock: 'Mock exam' };
 // Run lengths follow the finish plan: the minutes a day still needed to be done by the target date (perDay). Short is half of it,
 // Normal all of it, Long one and a half times it, Auto what is left of it today. Older profiles stored minutes: mapped below.
 const LENGTHS = [['auto', 'Auto'], ['short', 'Short'], ['normal', 'Normal'], ['long', 'Long']];
@@ -22,47 +23,44 @@ export function createCampaign(ctx) {
   // ctx: { cfg, store, catalog, sheetsByCourse, encIndex, isLockedId, openQueue(ids, label, startId), toast, courseName(id),
   //        sheetDue(sheet) -> Date|null, M(html) -> html, onChange() }
   const { cfg, store } = ctx;
-  let weeks = null, openWeek = null; // openWeek: 'course/n' whose detail is unfolded
+  let topicsCache = null, openTopic = null; // openTopic: 'course/topic' whose cards are unfolded
   // the campaign window is split into tabs instead of one long page; the tab is remembered per browser
   const TABS = [['today', 'Today', 'play'], ['progress', 'Progress', 'list'], ['trophies', 'Trophies', 'sparkle'], ['dungeon', 'Exam dungeon', 'swords'], ['more', 'Extras', 'compass'], ['stats', 'Stats', 'target']];
   let tab = (() => { try { return localStorage.getItem('cp-tab') || 'today'; } catch { return 'today'; } })();
   const setTab = (t) => { tab = TABS.some(([k]) => k === t) ? t : 'today'; try { localStorage.setItem('cp-tab', tab); } catch { /* private mode */ } };
-  const W = () => (weeks ||= buildWeeks(cfg, ctx.catalog, ctx.sheetsByCourse));
+  // the topics of every course (topics.js): built once from the exam radar and the loaded cards
+  const T = () => (topicsCache ||= buildTopics(ctx.radar(), ctx.catalog, ctx.sheetsByCourse));
+  const TC = () => T().courses;
+  const topicOf = (id) => T().byKey.get(T().topicOf.get(id)) || null;
   const passed = (id) => store.isPassed(id);
-  // progress (which week you are in, what the run gives you next) counts a question you tried and missed as dealt with: it is
-  // in the spaced-repetition schedule (back after 3, 7, 16, 35 days, at the end of a run) instead of blocking the next questions
+  // progress (mastery, what the run gives you next) counts a question you tried and missed as dealt with: it is in the
+  // spaced-repetition schedule (back after 3, 7, 16, 35 days, at the end of a run) instead of blocking the next questions
   const cleared = (id) => store.isPassed(id) || store.hasReview(id);
-  const knownRaw = () => store.val('campaignKnown', {}) || {};
-  const known = () => Object.fromEntries(Object.entries(knownRaw()).map(([k, v]) => [k, new Set(v)]));
-  const skim = () => Object.fromEntries(Object.entries(store.val('campaignSkim', {}) || {}).map(([k, v]) => [k, new Set(v)]));
   const mem = () => store.val('mem', {}) || {};
-  // exam weight of a week, 0..1: how often its rooms' topics came up in old exams (content/radar.json)
-  function weekWeight(cid, w) {
-    const rooms = new Set([...w.theory, ...w.practice].map((id) => ctx.encIndex.get(id)?.roomId).filter(Boolean)); let best = 0, any = false;
-    for (const t of ctx.radar()) if (t.course === cid && (t.rooms || []).some((r) => rooms.has(r))) { any = true; best = Math.max(best, t.of ? t.count / t.of : 0); }
-    return any ? best : 0.5; // no data: treat as average
-  }
-  const weekMemory = (w) => meanRetention([...w.theory, ...w.practice].filter(passed), mem(), store.snapshot.solved);
+  // per-topic state: done = passed, seen = passed or tried at least once, due = a review is due now
+  const tState = () => { const tried = new Set(((store.snapshot.flags || {}).activity || []).map((x) => x.id)), due = new Set(store.dueReviews());
+    return { isPassed: passed, isSeen: (id) => tried.has(id) || store.hasReview(id), isDue: (id) => due.has(id) }; };
+  const topicMemory = (t) => meanRetention(t.counted.filter(passed), mem(), store.snapshot.solved);
   // rematch ladder: fights you won with help (grade B or C) come back after a week to be won clean
   const rematchIds = () => Object.entries(gradeBook()).filter(([id, v]) => ['B', 'C'].includes(v.g) && Date.now() - v.t > 7 * 86400000 && ctx.encIndex.has(id) && passed(id)).sort((a, b) => a[1].t - b[1].t).map(([id]) => id);
   function fadingIds() { const ids = [...rematchIds()]; if (ids.length) return ids.concat(fadingOnly()).filter((x, i, a) => a.indexOf(x) === i); return fadingOnly(); }
-  function fadingOnly() { const ids = []; for (const cid of courses()) for (const w of W()[cid]) ids.push(...w.theory, ...w.practice); return fading(ids.filter((id) => passed(id) && !ctx.isLockedId(id)), mem(), store.snapshot.solved).map((x) => x.id); }
+  function fadingOnly() { const ids = []; for (const cid of courses()) for (const t of TC()[cid]) ids.push(...t.counted); return fading(ids.filter((id) => passed(id) && !ctx.isLockedId(id)), mem(), store.snapshot.solved).map((x) => x.id); }
   function grades() {
     return courses().map((cid) => { const c = ctx.catalog.find((x) => x.id === cid), bossIds = c.rooms.flatMap((r) => r.encounters.filter((e) => e.type === 'boss').map((e) => e.id));
-      const f = forecast({ weeks: W()[cid].map((w) => ({ ids: [...w.theory, ...w.practice], weight: 0.4 + weekWeight(cid, w), credit: known()[cid]?.has(w.n) ? 0.6 : 0 })), isPassed: passed, mem: mem(), solved: store.snapshot.solved, bossIds }); return { cid, ...f }; });
+      const f = forecast({ groups: TC()[cid].map((t) => ({ ids: t.counted, weight: 0.4 + t.freq })), isPassed: passed, mem: mem(), solved: store.snapshot.solved, bossIds }); return { cid, ...f }; });
   }
-  const taught = () => taughtWeeks(cfg);
-  const courses = () => Object.keys(W());
-  const pos = (cid) => position(W()[cid], cleared, known()[cid], taught(), skim()[cid]);
-  const behindTotal = () => +courses().reduce((s, c) => s + pos(c).behind, 0).toFixed(1);
-  const isSetup = () => !!store.val('campaignSetup', false);
+  const courses = () => Object.keys(TC());
+  // mastery per course, weighted by exam frequency (topics.js courseMastery), and over all three courses (mean of the courses)
+  const clearedState = () => ({ ...tState(), isPassed: cleared });
+  const courseM = (cid) => courseMastery(TC()[cid], tState());
+  const masteryAll = () => { const cs = courses(); return cs.length ? +(100 * cs.reduce((a, c) => a + courseM(c).weighted, 0) / cs.length).toFixed(1) : 0; };
+  const isSetup = () => true; // nothing to set up any more: progress is by topic, not by lecture week
   const runMode = () => LEN_OF_MINUTES(store.val('runMinutes', 'auto')) || 'auto';
   const runCap = () => { const v = +store.val('runCap', 90); return Number.isFinite(v) && v >= 20 ? v : 90; }; // a daily run never asks for more than this (Normal); missed days do not pile up into the next run
   const minutesOf = (mode) => { const fp = finishPlan(), d = Math.max(15, Math.min(runCap(), fp.perDay)); return Math.max(15, mode === 'auto' ? fp.todayLeft || 20 : Math.round(d * ({ short: 0.5, normal: 1, long: 1.5 }[mode] || 1))); };
   const runMinutes = () => minutesOf(runMode());
-  // ---- finish plan: everything (the course weeks, sheets and the astro Choudhuri plan) done by a target date (default 15 Jan 2027).
-  // Remaining work = the estimated minutes of every week item not yet passed or in the review schedule (weeks marked known are
-  // skipped, skimmed weeks count only their theory), plus a few minutes per open review. Divided by the days left it gives the
+  // ---- finish plan: everything (every topic's cards, sheets and the astro Choudhuri plan) done by a target date (default 15 Jan 2027).
+  // Remaining work = the estimated minutes of every card not yet passed or in the review schedule, plus a few minutes per open review. Divided by the days left it gives the
   // daily target; today's measured study time counts against it. Auto run length = what is left of today's target (20-90 min).
   const FINISH_DEFAULT = '2027-01-15';
   // mock exams in the final phase: the last 14 days before the target, one full mock per course (exam-hist, written by exam.js)
@@ -71,27 +69,22 @@ export function createCampaign(ctx) {
   const phaseStart = (cid) => (examDateKnown(cid) ? Date.parse(deadlineOf(cid) + 'T00:00:00') - 7 * 86400000 : Date.parse(finishBy() + 'T00:00:00') - PHASE_DAYS * 86400000);
   const mocksOwed = () => courses().filter((cid) => !(store.val('exam-hist', []) || []).some((x) => x.course === cid && x.mode === 'full' && x.t >= phaseStart(cid)));
   const mockDue = () => { const owed = mocksOwed().filter((cid) => Date.now() >= phaseStart(cid)); if (!owed.length) return null; const last = (cid) => Math.max(0, ...(store.val('exam-hist', []) || []).filter((x) => x.course === cid).map((x) => x.t)); return owed.sort((a, b) => last(a) - last(b))[0]; };
-  const doneWeeks = (cid) => W()[cid].filter((w) => weekStatus(w, cleared, known()[cid], skim()[cid]).done).length;
+  // topics of a course you have mastered (70% of their cards passed): the formula summary grows with them
+  const masteredTopics = (cid) => TC()[cid].filter((t) => { const s = topicStatus(t, tState()); return !s.empty && s.mastery >= 0.7; }).length;
   const finishBy = () => store.val('finishBy', FINISH_DEFAULT) || FINISH_DEFAULT;
   const daysLeft = () => Math.max(1, Math.ceil((Date.parse(finishBy() + 'T23:59:00') - Date.now()) / 86400000));
   setPace(store.val('pace', {})); setReadParts(store.val('readParts', {})); // your measured pace per kind of card (main.js updates it after every finished card)
   const estOf = (id) => estMin(ctx.encIndex.get(id)?.enc);
   function remaining() {
-    const by = {}; let total = 0, examMin = 0, extraMin = 0; const kn = known(), sk = skim();
+    const by = {}; let total = 0, examMin = 0, extraMin = 0;
     for (const cid of courses()) {
       let min = 0, items = 0, coreMin = 0, coreItems = 0;
-      for (const w of W()[cid]) {
-        // a week marked as known still owes the questions of a self-made sheet plan (astro: Choudhuri), which came later
-        const ids = (kn[cid]?.has(w.n) ? (ctx.sheetsByCourse[cid]?.plan && !sk[cid]?.has(w.n) ? w.practice.filter((id) => ctx.encIndex.get(id)?.enc.sheet) : [])
-          : [...w.theory, ...(w.reading || []), ...(sk[cid]?.has(w.n) ? [] : w.practice)]).filter((id) => !cleared(id) && !ctx.isLockedId(id));
-        // old-exam problems count in every week (nobody did them on paper); other cards in weeks you have not marked as done,
-        // without the exercises of weeks you skim
-        const exam = (w.exam || []).filter((id) => !cleared(id) && !ctx.isLockedId(id));
-        const extra = kn[cid]?.has(w.n) ? [] : (w.extra || []).filter((id) => !cleared(id) && !ctx.isLockedId(id) && (!sk[cid]?.has(w.n) || ['lesson', 'quiz'].includes(ctx.encIndex.get(id)?.enc.type)));
-        items += ids.length + exam.length + extra.length; min += ids.reduce((a, id) => a + estOf(id), 0);
-        const cids = [...ids, ...exam].filter((id) => isCoreEnc(ctx.encIndex.get(id)?.enc)); coreMin += cids.reduce((a, id) => a + estOf(id), 0); coreItems += cids.length;
+      for (const t of TC()[cid]) {
+        const open = (ids) => ids.filter((id) => !cleared(id) && !ctx.isLockedId(id)), ids = open([...t.reading, ...t.theory, ...t.sheet]), exam = open(t.exam), extra = open(t.practice);
+        items += ids.length + exam.length + extra.length;
+        const cids = [...ids, ...exam, ...extra].filter((id) => isCoreEnc(ctx.encIndex.get(id)?.enc)); coreMin += cids.reduce((a, id) => a + estOf(id), 0); coreItems += cids.length;
         examMin += exam.reduce((a, id) => a + estOf(id), 0); extraMin += extra.reduce((a, id) => a + estOf(id), 0);
-        min += exam.reduce((a, id) => a + estOf(id), 0) + extra.reduce((a, id) => a + estOf(id), 0);
+        min += [...ids, ...exam, ...extra].reduce((a, id) => a + estOf(id), 0);
       }
       by[cid] = { min, items, coreMin, coreItems }; total += min;
     }
@@ -118,27 +111,13 @@ export function createCampaign(ctx) {
     const cap = runCap(), atCap = Math.ceil(coreTotal / Math.max(15, cap)); // at a capped daily run: when the core is done
     return { rem, days: Math.max(...per.map((x) => x.days)), perDay, done, clock, todayLeft: Math.max(0, Math.min(cap, perDay) - done), per, coreTotal, cap, atCap, coreDate: new Date(Date.now() + atCap * 86400000) };
   }
-  // triage: the weeks with the least exam weight, skimmed (theory only), until the daily load is bearable
-  function triage(limitPerDay = 150) {
-    const fp = finishPlan(); if (fp.perDay <= limitPerDay) return null;
-    const kn = known(), sk = skim(), cand = [];
-    for (const cid of courses()) for (const w of W()[cid]) {
-      if (kn[cid]?.has(w.n) || sk[cid]?.has(w.n)) continue;
-      const save = w.practice.filter((id) => !cleared(id)).reduce((a, id) => a + estOf(id), 0); if (save < 30) continue;
-      cand.push({ cid, n: w.n, title: w.title, weight: weekWeight(cid, w), save });
-    }
-    cand.sort((a, b) => a.weight - b.weight || b.save - a.save);
-    const pick = []; let total = fp.rem.total;
-    for (const c of cand) { if (Math.ceil(total / fp.days) <= limitPerDay || pick.length >= 6) break; pick.push(c); total -= c.save; }
-    return pick.length ? { pick, after: Math.ceil(total / fp.days) } : null;
-  }
   function overdueQuestions() {
     const out = [], now = Date.now();
-    const kn = known(); for (const [cid, s] of Object.entries(ctx.sheetsByCourse)) for (const sh of s.sheets) { const d = ctx.sheetDue(sh); if (!d || d > now || (!s.plan && kn[cid]?.has(sh.n))) continue; for (const q of sh.questions) if (!cleared(q.enc.id)) out.push({ cid, sh: sh.n, q: q.q, id: q.enc.id, due: d }); }
+    for (const [cid, s] of Object.entries(ctx.sheetsByCourse)) for (const sh of s.sheets) { const d = ctx.sheetDue(sh); if (!d || d > now) continue; for (const q of sh.questions) if (!cleared(q.enc.id)) out.push({ cid, sh: sh.n, q: q.q, id: q.enc.id, due: d }); }
     return out.sort((a, b) => a.due - b.due);
   }
   const hm = (m) => (m >= 90 ? `${Math.round(m / 6) / 10} h` : `${m} min`);
-  // ---- extras around the runs: simulations and the sandbox of the weeks you are working on (free play, no pass or fail), mock
+  // ---- extras around the runs: simulations and the sandbox of the topics you are working on (free play, no pass or fail), mock
   // exams and mixed practice; everything else of the game is in the runs themselves
   // Extras: every practice mode as a portal, in four wings (fight, learn, repair, explore), plus the simulations as a small gallery.
   // A badge shows what is waiting there (formulas due, open mistakes, respawns). Each portal opens its mode directly.
@@ -173,14 +152,14 @@ export function createCampaign(ctx) {
     const short = (c) => cfg.courses[c]?.short || c, now = [], rest = [];
     for (const cid of courses()) {
       const c = ctx.catalog.find((x) => x.id === cid); if (!c) continue;
-      const p = pos(cid), cur = new Set(p.next ? [...p.next.theory, ...p.next.practice, ...(p.next.extra || [])].map((id) => ctx.encIndex.get(id)?.roomId) : []);
+      const top = rankTopics({ [cid]: TC()[cid] }, clearedState()).slice(0, 2), cur = new Set(top.flatMap((x) => x.t.ids.map((id) => ctx.encIndex.get(id)?.roomId)));
       for (const r of c.rooms) for (const e of r.encounters) if (e.sim || e.type === 'sandbox') (cur.has(r.slug) ? now : rest).push({ cid, e, room: r.title });
     }
     const portal = (wing) => ([k, icon, title, desc]) => { const b = portalBadge(k); return `<button class="pt-card ${wing}" data-portal="${k}"><span class="pt-ring">${ic(icon)}</span><span class="pt-txt"><b>${title}</b><span>${desc}</span></span>${b ? `<em class="pt-badge">${b}</em>` : ''}</button>`; };
     const sim = (x) => `<button class="pt-sim ${x.cid}" data-wopen="${x.e.id}"><span class="pt-simk">${short(x.cid)}</span><b>${esc(String(x.e.title || x.e.id).replace(/<[^>]+>/g, '').replace(/^PhET:\s*/, ''))}</b><span class="src">${esc(x.room)}</span></button>`;
     return `<div class="pt-wings cp-extras">${PORTALS.map(([wing, name, sub, list]) => `<section class="pt-wing ${wing}"><h3><span>${name}</span><small>${sub}</small></h3><div class="pt-grid">${list.map(portal(wing)).join('')}</div></section>`).join('')}
       <section class="pt-wing sims"><h3><span>Simulation gallery</span><small>free play, no pass or fail: try what the formulas say</small></h3>
-        ${now.length ? `<p class="src">For the weeks you are working on:</p><div class="pt-sims">${now.map(sim).join('')}</div>` : ''}
+        ${now.length ? `<p class="src">For the topics you are working on:</p><div class="pt-sims">${now.map(sim).join('')}</div>` : ''}
         ${rest.length ? `<details><summary class="src">All other simulations and the sandbox (${rest.length})</summary><div class="pt-sims">${rest.map(sim).join('')}</div></details>` : ''}</section></div>
       <p class="src">Mock exams also come into the runs by themselves in the last 14 days before your target; mixed practice every fourth day.</p>`;
   }
@@ -191,17 +170,12 @@ export function createCampaign(ctx) {
       <p class="src">Courses without an exam date are planned towards <input type="date" id="cp-finish-date" value="${finishBy()}">; courses with one are planned to be done <input type="number" id="cp-buffer" min="0" max="60" value="${buffer()}" style="width:3.5em"> days before it. A daily run never gets longer than <input type="number" id="cp-cap" min="20" max="240" step="10" value="${runCap()}" style="width:4em"> min. ${runMode() === 'auto' ? 'Run length is on Auto.' : `Run length: ${runMode()}. <button class="link" id="cp-auto">Auto instead</button>`}</p>
       ${od.length ? `<p class="src">Overdue sheet questions (${od.length}), oldest first:</p><div class="row wrap">${od.slice(0, 8).map((x) => `<button class="chip btn" data-wopen="${x.id}">${short(x.cid)} sheet ${x.sh} Q${x.q}</button>`).join('')}</div>` : ''}</div>`;
   }
-  // done share per course and per kind of card (script reading, theory, sheet / book exercises, old exams, extras)
-  const TYPES = [['reading', 'Script'], ['theory', 'Theory'], ['practice', 'Exercises'], ['exam', 'Old exams'], ['extra', 'Extras']];
+  // done share per course and per kind of card (script reading, theory, sheet / book exercises, other exercises, old exams)
+  const TYPES = [['reading', 'Script'], ['theory', 'Theory'], ['sheet', 'Sheets'], ['practice', 'Exercises'], ['exam', 'Old exams']];
   function typeProgress(cid) {
-    const kn = known()[cid] || new Set(), plan = !!ctx.sheetsByCourse[cid]?.plan, by = {}, seen = new Set();
-    for (const [t] of TYPES) by[t] = { n: 0, d: 0 };
-    for (const w of W()[cid]) for (const [t] of TYPES) for (const id of w[t] || []) {
-      if (seen.has(id)) continue; seen.add(id);
-      // a week marked as done on paper credits its cards, but not old-exam problems (nobody did those) nor a self-made book plan
-      const credit = kn.has(w.n) && t !== 'exam' && !(t === 'practice' && plan && ctx.encIndex.get(id)?.enc.sheet);
-      by[t].n++; if (credit || cleared(id)) by[t].d++;
-    }
+    const by = {};
+    for (const [b] of TYPES) by[b] = { n: 0, d: 0 };
+    for (const t of TC()[cid]) for (const [b] of TYPES) for (const id of t[b]) { by[b].n++; if (cleared(id)) by[b].d++; }
     const n = Object.values(by).reduce((a, x) => a + x.n, 0), d = Object.values(by).reduce((a, x) => a + x.d, 0);
     return { by, n, d, pct: n ? Math.round(100 * d / n) : 0 };
   }
@@ -213,12 +187,11 @@ export function createCampaign(ctx) {
   const title = (id) => { const e = ctx.encIndex.get(id)?.enc; return e ? String(e.title || id).replace(/<[^>]+>/g, '') : id; };
 
   // ---- the run of today (kept for the day so that reopening shows the same path and its progress)
-  // Hand-ins first, per course: on means the sheet that is due within three days jumps the queue of the run. The default is on
-  // unless you are more than three weeks behind in that course (then the theory for the new sheet is missing anyway).
-  // Second pass through the script (flag reread: {course: {from, since, done: [ids]}}): independent of the weeks you marked;
-  // one guided-reading card per run from week ‘from’ on, in order. A card counts once it is passed after the pass started.
+  // Hand-ins first, per course: on means the sheet that is due within three days jumps the queue of the run (default on).
+  // Second pass through the script (flag reread: {course: {from, since, done: [ids]}}): one guided-reading card per run from
+  // topic number ‘from’ on, in script order. A card counts once it is passed after the pass started.
   const rereadState = () => store.val('reread', {}) || {};
-  const readingIds = (cid, from = 1) => (W()[cid] || []).filter((w) => w.n >= from).flatMap((w) => w.reading || []);
+  const readingIds = (cid, from = 1) => (TC()[cid] || []).filter((t) => t.n >= from).flatMap((t) => t.reading);
   function syncReread() {
     const rs = rereadState(); let changed = false;
     for (const [cid, st] of Object.entries(rs)) { if (!st?.since) continue; const ids = new Set(readingIds(cid, st.from)), done = new Set(st.done || []);
@@ -230,9 +203,9 @@ export function createCampaign(ctx) {
   function rereadNext(cid) { const st = rereadState()[cid]; if (!st?.since) return null; const done = new Set(st.done || []); return readingIds(cid, st.from).find((id) => !done.has(id)) || null; }
   function rereadStops() {
     syncReread();
-    return courses().filter((c) => rereadNext(c)).sort((a, b) => daysToExam(new Date(), a) - daysToExam(new Date(), b)).map((c) => { const id = rereadNext(c), wk = ctx.encIndex.get(id)?.enc.week; return { id, course: c, label: `${ctx.courseName(c)} week ${wk}` }; });
+    return courses().filter((c) => rereadNext(c)).sort((a, b) => daysToExam(new Date(), a) - daysToExam(new Date(), b)).map((c) => { const id = rereadNext(c); return { id, course: c, label: `${ctx.courseName(c)}: ${topicOf(id)?.label || ''}` }; });
   }
-  const handIn = (cid) => { const v = (store.val('handIn', {}) || {})[cid]; return v === undefined ? (ctx.sheetsByCourse[cid]?.plan || pos(cid).behind <= 3) : !!v; }; // a self-made plan (astro) always counts
+  const handIn = (cid) => { const v = (store.val('handIn', {}) || {})[cid]; return v === undefined ? true : !!v; };
   function dueSoon() { // per course, the sheet with the nearest due date within 3 days that still has open questions (nearest first)
     const best = {}; const now = Date.now();
     for (const [cid, s] of Object.entries(ctx.sheetsByCourse)) for (const sh of (handIn(cid) ? s.sheets : [])) { const d = ctx.sheetDue(sh); if (!d || d < now - 43200000 || d - now > 3 * 86400000) continue; const ids = sh.questions.map((q) => q.enc.id).filter((id) => !cleared(id)); if (ids.length && (!best[cid] || d < best[cid].d)) best[cid] = { d, course: cid, ids }; }
@@ -252,7 +225,7 @@ export function createCampaign(ctx) {
   // the runs of the next days as they would be built from today's state (no progress assumed): which kinds of stops come when
   function previewRuns(n = 14, minutes = runMinutes()) {
     const rv = store.snapshot.reviews || {}, due = store.dueReviews().filter((id) => ctx.encIndex.has(id)), today = Math.floor(Date.now() / 86400000), out = [];
-    for (let d = 0; d < n; d++) out.push(buildRun({ weeks: W(), isPassed: cleared, known: known(), taught: taught(), due, minutes, encOf: (id) => ctx.encIndex.get(id)?.enc, isLocked: ctx.isLockedId, dueSoon: dueSoon(), skim: skim(), defend: fadingIds(), reread: rereadStops(), examDays: Object.fromEntries(courses().map((c) => [c, daysToExam(new Date(), c)])), day: today + d, focus: focusToday() }).stops.filter((x) => x.kind === 'exam').map((x) => x.id));
+    for (let d = 0; d < n; d++) out.push(buildRun({ topics: TC(), isPassed: cleared, due, minutes, encOf: (id) => ctx.encIndex.get(id)?.enc, isLocked: ctx.isLockedId, dueSoon: dueSoon(), defend: fadingIds(), reread: rereadStops(), examDays: Object.fromEntries(courses().map((c) => [c, daysToExam(new Date(), c)])), day: today + d, focus: focusToday() }).stops.filter((x) => x.kind === 'exam').map((x) => x.id));
     return out;
   }
   // Today's focus: the courses chosen for today, in order (tap order). Only for the day it was set; tomorrow is automatic again.
@@ -260,7 +233,7 @@ export function createCampaign(ctx) {
   function setFocus(order) { store.setVal('runFocus', { date: todayStr(), order }); replan(runMinutes()); }
   function freshRun(minutes = runMinutes()) {
     const rv = store.snapshot.reviews || {}, due = store.dueReviews().filter((id) => ctx.encIndex.has(id)).sort((a, b) => (rv[a].due || 0) - (rv[b].due || 0));
-    const r = buildRun({ weeks: W(), isPassed: cleared, known: known(), taught: taught(), due, minutes, encOf: (id) => ctx.encIndex.get(id)?.enc, isLocked: ctx.isLockedId, dueSoon: dueSoon(), skim: skim(), defend: fadingIds(), reread: rereadStops(), examDays: Object.fromEntries(courses().map((c) => [c, daysToExam(new Date(), c)])), focus: focusToday() });
+    const r = buildRun({ topics: TC(), isPassed: cleared, due, minutes, encOf: (id) => ctx.encIndex.get(id)?.enc, isLocked: ctx.isLockedId, dueSoon: dueSoon(), defend: fadingIds(), reread: rereadStops(), examDays: Object.fromEntries(courses().map((c) => [c, daysToExam(new Date(), c)])), focus: focusToday() });
     // parked cards ("I need more groundwork first"): until their groundwork is passed, the groundwork stands in their place
     { const pk = parked(); let changed = false;
       for (const [pid, p] of Object.entries(pk)) { if (passed(pid) || (p.pre || []).every((x) => passed(x))) { delete pk[pid]; changed = true; } }
@@ -278,9 +251,6 @@ export function createCampaign(ctx) {
       const alt = room.encounters.find((e) => want.includes(e.type) && !e.sim && !e.book && !e.sheet && !passed(e.id) && !ctx.isLockedId(e.id) && !r.stops.some((x) => x.id === e.id || x.alt?.id === e.id));
       if (alt) { s.alt = { id: alt.id, min: EST_MIN[alt.type] || 15, kind: alt.type === 'boss' ? 'boss' : 'sheet', bonus: Math.round((alt.xp || 30) * 0.5) }; forks++; }
     }
-    // scouting: for a course where you are (nearly) level, preview the first lesson of the coming lecture week, so the lecture is revision
-    for (const cid of courses()) { const p = pos(cid), w = W()[cid].find((x) => x.n === taught() + 1); if (!w || p.behind > 1 || r.minutes + 10 > minutes + 5) continue;
-      const id = w.theory.find((x) => !passed(x) && !ctx.isLockedId(x) && ctx.encIndex.get(x)?.enc.type === 'lesson' && !r.stops.some((s) => s.id === x)); if (id) { r.stops.push({ id, kind: 'scout', course: cid, min: 10, why: `Scouting week ${w.n}: a first look before the lecture, so the lecture becomes revision` }); r.minutes += 10; break; } }
     // guided practice (the study hub inside the run): a blitz to warm up when nothing is due, a mistake hunt, an explain-it round
     const act = (id, kind, action, why, at, arg) => r.stops.splice(at, 0, { id, kind, action, min: kind === 'deriv' ? 10 : 5, why, ...(arg ? { arg } : {}) });
     if (!r.stops.some((s) => s.kind === 'warmup' || s.kind === 'defend') && r.stops.length) act('@blitz', 'blitz', new Date().getDate() % 2 ? 'units' : 'drills', new Date().getDate() % 2 ? 'Warm up with the units duel: which expression can be right by its units?' : 'Nothing is due: one minute of quick recall to warm up', 0);
@@ -288,9 +258,9 @@ export function createCampaign(ctx) {
     const nd = minutes >= 40 && ctx.nextDeriv(); if (nd) { act('@deriv', 'deriv', 'derivs', `QM derivation, ${nd.label}: \u201c${String(nd.title).replace(/<[^>]+>|\$|\\[a-zA-Z]+/g, '')}\u201d`, Math.min(2, r.stops.length), { id: nd.id, mode: nd.mode }); }
     const fd = ctx.forgeDue(); if (fd) act('@forge', 'forge', 'forge', `QM by heart: ${fd} formula${fd === 1 ? '' : 's'} due in the Forge (write from memory, two minutes)`, Math.min(1, r.stops.length));
     const ti = r.stops.findIndex((s) => s.kind === 'read' || s.kind === 'theory'); if (ti >= 0 && minutes >= 40) act('@explain', 'explain', 'feynman', 'Explain what you just read in your own words, without looking', ti + 1);
-    // the formula summary grows with the course: after a finished week (solid state, astro), a short stop to pin its formulas
-    for (const cid of ['solid-state', 'astrophysics']) { if (!W()[cid]) continue; const n = doneWeeks(cid), seen0 = (store.val('summaryWeeks', {}) || {})[cid] || 0;
-      if (n > seen0) { act(`@summary-${cid}`, 'summary', 'summary', `${cfg.courses[cid]?.short || cid}: week ${n} is done; pin its formulas on your summary pages (what you may bring to the exam)`, r.stops.length, { course: cid, weeks: n }); break; } }
+    // the formula summary grows with the course: after a newly mastered topic (solid state, astro), a short stop to pin its formulas
+    for (const cid of ['solid-state', 'astrophysics']) { if (!TC()[cid]) continue; const n = masteredTopics(cid), seen0 = (store.val('summaryTopics', {}) || {})[cid] || 0;
+      if (n > seen0) { act(`@summary-${cid}`, 'summary', 'summary', `${cfg.courses[cid]?.short || cid}: ${n} topic${n === 1 ? '' : 's'} mastered; pin their formulas on your summary pages (what you may bring to the exam)`, r.stops.length, { course: cid, topics: n }); break; } }
     // interleaving: every fourth day on runs from 40 min, the mixed practice (questions from your rooms, shuffled)
     if (minutes >= 40 && Math.floor(Date.now() / 86400000) % 4 === 0) act('@mix', 'mix', 'mix', 'Mixed practice: questions from rooms you worked in, shuffled (interleaving makes it stick)', r.stops.length);
     // final phase (the last 14 days before the target): one timed mock exam per course, the course whose last mock is oldest first
@@ -298,7 +268,7 @@ export function createCampaign(ctx) {
     // no trimming: the run is composed from the shares of the work left (campaign.js buildRun), whole cards only
     const total = () => r.stops.reduce((a, s) => a + s.min, 0);
     r.minutes = total();
-    return { v: 2, date: todayStr(), minutes, stops: r.stops, est: r.minutes, startedAt: 0, xp0: store.xp, behind0: behindTotal(), n: (() => { const pr = store.val('run', null); return pr?.date === todayStr() ? (pr.n || 1) + (pr.summarized ? 1 : 0) : 1; })() };
+    return { v: 2, date: todayStr(), minutes, stops: r.stops, est: r.minutes, startedAt: 0, xp0: store.xp, m0: masteryAll(), n: (() => { const pr = store.val('run', null); return pr?.date === todayStr() ? (pr.n || 1) + (pr.summarized ? 1 : 0) : 1; })() };
   }
   // ---- groundwork: a card that needs earlier material first is parked; its groundwork takes its place in the run
   const parked = () => ({ ...(store.val('parked', {}) || {}) });
@@ -312,7 +282,7 @@ export function createCampaign(ctx) {
     const at = i >= 0 ? stops.findIndex((x) => x.id === id) : stops.findIndex((x, k) => stopState(r, x) === 'open');
     const add = fresh.map((x) => preStop(x, title));
     if (at >= 0) stops.splice(at, i >= 0 ? 1 : 0, ...add); else stops.push(...add);
-    if (!r.startedAt) { r.startedAt = Date.now(); r.xp0 = store.xp; r.behind0 = behindTotal(); }
+    if (!r.startedAt) { r.startedAt = Date.now(); r.xp0 = store.xp; r.m0 = masteryAll(); }
     store.setVal('run', { ...r, stops, est: stops.reduce((a, x) => a + x.min, 0) });
     return add.length;
   }
@@ -346,9 +316,9 @@ export function createCampaign(ctx) {
   function startRun(skipId) {
     if (!isSetup()) { ctx.openCampaign(); return; }
     const { r, st, complete } = runInfo();
-    if (!r.stops.length) { ctx.toast('Nothing open for today: every week is done and no respawn is due. Try the exam hall.'); return; }
+    if (!r.stops.length) { ctx.toast('Nothing open for today: every topic is done and no respawn is due. Try the exam hall.'); return; }
     if (complete) { ctx.openCampaign(); return; }
-    if (!r.startedAt) { r.startedAt = Date.now(); r.xp0 = store.xp; r.behind0 = behindTotal(); store.setVal('run', r); }
+    if (!r.startedAt) { r.startedAt = Date.now(); r.xp0 = store.xp; r.m0 = masteryAll(); store.setVal('run', r); }
     // skipId: the stop on screen when "Next" was pressed without finishing it: go on to the next open stop after it
     // the next open real stop (bonus stops are optional: they are clicked, not walked through)
     const nextOpen = (from) => st.findIndex((x, k) => k >= from && x === 'open' && !isBonus(r.stops[k]));
@@ -356,10 +326,10 @@ export function createCampaign(ctx) {
     const nx = r.stops[i]; if (nx.action) { doAction(nx); return; }
     ctx.openQueue(r.stops.filter((s) => !s.action && !s.optional).map((s) => s.id), `Today\u2019s run`, nx.id);
   }
-  function doAction(s) { const r = run(); if (!r.startedAt) { r.startedAt = Date.now(); r.xp0 = store.xp; r.behind0 = behindTotal(); } r.acted = { ...(r.acted || {}), [s.id]: Date.now() }; store.setVal('run', r);
-    if (s.kind === 'summary' && s.arg?.course) store.setVal('summaryWeeks', { ...(store.val('summaryWeeks', {}) || {}), [s.arg.course]: s.arg.weeks });
+  function doAction(s) { const r = run(); if (!r.startedAt) { r.startedAt = Date.now(); r.xp0 = store.xp; r.m0 = masteryAll(); } r.acted = { ...(r.acted || {}), [s.id]: Date.now() }; store.setVal('run', r);
+    if (s.kind === 'summary' && s.arg?.course) store.setVal('summaryTopics', { ...(store.val('summaryTopics', {}) || {}), [s.arg.course]: s.arg.topics });
     if (s.action === 'exam') ctx.openExam(s.arg); else ctx.openTab(s.action, s.kind === 'summary' ? s.arg?.course : s.arg); ctx.toast(`${KIND[s.kind]}: ${s.why}. Press R to go on with the run.`); onProgress(); ctx.onChange(); }
-  // Settings changed (hand-ins, weeks marked, skim, length): plan again. A run that is under way keeps its finished stops and
+  // Settings changed (hand-ins, focus, length): plan again. A run that is under way keeps its finished stops and
   // its start, and only the open stops are replaced.
   function replan(minutes = runMinutes()) {
     const old = store.val('run', null), fresh = freshRun(minutes);
@@ -390,7 +360,7 @@ export function createCampaign(ctx) {
   const TICK_MIN = 120;
   function tickRun() {
     if (studiedToday() < TICK_MIN) return false;
-    const r = run(); if (!r.startedAt) { r.startedAt = Date.now(); r.xp0 = store.xp; r.behind0 = behindTotal(); }
+    const r = run(); if (!r.startedAt) { r.startedAt = Date.now(); r.xp0 = store.xp; r.m0 = masteryAll(); }
     const st = r.stops.map((x) => stopState(r, x)), dropped = r.stops.filter((x, i) => st[i] === 'open' && !isBonus(x)).map((x) => x.id);
     store.setVal('run', { ...r, stops: r.stops.filter((x, i) => !(st[i] === 'open' && !isBonus(x))), dropped: [...(r.dropped || []), ...dropped], ticked: Date.now() });
     onProgress(); return true;
@@ -404,14 +374,14 @@ export function createCampaign(ctx) {
     // resonance: two stops of this run sit in rooms that a cross-course connection links
     const roomsDone = new Set(r.stops.filter((s, i) => !s.action && st[i] === 'done').map((s) => { const ref = ctx.encIndex.get(s.id); return ref ? `${ref.course}/${ref.roomId}` : ''; }));
     const res = ctx.links().find((l) => roomsDone.has(l.a) && roomsDone.has(l.b)); if (res) { r.resonance = { title: res.title, a: res.a, b: res.b }; store.addXp(15); }
-    r.final = st; r.summarized = true; r.xp1 = store.xp; r.behind1 = behindTotal(); r.finishedAt = Date.now(); store.setVal('run', r);
-    const log = (store.val('runLog', []) || []).filter((x) => !(x.date === r.date && x.n === r.n)); log.push({ date: r.date, n: r.n, stops: r.stops.length, ok: st.filter((x) => x === 'done').length, xp: r.xp1 - r.xp0, gain: +(r.behind0 - r.behind1).toFixed(2), ...(bonus ? { risk: 1 } : {}), ...(res ? { reso: 1 } : {}) }); store.setVal('runLog', log.slice(-120));
+    r.final = st; r.summarized = true; r.xp1 = store.xp; r.m1 = masteryAll(); r.finishedAt = Date.now(); store.setVal('run', r);
+    const log = (store.val('runLog', []) || []).filter((x) => !(x.date === r.date && x.n === r.n)); log.push({ date: r.date, n: r.n, stops: r.stops.length, ok: st.filter((x) => x === 'done').length, xp: r.xp1 - r.xp0, mgain: +((r.m1 ?? 0) - (r.m0 ?? 0)).toFixed(2), ...(bonus ? { risk: 1 } : {}), ...(res ? { reso: 1 } : {}) }); store.setVal('runLog', log.slice(-120));
     return true;
   }
-  // Your measured pace: weeks gained on the ghost per day with a run, from the last runs (needs three finished runs).
+  // Your measured pace: mastery points (weighted %, all courses) gained per day with a run, from the last runs (needs three).
   function pace() {
-    const log = (store.val('runLog', []) || []).filter((x) => typeof x.gain === 'number'); if (log.length < 3) return null;
-    const byDay = {}; for (const x of log) byDay[x.date] = (byDay[x.date] || 0) + x.gain;
+    const log = (store.val('runLog', []) || []).filter((x) => typeof x.mgain === 'number'); if (log.length < 3) return null;
+    const byDay = {}; for (const x of log) byDay[x.date] = (byDay[x.date] || 0) + x.mgain;
     const days = Object.keys(byDay).sort().slice(-7); return { perDay: days.reduce((a, d) => a + byDay[d], 0) / days.length, runs: log.length };
   }
   const runsOn = (date) => (store.val('runLog', []) || []).filter((x) => x.date === date).length;
@@ -442,7 +412,6 @@ export function createCampaign(ctx) {
     const pips = w.days.map((d, i) => `<span class="cp-pip${w.done[i] ? ' on' : ''}${d === w.today ? ' today' : ''}" title="${d}">${names[i]}</span>`).join('');
     const can = w.tier > w.claimed;
     const ms = ctx.missions(), msDone = ms.filter((m) => m.done).length;
-    const gains = (store.val('runLog', []) || []).filter((x) => w.days.includes(x.date) && typeof x.gain === 'number').reduce((a, x) => a + x.gain, 0), dayNo = w.days.indexOf(w.today) + 1;
     const goals = ms.length ? `<div class="cp-goals"><span class="src">Bonus goals today (${msDone}/${ms.length}):</span>${ms.map((m) => `<button class="chip btn${m.done ? ' ok' : ''}" data-goal>${m.done ? ic('check') + ' ' : ''}${esc(m.title)}</button>`).join('')}</div>` : '';
     return `${goals}<div class="cp-weekrow"><div class="cp-pips">${pips}</div><span class="src">${w.n} run day${w.n === 1 ? '' : 's'} this week · streak ${runStreak()} (one missed day a week is forgiven)</span>
       <button class="cp-chest${can ? ' ready' : ''}" id="cp-chest" ${can ? '' : 'disabled'} title="Weekly chest: 3 run days bronze, 5 silver, 7 gold">${can ? `Open the ${CHEST[w.tier - 1][1].toLowerCase()} chest` : w.next ? `${CHEST[Math.min(2, w.tier)][1]} chest at ${w.next[0]} run days` : 'Gold chest opened'}</button></div>`;
@@ -453,7 +422,7 @@ export function createCampaign(ctx) {
     for (const [cid, sdata] of Object.entries(ctx.sheetsByCourse)) {
       const sh = sdata.sheets.find((x) => { const d = ctx.sheetDue(x); return d && d >= now - 43200000; }); if (!sh) continue;
       const due = ctx.sheetDue(sh), days = Math.ceil((due - now) / 86400000); if (days > 9) continue;
-      const w = W()[cid]?.find((x) => x.sheet === sh.n), theory = w ? w.theory : [], qs = sh.questions.map((q) => q.enc.id);
+      const theory = (TC()[cid] || []).filter((t) => t.sheets.some((g) => g.n === sh.n)).flatMap((t) => t.theory), qs = sh.questions.map((q) => q.enc.id);
       const paid = (store.val('bossPaid', {}) || {})[`${cid}/${sh.n}`];
       out.push({ cid, sh, due, days, theory, qs, armour: theory.filter((id) => !passed(id)).length, hp: qs.filter((id) => !passed(id)).length, paid, reward: 20 * qs.length });
     }
@@ -462,28 +431,22 @@ export function createCampaign(ctx) {
   function payBosses() { let xp = 0; const paid = { ...(store.val('bossPaid', {}) || {}) }; for (const b of bosses()) if (!b.hp && !b.paid && Date.now() <= +b.due) { paid[`${b.cid}/${b.sh.n}`] = true; xp += b.reward; } if (xp) { store.setVal('bossPaid', paid); store.addXp(xp); } return xp; }
 
   // ---- text for the HUD chips and the start screen
-  function chipText() { const { done, total, complete } = runInfo(); return !isSetup() ? `${ic('play')} Set up your campaign` : complete ? `${ic('check')} Run done · again?` : total ? `${ic('play')} Today’s run ${done}/${total}` : '✓ Nothing due'; }
-  // progress of a course: its cards, and which count as done (passed, or in a week you marked as done on paper)
-  const courseProgress = (cid) => typeProgress(cid);
-  const coursePct = () => Object.fromEntries(courses().map((c) => [c, courseProgress(c).pct]));
-  function overallPct() { let n = 0, d = 0; for (const c of courses()) { const p = courseProgress(c); n += p.n; d += p.d; } return n ? Math.round(100 * d / n) : 0; }
+  function chipText() { const { done, total, complete } = runInfo(); return complete ? `${ic('check')} Run done · again?` : total ? `${ic('play')} Today’s run ${done}/${total}` : '✓ Nothing due'; }
+  // progress of a course: mastery of its topics, weighted by how often each topic came up in old exams
+  const coursePct = () => Object.fromEntries(courses().map((c) => [c, courseM(c).pct]));
+  const overallPct = () => Math.round(masteryAll());
   // the bonus stops of today's run that are still open (offered next to "Next" inside a run), and opening one
   function bonusOpen() { if (!isSetup()) return []; const { r, st } = runInfo(); return r.stops.map((x, i) => [x, st[i]]).filter(([x, k]) => isBonus(x) && k !== 'done').map(([x]) => ({ id: x.id, label: KIND[x.kind] || x.kind, min: x.min, why: x.why })); }
   function doBonus(id) { const x = run().stops.find((y) => y.id === id && (y.action || y.optional)); if (!x) return; if (x.action) doAction(x); else ctx.openQueue([x.id], 'Bonus', x.id); }
-  function behindText() { if (!isSetup()) return 'set it up first'; return `${overallPct()}% done`; }
+  function behindText() { return `${overallPct()}% mastered`; }
   function startLine() {
-    if (!isSetup()) return 'First step: tell the game where you are in each course (one tap).';
-    const { r, done, total, complete } = runInfo();
-    return `${complete ? 'Today’s run is done.' : total ? `Today’s run: ${total - done} stop${total - done === 1 ? '' : 's'} left.` : 'Nothing due today.'} ${overallPct()}% of the campaign done.`;
+    const { done, total, complete } = runInfo();
+    return `${complete ? 'Today’s run is done.' : total ? `Today’s run: ${total - done} stop${total - done === 1 ? '' : 's'} left.` : 'Nothing due today.'} ${overallPct()}% mastered (weighted by the old exams).`;
   }
+  // "What should I do next?": the topic with the lowest mastery and the highest exam frequency (plus due reviews), and its next card
+  const next = (only = null) => suggestNext(TC(), clearedState(), { only, skip: (id) => ctx.isLockedId(id) });
 
   // ---- rendering
-  function setupHtml() {
-    const t = taught();
-    return `<div class="cp-setup callout"><div class="ctitle">Where are you really?</div><p>The lectures have covered <b>${t} weeks</b>. For each course, set the last week you have already worked through (on paper or in the game). The game then starts you right after it and never makes you redo those weeks. You can change this later by clicking a week.</p>
-      ${courses().map((c) => { const def = Math.max(0, t - (cfg.courses[c].defaultBehind ?? 0)); return `<div class="cp-setrow"><b>${ctx.courseName(c)}</b><button class="chip btn" data-step="${c}:-1">−</button><span class="cp-setval" data-setval="${c}" data-v="${def}">week ${def}</span><button class="chip btn" data-step="${c}:1">+</button><span class="src" data-setnote="${c}"></span></div>`; }).join('')}
-      <div class="row"><button class="go" id="cp-setup-ok">Start my campaign</button></div></div>`;
-  }
   function secondRunHtml() {
     const fp = finishPlan(), m = Math.max(20, Math.min(60, Math.round((fp.todayLeft || 30) / 5) * 5));
     return `<div class="cp-second"><p>Feel like more today? Another short run after a break is a head start (and a second run on one day earns the <i>Encore</i> trophy).</p><button class="go" id="cp-second" data-min="${m}">Plan another run</button></div>`;
@@ -495,15 +458,15 @@ export function createCampaign(ctx) {
     const nodes = r.stops.map((s, i) => { const open = st[i] === 'open';
       const fork = open && s.alt && ctx.encIndex.has(s.alt.id) ? `<button class="cp-alt" data-alt="${i}" title="Swap this stop for ${s.alt.back ? 'the safe one' : 'a harder one from the same room'}"><span class="cp-altk">${s.alt.back ? 'or go back to the safe stop' : `or take the risk · +${s.alt.bonus} XP`}</span><span class="cp-altt">${foe(s.alt.id)} ${esc(title(s.alt.id))}</span></button>` : '';
       return `<div class="cp-stop"><button class="cp-node ${s.kind} ${st[i]}${isBonus(s) ? ' bonus' : ''}${open && st.indexOf('open') === i ? ' next' : ''}${s.risk ? ' risk' : ''}" data-stop="${s.id}" title="${esc(s.why)}"><span class="cp-dot">${st[i] === 'done' ? (grades[s.id] || ic('check')) : st[i] === 'failed' ? ic('x') : open && !s.action ? foe(s.id) || ICON[s.kind] : ICON[s.kind]}</span><span class="cp-nk">${s.risk ? 'Risk · ' : ''}${isBonus(s) ? 'Bonus · ' : ''}${KIND[s.kind]}${s.course ? ` · ${cfg.courses[s.course]?.short || ''}` : ''}</span><span class="cp-nt">${s.action ? esc(s.why) : esc(title(s.id))}</span></button>${isBonus(s) && st[i] === 'started' ? `<button class="chip btn cp-bdone" data-bdone="${s.id}" title="Only when you really did it: opening it is not enough">${ic('check')} I did it</button>` : ''}${fork}</div>`; }).join('<span class="cp-link"></span>');
-    const sum = complete && r.summarized ? `<p class="msg good">Run complete: ${st.filter((x) => x === 'done').length} of ${total} passed, ${r.xp1 - r.xp0 >= 0 ? '+' : '−'}${Math.abs(r.xp1 - r.xp0)} XP${r.bonus ? ` (risk bonus +${r.bonus})` : ''}${r.behind0 - r.behind1 > 0 ? `, ${(r.behind0 - r.behind1).toFixed(1)} weeks of catch-up done` : ''}. ${st.includes('failed') ? 'The missed ones come back as respawns.' : ''}</p>${r.resonance ? `<p class="msg good">Resonance (+15 XP): <b>${esc(r.resonance.title)}</b> \u2014 two stops of this run are the same physics in two courses. <button class="link" data-reso="${r.resonance.a}">show the connection</button></p>` : ''}` : '';
+    const sum = complete && r.summarized ? `<p class="msg good">Run complete: ${st.filter((x) => x === 'done').length} of ${total} passed, ${r.xp1 - r.xp0 >= 0 ? '+' : '−'}${Math.abs(r.xp1 - r.xp0)} XP${r.bonus ? ` (risk bonus +${r.bonus})` : ''}${(r.m1 ?? 0) - (r.m0 ?? 0) > 0.05 ? `, mastery +${((r.m1 ?? 0) - (r.m0 ?? 0)).toFixed(1)} points` : ''}. ${st.includes('failed') ? 'The missed ones come back as respawns.' : ''}</p>${r.resonance ? `<p class="msg good">Resonance (+15 XP): <b>${esc(r.resonance.title)}</b> \u2014 two stops of this run are the same physics in two courses. <button class="link" data-reso="${r.resonance.a}">show the connection</button></p>` : ''}` : '';
     return `<div class="cp-run"><div class="cp-runhead"><div><h3>Today’s run${r.n > 1 ? ` #${r.n}` : ''}</h3><span class="src">${total ? `${done} of ${total} stops${ri.bonusN ? ` (+ ${ri.bonusN} optional bonus stop${ri.bonusN === 1 ? '' : 's'})` : ''} · run streak ${runStreak()} day${runStreak() === 1 ? '' : 's'}` : 'nothing open'}</span></div>${total && !complete ? `<button class="go cp-go cp-go-top" data-cpstart>${r.startedAt ? 'Continue' : 'Start the run'} ${ic('play')}</button>` : ''}
-      <div class="row cp-focus"><span class="src">Today's focus:</span><button class="chip btn${focusToday().length ? '' : ' cur'}" data-focus="" title="Automatic: the course you are furthest behind in comes first">Auto</button>${courses().map((c) => { const i = focusToday().indexOf(c); return `<button class="chip btn${i >= 0 ? ' cur' : ''}" data-focus="${c}" title="Tap the courses in the order you want them today; tap again to remove">${i >= 0 ? `<b>${i + 1}</b> ` : ''}${ctx.courseName(c)}</button>`; }).join('')}${focusToday().length ? '<span class="src">other courses: only sheets due within 3 days</span>' : ''}</div>
+      <div class="row cp-focus"><span class="src">Today's focus:</span><button class="chip btn${focusToday().length ? '' : ' cur'}" data-focus="" title="Automatic: the course with the most to gain (low mastery of frequent exam topics) comes first">Auto</button>${courses().map((c) => { const i = focusToday().indexOf(c); return `<button class="chip btn${i >= 0 ? ' cur' : ''}" data-focus="${c}" title="Tap the courses in the order you want them today; tap again to remove">${i >= 0 ? `<b>${i + 1}</b> ` : ''}${ctx.courseName(c)}</button>`; }).join('')}${focusToday().length ? '<span class="src">other courses: only sheets due within 3 days</span>' : ''}</div>
       ${r.startedAt && !complete && total ? (() => { const left = r.stops.reduce((a, x, i) => a + (st[i] === 'open' && !isBonus(x) ? estOf(x.id) || x.min : 0), 0), any = st.some((x, i) => x !== 'open' && !isBonus(r.stops[i])); return `<div class="row cp-left">${any ? `<span class="src">Not enough time today? Take as long as a stop needs; whatever stays open comes back tomorrow.</span>${[15, 30, 45].filter((m) => m < left).map((m) => `<button class="chip btn" data-shorten="${m}" title="Keep only the next stops that fit in ${m} min; the others come back tomorrow">Shorten to ${m}\u2032</button>`).join('')}<button class="chip btn" data-shorten="0" title="Close today\u2019s run with what you did; the open stops come back tomorrow">Stop here for today</button>` : ''}</div>`; })() : `<div class="row">${LENGTHS.map(([m, l]) => `<button class="chip btn${m === runMode() ? ' cur' : ''}" data-len="${m}" title="${{ auto: 'Picked for you from what is left', short: 'A short run', normal: 'A normal run', long: 'A long run' }[m]}">${l}</button>`).join('')}</div>`}</div>
       ${!complete && studiedToday() >= TICK_MIN ? `<div class="row cp-tick"><button class="chip btn ok" data-tick>${ic('check')} Tick today\u2019s run: ${Math.floor(studiedToday() / 60)} h ${studiedToday() % 60} min studied today</button><span class="src">what you finished stays done; the open stops come back in the next runs</span></div>` : ''}
       ${weekHtmlRow()}
       ${earlierHtml()}
       ${parkedHtml()}
-      ${total ? `<div class="cp-path">${nodes}</div>` : '<p>Every week is done and no respawn is due. Use the exam hall for a timed mock exam.</p>'}${sum}${complete ? secondRunHtml() : ''}
+      ${total ? `<div class="cp-path">${nodes}</div>` : '<p>Every topic is done and no respawn is due. Use the exam hall for a timed mock exam.</p>'}${sum}${complete ? secondRunHtml() : ''}
       <div class="row">${total && !complete ? `<button class="go cp-go" id="cp-start">${r.startedAt ? 'Continue the run' : 'Start the run'} ${ic('play')}</button>` : ''}${complete ? '<button class="go cp-go" id="cp-again">Plan another run</button>' : ''}${canUndo() ? `<button class="chip btn" id="cp-undo" title="Throw this new run away and show the finished run #${prevRuns().slice(-1)[0].n} again">\u21b6 Undo: back to run #${prevRuns().slice(-1)[0].n}</button>` : ''}</div></div>`;
   }
   function earlierHtml() {
@@ -511,28 +474,30 @@ export function createCampaign(ctx) {
     return `<div class="cp-earlier"><h4>Earlier runs today</h4>${pr.map((x) => { const fs = x.final || x.stops.map((s) => stopState(x, s)), ok = fs.filter((v) => v === 'done').length;
       return `<div class="cp-erow"><b>Run #${x.n}</b> <span class="src">${ok} of ${x.stops.length} passed${typeof x.xp1 === 'number' ? `, ${x.xp1 - x.xp0 >= 0 ? '+' : '\u2212'}${Math.abs(x.xp1 - x.xp0)} XP` : ''}</span><span class="cp-echips">${x.stops.map((s, i) => `<span class="cp-echip ${fs[i]}" title="${esc(s.action ? KIND[s.kind] || s.kind : title(s.id))}">${fs[i] === 'done' ? ic('check') : fs[i] === 'failed' ? ic('x') : '\u00b7'} ${esc((s.action ? KIND[s.kind] || s.kind : title(s.id)).replace(/\$[^$]*\$/g, '\u2026').slice(0, 28))}</span>`).join('')}</span></div>`; }).join('')}</div>`;
   }
-  function trackHtml(cid) {
-    const ws = W()[cid], kn = known()[cid], p = pos(cid), t = taught(), lw = lectureWeek(cfg);
-    const tiles = ws.map((w) => { const s = weekStatus(w, cleared, kn, skim()[cid]), wm = weekMemory(w), fade = s.done && !s.known && wm !== null && wm < 0.6, wt = weekWeight(cid, w), cls = (s.known ? 'known' : s.done ? 'done' : s.passed ? 'part' : 'open') + (fade ? ' fade' : '') + (s.skim ? ' skim' : '') + (wt >= 0.6 ? ' hot' : '');
-      return `<button class="cp-tile ${cls}${w.n <= t && !s.done ? ' dark' : ''}${w.n === lw ? ' now' : ''}${w.n > t ? ' future' : ''}${openWeek === `${cid}/${w.n}` ? ' sel' : ''}${p.next?.n === w.n ? ' you' : ''}" data-week="${cid}/${w.n}" title="Week ${w.n}: ${esc(w.title)}${fade ? ` \u00b7 fading: about ${Math.round(100 * wm)}% remembered` : ''}${wt >= 0.6 ? ' \u00b7 often in old exams' : wt < 0.25 ? ' \u00b7 rare in old exams' : ''}"><i style="height:${Math.round(100 * s.frac)}%"></i><b>${w.n}</b>${w.n === lw ? `<span class="cp-ghost" title="The lecture is here this week">${ic('book')}</span>` : ''}</button>`; }).join('');
-    const done = ws.filter((w) => weekStatus(w, cleared, kn, skim()[cid]).done).length, state = `<b class="cp-ok">${done} of ${ws.length} weeks done</b>`;
-    return `<div class="cp-course"><div class="cp-chead"><h3>${ctx.courseName(cid)}</h3><span>${state} · you: ${p.next ? `in week ${p.next.n}` : 'all 14 weeks done'} · lecture: week ${lw} · exam ${examDateKnown(cid) ? new Date(examDateOf(cid) + 'T12:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) : '(date not set)'}, ${daysToExam(new Date(), cid)} days</span>${ctx.sheetsByCourse[cid] ? `<button class="chip btn cp-hand${handIn(cid) ? ' cur' : ''}" data-hand="${cid}" title="On: the sheet due within three days comes first in the run. Off: strict catch-up, oldest open week first.">Hand-ins first: ${handIn(cid) ? 'on' : 'off'}</button>` : ''}${rereadHtml(cid)}</div><div class="cp-track">${tiles}</div>${openWeek?.startsWith(cid + '/') ? weekHtml(cid, +openWeek.split('/')[1]) : ''}</div>`;
+  // one course: its total (weighted by exam frequency) and one row per topic in script order, with a mastery bar
+  function topicTrackHtml(cid) {
+    const st = tState(), cm = courseMastery(TC()[cid], st);
+    const rows = TC()[cid].map((t) => { const s = topicStatus(t, st), m = topicMemory(t), fade = s.done && m !== null && m < 0.6, hot = t.freq >= 0.6;
+      const cls = (s.empty ? 'empty' : s.done === s.n ? 'done' : s.done ? 'part' : 'open') + (fade ? ' fade' : '') + (hot ? ' hot' : '') + (s.due ? ' due' : '') + (openTopic === t.key ? ' sel' : '');
+      return `<button class="cp-trow ${cls}" data-topic="${t.key}" title="${esc(t.label)}: in ${t.count} of ${t.of} old exams${fade ? ` · fading: about ${Math.round(100 * m)}% remembered` : ''}"><span class="cp-tn">${t.n}</span><span class="cp-tl">${esc(t.label)}</span><span class="cp-tf" title="old exams with this topic">${t.count}/${t.of}</span><span class="cp-tbar"><i style="width:${Math.round(100 * s.mastery)}%"></i><s style="width:${s.n ? Math.round(100 * (s.seen - s.done) / s.n) : 0}%"></s></span><span class="cp-tc">${s.empty ? '–' : `${s.done}/${s.n}`}${s.due ? ` · <b>${s.due} due</b>` : ''}</span></button>${openTopic === t.key ? topicHtml(t) : ''}`; }).join('');
+    return `<div class="cp-course"><div class="cp-chead"><h3>${ctx.courseName(cid)}</h3><span><b class="cp-ok">${cm.pct}% mastered</b> (weighted by the old exams) · ${cm.done} of ${cm.n} cards done, ${cm.seen - cm.done} tried${cm.due ? `, ${cm.due} due` : ''} · exam ${examDateKnown(cid) ? new Date(examDateOf(cid) + 'T12:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) : '(date not set)'}, ${daysToExam(new Date(), cid)} days</span>${ctx.sheetsByCourse[cid] ? `<button class="chip btn cp-hand${handIn(cid) ? ' cur' : ''}" data-hand="${cid}" title="On: the sheet due within three days comes first in the run. Off: the run follows the topics only.">Hand-ins first: ${handIn(cid) ? 'on' : 'off'}</button>` : ''}${rereadHtml(cid)}</div><div class="cp-topics">${rows}</div></div>`;
   }
   function rereadHtml(cid) {
     const all = readingIds(cid); if (!all.length) return '';
     const st = rereadState()[cid];
-    if (!st?.since) { const ws = (W()[cid] || []).filter((w) => w.reading?.length);
-      return `<span class="cp-reread"><select data-rrfrom="${cid}" title="Week to start the second pass at">${ws.map((w) => `<option value="${w.n}">from week ${w.n}</option>`).join('')}</select><button class="chip btn" data-rrstart="${cid}" title="Go through the script again, one guided-reading card per run, independent of the weeks you marked">${ic('again')} Second pass through the script</button></span>`; }
-    const left = readingIds(cid, st.from).filter((id) => !(st.done || []).includes(id)), nx = left[0] ? ctx.encIndex.get(left[0])?.enc : null;
-    return `<span class="cp-reread cur">${ic('again')} Second pass from week ${st.from}: ${readingIds(cid, st.from).length - left.length} of ${readingIds(cid, st.from).length} read${nx ? ` \u00b7 next: week ${nx.week}` : ' \u00b7 done'}<button class="chip btn" data-rrstop="${cid}">stop</button></span>`;
+    if (!st?.since) { const ts = (TC()[cid] || []).filter((t) => t.reading.length);
+      return `<span class="cp-reread"><select data-rrfrom="${cid}" title="Topic to start the second pass at">${ts.map((t) => `<option value="${t.n}">from ${t.n}. ${esc(t.label.slice(0, 40))}</option>`).join('')}</select><button class="chip btn" data-rrstart="${cid}" title="Go through the script again, one guided-reading card per run">${ic('again')} Second pass through the script</button></span>`; }
+    const left = readingIds(cid, st.from).filter((id) => !(st.done || []).includes(id)), nx = left[0] ? topicOf(left[0]) : null;
+    return `<span class="cp-reread cur">${ic('again')} Second pass from topic ${st.from}: ${readingIds(cid, st.from).length - left.length} of ${readingIds(cid, st.from).length} read${nx ? ` · next: ${esc(nx.label)}` : ' · done'}<button class="chip btn" data-rrstop="${cid}">stop</button></span>`;
   }
-  function weekHtml(cid, n) {
-    const w = W()[cid].find((x) => x.n === n), s = weekStatus(w, cleared, known()[cid], skim()[cid]), wt = weekWeight(cid, w), wm = weekMemory(w);
-    const exam = wt >= 0.6 ? 'often in old exams: do it properly' : wt < 0.25 ? 'rare in old exams: a good week to skim if time is short' : 'sometimes in old exams';
-    const row = (id) => { const e = ctx.encIndex.get(id)?.enc; return `<div class="maprow"><button class="link" data-wopen="${id}"><span class="mt">${passed(id) ? ic('check') : store.hasReview(id) ? ic('review') : '○'} ${esc(title(id))}</span></button><span class="src">${e?.sheet ? 'sheet question' : e?.type || ''}</span></div>`; };
-    return `<div class="cp-week"><div class="cp-whead"><b>Week ${n}: ${esc(w.title)}</b><span class="src">${exam}${wm !== null ? ` \u00b7 about ${Math.round(100 * wm)}% remembered` : ''} \u00b7 ${s.known ? 'marked as done on paper' : s.skim ? 'skim: done when the theory is read' : s.done ? 'done' : `${s.passed} of ${s.total} passed · done when the theory and half of the exercises are passed`}</span></div>
-      ${w.reading?.length ? `<div class="src">Script reading (guided)</div>${w.reading.map(row).join('')}` : ''}${w.theory.length ? `<div class="src">Read and check</div>${w.theory.map(row).join('')}` : ''}${w.practice.length ? `<div class="src">${w.sheet ? `Sheet ${w.sheet}` : 'Exercises'}</div>${w.practice.map(row).join('')}` : ''}${w.exam?.length ? `<div class="src">Old-exam problems (mixed into the runs)</div>${w.exam.map(row).join('')}` : ''}${w.extra?.length ? `<details><summary class="src">More cards of this week (${w.extra.filter(passed).length}/${w.extra.length} done, mixed into the runs)</summary>${w.extra.map(row).join('')}</details>` : ''}${s.empty ? '<p class="src">Nothing in the game for this week yet.</p>' : ''}
-      <div class="row"><button class="chip btn" data-known="${cid}/${n}">${s.known ? 'Not done after all: unmark this week' : 'I did this week on paper: mark as done'}</button>${s.known ? '' : `<button class="chip btn" data-knownto="${cid}/${n}">Mark weeks 1\u2013${n} as done</button>`}${s.known ? '' : `<button class="chip btn${s.skim ? ' cur' : ''}" data-skim="${cid}/${n}" title="Triage: the week counts as done once its theory is read; its exercises are left out of the run">${s.skim ? 'Skimming this week: undo' : 'Only skim this week (theory, no exercises)'}</button>`}</div></div>`;
+  // one topic unfolded: its cards by kind, and its exercise sheets (questions grouped by sheet)
+  function topicHtml(t) {
+    const s = topicStatus(t, tState()), m = topicMemory(t);
+    const exam = t.freq >= 0.6 ? 'often in old exams: do it properly' : t.freq < 0.25 ? 'rare in old exams' : 'sometimes in old exams';
+    const row = (id) => { const e = ctx.encIndex.get(id)?.enc; return `<div class="maprow"><button class="link" data-wopen="${id}"><span class="mt">${passed(id) ? ic('check') : store.hasReview(id) ? ic('review') : '○'} ${esc(title(id))}</span></button><span class="src">${e?.sheet ? 'sheet question' : e?.book ? 'book exercise' : e?.type || ''}</span></div>`; };
+    const sheets = t.sheets.map((g) => `<div class="src">Sheet ${g.n}${g.title ? `: ${esc(String(g.title).replace(/<[^>]+>/g, ''))}` : ''}</div>${g.q.map((x) => row(x.id)).join('')}`).join('');
+    return `<div class="cp-tdetail"><div class="cp-whead"><b>${t.n}. ${esc(t.label)}</b><span class="src">in ${t.count} of ${t.of} old exams: ${exam}${m !== null ? ` · about ${Math.round(100 * m)}% remembered` : ''} · ${s.done} of ${s.n} done, ${s.seen} seen${s.due ? `, ${s.due} due` : ''}</span></div>
+      ${t.reading.length ? `<div class="src">Script reading (guided)</div>${t.reading.map(row).join('')}` : ''}${t.theory.length ? `<div class="src">Read and check</div>${t.theory.map(row).join('')}` : ''}${sheets}${t.practice.length ? `<div class="src">Exercises</div>${t.practice.map(row).join('')}` : ''}${t.exam.length ? `<div class="src">Old-exam problems</div>${t.exam.map(row).join('')}` : ''}${t.extra.length ? `<details><summary class="src">Simulations and book exercises (not counted, ${t.extra.length})</summary>${t.extra.map(row).join('')}</details>` : ''}${s.empty && !t.extra.length ? '<p class="src">Nothing in the game for this topic yet.</p>' : ''}</div>`;
   }
   // the bounty board: open sheet / book questions as fights you pick yourself, each with its bounty
   function bountyHtml(list) {
@@ -545,16 +510,15 @@ export function createCampaign(ctx) {
   }
   // opts (from main.js): stats() and trophies() html, next() -> the trophies closest to done
   function html(opts = {}) {
-    if (!isSetup()) return setupHtml();
     const d = daysToExam(), gr = grades(), short = (c) => cfg.courses[c]?.short || c;
     // progress, not distance: share of every card of each course you have passed, and what the last 7 days added
-    const prog = courses().map((cid) => ({ cid, ...courseProgress(cid) }));
-    const all = new Set(courses().flatMap((cid) => W()[cid].flatMap((w) => TYPES.flatMap(([t]) => w[t] || [])))), since = Date.now() - 7 * 86400000, acts = ((store.snapshot.flags || {}).activity || []).filter((x) => x.ok && all.has(x.id));
+    const prog = courses().map((cid) => ({ cid, ...courseM(cid) }));
+    const all = new Set(courses().flatMap((cid) => TC()[cid].flatMap((t) => t.counted))), since = Date.now() - 7 * 86400000, acts = ((store.snapshot.flags || {}).activity || []).filter((x) => x.ok && all.has(x.id));
     const wk = new Set(acts.filter((x) => x.t >= since).map((x) => x.id)), td = new Set(acts.filter((x) => new Date(x.t).toDateString() === new Date().toDateString()).map((x) => x.id));
     const h = opts.hero ? opts.hero() : null;
     const hero = h ? `<div class="cp-hero"><div class="cp-badge" title="Level ${h.lv}">${h.lv}</div><div class="cp-herobody"><div class="cp-rank"><b>${esc(h.rank)}</b><span class="src">${h.xp} XP${h.today ? ` \u00b7 <span class="cp-up">+${h.today} today</span>` : ''}</span></div><div class="cp-xpbar" title="${h.into} of ${h.need} XP to level ${h.lv + 1}"><i style="width:${Math.round(100 * h.into / Math.max(1, h.need))}%"></i><span>${h.need - h.into} XP to level ${h.lv + 1}</span></div></div>
       <div class="cp-herostats"><span title="Day streak">${ic('flame')} <b>${h.streak}</b></span><button class="cp-heroch" data-tab="trophies" title="Trophies">${ic('starFull')} <b>${h.trophies}</b>/${h.of}</button><span title="Days to the first exam">${ic('timer')} <b>${d}</b> d</span></div></div>` : '';
-    const head = hero + `<div class="cp-head cp-head3"><div><b>${d}</b><span>days to the first exam${courses().every((c) => examDateKnown(c)) ? '' : ' (dates: Settings → Profile)'}</span></div><div title="Share of all cards of each course you have passed (details: Progress tab)"><b class="cp-grades">${prog.map((x) => `<span>${x.pct}%</span>`).join(' ')}</b><span>done: ${prog.map((x) => short(x.cid)).join(' · ')}</span></div><div title="Cards passed in the last 7 days and today"><b>+${wk.size}</b><span>cards this week${td.size ? ` (${td.size} today)` : ''}</span></div></div>`;
+    const head = hero + `<div class="cp-head cp-head3"><div><b>${d}</b><span>days to the first exam${courses().every((c) => examDateKnown(c)) ? '' : ' (dates: Settings → Profile)'}</span></div><div title="Mastery of each course: its topics' cards passed, weighted by how often each topic came up in old exams (details: Progress tab)"><b class="cp-grades">${prog.map((x) => `<span>${x.pct}%</span>`).join(' ')}</b><span>mastered: ${prog.map((x) => short(x.cid)).join(' · ')}</span></div><div title="Cards passed in the last 7 days and today"><b>+${wk.size}</b><span>cards this week${td.size ? ` (${td.size} today)` : ''}</span></div></div>`;
     settleDungeon();
     const tabs = `<div class="cp-tabs" role="tablist">${TABS.map(([k, l, i]) => `<button class="cp-tab${k === tab ? ' cur' : ''}" data-tab="${k}" role="tab">${ic(i)} ${l}</button>`).join('')}</div>`;
     const nx = opts.next ? opts.next() : [];
@@ -562,13 +526,17 @@ export function createCampaign(ctx) {
     const body = {
       today: () => bountyHtml(opts.board ? opts.board() : []) + runHtml() + teaser,
       progress: () => `<h3>${ic('list')} Done by course and kind of exercise</h3>${progressTableHtml()}<p class="src">Grade forecast (1–6, 4 passes; from exam-weighted material passed and still remembered): ${gr.map((g) => `${short(g.cid)} <b class="${g.grade >= 4 ? 'cp-ok' : ''}">${g.grade.toFixed(1)}</b>`).join(' · ')}</p>
-        <h3>${ic('book')} Lecture weeks</h3>${courses().map(trackHtml).join('')}<p class="src">A week is done when its theory is read and checked and half of its exercises are passed, or when you mark it as done on paper. Tiles fill up with every exercise; dark tiles are weeks the lecture has passed and you have not cleared. Tap a week to see its cards.${cfg.courses.astrophysics ? ' The astrophysics schedule is an estimate along the textbook chapters.' : ''}</p>`,
+        ${nextHtml()}<h3>${ic('book')} Topics</h3>${courses().map(topicTrackHtml).join('')}<p class="src">Topics in script order. The bar fills with the cards you passed (lighter: tried, not passed yet); the number is how many old exams asked the topic. The course total weighs every topic by that number. Tap a topic to see its cards and sheet questions.</p>`,
       trophies: () => (opts.trophies ? opts.trophies() : ''),
       dungeon: () => dungeonHtml(),
       more: () => extrasHtml() + planHtml(),
       stats: () => (opts.stats ? opts.stats() : ''),
     }[tab] || (() => runHtml());
     return `${head}${tabs}<div class="cp-pane">${body()}</div>`;
+  }
+  function nextHtml() {
+    const nx = next(); if (!nx) return '';
+    return `<div class="cp-nexttopic"><b>${ic('target')} Next: ${esc(nx.topic.label)}</b> <span class="src">${ctx.courseName(nx.topic.course)} · ${nx.why}</span> <button class="chip btn" data-wopen="${nx.id}">${esc(title(nx.id))}</button></div>`;
   }
   function openPortal(k) {
     if (k === 'exam') { const c = courses().map((cid) => ({ cid, d: examDateKnown(cid) ? Date.parse(examDateOf(cid)) : Infinity })).sort((a, b) => a.d - b.d)[0]?.cid; ctx.openExam(c); return; }
@@ -580,9 +548,6 @@ export function createCampaign(ctx) {
   function wire(host, rerender) {
     const re = () => { rerender(); ctx.onChange(); };
     host.querySelectorAll('[data-tab]').forEach((b) => (b.onclick = () => { setTab(b.dataset.tab); host.scrollTop = 0; rerender(); host.scrollTop = 0; }));
-    host.querySelectorAll('[data-step]').forEach((b) => (b.onclick = () => { const [c, d] = b.dataset.step.split(':'), el = host.querySelector(`[data-setval="${c}"]`), v = Math.max(0, Math.min(cfg.weeks, +el.dataset.v + +d)); el.dataset.v = v; el.textContent = `week ${v}`; host.querySelector(`[data-setnote="${c}"]`).textContent = v >= taught() ? 'up to date' : `${taught() - v} week${taught() - v === 1 ? '' : 's'} behind`; }));
-    host.querySelectorAll('[data-setval]').forEach((el) => { const v = +el.dataset.v; host.querySelector(`[data-setnote="${el.dataset.setval}"]`).textContent = v >= taught() ? 'up to date' : `${taught() - v} week${taught() - v === 1 ? '' : 's'} behind`; });
-    const okb = host.querySelector('#cp-setup-ok'); if (okb) okb.onclick = () => { const k = {}; host.querySelectorAll('[data-setval]').forEach((el) => { k[el.dataset.setval] = Array.from({ length: +el.dataset.v }, (_, i) => i + 1); }); store.setVal('campaignKnown', k); store.setVal('campaignSetup', true); store.setVal('run', null); re(); };
     host.querySelectorAll('[data-cpstart]').forEach((b) => (b.onclick = () => host.querySelector('#cp-start')?.click()));
     host.querySelectorAll('[data-focus]').forEach((b) => (b.onclick = () => { const c = b.dataset.focus, cur = focusToday(); setFocus(!c ? [] : cur.includes(c) ? cur.filter((x) => x !== c) : [...cur, c]); re(); }));
     host.querySelector('[data-tick]')?.addEventListener('click', () => { if (tickRun()) { ctx.toast(`Today\u2019s run is ticked: ${Math.floor(studiedToday() / 60)} h ${studiedToday() % 60} min of study. Well done. The open stops come back tomorrow.`); re(); } });
@@ -600,21 +565,17 @@ export function createCampaign(ctx) {
     const ag = host.querySelector('#cp-again'); if (ag) ag.onclick = () => { newRun(runMinutes()); re(); };
     const un = host.querySelector('#cp-undo'); if (un) un.onclick = () => { if (undoNewRun()) { ctx.toast('Back to your finished run.'); ctx.onChange(); } re(); };
     host.querySelectorAll('[data-reso]').forEach((b) => (b.onclick = () => ctx.openConnection(b.dataset.reso)));
-    host.querySelectorAll('[data-stop]').forEach((b) => (b.onclick = () => { const r = run(); const as = r.stops.find((s) => s.id === b.dataset.stop && s.action); if (as) { doAction(as); return; } if (!r.startedAt) { r.startedAt = Date.now(); r.xp0 = store.xp; r.behind0 = behindTotal(); store.setVal('run', r); } ctx.openQueue(r.stops.filter((s) => !s.action).map((s) => s.id), 'Today\u2019s run', b.dataset.stop); }));
+    host.querySelectorAll('[data-stop]').forEach((b) => (b.onclick = () => { const r = run(); const as = r.stops.find((s) => s.id === b.dataset.stop && s.action); if (as) { doAction(as); return; } if (!r.startedAt) { r.startedAt = Date.now(); r.xp0 = store.xp; r.m0 = masteryAll(); store.setVal('run', r); } ctx.openQueue(r.stops.filter((s) => !s.action).map((s) => s.id), 'Today\u2019s run', b.dataset.stop); }));
     host.querySelectorAll('[data-unpark]').forEach((b) => (b.onclick = () => { unpark(b.dataset.unpark); ctx.openQueue([b.dataset.unpark], 'pile', b.dataset.unpark); }));
     host.querySelectorAll('[data-bdone]').forEach((b) => (b.onclick = (ev) => { ev.stopPropagation(); const r = run(); r.bonusDone = { ...(r.bonusDone || {}), [b.dataset.bdone]: Date.now() }; store.setVal('run', r); re(); }));
     host.querySelectorAll('[data-alt]').forEach((b) => (b.onclick = () => { const r = run(), i = +b.dataset.alt, s = r.stops[i], a = s.alt; r.stops[i] = a.back ? { ...a.orig } : { ...s, id: a.id, kind: a.kind, min: a.min, bonus: a.bonus, risk: true, alt: { id: s.id, back: true, orig: { ...s } }, why: 'You took the risk: a harder problem from the same room, for bonus XP' }; r.est = r.stops.reduce((x, y) => x + y.min, 0); store.setVal('run', r); re(); }));
     host.querySelectorAll('[data-dungeon]').forEach((b) => (b.onclick = () => enterDungeon(b.dataset.dungeon)));
     const dl = host.querySelector('#cp-dleave'); if (dl) dl.onclick = () => { leaveDungeon(); re(); };
-    host.querySelectorAll('[data-skim]').forEach((b) => (b.onclick = () => { const [cid, n] = b.dataset.skim.split('/'), raw = store.val('campaignSkim', {}) || {}, cur = new Set(raw[cid] || []); cur.has(+n) ? cur.delete(+n) : cur.add(+n); store.setVal('campaignSkim', { ...raw, [cid]: [...cur] }); replan(); re(); }));
     host.querySelectorAll('[data-rrstart]').forEach((b) => (b.onclick = () => { const c = b.dataset.rrstart, from = +(host.querySelector(`[data-rrfrom="${c}"]`)?.value || 1); store.setVal('reread', { ...rereadState(), [c]: { from, since: Date.now(), done: [] } }); replan(); re(); }));
     host.querySelectorAll('[data-rrstop]').forEach((b) => (b.onclick = () => { const rs = { ...rereadState() }; delete rs[b.dataset.rrstop]; store.setVal('reread', rs); replan(); re(); }));
     host.querySelectorAll('[data-hand]').forEach((b) => (b.onclick = () => { const c = b.dataset.hand; store.setVal('handIn', { ...(store.val('handIn', {}) || {}), [c]: !handIn(c) }); replan(); re(); }));
-    host.querySelectorAll('[data-week]').forEach((b) => (b.onclick = () => { openWeek = openWeek === b.dataset.week ? null : b.dataset.week; rerender(); }));
+    host.querySelectorAll('[data-topic]').forEach((b) => (b.onclick = () => { openTopic = openTopic === b.dataset.topic ? null : b.dataset.topic; rerender(); }));
     host.querySelectorAll('[data-wopen]').forEach((b) => (b.onclick = () => ctx.openQueue([b.dataset.wopen], '', b.dataset.wopen)));
-    const setKnown = (cid, list) => { const k = { ...knownRaw(), [cid]: list }; store.setVal('campaignKnown', k); replan(); re(); };
-    host.querySelectorAll('[data-known]').forEach((b) => (b.onclick = () => { const [cid, n] = b.dataset.known.split('/'), cur = new Set(knownRaw()[cid] || []); cur.has(+n) ? cur.delete(+n) : cur.add(+n); setKnown(cid, [...cur].sort((a, c) => a - c)); }));
-    host.querySelectorAll('[data-knownto]').forEach((b) => (b.onclick = () => { const [cid, n] = b.dataset.knownto.split('/'); setKnown(cid, [...new Set([...(knownRaw()[cid] || []), ...Array.from({ length: +n }, (_, i) => i + 1)])].sort((a, c) => a - c)); }));
   }
   // ---- exam dungeon: your armour per exam topic (holes = no practice or forgotten), and a gauntlet of old-exam problems
   const coreOf = (cid, slugs) => (ctx.catalog.find((c) => c.id === cid)?.rooms || []).filter((r) => slugs.includes(r.slug)).flatMap((r) => r.encounters.filter((e) => !e.book && !e.sim && !e.sheet && e.type !== 'sandbox'));
@@ -647,24 +608,22 @@ export function createCampaign(ctx) {
   }
   // What the notifier on the server needs (deploy/notify.py reads flags.campaignStat): no logic is duplicated there.
   function stat() {
-    if (!isSetup()) return { setup: false };
     const { r, st, done, total, complete } = runInfo(), w = weekInfo();
-    const per = Object.fromEntries(courses().map((c) => [c, pos(c).behind]));
-    const pct = Object.fromEntries(courses().map((c) => [c, courseProgress(c).pct]));
-    return { setup: true, date: todayStr(), behind: per, pct, pctAll: overallPct(), total: behindTotal(), fading: fadingOnly().length,
+    const pct = coursePct();
+    return { setup: true, date: todayStr(), pct, pctAll: overallPct(), fading: fadingOnly().length,
       run: { stops: total, done, min: r.stops.filter((s, i) => st[i] === 'open' && !isBonus(s)).reduce((a, s) => a + s.min, 0), complete, started: !!r.startedAt, n: r.n || 1 },
       today: (() => { const pr = prevRuns(); return { runsDone: pr.length + (complete ? 1 : 0), stopsDone: pr.reduce((a, x) => a + (x.final || []).filter((v) => v !== 'open').length, 0) + done }; })(),
       runDays: w.n, runStreak: runStreak(), chestAt: w.next ? w.next[0] : null,
       boss: null,
       grades: Object.fromEntries(grades().map((g) => [g.cid, g.grade])), examDays: Object.fromEntries(courses().map((c) => [c, daysToExam(new Date(), c)])) };
   }
-  // Is this room part of a week the lecture has already passed and you have not cleared? (drives the room's "overrun" look)
+  // Does this room hold cards whose review is due? (drives the room's "overrun" look)
   function roomOverdue(cid, slug) {
-    const ws = W()[cid]; if (!ws) return false; const kn = known()[cid], t = taught();
-    return ws.some((w) => w.n <= t && !weekStatus(w, cleared, kn, skim()[cid]).done && [...w.theory, ...w.practice].some((id) => ctx.encIndex.get(id)?.roomId === slug));
+    const st = tState(); return (TC()[cid] || []).some((t) => t.ids.some((id) => st.isDue(id) && ctx.encIndex.get(id)?.roomId === slug));
   }
   // for the Script tab of the study hub: second-pass state per course, and starting/stopping it from there
   function rereadInfo(cid) { const st = rereadState()[cid]; return st?.since ? { from: st.from, done: new Set(syncReread()[cid]?.done || []) } : null; }
   function setReread(cid, from) { const rs = { ...rereadState() }; if (from) rs[cid] = { from, since: Date.now(), done: [] }; else delete rs[cid]; store.setVal('reread', rs); replan(); }
-  return { setTab, coursePct, bonusOpen, doBonus, previewRuns, focusToday, setFocus, groundwork, unpark, parked, rereadInfo, setReread, html, wire, startRun, onProgress, roomOverdue, stat, armour, dungeonState, settleDungeon, pace, handIn, grades, fadingIds, weekInfo, runStreak, bosses, payBosses, chipText, behindText, startLine, runInfo, behindTotal, isSetup, position: pos, weeks: W, reset: () => { weeks = null; } };
+  return { setTab, coursePct, bonusOpen, doBonus, previewRuns, focusToday, setFocus, groundwork, unpark, parked, rereadInfo, setReread, html, wire, startRun, onProgress, roomOverdue, stat, armour, dungeonState, settleDungeon, pace, handIn, grades, fadingIds, weekInfo, runStreak, bosses, payBosses, chipText, behindText, startLine, runInfo, isSetup,
+    topics: T, topicOf, topicStatus: (t) => topicStatus(t, tState()), courseMastery: courseM, masteryAll, next, roomsOfTopicOf: (id) => { const t = topicOf(id); return t ? [...new Set(t.ids.map((x) => ctx.encIndex.get(x)?.roomId).filter(Boolean))] : []; }, reset: () => { topicsCache = null; } };
 }

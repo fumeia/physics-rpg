@@ -14,7 +14,7 @@ async function walk(name, opts) {
   await p.click('#st-go').catch(() => {}); await p.waitForTimeout(1200); await shot('first-view');
   await p.evaluate(() => document.getElementById('tut-skip')?.click()); await p.keyboard.press('Escape');
   await p.keyboard.press('KeyC'); await shot('campaign-setup');
-  await p.click('#cp-setup-ok').catch(() => {}); await p.waitForTimeout(600); await shot('campaign');
+  await p.waitForTimeout(600); await shot('campaign');
   await p.evaluate(() => document.querySelector('.cp-focus')?.scrollIntoView()); await shot('campaign-run');
   await p.keyboard.press('Escape'); await p.keyboard.press('KeyR'); await p.waitForTimeout(1200); await shot('run-first-stop');
   await p.evaluate(() => document.querySelector('#panel')?.scrollTo(0, 99999)); await shot('run-first-stop-bottom');

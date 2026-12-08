@@ -1,6 +1,6 @@
 // Side quests and bounties around the hard exercises (sheet and textbook questions).
 // Side quest: stuck on a sheet question, concentration gone? One click offers a few smaller related cards from the same course (same
-// room first, then rooms a connection links, then the rooms of the same lecture week), says honestly how much the topic counts in old
+// room first, then rooms a connection links, then the rooms of the same topic), says honestly how much the topic counts in old
 // exams, and pays a reward: XP, plus a free hint waiting back on the sheet question. Flags: sideQuest {from, to, at}, freeHints {id: n}.
 // Bounty: every sheet / book question carries a bounty paid once on its first pass, more for a clean kill (no hints, no guide).
 // Flags: bounties {id: xp}. Stats: stats.sidequests, stats.bounties, stats.clean.
@@ -13,7 +13,7 @@ const esc = (s) => String(s).replace(/</g, '&lt;');
 const plain = (s) => String(s || '').replace(/<[^>]+>/g, '');
 
 export function createSideQuests(ctx) {
-  // ctx: { store, encIndex, catalog, radar(), links(), weekRoomsOf(enc) -> [slug], isLocked(enc), isPassed(id), openQueue(ids, label, startId),
+  // ctx: { store, encIndex, catalog, radar(), links(), topicRoomsOf(enc) -> [slug], isLocked(enc), isPassed(id), openQueue(ids, label, startId),
   //        toast(html, ms), M(html), courseName(id), offerBreak(), onChange() }
   const { store } = ctx;
   const ref = (enc) => ctx.encIndex.get(enc.id) || {};
@@ -34,7 +34,7 @@ export function createSideQuests(ctx) {
   function candidates(enc, k = 3) {
     const { course, roomId } = ref(enc), cat = ctx.catalog.find((c) => c.id === course); if (!cat) return [];
     const linked = ctx.links().flatMap((l) => [l.a, l.b].includes(`${course}/${roomId}`) ? [l.a, l.b] : []).filter((x) => x.startsWith(course + '/')).map((x) => x.split('/')[1]);
-    const order = [...new Set([roomId, ...linked, ...(ctx.weekRoomsOf(enc) || [])])];
+    const order = [...new Set([roomId, ...linked, ...(ctx.topicRoomsOf(enc) || [])])];
     const pool = [];
     order.forEach((slug, ri) => { const room = cat.rooms.find((r) => r.slug === slug); if (!room) return;
       for (const e of room.encounters) if (SIDE_TYPES.includes(e.type) && !e.sheet && !e.book && !e.synthetic && !e.sim && e.id !== enc.id && !ctx.isLocked(e)) {

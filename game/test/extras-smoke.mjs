@@ -11,13 +11,20 @@ let fails = 0; const ck = (n, c, x = '') => { if (!c) fails++; console.log(`${c 
 p.on('pageerror', (e) => { fails++; console.log('pageerror', e.message); });
 await p.evaluate(() => document.getElementById('tut-skip')?.click());
 await p.click('#st-go').catch(() => {}); await p.waitForTimeout(600); await p.evaluate(() => document.getElementById('tut-skip')?.click()); await p.keyboard.press('Escape');
-await p.keyboard.press('KeyC'); await p.waitForTimeout(500); await p.evaluate(() => document.getElementById('cp-setup-ok').click()); await p.waitForTimeout(600);
+await p.keyboard.press('KeyC'); await p.waitForTimeout(500);
 const tab = (t) => p.evaluate((k) => document.querySelector(`[data-tab="${k}"]`)?.click(), t).then(() => p.waitForTimeout(200));
+// a mastered solid-state topic (all lattice cards passed, a fresh day's run): a My summary stop comes into the run
+await tab('progress'); await p.click('[data-topic="solid-state/lattice-bz"]'); await p.waitForTimeout(200);
+const latIds = await p.evaluate(() => [...document.querySelectorAll('.cp-tdetail [data-wopen]')].map((b) => b.dataset.wopen));
+await p.evaluate((ids) => { const s = JSON.parse(localStorage.getItem('physics-rpg-v1') || '{}'); s.solved = Object.fromEntries(ids.map((id) => [id, { at: Date.now() - 3600e3 }])); s.flags = { ...(s.flags || {}), run: null }; s.updated = Date.now(); localStorage.setItem('physics-rpg-v1', JSON.stringify(s)); }, latIds);
+await p.reload(); await p.waitForFunction(() => !!window.__game); await p.evaluate(() => document.getElementById('tut-skip')?.click());
+await p.click('#st-go').catch(() => {}); await p.waitForTimeout(600); await p.evaluate(() => document.getElementById('tut-skip')?.click()); await p.keyboard.press('Escape');
+await p.keyboard.press('KeyC'); await p.waitForTimeout(500);
 await tab('more');
 const ex = await p.evaluate(() => ({ html: document.querySelector('.cp-extras')?.innerText || '', sims: document.querySelectorAll('.cp-extras [data-wopen]').length }));
 ck(`the campaign has an Extras section with simulations (${ex.sims})`, ex.sims >= 5 && /Mock exam/.test(ex.html) && /Mixed practice/.test(ex.html), ex.html.slice(0, 200));
 ck('every practice mode has a portal (fight, learn, repair, explore)', await p.evaluate(() => ['exam', 'mix', 'drills', 'units', 'quick', 'missions', 'script', 'sheets', 'derivs', 'forge', 'feynman', 'summary', 'codex', 'mistakes', 'weak', 'pile', 'calib', 'radar', 'nexus', 'connections', 'map'].every((k) => document.querySelector(`[data-portal="${k}"]`))));
-ck('setup marks early solid-state weeks as done, so a My summary stop comes into the run', await p.evaluate(() => window.__game.runStops().some((s) => s.kind === 'summary')), JSON.stringify(await p.evaluate(() => window.__game.runStops())));
+ck('a mastered solid-state topic brings a My summary stop into the run', await p.evaluate(() => window.__game.runStops().some((s) => s.kind === 'summary')), JSON.stringify(await p.evaluate(() => window.__game.runStops())));
 await p.evaluate(() => document.querySelector('[data-portal="exam"]').click()); await p.waitForTimeout(600);
 ck('Mock exam opens the exam hall', await p.evaluate(() => /Exam hall/.test(document.getElementById('ov-body')?.innerText || '')));
 await p.keyboard.press('Escape'); await p.keyboard.press('KeyC'); await p.waitForTimeout(400);

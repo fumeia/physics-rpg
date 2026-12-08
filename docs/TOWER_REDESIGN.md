@@ -100,3 +100,32 @@ Earlier feedback on the mockups (in `docs/mockups/`):
 
 ## Progress log
 (each phase appends what was done, and what was moved where)
+
+### Phase 1: topics replace lecture weeks (2026-12-08)
+- **New `game/src/topics.js`** (pure, no DOM), built on `content/radar.json`. Each course is an ordered list of topics in script order:
+  QM 24 (script ch. 1-11), solid state 14 (script ch. 1-6), astro 25 (Choudhuri ch. 1-14). Two extra topics are not in the radar:
+  astro `relativity` (ch. 12-13, count 0) and astro `full-exams` (`crown: true`, the exam-hall multiple-choice sets).
+  All 750 cards (lessons, quizzes, derivations, calcs, labs, bosses, readings, sheet and book exercises, sims) have exactly one topic.
+  The rules, in order: `PIN` (id to topic, hand-checked), the Choudhuri chapter (astro book exercises), `KEYWORDS` (a room bonus for
+  topics whose radar rooms hold the card), the room's only radar topic, then `ROOM_DEFAULT`. `node game/test/topics-check.mjs --list`
+  prints every topic with its cards.
+- **API:**
+  - `buildTopics(radar, catalog, sheetsByCourse)` returns `{ courses: {cid: [topic]}, byKey: Map('cid/topic'), topicOf: Map(encId -> 'cid/topic'), via, unassigned }`.
+  - A topic is `{ key, id, course, label, n (1-based floor in script order), count, of, freq = count/of, crown, rooms, ids (all cards), counted, reading, theory, practice, sheet, exam, extra, sheets: [{n, title, q: [{q, id}]}] }`.
+  - `bucketOf(e)` / `isCounted(e)`: sims, the sandbox and book exercises outside the sheet plan go to `extra` and are not counted.
+  - `topicStatus(t, {isPassed, isSeen, isDue})` returns `{n, done, seen, due, mastery, empty}`.
+  - `courseMastery(list, st)` returns `{weighted, pct, n, done, seen, due}`, weighted by `weightOf(t) = 0.15 + freq`.
+  - `topicPriority`, `rankTopics(courses, st, only)`, `nextInTopic(t, st)`, `suggestNext(courses, st, {only, skip})`: low mastery × high exam weight, plus due reviews.
+  - The campaign exposes `campaign.topics()`, `topicOf(id)`, `topicStatus(t)`, `courseMastery(cid)`, `masteryAll()`, `next()` and `roomsOfTopicOf(id)`.
+- **Removed:** `buildWeeks`, `weekStatus`, `position`, `lectureWeek`, `taughtWeeks`, `catchUpDate` (campaign.js); the "where are you" setup
+  (`#cp-setup-ok`, `campaignKnown`/`campaignSetup`/`campaignSkim` flags are now ignored); week tiles, the ghost, the "mark weeks done",
+  skim, scouting, triage, "weeks behind" (also gone from `stat()`; notify.py never needed it), `weeks()` in the campaign API.
+- **Changed:** `buildRun({topics, ...})` picks topics by priority per course (reading → exercise, old exams once a topic's reading and
+  theory are done). The Progress tab has one row per topic: a mastery bar (done, lighter = tried), exam count, due reviews; a topic
+  unfolds into its cards with its sheet questions grouped by sheet; there is a "Next" suggestion. Course totals are weighted by exam
+  frequency. The summary stop follows mastered topics (`summaryTopics`). The second pass counts from topic n. The room "overrun" look
+  means reviews are due there. Groundwork and the reading fallback use the previous topic. `memory.forecast({groups})` replaces `weeks`.
+  Calendar-week features stay: streak freeze, the run-day pips, the weekly chest, the "This week" stats.
+- **For Phase 2:** floors = `topics().courses[cid]` (use `t.n`). Boss floors can take `t.exam` of 3-4 consecutive topics. The crown is
+  the exam hall plus astro `full-exams`. Two QM topics (wkb, born-partial-waves) and solid-state superconductivity have no cards yet,
+  so skip or grey them. `campaign.json` (week config) is no longer read for weeks, only for `courses[c].short`.

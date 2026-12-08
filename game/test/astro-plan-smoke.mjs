@@ -16,7 +16,7 @@ await p.evaluate(() => window.__game.open('astro-book-2-3')); await p.waitForTim
 const head = await p.evaluate(() => document.querySelector('#panel .sheetlink .ctitle')?.textContent || '');
 ck(`a Choudhuri exercise shows its sheet and due date ("${head}")`, /sheet 2, question 3 · due/i.test(head), head);
 ck('it keeps its step explanations', await p.evaluate(() => document.querySelectorAll('#panel .dexp').length > 0));
-await p.evaluate(() => window.__game.close()); await p.keyboard.press('KeyC'); await p.waitForTimeout(300); await p.waitForTimeout(500); await p.evaluate(() => document.getElementById('cp-setup-ok').click()); await p.waitForTimeout(600);
+await p.evaluate(() => window.__game.close()); await p.keyboard.press('KeyC'); await p.waitForTimeout(300); await p.waitForTimeout(500);
 const stops = await p.evaluate(() => window.__game.runStops());
 const astro = stops.filter((s) => s.id.startsWith('astro-book-')); console.log('   astro stops on Sunday:', astro.length);
 ck(`today's run contains a Choudhuri sheet question (${astro.map((s) => s.id + ':' + s.kind).join(', ')})`, astro.length >= 1, JSON.stringify(stops));

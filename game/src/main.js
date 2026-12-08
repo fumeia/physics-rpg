@@ -447,7 +447,7 @@ function refresh() {
   $('reviews').textContent = `Respawns due: ${due.length}`;
   $('reviews').classList.toggle('review', due.length > 0);
   world.setPortalDue(due.length);
-  if (room && !inNexus) { // the room looks overrun until its exercises are done: darker and redder when the lecture has already passed its week
+  if (room && !inNexus) { // the room looks overrun until its exercises are done: darker and redder while reviews of its cards are due
     const cs = room.encounters.filter((e) => core(e) && e.type !== 'boss'), left = cs.length ? 1 - cs.filter(passed).length / cs.length : 0, key = `${course.id}/${room.slug}`;
     const overdue = !!campaign?.isSetup() && campaign.roomOverdue(course.id, room.slug);
     const kept = meanRetention(cs.filter(passed).map((e) => e.id), store.val('mem', {}) || {}, store.snapshot.solved); // what you passed here fades: the room is slowly overrun again
@@ -654,7 +654,7 @@ let campaign = null; // catch-up campaign and daily run (campaignui.js)
 let sideq = null; // side quests and bounties around sheet / book questions (sidequest.js)
 function initSideQuests() {
   sideq = createSideQuests({ store, encIndex, catalog, radar: () => drillData.radar?.topics || (Array.isArray(drillData.radar) ? drillData.radar : []), links: () => linksData,
-    weekRoomsOf: (enc) => { const ref = encIndex.get(enc.id), ws = campaign?.weeks()?.[ref?.course] || [], w = ws.find((x) => [...x.theory, ...x.practice, ...(x.reading || []), ...(x.extra || [])].includes(enc.id)); return w ? [...new Set([...w.theory, ...w.practice].map((id) => encIndex.get(id)?.roomId).filter(Boolean))] : []; },
+    topicRoomsOf: (enc) => { try { return campaign?.roomsOfTopicOf(enc.id) || []; } catch { return []; } },
     isLocked: (e) => isLocked(e), isPassed: (id) => store.isPassed(id), openQueue: (ids, label, startId) => { queueLabel = label; pileQueue = ids; closeOverlay(true); openById(startId); player.enabled = true; },
     toast, M, courseName: (id) => findCourse(id)?.name || id, offerBreak: () => offerBreak(), onChange: () => refresh() });
 }
@@ -781,10 +781,11 @@ function scriptHtml() {
   const cards = scriptCards(scriptCourse), rr = campaign?.rereadInfo(scriptCourse), read = cards.filter((e) => store.isPassed(e.id)).length;
   const book = scriptCourse === 'astrophysics' ? 'Choudhuri' : 'the script';
   const tabs = `<div class="row studytabs sub">${withCards.map((c) => `<button class="chip btn${c.id === scriptCourse ? ' cur' : ''}" data-scourse="${c.id}">${c.name}</button>`).join('')}</div>`;
-  const pass = rr ? `<p class="src">${ic('again')} Second pass from week ${rr.from}: ${cards.filter((e) => e.week >= rr.from && rr.done.has(e.id)).length} of ${cards.filter((e) => e.week >= rr.from).length} read again. <button class="chip btn" data-sstop>Stop the second pass</button></p>`
+  const tn = (e) => { try { return campaign?.topicOf(e.id)?.n || 1; } catch { return 1; } }, tl = (e) => { try { return campaign?.topicOf(e.id)?.label || ''; } catch { return ''; } };
+  const pass = rr ? `<p class="src">${ic('again')} Second pass from topic ${rr.from}: ${cards.filter((e) => tn(e) >= rr.from && rr.done.has(e.id)).length} of ${cards.filter((e) => tn(e) >= rr.from).length} read again. <button class="chip btn" data-sstop>Stop the second pass</button></p>`
     : `<p class="src">Second pass: go through ${book} again, one card per daily run. <button class="chip btn" data-sstart="1">Start from the beginning</button></p>`;
   const rows = cards.map((e) => { const ok = store.isPassed(e.id), again = rr?.done.has(e.id);
-    return `<div class="maprow srow"><button class="link" data-sread="${e.id}"><span class="mt">${again ? ic('again') : ok ? ic('check') : '○'} ${e.title.replace(/^Read /, '')}</span></button><span class="src">pp. ${e.pages} · week ${e.week}</span>${`<button class="sfrom" data-sfrom="${e.week}" title="Start the second pass at week ${e.week}">↺ from here</button>`}</div>`; }).join('');
+    return `<div class="maprow srow"><button class="link" data-sread="${e.id}"><span class="mt">${again ? ic('again') : ok ? ic('check') : '○'} ${e.title.replace(/^Read /, '')}</span></button><span class="src">pp. ${e.pages} · ${tl(e)}</span>${`<button class="sfrom" data-sfrom="${tn(e)}" title="Start the second pass at topic ${tn(e)}">↺ from here</button>`}</div>`; }).join('');
   return `${tabs}<p class="src">Guided reading of ${book}: questions to keep in mind, the pages, questions to answer afterwards. ${read} of ${cards.length} read (✓).</p>${pass}<div class="list">${rows}</div>`;
 }
 function wireScript(host) {
@@ -959,7 +960,7 @@ function menuHtml() {
   if (document.body.classList.contains('hudc')) return compactMenuHtml();
   const s = missionStatus(), d = store.dueReviews().length, n = nextRouteStep();
   const tdn = todayItems().filter((x) => !x.mission && x.ok).length;
-  return `<div class="menu"><h4>Play now</h4>${campaign ? `<button class="bigbtn" data-m="run"><b>${campaign.chipText()}</b><span>${campaign.startLine()} (R)</span></button><button class="bigbtn" data-m="campaign"><b>Campaign: ${campaign.behindText()}</b><span>every lecture week of the three courses, what is done and what is next (C)</span></button>` : ''}<button class="bigbtn" data-m="today"><b>Today: ${tdn} exercise${tdn === 1 ? '' : 's'}, ${goalInfo().min} min</b><span>what you did so far, with the exercises</span></button><button class="bigbtn" data-m="quick"><b>Quick session</b><span>${quickInfo()}: respawns first, then the next step</span></button>${n ? `<button class="bigbtn" data-m="goto:${n.key}"><b>Continue: ${n.room.title}</b><span>${n.why}</span></button>` : ''}
+  return `<div class="menu"><h4>Play now</h4>${campaign ? `<button class="bigbtn" data-m="run"><b>${campaign.chipText()}</b><span>${campaign.startLine()} (R)</span></button><button class="bigbtn" data-m="campaign"><b>Campaign: ${campaign.behindText()}</b><span>every topic of the three courses: mastery, exam weight and what is next (C)</span></button>` : ''}<button class="bigbtn" data-m="today"><b>Today: ${tdn} exercise${tdn === 1 ? '' : 's'}, ${goalInfo().min} min</b><span>what you did so far, with the exercises</span></button><button class="bigbtn" data-m="quick"><b>Quick session</b><span>${quickInfo()}: respawns first, then the next step</span></button>${n ? `<button class="bigbtn" data-m="goto:${n.key}"><b>Continue: ${n.room.title}</b><span>${n.why}</span></button>` : ''}
     <h4>Study</h4><button class="bigbtn" data-m="missions"><b>Daily missions</b><span>${s.done} of ${s.total} done</span></button>
     <button class="bigbtn" data-m="sheets"><b>${sheetMenuLabel()}</b><span>this week's exercise sheet, question by question, with links into the game</span></button><button class="bigbtn" data-m="study"><b>Study hub</b><span>drills, mixed practice, pile, mistakes, Feynman${d ? `, ${d} respawn${d > 1 ? 's' : ''} due` : ''}</span></button>
     <button class="bigbtn" data-m="exam"><b>Exam hall</b><span>mock exams with grade</span></button>
@@ -1355,7 +1356,7 @@ function openOverlay(kind, { back = false } = {}) {
   bb.onclick = () => { const to = ovStack.pop() || 'menu'; openOverlay(to, { back: true }); };
   overlay = kind; player.unlock();
   $('overlay').style.display = '';
-  $('ov-title').textContent = { stats: 'Your stats', settings: 'Settings and help', campaign: 'Campaign: catch up, week by week', missions: 'Daily missions', profile: 'Profile, settings and achievements', exam: 'Exam hall: pure exam training', pile: 'Study hub', menu: 'Menu', roomMenu: room?.title || 'Room', help: 'Controls and help', suggest: 'Ready?' }[kind] || 'Map: choose a room';
+  $('ov-title').textContent = { stats: 'Your stats', settings: 'Settings and help', campaign: 'Campaign: topic by topic', missions: 'Daily missions', profile: 'Profile, settings and achievements', exam: 'Exam hall: pure exam training', pile: 'Study hub', menu: 'Menu', roomMenu: room?.title || 'Room', help: 'Controls and help', suggest: 'Ready?' }[kind] || 'Map: choose a room';
   if (stopExam) { stopExam(); stopExam = null; }
   if (kind === 'exam') { $('ov-body').innerHTML = ''; stopExam = mountExamHall($('ov-body'), { catalog, banks, store, onGoto: (k) => { const [c, r] = k.split('/'); closeOverlay(true); loadRoom(c, r, { silent: false }); player.enabled = true; } }); return; }
   if (kind === 'pile') { if (document.body.classList.contains('hudc') && studyTab === 'today' && !studyOpened) studyTab = 'sheets'; studyOpened = true; renderStudy(); return; }
@@ -1518,12 +1519,12 @@ function readingFor(enc) {
   }
   return null;
 }
-// fallback: the reading card of the campaign week the exercise belongs to (sheet n = week n), else the card of its room
+// fallback: the reading card of the topic the exercise belongs to, else the card of its room
 const cardInfo = (e) => ({ fallback: true, id: e.id, title: e.title, pages: e.pages, sec: String(e.source?.[0]?.where || '').match(/^[\d.–]+/)?.[0] || '' });
 function readingForAny(enc) {
   const direct = readingFor(enc); if (direct) return direct;
   const ref = encIndex.get(enc.id); if (!ref) return null;
-  try { const w = campaign?.weeks?.()?.[ref.course]?.find((x) => x.theory.includes(enc.id) || x.practice.includes(enc.id)); const id = w?.reading?.[0]; if (id && encIndex.get(id)) return cardInfo(encIndex.get(id).enc); } catch { /* campaign not set up */ }
+  try { const id = campaign?.topicOf(enc.id)?.reading?.[0]; if (id && encIndex.get(id)) return cardInfo(encIndex.get(id).enc); } catch { /* no campaign */ }
   const room = findCourse(ref.course)?.rooms.find((r) => r.slug === ref.roomId), cards = (room?.encounters || []).filter((e) => e.reading).sort(cmpSec);
   return cards.length ? cardInfo(cards[0]) : null;
 }
@@ -1534,16 +1535,16 @@ function rechargeFor(enc) {
   return t ? () => { closePanel(true); openById(t.id); } : null;
 }
 // ---- "I need more groundwork first": the earlier material a card builds on, earliest first (at most 3).
-// Order of preference: what is not passed yet before what you passed (a re-read); the theory of the same week before this card,
-// the script section behind it, the two script sections right before it, the theory and reading of the week before.
+// Order of preference: what is not passed yet before what you passed (a re-read); the theory of the same topic before this card,
+// the script section behind it, the two script sections right before it, the theory and reading of the topic before (script order).
 function groundworkFor(enc) {
   const ref = encIndex.get(enc.id); if (!ref) return [];
   const ok = (id) => id && id !== enc.id && encIndex.has(id) && !isLocked(encIndex.get(id).enc) && !['sandbox', 'boss'].includes(encIndex.get(id).enc.type);
   const cand = [];
   const push = (id) => { if (ok(id) && !cand.includes(id)) cand.push(id); };
-  let weeks = []; try { weeks = campaign?.weeks?.()?.[ref.course] || []; } catch { /* no campaign */ }
-  const wi = weeks.findIndex((w) => w.theory.includes(enc.id) || w.practice.includes(enc.id) || (w.reading || []).includes(enc.id));
-  const w = weeks[wi], prev = wi > 0 ? weeks[wi - 1] : null;
+  let topics = []; try { topics = campaign?.topics?.().courses[ref.course] || []; } catch { /* no campaign */ }
+  const wi = topics.findIndex((t) => t.ids.includes(enc.id));
+  const w = topics[wi], prev = wi > 0 ? topics[wi - 1] : null;
   const rf = enc.reading ? null : readingForAny(enc);
   const cards = findCourse(ref.course).rooms.flatMap((r) => r.encounters.filter((e) => e.reading)).sort(cmpSec);
   const anchor = enc.reading ? enc : rf && encIndex.get(rf.id)?.enc, ai = anchor ? cards.indexOf(anchor) : -1;
@@ -1553,7 +1554,7 @@ function groundworkFor(enc) {
   if (prev) { [...(prev.reading || []), ...prev.theory.filter((x) => encIndex.get(x)?.enc.type === 'lesson')].forEach(push); }
   const open = cand.filter((id) => !store.isPassed(id)), again = cand.filter((id) => store.isPassed(id));
   const pick = [...open, ...again].slice(0, 3), order = new Map(cand.map((id, i) => [id, i]));
-  // earliest first: the week before, then earlier script sections, then the section itself, then this week's earlier theory
+  // earliest first: the topic before, then earlier script sections, then the section itself, then this topic's earlier theory
   const rank = (id) => (prev && [...(prev.reading || []), ...prev.theory].includes(id) ? 0 : cards.some((e) => e.id === id) ? 1 + cards.findIndex((e) => e.id === id) / 1000 : 2) + order.get(id) / 1e6;
   return pick.sort((a, b) => rank(a) - rank(b));
 }

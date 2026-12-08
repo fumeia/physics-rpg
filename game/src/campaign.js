@@ -55,7 +55,7 @@ export function buildRun({ topics, isPassed, due = [], minutes = 45, encOf, isLo
   for (const list of Object.values(topics)) for (const t of list) { examMin += left(t.exam); catchMin += left([...t.reading, ...t.theory, ...t.sheet]); extraMin += left(t.practice); }
   const reviewMin = due.length * 6 + Math.min(defend.length, 3) * 6, all = Math.max(1, catchMin + examMin + extraMin + reviewMin);
   // core mode: old-exam problems of topics whose reading and theory are done get up to 40% of the run (same weight as the sheets)
-  const ready = (t) => [...t.reading, ...t.theory].every((id) => isPassed(id) || isLocked(id));
+  const ready = (t) => { const th = [...t.reading, ...t.theory]; return th.length ? th.every((id) => isPassed(id) || isLocked(id)) : topicStatus(t, st).mastery >= 0.5; };
   const reachEx = [];
   if (core) for (const { cid, ranked } of order) { if (!inFocus(cid)) continue; for (const { t } of ranked) if (ready(t)) for (const id of t.exam) if (open(id)) reachEx.push({ id, cid, t }); }
   const share = core ? { catch: reachEx.length ? minutes * 0.6 : minutes, exam: reachEx.length ? minutes * 0.4 : 0, extra: 0, review: 0 } : { catch: minutes * catchMin / all, exam: minutes * examMin / all, extra: minutes * extraMin / all, review: minutes * reviewMin / all };

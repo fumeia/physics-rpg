@@ -1,6 +1,6 @@
 // Memory model (pure logic): what you passed fades. Each exercise has a strength that grows every time you pass it again;
 // the chance that you still know it falls off exponentially with the days since. Used for: rooms that get overrun again,
-// "defend" stops in the run (retrieval of things you passed, not only of things you failed), fading week tiles, and the
+// "defend" stops in the run (retrieval of things you passed, not only of things you failed), fading topics, and the
 // grade forecast. It is an estimate in the spirit of spaced-repetition schedulers, not a measurement.
 const DAY = 86400000;
 export const stabilityDays = (n) => 6 * 2.2 ** (Math.max(1, n) - 1); // 6, 13, 29, 64, 140 days
@@ -16,10 +16,11 @@ export function fading(ids, mem, solved, now = Date.now(), below = 0.6) { return
 
 // Grade forecast for one course on the Swiss scale 1 to 6 (4 passes). score in [0, 1]: how much of the exam-weighted material
 // you have passed, discounted by how much of it you probably still know, with a bonus for old-exam problems passed.
-//   weeks: [{ids: [...], weight}], isPassed(id), bossIds: old-exam problems of the course
-export function forecast({ weeks, isPassed, mem, solved, bossIds = [], now = Date.now() }) {
+//   groups: [{ids: [...], weight}] (the topics of the course, weight from their exam frequency), isPassed(id),
+//   bossIds: old-exam problems of the course
+export function forecast({ groups, isPassed, mem, solved, bossIds = [], now = Date.now() }) {
   let wsum = 0, got = 0;
-  for (const w of weeks) { if (!w.ids.length) continue; const wt = w.weight ?? 1; wsum += wt; if (w.credit) { got += wt * w.credit; continue; } // a week done on paper: fixed credit
+  for (const w of groups) { if (!w.ids.length) continue; const wt = w.weight ?? 1; wsum += wt;
     const p = w.ids.filter(isPassed); if (!p.length) continue; got += wt * (p.length / w.ids.length) * (meanRetention(p, mem, solved, now) ?? 0); }
   const cover = wsum ? got / wsum : 0, boss = bossIds.length ? bossIds.filter(isPassed).length / bossIds.length : 0;
   const score = Math.min(1, 0.8 * cover + 0.2 * boss), grade = 1 + 5 * score ** 0.75;

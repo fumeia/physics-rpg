@@ -11,7 +11,7 @@ let fails = 0; const ck = (n, c, x = '') => { if (!c) fails++; console.log(`${c 
 p.on('pageerror', (e) => { fails++; console.log('pageerror', e.message); });
 await p.evaluate(() => document.getElementById('tut-skip')?.click());
 await p.click('#st-go').catch(() => {}); await p.waitForTimeout(600); await p.evaluate(() => document.getElementById('tut-skip')?.click()); await p.keyboard.press('Escape');
-await p.keyboard.press('KeyC'); await p.waitForTimeout(300); await p.click('#cp-setup-ok'); await p.waitForTimeout(300);
+await p.keyboard.press('KeyC'); await p.waitForTimeout(300);
 const stops0 = await p.evaluate(() => window.__game.runStops());
 const etypes = await p.evaluate(() => Object.fromEntries(window.__game.catalog().flatMap((c) => c.rooms.flatMap((r) => r.encounters)).map((e) => [e.id, e.type])));
 const target = stops0.filter((s) => etypes[s.id] && s.kind !== 'pre').map((s) => s.id).find((id) => true);

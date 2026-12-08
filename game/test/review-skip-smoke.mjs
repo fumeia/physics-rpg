@@ -11,7 +11,7 @@ let fails = 0; const ck = (n, c, x = '') => { if (!c) fails++; console.log(`${c 
 p.on('pageerror', (e) => { fails++; console.log('pageerror', e.message); });
 await p.evaluate(() => document.getElementById('tut-skip')?.click());
 await p.click('#st-go').catch(() => {}); await p.waitForTimeout(600); await p.evaluate(() => document.getElementById('tut-skip')?.click()); await p.keyboard.press('Escape');
-await p.keyboard.press('KeyC'); await p.waitForTimeout(300); await p.click('#cp-setup-ok'); await p.waitForTimeout(300);
+await p.keyboard.press('KeyC'); await p.waitForTimeout(300);
 const replan = async () => { await p.evaluate(() => window.__game.close?.()); await p.keyboard.press('Escape'); await p.keyboard.press('KeyC'); await p.waitForTimeout(300); await p.evaluate(() => [...document.querySelectorAll('[data-len]')].find((b) => b.classList.contains('cur'))?.click()); await p.waitForTimeout(400); return p.evaluate(() => window.__game.runStops()); };
 await p.evaluate(() => { const bs = [...document.querySelectorAll('[data-len]')]; bs.sort((a, b) => +b.dataset.len - +a.dataset.len)[0].click(); }); await p.waitForTimeout(400); // the long run
 const s0 = await p.evaluate(() => window.__game.runStops()), q = s0.find((s) => s.kind === 'sheet');

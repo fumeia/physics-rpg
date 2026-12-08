@@ -1,4 +1,4 @@
-// Guided reading: the run starts a week with its script reading; the second pass through the script feeds earlier weeks.
+// Guided reading: the run starts a topic with its script reading; the second pass through the script feeds earlier topics.
 // Usage: node test/campaign-runs.mjs
 import { createServer } from 'node:http'; import { readFile } from 'node:fs/promises'; import { extname, join, normalize } from 'node:path';
 import { chromium } from 'playwright-core';
@@ -11,19 +11,21 @@ let fails = 0; const ck = (n, c, x = '') => { if (!c) fails++; console.log(`${c 
 
 await p.evaluate(() => document.getElementById('tut-skip')?.click());
 await p.click('#st-go').catch(() => {}); await p.waitForTimeout(600); await p.evaluate(() => document.getElementById('tut-skip')?.click()); await p.keyboard.press('Escape');
-await p.keyboard.press('KeyC'); await p.waitForTimeout(300); await p.click('#cp-setup-ok'); await p.waitForTimeout(300);
+await p.keyboard.press('KeyC'); await p.waitForTimeout(300);
 const stops = await p.evaluate(() => [...document.querySelectorAll('.cp-node')].map((x) => x.dataset.stop + ':' + x.className));
-ck('the run starts the solid-state week with its script reading', stops.some((s) => /^ss-read-\d+:.*\bread\b/.test(s)), stops.join(' | '));
+ck('the run starts a topic with its script reading', stops.some((s) => /^(ss|qm|astro)-read-\w+:.*\bread\b/.test(s)), stops.join(' | '));
+await p.evaluate(() => document.querySelector('[data-tab="progress"]').click()); await p.waitForTimeout(300);
 ck('second-pass control on the solid-state track', await p.isVisible('[data-rrstart="solid-state"]'));
 ck('second-pass control on the QM and astro tracks too', await p.isVisible('[data-rrstart="qm"]') && await p.isVisible('[data-rrstart="astrophysics"]'));
 await p.selectOption('[data-rrfrom="solid-state"]', '1'); await p.click('[data-rrstart="solid-state"]'); await p.waitForTimeout(400);
+await p.evaluate(() => document.querySelector('[data-tab="today"]').click()); await p.waitForTimeout(300);
 const stops2 = await p.evaluate(() => [...document.querySelectorAll('.cp-node')].map((x) => x.dataset.stop + ':' + x.className));
-ck('second pass puts week 1 reading into the run', stops2.some((s) => s.startsWith('ss-read-01:') && /reread/.test(s)), stops2.join(' | '));
+ck('second pass from topic 1 puts its first reading into the run', stops2.some((s) => s.startsWith('ss-read-01:') && /reread/.test(s)), stops2.join(' | '));
 await p.click('.cp-node[data-stop="ss-read-01"]'); await p.waitForTimeout(800);
 const card = await p.evaluate(() => ({ h: document.querySelector('#panel h2')?.textContent, kinds: [...document.querySelectorAll('#panel .callout .ctitle')].map((x) => x.textContent), det: document.querySelectorAll('#panel details').length, parts: document.querySelectorAll('#panel .rp-dot').length }));
 ck('reading card shows before / read / think blocks with hidden answers', card.kinds.some((k) => /Before you read|Keep in mind/.test(k)) && card.kinds.some((k) => /Now read|^Read pp/.test(k)) && (card.det >= 2 || card.parts > 1), JSON.stringify(card));
 await p.evaluate(() => window.__game.finish('ss-read-01', true, 15)); await p.evaluate(() => window.__game.close()); await p.keyboard.press('Escape'); await p.waitForTimeout(200);
-await p.keyboard.press('KeyC'); await p.waitForTimeout(400);
+await p.keyboard.press('KeyC'); await p.waitForTimeout(400); await p.evaluate(() => document.querySelector('[data-tab="progress"]').click()); await p.waitForTimeout(300);
 const rr = await p.textContent('.cp-reread.cur').catch(() => '');
 ck('second-pass counter moves to 1 read', /1 of \d+ read/.test(rr), rr);
 await p.setViewportSize({ width: 390, height: 844 }); await p.evaluate(() => window.__game.open('ss-read-17')); await p.waitForTimeout(1200);
@@ -35,8 +37,9 @@ ck('Script tab lists the cards of a course in order', ssRows >= 20, ssRows);
 await p.click('[data-scourse="qm"]'); await p.waitForTimeout(300);
 const qmFirst = await p.evaluate(() => [...document.querySelectorAll('[data-sread]')].slice(0, 2).map((b) => b.dataset.sread).join());
 ck('QM in script order (chapter 1 first)', qmFirst.startsWith('qm-read-01a,qm-read-02a'), qmFirst);
-await p.click('[data-sfrom="8"]'); await p.waitForTimeout(300);
-ck('second pass can start from any card', /Second pass from week 8/.test(await p.textContent('#study-body')));
+const from7 = await p.evaluate(() => document.querySelector('[data-sread="qm-read-07a"]').closest('.srow').querySelector('[data-sfrom]').dataset.sfrom);
+await p.click(`.srow [data-sfrom="${from7}"]`); await p.waitForTimeout(300);
+ck(`second pass can start from any card (topic ${from7})`, new RegExp(`Second pass from topic ${from7}`).test(await p.textContent('#study-body')) && +from7 > 1);
 await p.click('[data-sread="qm-read-07a"]'); await p.waitForTimeout(1000);
 ck('a card opens from the Script tab', /Read 7\.1/.test(await p.evaluate(() => document.querySelector('#panel h2')?.textContent || '')));
 await p.evaluate(() => window.__game.close()); await p.keyboard.press('Escape');
@@ -54,7 +57,7 @@ ck('its "read it first" opens the card of 7.5-7.7', /Read 7\.5/.test(await p.eva
 const astroCalc = await p.evaluate(() => window.__game.catalog().find((c) => c.id === 'astrophysics').rooms.find((r) => r.id === 'galactic-dynamics').encounters.find((e) => e.type === 'calc')?.id);
 await p.evaluate((id) => window.__game.open(id), astroCalc); await p.waitForTimeout(1000);
 const rf2 = await p.evaluate(() => document.querySelector('.readfirst')?.textContent || '');
-ck('an exam exercise without a script reference falls back to its week/room reading', /script part behind this exercise/.test(rf2), astroCalc + ' ' + rf2);
+ck('an exam exercise without a script reference falls back to its topic/room reading', /script part behind this exercise/.test(rf2), astroCalc + ' ' + rf2);
 await p.evaluate(() => window.__game.open('qm-read-07a')); await p.waitForTimeout(1500);
 const ask = await p.evaluate(() => { const b = document.querySelector('.callout.asked'); return { shown: !!b && getComputedStyle(b).display !== 'none', n: b ? b.querySelectorAll('a').length : 0, strip: (document.querySelector('.readstrip')?.textContent || '').slice(0, 60), first: b?.querySelector('a')?.getAttribute('href') }; });
 ck('chapter 7 card shows the lecturer’s questions with explainer links (pack installed)', ask.shown && ask.n >= 25 && /^private\/ch7\/concepts\//.test(ask.first) && /explainers/.test(ask.strip), JSON.stringify(ask));

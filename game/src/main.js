@@ -289,8 +289,8 @@ async function boot() {
         tickStudy(dt); player.update(dt); world.update(dt); set?.update(dt, player.pos, world.camera); if (inTowerFloor) tower?.tick(dt, player.pos, promptTarget); holos?.update(dt, player.pos); if (inNexus) updateNexusCard(); updatePrompt();
         if (!lite && !covered()) {
           // an exercise that is only being read (no simulation, no experiment) lets the 3D view idle at a few frames a second
-          const reading = !!current?.enc && !(runner && !runner.finished) && !view.variant && !['lab', 'predict-observe', 'sandbox'].includes(current.enc.type) && !tut;
-          if (!quality || quality.shouldRender(now, { reading })) { updateShift(); world.render(player.camera); quality?.sample(now, now - lastDrawAt, { reading, hidden: document.hidden }); lastDrawAt = now; }
+          const reading = (!!current?.enc && !(runner && !runner.finished) && !view.variant && !['lab', 'predict-observe', 'sandbox'].includes(current.enc.type) && !tut) || (inTowerFloor && !!document.querySelector('.tw-modal')); // a tower fight or stop modal: the crypt behind it idles too
+          lastReading = reading; if (!quality || quality.shouldRender(now, { reading })) { updateShift(); world.render(player.camera); quality?.sample(now, now - lastDrawAt, { reading, hidden: document.hidden }); lastDrawAt = now; }
         }
       } catch (e) { lastT = now; if (frameErrors++ < 5) console.error('frame error (skipped)', e); }
     };
@@ -544,8 +544,10 @@ function applySettings() {
   const s = { sens: 1, quality: 'auto', sound: false, haptics: true, goal: 'normal', ...(store.val('settings', {}) || {}) };
   configureFeedback({ sound: !!s.sound, haptics: s.haptics !== false });
   quality ||= createQuality({ setPixelRatio: (r) => { world.renderer.setPixelRatio(r); world.resize(); } });
+  if (!Object.getOwnPropertyDescriptor(world, 'lowGfx')) Object.defineProperty(world, 'lowGfx', { get: () => ['low', 'minimal'].includes(quality?.level) }); // the tower crypt reads it: one torch light, no dust
   player.sens = s.sens; quality.setMode(params.get('quality') || (params.has('test') ? 'high' : s.quality)); // tests draw every frame unless they ask for a level
 }
+const lowGfxOn = () => ['low', 'minimal'].includes((store.val('settings', {}) || {}).quality);
 function updateProfileChip() {
   const el = $('btn-profile'); if (!el) return; const ok = sync.available && /saved/.test(sync.status) && !sync.offline;
   el.textContent = `${store.profile} · ${sync.available ? (ok ? 'saved' : sync.offline ? 'offline \u00b7 saved here' : sync.status) : 'browser only'}`;
@@ -664,7 +666,7 @@ function togglePile(id) {
 }
 function updatePileChip() { const el = $('btn-pile'); if (el) el.textContent = `Study (V) · pile ${Object.keys(pile()).length}`; }
 let pileQueue = [];
-let quality = null, lastDrawAt = 0; // graphics governor (quality.js)
+let quality = null, lastDrawAt = 0, lastReading = false; // graphics governor (quality.js)
 let derivItems = [], derivStart = null; // derivStart: {id, mode} the run asks the Derivations screen to open // content/qm/derivations.json
 let unitsDuel = { items: [], seconds: 75 }; // content/units-duel.json
 let forgeItems = []; // QM formulas to know by heart (content/qm/forge.json)
@@ -1034,12 +1036,13 @@ function renderPlan(host) {
 }
 // ---- settings behind the gear (Phase 3: the long menu and the compact menu are gone; the hub replaced them)
 function settingsHtml() {
-  const SYM = { profile: 'journal', update: 'review', theme: 'sun', controls: 'compass', guide: 'map', connections: 'bridge', litetoggle: 'list', landscape: 'shuffle', unlock: 'shuffle', help: 'book', tutorial: 'scroll' };
+  const SYM = { gfx: 'torch', profile: 'journal', update: 'review', theme: 'sun', controls: 'compass', guide: 'map', connections: 'bridge', litetoggle: 'list', landscape: 'shuffle', unlock: 'shuffle', help: 'book', tutorial: 'scroll' };
   const big = (m, title, sub) => `<button class="bigbtn" data-m="${m}">${ic(SYM[m] || 'sparkle')}<b>${title}</b><span>${sub}</span></button>`;
   const tutOn = !!(store.val('settings', {}) || {}).tutorial || !!tutorial?.isOn();
   return `<label class="tt-check" for="set-tutorial"><input type="checkbox" id="set-tutorial" ${tutOn ? 'checked' : ''}><span class="tt-box">${ic('check')}</span><span class="tt-ctext"><b>${ic('scroll')} Play the tutorial</b><span>a guided walk you play yourself: the Camp, a tower, a floor, cards and hearts, quest stops, bounties, the keys. A sandbox: nothing in it is saved.</span></span></label>
     <div class="menu menu6">${big('profile', 'Profile and settings', `${store.profile} \u00b7 ${sync.available ? sync.status : 'browser only'} \u00b7 graphics, sound, achievements (P)`)}
     ${big('update', 'Update now', 'get the newest version of the game from the server onto this device')}
+    ${big('gfx', `Low graphics: ${lowGfxOn() ? 'on' : 'off'}`, lowGfxOn() ? 'fewer pixels, 30 frames a second, one torch light in the tower: switch back to automatic' : 'for a slow or laggy PC: fewer pixels and lights, 30 frames a second')}
     ${big('theme', `Theme: ${isLight() ? 'light' : 'dark'}`, isLight() ? 'switch to the dark theme' : 'switch to the white room (light theme)')}
     ${big('controls', `Controls: ${touch ? 'touch' : 'keyboard and mouse'}`, touch ? 'switch to the keyboard and mouse layout' : 'switch to the touch layout (stick, drag to look)')}
     ${big('guide', `Guide: ${guideOn() ? 'on' : 'off'}`, guideOn() ? 'the gold beam and the objective line point to the next room' : 'switch the guided route back on')}
@@ -1067,6 +1070,7 @@ function wireMenu() {
     else if (k === 'settings') openOverlay('settings');
     else if (k === 'update') { closeOverlay(true); try { await window.__game?.syncNow?.(); } catch { /* offline */ } updateNow((html, last) => toast(html, last ? 8000 : 600000)); }
     else if (k === 'run') { closeOverlay(true); campaign.startRun(); } else if (k === 'campaign') openOverlay('campaign'); else if (k === 'tower') openOverlay('tower');
+    else if (k === 'gfx') { const st = store.val('settings', {}) || {}, q = lowGfxOn() ? 'auto' : 'low'; store.setVal('settings', { ...st, quality: q }); quality?.setMode(q); if (inTowerFloor) toast('Low graphics apply fully from the next floor you enter.'); openOverlay('settings'); }
     else if (k === 'theme') { setThemeChoice(isLight() ? 'dark' : 'light'); reloadWithout(); }
     else if (k === 'controls') { setControlsChoice(touch ? 'desktop' : 'touch'); reloadWithout('touch'); }
     else if (k === 'landscape') { closeOverlay(true); lockLandscape(); }
@@ -1856,7 +1860,7 @@ function exposeTestApi() {
     activeSeconds: () => studyToday() + Math.round(studyAcc),
     failFrames: (n) => { testHooks.failFrames = n; }, teleport: (...a) => player.teleport(...a), holoParams: () => holos?.params?.() || [], fov: () => world.camera.fov, view: () => ({ ...world.camera.view }), zoom: () => world.zoom, frames: () => world.renderer.info.render.frame,
     addXp: (n) => store.addXp(n), // tests: earn XP without a card (the +XP pop)
-    finish: (id, ok, xp) => { finishEncounter(encIndex.get(id).enc, ok, xp); refresh(); }, reason: () => reasonLine(), previewRuns: (n, m) => campaign?.previewRuns(n, m), markStop: (id) => { campaign?.markStop(id); refresh(); }, reach: () => { const r = examReach(); return { reach: r.reach, bosses: r.bosses, next: r.next && { boss: r.next.boss.id, need: r.next.need.map((e) => e.id) } }; }, nextStep: () => { const n = nextRouteStep(); return n ? { key: n.key, enc: n.enc?.id || null } : null; }, quickIds: () => quickIds(), weekStats: () => weekStats(), goal: () => goalInfo(), streak: () => streakNow(),
+    finish: (id, ok, xp) => { finishEncounter(encIndex.get(id).enc, ok, xp); refresh(); }, reason: () => reasonLine(), previewRuns: (n, m) => campaign?.previewRuns(n, m), markStop: (id) => { campaign?.markStop(id); refresh(); }, renderState: () => ({ reading: lastReading, enc: current?.enc?.type || null, tut: !!tut, runner: !!runner, variant: view.variant || null, quality: quality?.info() }), reach: () => { const r = examReach(); return { reach: r.reach, bosses: r.bosses, next: r.next && { boss: r.next.boss.id, need: r.next.need.map((e) => e.id) } }; }, nextStep: () => { const n = nextRouteStep(); return n ? { key: n.key, enc: n.enc?.id || null } : null; }, quickIds: () => quickIds(), weekStats: () => weekStats(), goal: () => goalInfo(), streak: () => streakNow(),
     quality: () => quality?.info(), battle: () => battle.current(),
     setSpeed: (s) => setSpeed(s), sim: () => view.sim, world: () => world, set: () => set, scale: SCALE,
     tutorial: tutorial && { start: () => tutorial.start(), end: () => tutorial.end(true), on: () => tutorial.isOn(), step: () => tutorial.step(), index: () => tutorial.index(), steps: tutorial.steps, next: () => tutorial.next(), show: () => tutorial.show(), ready: () => tutorial.ready(), sandboxed: () => store.sandboxed },

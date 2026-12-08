@@ -2,12 +2,12 @@
 // Levels trade resolution and frame rate, the two things that cost the most; nothing in the scene is removed.
 // "auto" starts from what the machine reports and then follows the measured frame rate: down quickly, up slowly.
 export const LEVELS = [
-  { name: 'high', scale: 1, maxRatio: 2, fps: 60 },
+  { name: 'high', scale: 1, maxRatio: 1.5, fps: 60 }, // above 1.5 the extra pixels cost far more than they show
   { name: 'medium', scale: 1, maxRatio: 1, fps: 60 },
   { name: 'low', scale: 0.75, maxRatio: 1, fps: 30 },
   { name: 'minimal', scale: 0.5, maxRatio: 1, fps: 30 },
 ];
-const READING_FPS = 12; // while an exercise panel is open and nothing in the scene is being run, the 3D view only idles
+const READING_FPS = 6; // while an exercise panel is open and nothing in the scene is being run, the 3D view only idles
 
 export function createQuality({ setPixelRatio, deviceRatio = () => window.devicePixelRatio || 1, memoryGb = () => navigator.deviceMemory || 8, cores = () => navigator.hardwareConcurrency || 4 }) {
   let mode = 'auto', level = 0, lastRender = 0, win = [], lowSince = 0, highSince = 0, ups = 0;

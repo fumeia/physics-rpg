@@ -29,7 +29,7 @@ function textSprite(lines, { w = 440, h = 130, ppm = 100 } = {}) {
 export class World {
   constructor(canvas) {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, matchMedia('(pointer: coarse)').matches ? 1.5 : 2)); // phones: fewer pixels, steadier frame rate
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5)); // never above 1.5: fill rate is what slows weaker GPUs // phones: fewer pixels, steadier frame rate
     this.scene = new THREE.Scene();
     this.bgColor = new THREE.Color(LIGHTMODE ? LIGHT.room : 0x070a12); this.scene.background = this.bgColor;
     this.scene.fog = new THREE.Fog(LIGHTMODE ? LIGHT.room : 0x070a12, 14, 48);

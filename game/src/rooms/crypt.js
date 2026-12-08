@@ -9,7 +9,22 @@ import { canvasTex } from '../decor.js';
 import { drawIcon } from '../icons.js';
 
 const keep = (m) => { m.userData.keep = true; return m; };
-const std = (o) => keep(new THREE.MeshStandardMaterial({ roughness: 0.92, metalness: 0.02, ...o }));
+// Lambert, not PBR: the crypt is matte stone and wood, and the GGX shader per pixel and per light was most of the frame time on
+// weaker GPUs (Phase 5 performance pass)
+const std = (o) => { const { roughness, metalness, ...r } = o; return keep(new THREE.MeshLambertMaterial(r)); };
+// merge static meshes that share a material into one draw call (arches, door frames, torch brackets, stairs); r170 has no
+// BufferGeometryUtils in vendor/, so this handles the indexed position/normal/uv geometries the crypt uses
+function mergeStatic(group, list, material) {
+  if (list.length < 2) return; group.updateMatrixWorld(true);
+  const inv = new THREE.Matrix4().copy(group.matrixWorld).invert(), parts = list.map((m) => { const c = m.geometry.clone(); c.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, m.matrixWorld)); return c; });
+  let nv = 0, ni = 0; for (const g of parts) { nv += g.attributes.position.count; ni += g.index ? g.index.count : g.attributes.position.count; }
+  const pos = new Float32Array(nv * 3), nor = new Float32Array(nv * 3), uv = new Float32Array(nv * 2), idx = new Uint32Array(ni); let ov = 0, oi = 0;
+  for (const g of parts) { const c = g.attributes.position.count; pos.set(g.attributes.position.array, ov * 3); if (g.attributes.normal) nor.set(g.attributes.normal.array, ov * 3); if (g.attributes.uv) uv.set(g.attributes.uv.array, ov * 2);
+    if (g.index) { for (let i = 0; i < g.index.count; i++) idx[oi + i] = g.index.array[i] + ov; oi += g.index.count; } else { for (let i = 0; i < c; i++) idx[oi + i] = ov + i; oi += c; } ov += c; g.dispose(); }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); geo.setIndex(new THREE.BufferAttribute(idx, 1)); geo.computeBoundingSphere();
+  for (const m of list) { m.parent?.remove(m); m.geometry.dispose(); }
+  group.add(new THREE.Mesh(geo, material));
+}
 const basic = (o) => keep(new THREE.MeshBasicMaterial(o));
 const W = 4.6, H = 3.7, STEP = 3.1, START = 2.6;
 const PAL = {
@@ -33,6 +48,7 @@ export function buildCrypt(world, spec) {
   const T = (t) => { textures.push(t); return t; };
   const accent = new THREE.Color(spec.accent || '#c9a227'), bossTint = spec.boss ? new THREE.Color(0x9b2335) : null;
   const R = seeded(spec.seed || 11);
+  const low = !!world.lowGfx, statics = { rib: [], frame: [], stick: [], cup: [], stair: [] }; // low graphics: one light, no dust
 
   // ---- textures: stone blocks, floor slabs, wood
   const stoneT = T(canvasTex(256, 256, (g, w, h) => { g.fillStyle = P.mortar; g.fillRect(0, 0, w, h);
@@ -54,26 +70,26 @@ export function buildCrypt(world, spec) {
   const line = new THREE.Mesh(new THREE.PlaneGeometry(0.06, L - 1), lineM); line.rotation.x = -Math.PI / 2; line.position.set(0, 0.005, (z0 + zEnd) / 2); group.add(line);
   // arches every STEP metres
   for (let z = z0 - 0.4; z > zEnd + 0.5; z -= STEP) {
-    for (const sx of [-1, 1]) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.34, H, 0.42), ribM); p.position.set(sx * (W / 2 - 0.17), H / 2, z); group.add(p); }
-    const b = new THREE.Mesh(new THREE.BoxGeometry(W, 0.34, 0.42), ribM); b.position.set(0, H - 0.17, z); group.add(b);
+    for (const sx of [-1, 1]) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.34, H, 0.42), ribM); p.position.set(sx * (W / 2 - 0.17), H / 2, z); group.add(p); statics.rib.push(p); }
+    const b = new THREE.Mesh(new THREE.BoxGeometry(W, 0.34, 0.42), ribM); b.position.set(0, H - 0.17, z); group.add(b); statics.rib.push(b);
   }
   const hemi = new THREE.HemisphereLight(P.hemi[0], P.hemi[1], P.hemi[2]); group.add(hemi);
 
   // ---- torches: an iron bracket and a flame; a few point lights follow the player to the nearest lit torches
   const flameGeo = new THREE.ConeGeometry(0.09, 0.3, 7), flameM = basic({ color: 0xffb347 }), flameCore = basic({ color: 0xfff1b0 });
   const glowT = T(canvasTex(64, 64, (g, w, h) => { const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,190,90,1)'); gr.addColorStop(0.4, 'rgba(255,140,40,.35)'); gr.addColorStop(1, 'rgba(255,120,30,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }));
-  const torches = [];
+  const torches = [], stickM = std({ color: 0x2a1a0e }), cupM = std({ color: 0x1b1b1b });
   function torch(x, z, lit = true, side = Math.sign(x)) {
     const g = new THREE.Group(); g.position.set(x - side * 0.12, 2.15, z);
-    const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.05, 0.5, 6), std({ color: 0x2a1a0e })); stick.rotation.z = side * 0.45; g.add(stick);
-    const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.06, 0.12, 8), std({ color: 0x1b1b1b, metalness: 0.5 })); cup.position.set(-side * 0.11, 0.24, 0); g.add(cup);
+    const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.05, 0.5, 6), stickM); stick.rotation.z = side * 0.45; g.add(stick); statics.stick.push(stick);
+    const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.06, 0.12, 8), cupM); cup.position.set(-side * 0.11, 0.24, 0); g.add(cup); statics.cup.push(cup);
     const f = new THREE.Group(); f.position.set(-side * 0.11, 0.42, 0); g.add(f);
     const outer = new THREE.Mesh(flameGeo, flameM); f.add(outer); const inner = new THREE.Mesh(flameGeo, flameCore); inner.scale.setScalar(0.55); inner.position.y = -0.04; f.add(inner);
     const halo = new THREE.Sprite(keep(new THREE.SpriteMaterial({ map: glowT, transparent: true, depthWrite: false, blending: spec.light ? THREE.NormalBlending : THREE.AdditiveBlending, opacity: spec.light ? 0.5 : 0.9 }))); halo.scale.setScalar(1.1); f.add(halo);
     f.visible = lit; group.add(g);
     const t = { g, f, lit, pos: new THREE.Vector3(x - side * 0.35, 2.5, z), seed: R() * 10 }; torches.push(t); return t;
   }
-  const lights = [0, 1, 2, 3, 4].map(() => { const l = new THREE.PointLight(bossTint ? 0xff6a50 : 0xffa040, 0, 9, 1.6); group.add(l); return l; });
+  const lights = (low ? [0] : [0, 1, 2]).map(() => { const l = new THREE.PointLight(bossTint ? 0xff6a50 : 0xffa040, 0, 9, 1.6); group.add(l); return l; });
 
   // ---- plaque texture: sort name, title, state stamp
   const PW = 512, PH = 200;
@@ -127,8 +143,8 @@ export function buildCrypt(world, spec) {
     const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = -side * Math.PI / 2; group.add(g); // local +z faces into the corridor
     if (s.kind === 'door') {
       const d = s.d;
-      for (const px of [-0.78, 0.78]) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.24, 2.7, 0.22), frameM); p.position.set(px, 1.35, 0.05); g.add(p); }
-      const lintel = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.26, 0.24), frameM); lintel.position.set(0, 2.72, 0.05); g.add(lintel);
+      for (const px of [-0.78, 0.78]) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.24, 2.7, 0.22), frameM); p.position.set(px, 1.35, 0.05); g.add(p); statics.frame.push(p); }
+      const lintel = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.26, 0.24), frameM); lintel.position.set(0, 2.72, 0.05); g.add(lintel); statics.frame.push(lintel);
       const inner = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 2.4), basic({ map: innerTex(d) })); inner.position.set(0, 1.2, 0.005); g.add(inner);
       const pool = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 1.5), basic({ color: spec.light ? 0xffe7a8 : 0xffb24a, transparent: true, opacity: 0, depthWrite: false })); // light spilling out once open
       pool.rotation.x = -Math.PI / 2; pool.position.set(0, 0.012, 0.8); g.add(pool);
@@ -156,7 +172,7 @@ export function buildCrypt(world, spec) {
 
   // ---- the far end: the stairs back up (exit), side portals to linked floors, the rune shrine (lazy day)
   const exitG = new THREE.Group(); exitG.position.set(0, 0, zEnd + 0.02); group.add(exitG);
-  for (let i = 0; i < 6; i++) { const st = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.2, 0.36), std({ color: 0x5a4a3a, flatShading: true })); st.position.set(0, 0.1 + i * 0.2, 0.2 + (5 - i) * 0.34); exitG.add(st); }
+  const stairM = std({ color: 0x5a4a3a, flatShading: true }); for (let i = 0; i < 6; i++) { const st = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.2, 0.36), stairM); st.position.set(0, 0.1 + i * 0.2, 0.2 + (5 - i) * 0.34); exitG.add(st); statics.stair.push(st); }
   const arch = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 2.6), basic({ color: spec.light ? 0xfff2cf : 0xffd27a })); arch.position.set(0, 1.3, 0.01); exitG.add(arch);
   const exitTex = T(canvasTex(512, 128, (g, w, h) => { g.fillStyle = P.plaque; g.fillRect(0, 0, w, h); g.strokeStyle = '#e2c27a'; g.lineWidth = 5; g.strokeRect(8, 8, w - 16, h - 16); drawIcon(g, 'stairs', 22, 30, 68, '#e2c27a', 4); g.fillStyle = P.plaqueInk; g.font = '700 38px Cinzel, Georgia, serif'; g.fillText(spec.exitLabel || 'UP THE STAIRS', 104, 78); }));
   const exitPl = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.6), basic({ map: exitTex })); exitPl.position.set(0, 3.0, 0.02); exitG.add(exitPl);
@@ -191,27 +207,28 @@ export function buildCrypt(world, spec) {
     anim.push((t) => { sp.position.y = 1.5 + 0.12 * Math.sin(t * 1.7 + i); m.opacity = it.gone ? Math.max(0, m.opacity - 0.03) : 0.6 + 0.25 * Math.sin(t * 2.3 + i); sp.visible = m.opacity > 0.02; });
   });
   // ---- dust drifting in the torch light
-  const N = 260, dp = new Float32Array(N * 3), base = new Float32Array(N * 3);
+  const N = low ? 0 : 140, dp = new Float32Array(N * 3), base = new Float32Array(N * 3);
   for (let i = 0; i < N; i++) { base[i * 3] = (R() - 0.5) * (W - 0.4); base[i * 3 + 1] = R() * H; base[i * 3 + 2] = z0 - R() * L; }
   dp.set(base); const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.BufferAttribute(dp, 3));
   const dust = new THREE.Points(dg, keep(new THREE.PointsMaterial({ color: spec.light ? 0x8a6a40 : 0xffd9a0, size: 0.018, transparent: true, opacity: spec.light ? 0.5 : 0.7, depthWrite: false }))); dust.frustumCulled = false; group.add(dust);
 
+  mergeStatic(group, statics.rib, ribM); mergeStatic(group, statics.frame, frameM); mergeStatic(group, statics.stick, stickM); mergeStatic(group, statics.cup, cupM); mergeStatic(group, statics.stair, stairM);
   for (const it of its) world.interactables.push(it);
   world.scene.add(group);
   const prevBg = world.scene.background, prevFog = world.scene.fog;
   world.scene.background = new THREE.Color(P.fog); world.scene.fog = new THREE.FogExp2(P.fog, P.fogD);
   const tmp = new THREE.Vector3();
-  let time = 0;
+  let time = 0, lightT = 0, nearest = null, dustT = 0;
   function update(dt, playerPos) {
     time += dt; const t = time;
     for (const f of anim) f(t);
     for (const tc of torches) { if (!tc.f.visible) continue; const k = 1 + 0.18 * Math.sin(t * 13 + tc.seed) + 0.1 * Math.sin(t * 29 + tc.seed * 3); tc.f.scale.set(1, k, 1); }
     // the point lights sit at the lit torches nearest to the player
-    if (playerPos) { const near = torches.filter((x) => x.f.visible).map((x) => [x, x.pos.distanceToSquared(playerPos)]).sort((a, b) => a[1] - b[1]).slice(0, lights.length);
-      lights.forEach((l, i) => { const n = near[i]; if (!n) { l.intensity = 0; return; } l.position.copy(n[0].pos); l.intensity = (spec.light ? 4 : 7) * (1 + 0.15 * Math.sin(t * 11 + n[0].seed)); }); }
-    for (const d of doorMap.values()) { d.open += (d.target - d.open) * Math.min(1, dt * 2.2); d.hinge.rotation.y = -d.open * 1.75; d.pool.material.opacity = d.open * (spec.light ? 0.35 : 0.22) * (1 + 0.08 * Math.sin(t * 7 + d.open)); d.seal.material.opacity = d.target ? 0 : (d.d.state === 'due' ? 0.25 + 0.25 * Math.sin(t * 4) : 0); }
+    lightT -= dt; if (playerPos && lightT <= 0) { lightT = 0.25; nearest = torches.filter((x) => x.f.visible).map((x) => [x, x.pos.distanceToSquared(playerPos)]).sort((a, b) => a[1] - b[1]).slice(0, lights.length); } // re-sorted 4x a second, not every frame
+    if (nearest) lights.forEach((l, i) => { const n = nearest[i]; if (!n) { l.intensity = 0; return; } l.position.copy(n[0].pos); l.intensity = (spec.light ? 5 : 9) * (1 + 0.15 * Math.sin(t * 11 + n[0].seed)); });
+    for (const d of doorMap.values()) { d.open += (d.target - d.open) * Math.min(1, dt * 2.2); d.hinge.rotation.y = -d.open * 1.75; d.pool.material.opacity = d.open * (spec.light ? 0.35 : 0.22) * (1 + 0.08 * Math.sin(t * 7 + d.open)); d.pool.visible = d.open > 0.01; d.seal.material.opacity = d.target ? 0 : (d.d.state === 'due' ? 0.25 + 0.25 * Math.sin(t * 4) : 0); d.seal.visible = d.seal.material.opacity > 0.01; } // invisible planes cost no draw call
     for (const r of rings) { r.r1.rotation.z += dt * 1.6; r.r2.rotation.z -= dt * 2.4; }
-    const pos = dg.attributes.position; for (let i = 0; i < N; i++) { pos.array[i * 3] = base[i * 3] + 0.25 * Math.sin(t * 0.3 + i); pos.array[i * 3 + 1] = (base[i * 3 + 1] + t * 0.05 * (1 + (i % 3))) % H; pos.array[i * 3 + 2] = base[i * 3 + 2] + 0.2 * Math.cos(t * 0.2 + i); } pos.needsUpdate = true;
+    dustT -= dt; const pos = dg.attributes.position; if (N && dustT <= 0) { dustT = 1 / 20; for (let i = 0; i < N; i++) { pos.array[i * 3] = base[i * 3] + 0.25 * Math.sin(t * 0.3 + i); pos.array[i * 3 + 1] = (base[i * 3 + 1] + t * 0.05 * (1 + (i % 3))) % H; pos.array[i * 3 + 2] = base[i * 3 + 2] + 0.2 * Math.cos(t * 0.2 + i); } pos.needsUpdate = true; } // the dust drifts slowly: 20 updates a second are plenty
     tmp.set(0, 0, 0);
   }
   function setDoor(id, state) {

@@ -176,13 +176,13 @@ await p.context().close();
 
 // ---- what I did today: the Today view (logged entries, earlier finished ones, XP, missions) and live updates through finish()
 p = await open(desk, { ...seeded, xpLog: { [day(0)]: 35 }, flags: { ...seeded.flags, activity: [{ t: now - 600e3, id: 'qm-tunnel-L1', title: 'Stationary states', type: 'lesson', ok: true, xp: 20, review: true }, { t: now - 300e3, id: 'qm-wm-Q1', title: 'Wave mechanics quiz', type: 'quiz', ok: false, xp: 0, review: false }] }, missions: { [day(0)]: { done: {}, xp: 0 } } });
-await p.keyboard.press('KeyV'); await p.waitForTimeout(500);
-const td = await p.evaluate(() => ({ text: document.getElementById('ov-body').innerText, tab: document.querySelector('.studytabs .cur')?.textContent, rows: document.querySelectorAll('.todayrow').length }));
-ck(`Today is the first tab of the Study hub and opens by default (${td.tab})`, td.tab === 'Today');
+await p.keyboard.press('KeyC'); await p.waitForTimeout(400); await p.evaluate(() => document.querySelector('.cp-suit[data-tab="log"]').click()); await p.waitForTimeout(400);
+const td = await p.evaluate(() => ({ text: document.getElementById('ov-body').innerText, tab: document.querySelector('.cp-suit.cur')?.dataset.tab, rows: document.querySelectorAll('.todayrow').length }));
+ck(`Today lives in the ledger's Log suit (${td.tab})`, td.tab === 'log');
 ck('Today: 10 min studied, 35 XP, two passed (one logged, one finished earlier today), one to retry', td.text.includes('10 min on exercises') && td.text.includes('+35 XP') && td.text.includes('2 exercises') && td.text.includes('1 to retry'));
 ck('Today: lists the exercises with result, XP and the respawn note', td.rows === 3 && td.text.includes('Stationary states') && td.text.includes('+20 XP') && td.text.includes('respawn cleared') && td.text.includes('comes back as a respawn'));
 await p.evaluate(() => window.__game.finish('qm-wm-L2', true, 15)); await p.evaluate(() => window.__game.finish('qm-wm-L3', false, 0)); await p.waitForTimeout(300);
-await p.evaluate(() => document.querySelector('[data-stab="today"]').click()); await p.waitForTimeout(300);
+await p.evaluate(() => document.querySelector('.cp-suit[data-tab="log"]').click()); await p.waitForTimeout(300);
 const td2 = await p.evaluate(() => document.getElementById('ov-body').innerText);
 ck('Today: an exercise finished a moment ago shows up (passed, +15 XP), a failed one too', td2.includes('+15 XP') && td2.includes('+50 XP') && /3 exercises/.test(td2) && /2 to retry/.test(td2));
 ck('Today: clicking an exercise opens it', await (async () => { await p.evaluate(() => document.querySelector('[data-todayopen="qm-wm-L2"]').click()); await p.waitForTimeout(700); return p.evaluate(() => window.__game.state().panelOpen); })());

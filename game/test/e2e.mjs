@@ -246,7 +246,7 @@ await page.keyboard.press('Shift+KeyM'); // the map (M opens the menu)
 await page.waitForSelector('.maprow');
 await page.evaluate(() => document.querySelector('.maprow[data-goto="astrophysics/stellar-forge"]').click());
 check('travel to astro', await waitFor(() => window.__game.currentRoom() === 'astrophysics/stellar-forge'));
-await waitFor(() => document.getElementById('tut').style.display !== 'none'); await page.click('#tut-skip');
+await page.evaluate(() => { const t = document.getElementById('tut'); if (t && t.style.display !== 'none') document.getElementById('tut-skip').click(); }); // no room tutorial pops up by itself any more
 await page.keyboard.press('KeyB');
 check('codex opens with entries', await waitFor(() => document.querySelectorAll('.cxe').length >= 70));
 await page.fill('#cx-search', 'parallax');
@@ -258,7 +258,7 @@ await page.evaluate(() => window.__game.loadRoom('qm', 'tunneling-bridge'));
 check('back in QM the bridge is visible again', await page.evaluate(() => window.__game.world().bridge.visible === true && window.__game.set() === null));
 // ================= a lab, the guide and the Nexus =================
 await page.evaluate(() => window.__game.loadRoom('astrophysics', 'photometry-radiation'));
-await waitFor(() => document.getElementById('tut').style.display !== 'none'); await page.click('#tut-skip');
+await page.evaluate(() => { const t = document.getElementById('tut'); if (t && t.style.display !== 'none') document.getElementById('tut-skip').click(); });
 await page.evaluate(() => window.__game.open('lab-astro-blackbody'));
 check('lab renders canvas, controls and tasks', await waitFor(() => !!document.querySelector('canvas.labcv') && document.querySelectorAll('[data-c]').length === 4 && document.querySelectorAll('.labtasks li').length === 4));
 const info0 = await text('#labinfo');

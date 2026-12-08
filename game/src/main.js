@@ -1509,12 +1509,20 @@ function mapHtmlCourses() {
   }).join('');
 }
 // ---- formula drawer (left side, also while a problem is open) ----
-let codexOpen = false, codexBuiltFor = null;
-// the course the formula drawer shows: that of the open task (a card, a tower stop or bounty step, the tower floor), else the room's
+let codexOpen = false, codexBuiltFor = null, codexPick = null;
+// the course the formula drawer shows: the one picked in its header, else that of the open task (a card, a tower stop or bounty
+// step, the tower floor), else the room's; in the Nexus or on a mixed task, the course last shown (never the empty Nexus sheet)
 function codexCourse() {
+  if (codexPick && findCourse(codexPick)) return findCourse(codexPick);
   const task = tower && (tower.modalOpen() || $('overlay').classList.contains('dock') || inTowerFloor) ? tower.taskCourse?.() : null; // a closed or abandoned stop does not count
   const id = (current?.enc && encIndex.get(current.enc.id)?.course) || task || null;
-  return (id && findCourse(id)) || course;
+  const c = (id && findCourse(id)) || course;
+  if (c && c.id !== 'nexus' && findCourse(c.id)) return c;
+  return findCourse(store.val('codex-last', '')) || findCourse(COURSES[0].id) || c;
+}
+function codexSwitchHtml(cur) {
+  const short = { qm: 'QM', 'solid-state': 'SS', astrophysics: 'Astro' };
+  return COURSES.filter((c) => findCourse(c.id)).map((c) => `<button class="cx-pick${c.id === cur ? ' cur' : ''}" data-cxc="${c.id}" title="Formulas: ${c.name}">${short[c.id] || c.name}</button>`).join('');
 }
 function codexEntries(c = codexCourse()) {
   const cx = codexByCourse[c.id];
@@ -1531,7 +1539,8 @@ function buildCodex() {
   const cc = codexCourse(), entries = codexEntries(cc), by = {};
   for (const e of entries) (by[e.group] ??= []).push(e);
   const render = (tex) => { try { return katex.renderToString(tex, { displayMode: true, throwOnError: false, strict: 'ignore' }); } catch { return tex; } };
-  $('cx-title').textContent = `Formulas: ${cc.name}`;
+  $('cx-title').textContent = `Formulas: ${cc.name}`; store.setVal('codex-last', cc.id);
+  const sw = $('cx-switch'); if (sw) { sw.innerHTML = codexSwitchHtml(cc.id); sw.querySelectorAll('[data-cxc]').forEach((b) => (b.onclick = () => { codexPick = b.dataset.cxc; buildCodex(); $('cx').scrollTop = 0; })); }
   $('cx-body').innerHTML = `<input id="cx-search" type="text" class="wide" placeholder="search (name, meaning, symbol)" autocomplete="off">` +
     Object.entries(by).map(([g, es]) => `<h3 class="cxg">${M(prettyText(g))}</h3>` + es.map((e) => {
       const q = (e.title + ' ' + (e.meaning || '') + ' ' + e.tex + ' ' + (e.when || '')).toLowerCase().replace(/"/g, '');
@@ -1551,7 +1560,7 @@ function openCodex() {
   $('cx').classList.remove('hidden'); $('cx').scrollLeft = 0; player.unlock();
 }
 function closeCodex() {
-  codexOpen = false; $('cx').classList.add('hidden');
+  codexOpen = false; codexPick = null; $('cx').classList.add('hidden');
   // (no automatic pointer lock: a click into the 3D view takes the mouse)
 }
 function toggleCodex() { codexOpen ? closeCodex() : openCodex(); }

@@ -44,6 +44,7 @@ physics.example.com {
     basic_auth {
         you JDJhJDE0$...hash...      # create with: caddy hash-password
     }
+    encode zstd gzip
     reverse_proxy 127.0.0.1:8123
 }
 CADDY

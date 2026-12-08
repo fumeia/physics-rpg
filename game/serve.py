@@ -8,7 +8,7 @@ API: GET /api/ping, GET /api/precache (the game's files with their times, for of
      GET /api/notify-config, POST /api/remind ("remind me later" through ntfy; only when the server notifications are set up, see deploy/notify-setup.sh).
 Names: letters, digits, _ and - (max 40). Writes are atomic and the last 5 versions are kept as backups.
 """
-import argparse, datetime, glob, http.server, json, mimetypes, os, re, shutil, sys, tempfile, time
+import argparse, datetime, email.utils, glob, gzip, http.server, io, json, mimetypes, os, re, shutil, sys, tempfile, time
 
 for ext, typ in (('.mjs', 'text/javascript'), ('.js', 'text/javascript'), ('.json', 'application/json'), ('.woff2', 'font/woff2'), ('.webmanifest', 'application/manifest+json')):
     mimetypes.add_type(typ, ext)  # older Pythons serve .mjs as octet-stream, which browsers refuse for modules
@@ -89,6 +89,35 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, fmt, *args):  # keep the console quiet for the frequent autosaves
         if '/api/' not in (args[0] if args else ''):
             super().log_message(fmt, *args)
+
+    # static text files go out gzip-compressed when the browser accepts it (JSON, JS and CSS shrink about 5x: the ~6 MB of a first
+    # load or a big update become ~1.3 MB); compressed bodies are kept in memory per file and modification time
+    _GZ = {}
+    _GZ_TYPES = ('.json', '.js', '.mjs', '.css', '.html', '.svg', '.txt', '.webmanifest')
+
+    def send_head(self):
+        path = self.translate_path(self.path)
+        if (self.command not in ('GET', 'HEAD') or 'gzip' not in self.headers.get('Accept-Encoding', '') or os.path.isdir(path)
+                or not path.endswith(self._GZ_TYPES) or not os.path.isfile(path)):
+            return super().send_head()
+        st = os.stat(path)
+        ims = self.headers.get('If-Modified-Since')
+        if ims:
+            try:
+                if int(st.st_mtime) <= int(email.utils.parsedate_to_datetime(ims).timestamp()):
+                    self.send_response(304); self.end_headers(); return None
+            except Exception: pass
+        key = (path, st.st_mtime_ns, st.st_size)
+        body = self._GZ.get(key)
+        if body is None:
+            with open(path, 'rb') as fh: body = gzip.compress(fh.read(), 6)
+            for k in [k for k in self._GZ if k[0] == path]: del self._GZ[k]
+            self._GZ[key] = body
+        self.send_response(200)
+        self.send_header('Content-Type', self.guess_type(path)); self.send_header('Content-Encoding', 'gzip'); self.send_header('Vary', 'Accept-Encoding')
+        self.send_header('Content-Length', str(len(body))); self.send_header('Last-Modified', self.date_time_string(st.st_mtime))
+        self.end_headers()
+        return io.BytesIO(body)
 
     def end_headers(self):  # static files: always revalidate, so a game update shows up on the phone right after the next load
         if not self.path.startswith('/api/') and self.command in ('GET', 'HEAD'):

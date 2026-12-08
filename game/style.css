@@ -1071,3 +1071,232 @@ details.cp-settings { margin-top: 18px; } details.cp-settings > summary { cursor
 html[data-theme=light] .p-exam, html[data-theme=light] .p-quick, html[data-theme=light] .p-missions, html[data-theme=light] .p-feynman { --pc: #8a6d1f; }
 html[data-theme=light] .p-mistakes { --pc: #5d6b5b; } html[data-theme=light] .p-drills { --pc: #a0612a; } html[data-theme=light] .p-mix { --pc: #2f7f63; } html[data-theme=light] .p-calib, html[data-theme=light] .p-pile { --pc: #2f6f9a; }
 .hud-btn, #hud .tr #xp, #hud .tr #reviews { pointer-events: auto; }
+
+/* ===================================================================== Phase 4: the tarot art direction everywhere
+   One look for every panel: dark = the felt table (flat green, cream ink, gold rules); light = parchment (cream, ink, dark gold).
+   Card frames are double gold rules, titles Cinzel, body Libre Caslon Text at 17 px; flat colour only, square corners, hard shadows. */
+:root { --bg: #16291f; --panel: #16291f; --ink: #efe5c8; --dim: #c9b98a; --accent: #e3bf55; --good: #86d2a2; --bad: #f08c84; --warn: #eab05a; --line: #3f5d4a;
+  --gold: #c9a227; --gold-ink: #e3bf55; --cream: #f3e9d2; --crimson: #9b2335; --felt: #1f3a2e; --felt2: #16291f; --inkk: #1b1b1b; --rule: #8a7a4a; --tint: rgba(243,233,210,.05);
+  --f-title: Cinzel, Georgia, serif; --f-body: 'Libre Caslon Text', Georgia, serif; }
+html[data-theme=light] { --bg: #e9dfc6; --panel: #f8f1df; --ink: #1b1b1b; --dim: #5b4a2e; --accent: #24508f; --good: #2a6b3a; --bad: #9b2335; --warn: #8a5600; --line: #cdbb90;
+  --gold: #a8861c; --gold-ink: #7a5c10; --rule: #b39a5e; --tint: rgba(90,60,20,.05); }
+html, body { font: 17px/1.55 var(--f-body); }
+html[data-theme=light] body { background: var(--bg); }
+h2, h3, h4, .ov-head b, .cx-head b, #tut-title { font-family: var(--f-title); font-weight: 700; letter-spacing: .03em; }
+h2 { font-size: 24px; } h3 { font-size: 19px; margin: 18px 0 6px; } h4 { font-size: 17px; }
+#hud, #side, #cx, #overlay, #toast, #tut, #prompt, #hint, #pbar, #nx-card, #brk-offer, #tour-chip, #rotate-hint { font-family: var(--f-body); }
+.katex { font-size: 1.08em; color: inherit; } .katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+a { color: var(--accent); }
+.ic { width: 1.05em; height: 1.05em; vertical-align: -.16em; }
+/* no blur, no glass, no soft glows anywhere */
+#side, #cx, #overlay, #toast, #tut, #prompt, #hint, #pbar, #nx-card, #brk-view, #hud .tl, #hud .tr, html[data-theme=light] #overlay, html[data-theme=light] #side, html[data-theme=light] #cx,
+html[data-theme=light] #hud .tl, html[data-theme=light] #hud .tr, html[data-theme=light] #hint, html[data-theme=light] #pbar, html[data-theme=light] #tut, html[data-theme=light] #nx-card, html[data-theme=light] #toast, html[data-theme=light] #prompt { backdrop-filter: none !important; }
+
+/* ---- the overlay card: a big tarot card on the table */
+#overlay, html[data-theme=light] #overlay { background: rgba(10,22,15,.84); }
+html[data-theme=light] #overlay { background: rgba(70,52,20,.42); }
+.ov-card, html[data-theme=light] .ov-card { background: var(--panel); color: var(--ink); border: 7px double var(--gold); border-radius: 0; box-shadow: 12px 12px 0 rgba(0,0,0,.45); padding: 16px 28px 28px; width: min(980px, 95vw); max-height: 92vh; }
+html[data-theme=light] .ov-card { box-shadow: 10px 10px 0 rgba(60,40,10,.25); }
+.ov-head { position: sticky; top: -16px; z-index: 6; background: var(--panel); margin: -16px -28px 14px; padding: 14px 24px 12px; border-bottom: 3px double var(--rule); gap: 12px; }
+.ov-head #ov-title { flex: 1; text-align: center; font: 700 26px/1.2 var(--f-title); letter-spacing: .1em; text-transform: uppercase; color: var(--gold-ink); }
+.ov-btns { display: flex; gap: 8px; }
+#ov-close, #close, #cx-close { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; background: transparent; border: 2px solid var(--rule) !important; color: var(--ink); font: 400 26px/1 var(--f-title); border-radius: 0; cursor: pointer; }
+#ov-close:hover, #close:hover, #cx-close:hover { background: var(--crimson); border-color: var(--crimson) !important; color: #f3e9d2; }
+#ov-max { width: 40px; height: 40px; padding: 0; }
+
+/* ---- buttons: gold plates with a hard shadow; chips: square tags with a rule; options: answer cards */
+button.go, .go, html[data-theme=light] button.go, html[data-theme=light] .go { display: inline-flex; align-items: center; gap: 8px; background: var(--gold); color: var(--inkk); border: 2px solid var(--inkk); border-radius: 0; box-shadow: 3px 3px 0 var(--inkk);
+  font: 700 16px/1.2 var(--f-title); letter-spacing: .08em; text-transform: uppercase; padding: 9px 16px; }
+button.go:hover:not(:disabled) { background: #dbb540; transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--inkk); }
+button.go:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--inkk); }
+.chip, .chip.btn, html[data-theme=light] .chip, html[data-theme=light] .chip.btn { border-radius: 0; border: 1px solid var(--rule); background: transparent; color: var(--ink); font-size: 16px; padding: 3px 11px; }
+.chip.btn:hover, html[data-theme=light] .chip.btn:hover { border-color: var(--gold); background: var(--tint); color: var(--ink); }
+.chip.btn.cur, .chip.btn.on, .chip.cur, html[data-theme=light] .chip.btn.cur, html[data-theme=light] .chip.btn.on { background: var(--gold); color: var(--inkk); border-color: var(--inkk); }
+.chip.review, html[data-theme=light] .chip.btn.review { border-color: var(--crimson); color: var(--bad); background: transparent; }
+html[data-theme=light] .chip.btn.ok, .chip.btn.ok { border-color: var(--good); color: var(--good); background: transparent; }
+button.link { font-size: 16px; color: var(--dim); }
+.opt, html[data-theme=light] .opt { border-radius: 0; border: 1px solid var(--rule); background: var(--tint); padding: 11px 14px; font-size: 17px; box-shadow: inset 3px 0 0 var(--rule); }
+.opt:hover, html[data-theme=light] .opt:hover { border-color: var(--gold); background: var(--tint); box-shadow: inset 5px 0 0 var(--gold); }
+.opt.sel { border-color: var(--gold); box-shadow: inset 6px 0 0 var(--gold); background: rgba(201,162,39,.12); }
+.opt.right, html[data-theme=light] .opt.right { border-color: var(--good); box-shadow: inset 6px 0 0 var(--good); background: rgba(80,170,110,.14); }
+.opt.wrong, html[data-theme=light] .opt.wrong { border-color: var(--bad); box-shadow: inset 6px 0 0 var(--bad); background: rgba(155,35,53,.16); }
+input[type=text], input[type=number], input:not([type]), textarea, select, html[data-theme=light] input, html[data-theme=light] select, html[data-theme=light] textarea {
+  border-radius: 0; border: 1px solid var(--rule); border-bottom: 2px solid var(--gold); background: rgba(0,0,0,.22); color: var(--ink); font: 17px var(--f-body); padding: 7px 10px; }
+html[data-theme=light] input, html[data-theme=light] select, html[data-theme=light] textarea { background: #fffaf0; }
+select option { background: var(--panel); color: var(--ink); }
+input:focus, select:focus, textarea:focus, html[data-theme=light] input:focus, html[data-theme=light] select:focus, html[data-theme=light] textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; border-color: var(--gold); }
+
+/* ---- small print gets bigger, captions fewer pixels of grey */
+.src, .msg, .hint, .why, .after, .where, .cxm, .lk-ctx, .eqlabel, .listrow .lx, .listrow .ls, .maprow .md, .labrow, .labinfo, .labtasks li, .callout, .dbody, details.symbols summary, details.symbols table, .link-item { font-size: 16px; }
+.src { color: var(--dim); line-height: 1.5; }
+.msg { font-size: 17px; } .hint, .why, .after { font-size: 17px; padding: 8px 12px; }
+.callout, html[data-theme=light] .callout { border-radius: 0; border-left-width: 5px; padding: 8px 14px; background: var(--tint); }
+.callout .ctitle { font: 700 15px var(--f-title); letter-spacing: .1em; }
+.eqbox, html[data-theme=light] .eqbox { border-radius: 0; background: transparent; border: 1px solid var(--rule); outline: 1px solid var(--rule); outline-offset: 3px; margin: 12px 4px; padding: 6px 12px; }
+.step { border-top: 1px solid var(--line); padding: 14px 0; }
+code, html[data-theme=light] code { background: var(--tint); border: 1px solid var(--line); border-radius: 0; font-size: .92em; }
+details > summary { cursor: pointer; }
+details.deriv-d, .deriv details, details.explorer { border-radius: 0; border-color: var(--rule); background: transparent; }
+.labcv, .ex-cv, .sketchcv, .exchart { border-radius: 0; border: 2px solid var(--inkk); }
+
+/* ---- lists and rows: minor cards (one rule, an outline at 3 px) */
+.listrow, .maprow, .bigbtn, .mcard, .ach, .radrow, html[data-theme=light] .listrow, html[data-theme=light] .maprow, html[data-theme=light] .bigbtn, html[data-theme=light] .mcard, html[data-theme=light] .ach {
+  border-radius: 0; background: transparent; border: 1px solid var(--rule); outline: 1px solid color-mix(in srgb, var(--rule) 45%, transparent); outline-offset: 3px; margin: 3px; }
+.listrow:hover:not(:disabled), .maprow:hover, .bigbtn:hover, .radrow:hover, html[data-theme=light] .listrow:hover:not(:disabled), html[data-theme=light] .maprow:hover, html[data-theme=light] .bigbtn:hover { border-color: var(--gold); outline-color: var(--gold); background: var(--tint); }
+.listrow, .maprow { padding: 10px 14px; } .maprow .mt, .listrow b { font-family: var(--f-title); font-weight: 700; letter-spacing: .02em; }
+.listrow.done, .maprow.here, .ach.got, html[data-theme=light] .ach.got { border-color: var(--good); outline-color: color-mix(in srgb, var(--good) 45%, transparent); background: transparent; }
+.ach.got b { color: var(--gold-ink); }
+.bar, .calbar, .rb, html[data-theme=light] .bar { height: 10px; border-radius: 0; background: rgba(0,0,0,.28); border: 1px solid var(--line); }
+html[data-theme=light] .bar, html[data-theme=light] .calbar, html[data-theme=light] .rb { background: #e8dcbf; }
+.bar i, .calbar i, .rb i { border-radius: 0; } .bar i { background: var(--gold); } .rm { background: var(--good); }
+
+/* ---- settings and other big buttons: a grid of minor cards with a symbol */
+.menu { gap: 14px; } .menu6 { display: grid; grid-template-columns: 1fr 1fr; }
+@media (max-width: 700px) { .menu6 { grid-template-columns: 1fr; } }
+.bigbtn { grid-template-columns: 48px 1fr; grid-template-rows: auto auto; column-gap: 14px; align-items: center; padding: 14px 16px; text-align: left; }
+.bigbtn > .ic { grid-row: span 2; width: 44px; height: 44px; padding: 8px; color: var(--gold-ink); border: 1px solid var(--rule); }
+.bigbtn b { font: 700 19px/1.2 var(--f-title); letter-spacing: .03em; } .bigbtn span, html[data-theme=light] .bigbtn span { font-size: 16px; color: var(--dim); }
+.bigbtn:not(:has(> .ic)) { grid-template-columns: 1fr; }
+
+/* ---- the exercise panel (right) and the formula drawer (left): the table edge with a gold double rule */
+#side, html[data-theme=light] #side { background: var(--panel); border-left: 7px double var(--gold); box-shadow: -8px 0 0 rgba(0,0,0,.25); padding: 62px 24px 32px; font-size: 17px; width: min(560px, 100vw); }
+#cx, html[data-theme=light] #cx { background: var(--panel); border-right: 7px double var(--gold); box-shadow: 8px 0 0 rgba(0,0,0,.25); padding: 14px 20px 26px; width: min(470px, 94vw); }
+html[data-theme=light] #side, html[data-theme=light] #cx { box-shadow: none; }
+#side h2, #panel h2 { font-size: 25px; line-height: 1.25; }
+#side-cx, #side-pause, #side-max { height: 38px; font: 700 14px var(--f-title) !important; letter-spacing: .08em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 6px; }
+#side-cx { right: 60px; top: 12px; } #side-max { top: 12px; } #side-pause { top: 12px; }
+#close { top: 10px; right: 12px; }
+.cx-head { margin: -14px -20px 12px; padding: 12px 18px; border-bottom: 3px double var(--rule); }
+.cx-head b { font-size: 22px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-ink); display: inline-flex; align-items: center; gap: 10px; }
+.cx-head b::before { content: '\03A3'; display: grid; place-items: center; width: 34px; height: 34px; background: var(--gold); color: var(--inkk); font: 700 22px var(--f-title); }
+#cx .cxe { padding: 10px 0; } #cx .cxt { font: 700 17px var(--f-title); } h3.cxg { font-family: var(--f-title); color: var(--gold-ink); border-bottom: 1px solid var(--rule); padding-bottom: 4px; }
+#cx .katex { font-size: 1.08em; }
+
+/* ---- the battle bar: a cream tarot card pinned above every fight (ink on cream in both themes) */
+.battle, html[data-theme=light] .battle { --ink: #1b1b1b; --dim: #5b4a2e; --good: #2a6b3a; --bad: #9b2335; --warn: #8a5600; --line: #b39a5e; --accent: #24508f;
+  background: #f3e9d2; color: #1b1b1b; border: 5px double var(--gold); border-radius: 0; box-shadow: 6px 6px 0 rgba(0,0,0,.4); padding: 10px 14px; }
+html[data-theme=light] .battle { box-shadow: 5px 5px 0 rgba(60,40,10,.2); }
+.battle.elite { border-color: #c9a227; box-shadow: 6px 6px 0 #9b2335; } .battle.nemesis { border-color: #6a2a9a; } .battle.won { border-color: #2a6b3a; }
+.bt-name { font-size: 16px; } .bt-name b { font: 700 19px var(--f-title); letter-spacing: .02em; } .bt-name span { font-size: 14px; letter-spacing: .1em; opacity: .8; font-family: var(--f-title); }
+.bt-hp, .bt-fo, html[data-theme=light] .bt-hp, html[data-theme=light] .bt-fo { height: 12px; border-radius: 0; background: #d9ccab; border: 2px solid #1b1b1b; }
+.bt-hp i, .bt-fo i { border-radius: 0; } .bt-hp i { background: #9b2335; } .bt-fo i { background: #24508f; } .battle.lowfocus .bt-fo i { background: #c9a227; }
+.bt-mid { font-size: 15px; } .bt-pop.hit { color: #2a6b3a; } .bt-nem { color: #6a2a9a; font-size: 15px; }
+.bt-cards { font-size: 15px; } .bt-card { border-radius: 0; }
+.battle .chip, .battle .chip.btn { color: #1b1b1b; border-color: #8a7a4a; } .battle .chip.btn:hover { background: #e8dcc0; }
+.bt-sprite { filter: drop-shadow(2px 2px 0 rgba(0,0,0,.35)); }
+.bt-drawer, .bt-gate { border-top-color: #b39a5e; } .bt-cl b { font-size: 16px; } .bt-cl span { font-size: 15px; }
+
+/* ---- the 3D room HUD: a plaque top left, the prompt as a cream label, the key strip as a felt band */
+#hud .tl, html[data-theme=light] #hud .tl { background: var(--felt2); color: #efe5c8; border: 1px solid var(--gold); outline: 1px solid rgba(201,162,39,.45); outline-offset: 3px; border-radius: 0; padding: 10px 14px; box-shadow: none; top: 16px; left: 16px; }
+html[data-theme=light] #hud .tl { background: #fbf6e8; color: #1b1b1b; border-color: #8a6d1f; }
+#hud .tl #region { font: 700 15px var(--f-title); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-ink); }
+#room-title { color: inherit; font: 17px var(--f-body); } #room-progress { font-size: 15px; } #objective { color: inherit; opacity: .9; font-size: 16px; margin-top: 4px; }
+#hud .tl { font-size: 16px; }
+#prompt, html[data-theme=light] #prompt { background: #f3e9d2; color: #1b1b1b; border: 5px double var(--gold); border-radius: 0; box-shadow: 5px 5px 0 rgba(0,0,0,.45); font: 700 19px var(--f-title); letter-spacing: .04em; padding: 10px 20px; }
+#hint, html[data-theme=light] #hint { background: var(--felt2); color: #e6d9b4; border: 1px solid var(--rule); border-radius: 0; font-size: 15px; padding: 5px 14px; box-shadow: none; }
+html[data-theme=light] #hint { background: #fbf6e8; color: #3b2e18; }
+#pbar, html[data-theme=light] #pbar { background: var(--felt2); color: #efe5c8; border: 1px solid var(--gold); border-radius: 0; font-size: 15px; box-shadow: none; }
+html[data-theme=light] #pbar { background: #fbf6e8; color: #1b1b1b; }
+#pbar button { border-radius: 0; font-family: var(--f-body); } #pbar button.on { background: var(--gold); color: var(--inkk); border-color: var(--inkk); }
+#crosshair { border-radius: 0; width: 8px; height: 8px; margin: -4px; background: transparent; border: 2px solid rgba(243,233,210,.9); transform: rotate(45deg); }
+#nx-card, html[data-theme=light] #nx-card { background: var(--panel); border: 5px double var(--gold); border-radius: 0; font-size: 16px; box-shadow: 6px 6px 0 rgba(0,0,0,.4); }
+#nx-card h3 { font-size: 19px; } #nx-card h4 { font-size: 15px; font-family: var(--f-title); color: var(--gold-ink); }
+#d-zoom .chip { background: var(--felt2); color: #efe5c8; border-color: var(--gold); }
+html[data-theme=light] #d-zoom .chip { background: #fbf6e8; color: #1b1b1b; }
+/* the HUD formula glyph (one tap from any room) */
+#btn-fx .ic { color: var(--gold-ink); }
+body.touch #hud .tr > #btn-fx { display: inline-flex !important; }
+@media (max-width: 760px) { #btn-fx span, #btn-hub span { display: none; } }
+
+/* ---- toasts, dialogs, break card, tour chip */
+#toast, html[data-theme=light] #toast { background: #f3e9d2; color: #1b1b1b; border: 5px double var(--gold); border-radius: 0; box-shadow: 6px 6px 0 rgba(0,0,0,.45); font-size: 17px; padding: 12px 20px; }
+#toast b { font-family: var(--f-title); } #toast .ic { color: #9b2335; } #toast a { color: #24508f; }
+#brk-offer { background: var(--panel); border: 5px double var(--gold); border-left: 5px double var(--gold); box-shadow: 6px 6px 0 rgba(0,0,0,.4); font-size: 17px; }
+#brk-offer .brk-t b { font-family: var(--f-title); } #brk-offer .brk-t span { font-size: 16px; }
+#brk-view { background: var(--bg); } .brk-card { border: 7px double var(--gold); background: var(--panel); padding: 30px 36px; }
+.brk-h { font-family: var(--f-title); color: var(--gold-ink); } .brk-clock { font: 700 72px var(--f-title); }
+#tour-chip, #rotate-hint, #back-to-touch, #gl-banner { background: var(--panel); color: var(--ink); border: 2px solid var(--gold); border-radius: 0; font-size: 16px; }
+
+/* ---- the tutorial and the guide: a cream card with the course seal */
+#tut, html[data-theme=light] #tut { --ink: #1b1b1b; --dim: #5b4a2e; --accent: #24508f; --line: #b39a5e;
+  background: #f3e9d2; color: #1b1b1b; border: 6px double var(--gold); border-radius: 0; box-shadow: 8px 8px 0 rgba(0,0,0,.45); padding: 16px 20px; width: min(480px, 92vw); }
+.tut-head { align-items: center; border-bottom: 1px solid #b39a5e; padding-bottom: 8px; margin-bottom: 10px; }
+#tut-title { font-size: 21px; } .tut-head span, #tut-count { font: 700 15px var(--f-title); letter-spacing: .1em; color: #9b2335; }
+#tut-body { font-size: 17px; } #tut-body b { color: #7a1a24; }
+.tut-nav button:not(.go):not(.link) { border-radius: 0; border: 2px solid #1b1b1b; color: #1b1b1b; font: 700 15px var(--f-title); letter-spacing: .06em; text-transform: uppercase; padding: 8px 14px; }
+#tut-skip { color: #5b4a2e; }
+.gd-q, .gd-a { font-size: 17px; }
+
+/* ---- the exam hall: the examination room is a ruled sheet; timer as a brass clock */
+.examtop, html[data-theme=light] .examtop { background: var(--panel); border-bottom: 3px double var(--rule); padding: 10px 4px; }
+.examtop .timer, .timer { font: 700 30px/1 var(--f-title); letter-spacing: .06em; color: var(--gold-ink); }
+.timer.low { color: var(--bad); }
+.expart { border-radius: 0; border: 1px solid var(--rule); outline: 1px solid color-mix(in srgb, var(--rule) 45%, transparent); outline-offset: 3px; padding: 6px 18px 16px; }
+.expart h3, .exhead h3 { color: var(--gold-ink); }
+.examres { border-radius: 0; border: 5px double var(--rule); } .examres.good { border-color: var(--good); } .examres.bad { border-color: var(--bad); }
+.bigg { font: 700 60px/1 var(--f-title); }
+.kpbox { border-top: 1px dashed var(--rule); }
+
+/* ---- ledger (campaign): run boxes and bounty cards as minor cards; topic rows; stats */
+.cp-run, .cp-course, .cp-extras, .cp-parked, .cp-second, html[data-theme=light] .cp-run, html[data-theme=light] .cp-course, html[data-theme=light] .cp-extras, html[data-theme=light] .cp-parked, html[data-theme=light] .cp-second {
+  border-radius: 0; background: transparent; border: 1px solid var(--rule); outline: 1px solid color-mix(in srgb, var(--rule) 45%, transparent); outline-offset: 4px; margin: 6px 4px 14px; box-shadow: none; }
+.cp-run > b, .cp-run h3, .cp-run .cp-title { font-family: var(--f-title); }
+.cp-head > div, .cp-head3 > div { border-radius: 0; background: transparent; border: 1px solid var(--rule); }
+.cp-head b, .cp-head3 b { font: 900 30px var(--f-title); color: var(--gold-ink); }
+.cp-head span, .cp-head3 span { font-size: 16px; }
+.cp-node .cp-dot, html[data-theme=light] .cp-node .cp-dot { border-width: 3px; }
+.cp-node .cp-k, .cp-node small { font-family: var(--f-title); letter-spacing: .08em; }
+.bt-card { background: transparent; border: 1px solid var(--rule); }
+.cp-bounty .bt-card { outline: 1px solid color-mix(in srgb, var(--rule) 45%, transparent); outline-offset: 3px; margin: 3px; }
+.cp-bounty .bt-card b { font-family: var(--f-title); font-size: 17px; } .bt-k, .bt-tags { font-size: 15px; }
+.bt-xp { font-family: var(--f-title); font-weight: 700; color: var(--gold-ink); }
+details.cp-settings > summary { font-size: 17px; color: var(--gold-ink); }
+.st-c { border-radius: 0; }
+.cp-next { border-top: 3px double var(--rule); padding-top: 10px; margin-top: 16px; } .cp-nexta { border-radius: 0; border: 1px solid var(--rule); background: transparent; color: var(--ink); }
+.achbar { border-radius: 0; } .achbar i { border-radius: 0; background: var(--gold); }
+
+/* ---- study and practice pages: section heads with a symbol and a rule */
+#ov-body > h3:first-child, .cp-pane > h3:first-child { margin-top: 4px; }
+#ov-body h3 { display: flex; align-items: center; gap: 10px; color: var(--gold-ink); border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+#ov-body h3 .ic { width: 24px; height: 24px; }
+.tag, html[data-theme=light] .tag { border-radius: 0; background: transparent; border: 1px solid currentColor; font-size: 14px; font-family: var(--f-title); letter-spacing: .06em; }
+.lk-side, .lk-plain, .labinfo, .limformula, .bt-gate { border-radius: 0; }
+.lk-plain-h { font: 700 15px var(--f-title); letter-spacing: .1em; }
+.radrow { padding: 8px 12px; } .rb { height: 12px; }
+.spark i { border-radius: 0; background: var(--gold); opacity: 1; }
+/* the exercise panel's top band: pause and enlarge on the left, Formulas and close on the right */
+#side > #side-pause { left: 24px; right: auto; top: 12px; width: 40px; justify-content: center; padding: 0; }
+#side > #side-max { left: 72px; right: auto; top: 12px; width: 40px; justify-content: center; padding: 0; }
+#side > #side-cx { right: 62px; top: 12px; padding: 0 12px; }
+button, input, select, textarea { font-family: inherit; }
+button.link, button.back, .navback { font-family: var(--f-body); }
+input[type=checkbox], input[type=radio], input[type=range] { accent-color: var(--gold); }
+.bt-name b, .bt-foe .bt-name b { white-space: normal; overflow: visible; text-overflow: clip; font-size: 17px; line-height: 1.15; }
+.cp-grades span { font: 900 28px var(--f-title); color: var(--gold-ink); margin-right: 10px; }
+/* ---- the hub on a phone (Phase 4): a deliberate layout, not a squeezed spread.
+   Header row (title, tools), the Next card as a full-width plaque, the six cards as a 2 x 3 tarot grid with alternating tilt,
+   the courtyard as a 3-column icon grid of plinths. */
+@media (max-width: 640px) {
+  #hub { overflow-y: auto; overflow-x: hidden; }
+  .hb-top { grid-template-columns: 1fr auto; padding: 14px 16px 0; gap: 10px; }
+  .hb-title b { font-size: 21px; letter-spacing: .1em; } .hb-title span { font-size: 16px; }
+  .hb-tool { height: 42px; padding: 0 10px !important; } .hb-tool span { display: none; }
+  .hb-next { display: flex !important; grid-column: 1 / -1; grid-row: 2; max-width: none; padding: 8px 12px; }
+  .hb-next span { font-size: 17px; }
+  .hb-spread, .hb-codex { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 14px; padding: 18px 16px 8px; flex: none; justify-content: stretch; }
+  .hb-card, .hb-mini { --h: 236px; width: auto !important; height: var(--h); transform: rotate(var(--pr, -1.2deg)); }
+  .hb-spread > .hb-card:nth-child(even), .hb-codex > .hb-mini:nth-child(even) { --pr: 1.2deg; }
+  .hb-card:hover, .hb-card:focus-visible { transform: rotate(0) translateY(-4px); }
+  .hb-in { padding: 10px 6px 8px; }
+  .hb-art { margin: 6px 0 4px; padding: 2px 0; } .hb-ring { max-height: 96px; }
+  .hb-glyphbig .ic { width: 60px !important; height: 60px !important; } .hb-medal { width: 84px; height: 84px; font-size: 40px; }
+  .hb-arc { font-size: 15px; letter-spacing: .06em; } .hb-big { font-size: 28px; } .hb-big small { font-size: 17px; } .hb-sub { font-size: 15px; }
+  .hb-mini { --h: 190px; } .hb-mini .hb-glyphbig .ic { width: 48px !important; height: 48px !important; }
+  .hb-yard { padding: 14px 16px 26px; }
+  .hb-yard h4 { font-size: 15px; letter-spacing: .16em; }
+  .hb-places { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 8px; }
+  .hb-place { width: auto; }
+  .hb-plinth { width: 60px; height: 60px; }
+  .hb-pname { font-size: 14px; letter-spacing: 0; }
+}
+@media (max-width: 640px) { .hb-next span { white-space: normal; line-height: 1.25; } .hb-place:last-child:nth-child(3n+1) { grid-column: 2; } }

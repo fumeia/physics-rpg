@@ -34,7 +34,10 @@ if (want('1')) { // a card fight: a door card opened on a tower floor
   await d.evaluate((id) => window.__game.tower.interact(id), door); await d.waitForTimeout(800);
   await d.evaluate(() => document.querySelector('.tw-weak [data-rune="skip"]')?.click()); await d.waitForTimeout(1200);
   await shot(d, '1-card-fight.png');
-  await d.evaluate(() => window.__game.close()); await d.waitForTimeout(600); await shot(d, '1b-floor-open-door.png');
+  await d.evaluate((id) => { window.__game.close(); window.__game.finish(id.replace('tw-door:', ''), true, 5); }, door); await d.waitForTimeout(2500);
+  // look at the opened door from across the corridor
+  await d.evaluate((id) => { const g = window.__game, it = g.world().interactables.find((x) => x.id === id); const p = it.pos; g.teleport(-p.x * 0.6, p.z + 2.2, p.x > 0 ? -0.75 : 0.75, 0); }, door); await d.waitForTimeout(1500);
+  await shot(d, '1b-floor-open-door.png');
   await d.evaluate(() => window.__game.tower.end('left')); await d.waitForTimeout(1000);
   await d.evaluate(() => window.__game.tower.open('qm')); await d.waitForTimeout(600); await shot(d, '1c-tower-boss-icons.png');
   await d.keyboard.press('Escape'); await d.waitForTimeout(300);

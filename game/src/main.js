@@ -997,7 +997,8 @@ function renderPlan(host) {
 }
 // ---- settings behind the gear (Phase 3: the long menu and the compact menu are gone; the hub replaced them)
 function settingsHtml() {
-  const big = (m, title, sub) => `<button class="bigbtn" data-m="${m}"><b>${title}</b><span>${sub}</span></button>`;
+  const SYM = { profile: 'journal', update: 'review', theme: 'sun', controls: 'compass', guide: 'map', connections: 'bridge', litetoggle: 'list', landscape: 'shuffle', unlock: 'shuffle', help: 'book', tutorial: 'scroll' };
+  const big = (m, title, sub) => `<button class="bigbtn" data-m="${m}">${ic(SYM[m] || 'sparkle')}<b>${title}</b><span>${sub}</span></button>`;
   return `<div class="menu menu6">${big('profile', 'Profile and settings', `${store.profile} \u00b7 ${sync.available ? sync.status : 'browser only'} \u00b7 graphics, sound, achievements (P)`)}
     ${big('update', 'Update now', 'get the newest version of the game from the server onto this device')}
     ${big('theme', `Theme: ${isLight() ? 'light' : 'dark'}`, isLight() ? 'switch to the dark theme' : 'switch to the white room (light theme)')}

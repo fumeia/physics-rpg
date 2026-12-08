@@ -243,14 +243,16 @@ Earlier feedback on the mockups (in `docs/mockups/`):
   the top floor only. Opened doors in the crypt show a lit doorway (`innerTex` in `rooms/crypt.js`: a warm room, the sort's colour on the
   lintel, a cream card with the sort's symbol on a stand) and a pool of light spills onto the corridor floor as the door swings open. The
   attack-sort suits on the floor card are full size again. With the card panel open, the floor HUD (hearts, assist, Tower/Leave) moves
-  left of the panel; the foe's name and subtitle wrap instead of being cut.
+  left of the panel; the foe's name and subtitle wrap instead of being cut. Doors now sit in facing pairs between the arches (not
+  against an arch pillar), so each plaque hangs flush on the wall 2 cm off the surface, centred over its door lintel; long names shrink the
+  sort label (40 → 22 px) and wrap the title over 2–3 lines instead of being cut. Torches sit on the arch pillar faces.
 - **Formulas in one tap:** a Σ Formulas button in the room HUD (`#btn-fx`, also on touch), next to Hub; B still works.
 - **Phone hub (390 × 844):** a header row, the Next card as a full-width plaque, the six cards as a 2 × 3 grid with alternating tilt, the
   courtyard as a 3-column plinth grid (the last odd plinth centred), the Codex as a 2-column grid.
 - **XP pop:** `floatXp` (feedback.js) now tries spots next to the readout of the current screen (right of the hub title, under the tower
   level, under the room HUD bar) and checks the pop's whole drift path against every visible button and readout, falling back to a scan
   of the upper screen. The pop is a cream tag. The HUD bar moves left of the exercise panel on desktop, so `#xp` never sits under the
-  panel's buttons. `node game/test/xp-overlap-smoke.mjs` checks room, room + panel, hub (1440, 1024, 820, 390 wide), tower overview,
+  panel's buttons. Desktop hub: a reserved XP slot under the title (left of the Walk/settings buttons). `node game/test/xp-overlap-smoke.mjs` checks room, room + panel, hub (1440, 1024, 820, 390 wide), tower overview,
   tower floor and the phone room HUD, and writes `docs/shots/style/xp-*.png`.
 - **Dead CSS removed** (grep-checked against `src/`, `index.html`, `print.html`, content): `.cp-hero*`, `.cp-badge`, `.cp-rank`, `.cp-xpbar`,
   `.cp-up`, the old dungeon armour (`.cp-arm*`, `.cp-boss*`, `.cp-dungeon`), `.cp-box`, `.cp-fbar/.cp-fhead/.cp-finish`, `.cp-head4`,
@@ -259,3 +261,8 @@ Earlier feedback on the mockups (in `docs/mockups/`):
   (`#btn-run/#btn-campaign/#btn-tower/...`); also the unused hero code in `campaignui.js` and `heroData` in `main.js`. Kept: classes built
   at runtime (`c-${cid}`, `p-${k}`, `l${n}`), `img.fig` (content), `has-ch7` (reading pack).
 - **Tests:** `pile-smoke` now uses the courtyard (Well, Graveyard, Infirmary, Shrine) instead of `#btn-pile` and the study tab row.
+- **Screenshots** (`docs/shots/style/`, 2x): `1-card-fight`, `1a-corridor`, `1d-plaque-close`, `1e-plaque-close-left`, `1b-floor-open-door`,
+  `1c-tower-boss-icons`, `2-battle`, `3-ledger-progress`, `3b-ledger-run`, `4-formulas`, `5-forge`, `6-exam-hall`, `7-settings`,
+  `8-room-hud-question`, `9-hub-phone`, `9b-hub-phone-yard`, `10-light-battle`, `11-light-ledger`, plus the XP proofs `xp-1` … `xp-7`.
+- **Open:** the hub name / "Nobel Candidate" card / courtyard stay for the next phase as agreed; 3D room canvases (room signs, posters)
+  keep their own neon palettes; the known `guides.json` / `private/ch7` 404s still fail the "no page errors" checks.

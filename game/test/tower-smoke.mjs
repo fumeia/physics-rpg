@@ -46,7 +46,7 @@ ck('the same card costs at most one heart per run', await T(() => window.__game.
 await T((id) => window.__game.finish(id, true, 10), plain.id); await p.waitForTimeout(600);
 await T(() => window.__game.close?.()); await p.waitForTimeout(150);
 ck('clearing the card unseals its door the moment the panel closes, with a burst', await T((id) => window.__game.tower.crypt().doorState(id) === 'open' && window.__game.tower.crypt().bursts() > 0, plain.id));
-await p.waitForTimeout(1200); ck('the door swings open', await T((id) => window.__game.tower.crypt().doorOpen(id) > 0.8, plain.id));
+ck('the door swings open', await p.waitForFunction((id) => window.__game.tower.crypt().doorOpen(id) > 0.8, plain.id, { timeout: 6000 }).then(() => true, () => false)); // frame-rate bound: wait for it
 ck('the HUD counts the cleared door', /1 of \d+/.test(await p.textContent('#tw-hud .tw-htl')));
 // bug: cards finished by a path that sends no 'encounter-done' (reading marked done, sheet solved, skip, on paper) left the door sealed
 { const others = doors.filter((d) => d.id !== plain.id && !['duel', 'boss'].includes(d.sort));

@@ -359,7 +359,7 @@ export function createCampaign(ctx) {
   }
   // bonus stops: the short practice acts (blitz, Forge, derivation drill, explain-it, mistake hunt, summary, mixed practice). Bonus is
   // bonus: they are not counted in the run's minutes and stops, and a run is complete without them. A mock exam is a real stop.
-  const isBonus = (s) => (!!s.action && !s.mode && s.kind !== 'mock') || !!s.optional; // quest stops (s.mode) count like cards // optional: core mode's theory / exam / review extras
+  const isBonus = (s) => (!!s.action && s.kind !== 'mock') || !!s.optional; // quest stops (s.mode: drill dummy, anvil, altar, runes...) are optional bonus stops between the real ones, as before Phase 5 // optional: core mode's theory / exam / review extras
   const runInfo = () => { const r = run(), st = r.stops.map((s) => stopState(r, s)), core = r.stops.map((s, i) => [s, st[i]]).filter(([s]) => !isBonus(s));
     return { r, st, done: core.filter(([, x]) => x !== 'open').length, total: core.length, complete: (core.length > 0 && core.every(([, x]) => x !== 'open')) || !!r.ticked,
       coreMin: core.reduce((a, [s2]) => a + s2.min, 0), openMin: core.filter(([, x]) => x === 'open').reduce((a, [s2]) => a + s2.min, 0), bonusMin: r.stops.filter(isBonus).reduce((a, s2) => a + s2.min, 0), bonusN: r.stops.filter(isBonus).length }; };

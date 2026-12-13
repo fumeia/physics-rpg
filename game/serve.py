@@ -147,6 +147,15 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             if self.path == '/api/ping': return self._send(200, {'ok': True, 'token': bool(TOKEN)})
             if self.path == '/api/update': return self._send(200, _update_info())
             if self.path == '/api/notify-config': return self._send(200, {'configured': bool(_notify_cfg())})
+            # for the study-lock phone app: the fully finished runs of a profile (no ticked-off runs), small and cheap to poll
+            m = re.match(r'^/api/run-status/([^/?]+)$', self.path)
+            if m:
+                if not NAME.match(m.group(1)): return self._send(400, {'error': 'bad name'})
+                try:
+                    with open(self._path(m.group(1))) as fh: d = json.load(fh)
+                except FileNotFoundError: return self._send(404, {'error': 'no such profile'})
+                runs = ((d.get('state') or {}).get('flags') or {}).get('fullRuns') or []
+                return self._send(200, {'fullRuns': [r for r in runs if isinstance(r, dict) and r.get('date') and r.get('at')][-30:], 'now': int(time.time() * 1000)})
             if self.path == '/api/profiles':
                 out = []
                 for f in sorted(glob.glob(os.path.join(PROFILES, '*.json'))):

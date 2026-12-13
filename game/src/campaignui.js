@@ -431,6 +431,9 @@ export function createCampaign(ctx) {
     const roomsDone = new Set(r.stops.filter((s, i) => !s.action && st[i] === 'done').map((s) => { const ref = ctx.encIndex.get(s.id); return ref ? `${ref.course}/${ref.roomId}` : ''; }));
     const res = ctx.links().find((l) => roomsDone.has(l.a) && roomsDone.has(l.b)); if (res) { r.resonance = { title: res.title, a: res.a, b: res.b }; store.addXp(15); }
     r.final = st; r.summarized = true; r.xp1 = store.xp; r.m1 = masteryAll(); r.finishedAt = Date.now(); store.setVal('run', r);
+    // a fully finished run (every real stop done or tried, not ticked off early): the phone's study lock (study-lock app, via
+    // serve.py /api/run-status) grants a 30-minute pass for each one
+    if (!r.ticked) store.setVal('fullRuns', [...(store.val('fullRuns', []) || []).filter((x) => x.date !== r.date || x.n !== r.n), { date: r.date, n: r.n, at: r.finishedAt }].slice(-60));
     const log = (store.val('runLog', []) || []).filter((x) => !(x.date === r.date && x.n === r.n)); log.push({ date: r.date, n: r.n, stops: r.stops.length, ok: st.filter((x) => x === 'done').length, xp: r.xp1 - r.xp0, mgain: +((r.m1 ?? 0) - (r.m0 ?? 0)).toFixed(2), ...(bonus ? { risk: 1 } : {}), ...(res ? { reso: 1 } : {}) }); store.setVal('runLog', log.slice(-120));
     return true;
   }

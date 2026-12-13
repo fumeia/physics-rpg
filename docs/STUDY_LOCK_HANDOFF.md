@@ -1,10 +1,23 @@
 # Handoff: "study-lock" Android app (written 2026-12-13)
 
 ## Who and why
-The user studies for three physics exams in mid-January 2027: quantum mechanics, solid state physics and astrophysics.
-The physics-rpg repo (`fumeia/physics-rpg`) is their study game. Their screen time is too high and they know it.
-They want a **direct blocker**, not a time-tracking app. Do not show usage stats, guilt messages or "you spent X hours" screens.
-Keep the tone neutral and kind.
+The lock has **two equal purposes**: getting the user's life and **sleep rhythm** under control, and protecting study time. Their screen time
+is too high and they know it. They want a **direct blocker**, not a time-tracking app. Do not show usage stats, guilt messages or
+"you spent X hours" screens. Keep the tone neutral and kind.
+
+The user also studies for three physics exams in mid-January 2027: quantum mechanics, solid state physics and astrophysics. The
+physics-rpg repo (`fumeia/physics-rpg`) is their study game.
+
+What follows from the sleep purpose:
+- The **night lock is the core feature**, and it must keep working after the exams. Don't tie it to the exam period or the game.
+- The run pass must not undermine sleep. Late-night studying just to unlock the phone would defeat the purpose. Options to propose:
+  - passes earned by runs finished before the lock starts;
+  - no pass usable in the last hour or so before the morning unlock;
+  - a cap of one pass per night.
+
+  Ask the user which they prefer.
+- A consistent wake-up time (07:00 unlock every day) matters as much as the bedtime. Lock times are per weekday, but avoid big swings.
+- Optional and gentle: a "wind-down" notice about 30 minutes before the lock starts, with no nagging.
 
 Exams come first (see `physics-rpg/CLAUDE.md`). Keep this project lean and build only what is listed here. If feature work starts eating
 study time, say so gently. No "takes N minutes" estimates in the UI.

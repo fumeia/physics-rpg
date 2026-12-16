@@ -2,7 +2,7 @@
 // script order, with exam frequency and mastery), a daily run laid out as a path of stops, and the run summary.
 // Logic lives in campaign.js and topics.js; this file only renders and stores (flags: run, runLog, runsPrev, reread, handIn).
 import { buildRun } from './campaign.js';
-import { buildTopics, topicStatus, courseMastery, rankTopics, suggestNext, lowLast } from './topics.js';
+import { buildTopics, topicStatus, courseMastery, rankTopics, suggestNext, lowLast, isOutOfScope, SCOPE_NOTE } from './topics.js';
 import { ic } from './icons.js';
 import { todayStr, daysToExam, examDateOf, examDateKnown } from './missions.js';
 import { fightsToday, enemyOf, spriteSvg, gradeBook } from './battle.js';
@@ -226,7 +226,7 @@ export function createCampaign(ctx) {
   }
   // the runs of the next days as they would be built from today's state (no progress assumed): which kinds of stops come when
   function previewRuns(n = 14, minutes = runMinutes()) {
-    const rv = store.snapshot.reviews || {}, due = store.dueReviews().filter((id) => ctx.encIndex.has(id)), today = Math.floor(Date.now() / 86400000), out = [];
+    const rv = store.snapshot.reviews || {}, due = store.dueReviews().filter((id) => ctx.encIndex.has(id) && !isOutOfScope(id)), today = Math.floor(Date.now() / 86400000), out = [];
     for (let d = 0; d < n; d++) out.push(buildRun({ topics: TC(), isPassed: cleared, due, minutes, encOf: (id) => ctx.encIndex.get(id)?.enc, isLocked: (id) => ctx.isLockedId(id) || snoozedNow(id), dueSoon: dueSoon(), defend: fadingIds(), reread: rereadStops(), examDays: Object.fromEntries(courses().map((c) => [c, daysToExam(new Date(), c)])), day: today + d, focus: focusToday() }).stops.filter((x) => x.kind === 'exam').map((x) => x.id));
     return out;
   }
@@ -234,7 +234,7 @@ export function createCampaign(ctx) {
   const focusToday = () => { const f = store.val('runFocus', null); return f && f.date === todayStr() ? f.order || [] : []; };
   function setFocus(order) { store.setVal('runFocus', { date: todayStr(), order }); replan(runMinutes()); }
   function freshRun(minutes = runMinutes()) {
-    const rv = store.snapshot.reviews || {}, due = store.dueReviews().filter((id) => ctx.encIndex.has(id)).sort((a, b) => (rv[a].due || 0) - (rv[b].due || 0));
+    const rv = store.snapshot.reviews || {}, due = store.dueReviews().filter((id) => ctx.encIndex.has(id) && !isOutOfScope(id)).sort((a, b) => (rv[a].due || 0) - (rv[b].due || 0));
     const r = buildRun({ topics: TC(), isPassed: cleared, due, minutes, encOf: (id) => ctx.encIndex.get(id)?.enc, isLocked: (id) => ctx.isLockedId(id) || snoozedNow(id), dueSoon: dueSoon(), defend: fadingIds(), reread: rereadStops(), examDays: Object.fromEntries(courses().map((c) => [c, daysToExam(new Date(), c)])), focus: focusToday() });
     // parked cards ("I need more groundwork first"): until their groundwork is passed, the groundwork stands in their place
     { const pk = parked(); let changed = false;
@@ -539,7 +539,7 @@ export function createCampaign(ctx) {
     const st = tState(), cm = courseMastery(TC()[cid], st);
     const rows = TC()[cid].map((t) => { const s = topicStatus(t, st), m = topicMemory(t), fade = s.done && m !== null && m < 0.6, hot = t.freq >= 0.6;
       const cls = (s.empty ? 'empty' : s.done === s.n ? 'done' : s.done ? 'part' : 'open') + (fade ? ' fade' : '') + (hot ? ' hot' : '') + (s.due ? ' due' : '') + (openTopic === t.key ? ' sel' : '');
-      return `<button class="cp-trow ${cls}" data-topic="${t.key}" title="${esc(t.label)}: in ${t.count} of ${t.of} old exams${fade ? ` · fading: about ${Math.round(100 * m)}% remembered` : ''}"><span class="cp-tn">${t.n}</span><span class="cp-tl">${esc(t.label)}</span><span class="cp-tf" title="old exams with this topic">${t.count}/${t.of}</span><span class="cp-tbar"><i style="width:${Math.round(100 * s.mastery)}%"></i><s style="width:${s.n ? Math.round(100 * (s.seen - s.done) / s.n) : 0}%"></s></span><span class="cp-tc">${s.empty ? '–' : `${s.done}/${s.n}`}${s.due ? ` · <b>${s.due} due</b>` : ''}</span></button>${openTopic === t.key ? topicHtml(t) : ''}`; }).join('');
+      return `<button class="cp-trow ${cls}" data-topic="${t.key}" title="${esc(t.label)}: in ${t.count} of ${t.of} old exams${fade ? ` · fading: about ${Math.round(100 * m)}% remembered` : ''}"><span class="cp-tn">${t.n}</span><span class="cp-tl">${esc(t.label)}${t.scope === 'confirmed' ? ' <b title="' + SCOPE_NOTE + '">✦</b>' : ''}</span><span class="cp-tf" title="old exams with this topic">${t.count}/${t.of}</span><span class="cp-tbar"><i style="width:${Math.round(100 * s.mastery)}%"></i><s style="width:${s.n ? Math.round(100 * (s.seen - s.done) / s.n) : 0}%"></s></span><span class="cp-tc">${s.empty ? '–' : `${s.done}/${s.n}`}${s.due ? ` · <b>${s.due} due</b>` : ''}</span></button>${openTopic === t.key ? topicHtml(t) : ''}`; }).join('');
     return `<div class="cp-course"><div class="cp-chead"><h3>${ctx.courseName(cid)}</h3><span><b class="cp-ok">${cm.pct}% mastered</b> (weighted by the old exams) · ${cm.done} of ${cm.n} cards done, ${cm.seen - cm.done} tried${cm.due ? `, ${cm.due} due` : ''} · exam ${examDateKnown(cid) ? new Date(examDateOf(cid) + 'T12:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) : '(date not set)'}, ${daysToExam(new Date(), cid)} days</span>${ctx.sheetsByCourse[cid] ? `<button class="chip btn cp-hand${handIn(cid) ? ' cur' : ''}" data-hand="${cid}" title="On: the sheet due within three days comes first in the run. Off: the run follows the topics only.">Hand-ins first: ${handIn(cid) ? 'on' : 'off'}</button>` : ''}${rereadHtml(cid)}</div><div class="cp-topics">${rows}</div></div>`;
   }
   function rereadHtml(cid) {
@@ -556,7 +556,7 @@ export function createCampaign(ctx) {
     const exam = t.freq >= 0.6 ? 'often in old exams: do it properly' : t.freq < 0.25 ? 'rare in old exams' : 'sometimes in old exams';
     const row = (id) => { const e = ctx.encIndex.get(id)?.enc; return `<div class="maprow"><button class="link" data-wopen="${id}"><span class="mt">${passed(id) ? ic('check') : store.hasReview(id) ? ic('review') : '○'} ${esc(title(id))}</span></button><span class="src">${e?.sheet ? 'sheet question' : e?.book ? 'book exercise' : e?.type || ''}</span></div>`; };
     const sheets = t.sheets.map((g) => `<div class="src">Sheet ${g.n}${g.title ? `: ${esc(String(g.title).replace(/<[^>]+>/g, ''))}` : ''}</div>${g.q.map((x) => row(x.id)).join('')}`).join('');
-    return `<div class="cp-tdetail"><div class="cp-whead"><b>${t.n}. ${esc(t.label)}</b><span class="src">in ${t.count} of ${t.of} old exams: ${exam}${m !== null ? ` · about ${Math.round(100 * m)}% remembered` : ''} · ${s.done} of ${s.n} done, ${s.seen} seen${s.due ? `, ${s.due} due` : ''}</span></div>
+    return `<div class="cp-tdetail"><div class="cp-whead"><b>${t.n}. ${esc(t.label)}</b><span class="src">in ${t.count} of ${t.of} old exams: ${exam}${m !== null ? ` · about ${Math.round(100 * m)}% remembered` : ''} · ${s.done} of ${s.n} done, ${s.seen} seen${s.due ? `, ${s.due} due` : ''}</span>${t.scope === 'confirmed' ? `<span class="src">✦ ${SCOPE_NOTE}</span>` : ''}${t.out.length ? `<span class="src">${t.out.length} card${t.out.length === 1 ? '' : 's'} here not in this year’s exam (left out of runs)</span>` : ''}</div>
       ${t.reading.length ? `<div class="src">Script reading (guided)</div>${t.reading.map(row).join('')}` : ''}${t.theory.length ? `<div class="src">Read and check</div>${t.theory.map(row).join('')}` : ''}${sheets}${t.practice.length ? `<div class="src">Exercises</div>${t.practice.map(row).join('')}` : ''}${t.exam.length ? `<div class="src">Old-exam problems</div>${t.exam.map(row).join('')}` : ''}${t.extra.length ? `<details><summary class="src">Simulations and book exercises (not counted, ${t.extra.length})</summary>${t.extra.map(row).join('')}</details>` : ''}${s.empty && !t.extra.length ? '<p class="src">Nothing in the game for this topic yet.</p>' : ''}</div>`;
   }
   // the bounty board: open sheet / book questions as fights you pick yourself, each with its bounty

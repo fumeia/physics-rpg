@@ -11,7 +11,7 @@ import { logMistake } from './mistakes.js';
 import { confBar, recordConf } from './confidence.js';
 import { guideFor, mountGuide, sheetTextFor } from './guide.js';
 import { readPartCount, readPagesOf, setReadParts } from './campaign.js';
-import { isLowRelevance, LOW_RELEVANCE_TAG } from './topics.js';
+import { isLowRelevance, LOW_RELEVANCE_TAG, isOutOfScope, OUT_TAG } from './topics.js';
 
 export const STEP_HINT_COST = 2; // one graded hint on a sheet or book step
 export const HINT_COST = 5, FIRST_TRY_BONUS = 3, PREDICT_XP = 10, BONUS_STEP_XP = 5;
@@ -45,6 +45,7 @@ export function finish(enc, ok, xp) {
 // by main.js only when the pack was found there. Shown as a strip under the encounter title, opening in a new tab.
 export function mount(enc, el, env) {
   const r = mountType(enc, el, env);
+  if (isOutOfScope(enc.id)) { const h = el.querySelector('h2'); if (h) h.insertAdjacentHTML('beforeend', ` <span class="tag lowrel" title="The lecturer said in the last lecture (16 Dec 2026) that this is not exam material this year. Open it only out of interest: runs and mastery leave it out">${OUT_TAG}</span>`); }
   if (isLowRelevance(enc.id)) { const h = el.querySelector('h2'); if (h) h.insertAdjacentHTML('beforeend', ` <span class="tag lowrel" title="Still worth doing for the method, but the old exams rarely ask this: it comes after the other cards of its topic">${LOW_RELEVANCE_TAG}</span>`); }
   if (env.groundwork) { // stuck: the card builds on something you have not got yet, or it explains badly -> do the groundwork first
     const gw = document.createElement('div'); gw.className = 'gwstrip';

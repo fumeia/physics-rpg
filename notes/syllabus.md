@@ -19,9 +19,31 @@ read the actual pages.
 | Solid State | **Degen** (no past exams of theirs) | Written: Zheludev HS23 (Jan + Aug 2024, English) and Ensslin HS20 practice exam. Oral protocols HS00–HS15 (Ensslin, Batlogg, Pescia) show which concepts examiners probe. The 2026 script is the best signal of Degen's selection |
 | Astro I | **Refregier** | Refregier written exams: HS24 summer + winter, HS25 practice + winter (all with solutions) are the only ones that matter. Older oral protocols are background |
 
-Consequence: for QM and Solid State the exam style is a guess, so the script's chapters
+Consequence: for Solid State the exam style is a guess, so the script's chapters
 (weighted by how much space each takes) matter as much as the exams. For astro, the exam
-structure is known and stable.
+structure is known and stable. For QM the lecturer has now said what to expect (below).
+
+### QM: what the lecturer said in the last lecture (16 Dec 2026, reported by the user)
+- **Scope.** The whole first-order perturbation theory chapter is exam relevant: non-degenerate,
+  degenerate and time-dependent, ending with Fermi's golden rule. The **EPR paradox and Bell's
+  inequality** (hidden variables) are exam relevant. **Quantum teleportation is not**, because it
+  was only touched on.
+- **Exam style.** The head TA used to work with Prof. Gaberdiel, and the exam team said they will
+  **orient themselves on Gaberdiel's previous exams**. The 16 old exams in `materials/` (and in the
+  game's boss floors) are exactly those, and the 14 sheets are Gaberdiel's HS2025 sheets.
+- **Application over derivation.** The professor works in quantum information and codes a lot. His
+  view is that analytic derivations help a bit, but understanding comes from applying a method step by
+  step. The exam will have some **small derivations**, but its focus is **application and computation,
+  as in the exercises and Gaberdiel's exams**.
+- **What this means for studying.** Sheets and old-exam problems come first. Derivation cards are for
+  understanding, not exam drill. Expect a quantum-information flavour inside standard topics: qubits
+  and spin-½ as two-level systems, tensor products and entangled states, reduced density matrices, the
+  CHSH form of Bell's inequality, measurement probabilities.
+- **In the game.**
+  - `game/src/topics.js` has `SCOPE` (confirmed topics get an exam weight of at least 0.6) and
+    `RELEVANCE` ('out' for the five teleportation cards).
+  - `APPLY_FIRST`: in QM topics, calculation cards come before derivation cards.
+  - Core-mode runs already count only sheet and book exercises plus old-exam problems.
 
 ## Materials caveats
 - Scanned (no text layer): QM `old-exams/FS21`, `HS 20` and their solutions. Garbled: SS `HS00`, `HS02`. Both are old; low priority.

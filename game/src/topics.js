@@ -283,7 +283,7 @@ export const BUCKETS = ['reading', 'theory', 'practice', 'sheet', 'exam', 'extra
 //           rooms, ids (every card), counted (ids that count), reading, theory, practice, sheet, exam, extra (id lists),
 //           sheets: [{n, title, q: [{q, id}]}] (the exercise-sheet questions of this topic, grouped by sheet) }.
 export function buildTopics(radar, catalog, sheetsByCourse = {}) {
-  const courses = {}, byKey = new Map(), topicOf = new Map(), via = {}, unassigned = [];
+  const courses = {}, byKey = new Map(), topicOf = new Map(), via = {}, unassigned = [], derive = new Set();
   const all = [...(radar || []), ...EXTRA_TOPICS];
   for (const c of catalog) {
     const order = TOPIC_ORDER[c.id] || [];
@@ -299,8 +299,11 @@ export function buildTopics(radar, catalog, sheetsByCourse = {}) {
       if (!t) { unassigned.push(e.id); continue; }
       via[a.via] = (via[a.via] || 0) + 1; topicOf.set(e.id, t.key);
       if (isOutOfScope(e.id)) { t.ids.push(e.id); t.out.push(e.id); continue; } // not in this year's exam: kept, labelled, never planned
-      t.ids.push(e.id); t[bucketOf(e)].push(e.id); if (isCounted(e)) t.counted.push(e.id);
+      t.ids.push(e.id); t[bucketOf(e)].push(e.id); if (isCounted(e)) t.counted.push(e.id); if (e.type === 'derive') derive.add(e.id);
     }
+    // QM exam style (lecturer, 2026-12-16): application and computation as in the sheets and Gaberdiel's old exams, only small
+    // derivations. So inside a QM topic the calculation cards come before the derivation cards (stable otherwise).
+    if (APPLY_FIRST.has(c.id)) for (const t of list) t.practice.sort((a, b) => derive.has(a) - derive.has(b));
     // exercise sheets under their topic: a question goes to the topic of its card
     for (const sh of sheetsByCourse[c.id]?.sheets || []) for (const q of sh.questions || []) {
       const id = q.enc?.id || q.ref, t = list.find((x) => x.key === topicOf.get(id)); if (!t) continue;
@@ -329,6 +332,7 @@ export const SCOPE = {
   'qm/pt-nondegenerate': 'confirmed', 'qm/pt-degenerate': 'confirmed', 'qm/pt-time-dependent': 'confirmed', 'qm/epr-entanglement': 'confirmed',
 };
 export const SCOPE_MIN_FREQ = 0.6;
+export const APPLY_FIRST = new Set(['qm']); // courses whose exam favours computation over derivation
 export const SCOPE_NOTE = 'Lecturer, last lecture (16 Dec 2026): exam relevant this year';
 export const OUT_TAG = 'not in this year\u2019s exam';
 export const RELEVANCE_WEIGHT = { out: 0, low: 0.3, normal: 1, high: 1.5 };
@@ -346,7 +350,7 @@ export const lowLast = (ids) => { const lo = ids.filter(isLowRelevance); return 
 export function topicStatus(t, st) {
   const n = t.counted.length; let done = 0, seen = 0, due = 0, w = 0, wd = 0;
   for (const id of t.counted) { const p = st.isPassed(id), k = relWeight(id); w += k; if (p) { done++; wd += k; } if (p || st.isSeen?.(id)) seen++; }
-  for (const id of t.ids) if (st.isDue?.(id)) due++;
+  for (const id of t.ids) if (st.isDue?.(id) && !isOutOfScope(id)) due++;
   return { n, done, seen, due, mastery: w ? wd / w : 0, empty: n === 0 };
 }
 // Exam weight of a topic for the course totals and the suggestion: a topic no old exam asked still counts a little.
@@ -369,7 +373,7 @@ export function rankTopics(courses, st, only = null) {
 }
 // The next card inside a topic: a due review first, then the script reading, theory, sheet questions, other practice, old exams.
 export function nextInTopic(t, st, skip = () => false) {
-  const due = t.ids.find((id) => st.isDue?.(id) && !skip(id)); if (due) return { id: due, kind: 'review' };
+  const due = t.ids.find((id) => st.isDue?.(id) && !skip(id) && !isOutOfScope(id)); if (due) return { id: due, kind: 'review' };
   let low = null; // a low-relevance card only when nothing else of the topic is open
   for (const b of ['reading', 'theory', 'sheet', 'practice', 'exam']) for (const id of t[b]) { if (st.isPassed(id) || skip(id)) continue; if (!isLowRelevance(id)) return { id, kind: b }; low ||= { id, kind: b, low: true }; }
   return low;

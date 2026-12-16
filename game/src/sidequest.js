@@ -5,7 +5,7 @@
 // Bounty: every sheet / book question carries a bounty paid once on its first pass, more for a clean kill (no hints, no guide).
 // Flags: bounties {id: xp}. Stats: stats.sidequests, stats.bounties, stats.clean.
 import { ic } from './icons.js';
-import { isLowRelevance } from './topics.js';
+import { isLowRelevance, isOutOfScope } from './topics.js';
 
 const SIDE_TYPES = ['quiz', 'calc', 'lesson'];
 const KIND = { quiz: 'Quick quiz', calc: 'Short calculation', lesson: 'Lesson' };
@@ -22,6 +22,7 @@ export function createSideQuests(ctx) {
   function importance(enc) {
     const { course, roomId } = ref(enc); let best = null;
     // a card marked low (topics.js RELEVANCE: mostly maths) is never "core", whatever its topic's exam count
+    if (isOutOfScope(enc.id)) return { level: 'rare', f: 0, text: '<b>Not in this year\u2019s exam</b>: the lecturer said so in the last lecture (16 Dec 2026). Only for interest.' };
     if (isLowRelevance(enc.id)) return { level: 'rare', f: 0.1, text: 'The topic is exam material, but <b>this question is mostly maths</b> (counting, algebra): the old exams rarely ask it like this. Worth doing once for the method; if it blocks you, park it and spend the energy on a core question instead.' };
     for (const t of ctx.radar()) if (t.course === course && (t.rooms || []).includes(roomId)) { const f = t.of ? t.count / t.of : 0; if (!best || f > best.f) best = { ...t, f }; }
     if (!best) return { level: 'unknown', f: 0.4, text: 'No old-exam data for this topic. It is on the sheet, so the lecturer thinks it is worth practising; but if it blocks you for long, it is fine to park it.' };

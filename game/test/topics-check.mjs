@@ -24,7 +24,7 @@ for (const [cid, list] of Object.entries(T.courses)) {
   ok(`${cid}: topics follow the script order`, list.map((t) => t.id).join() === TOPIC_ORDER[cid].filter((x) => list.some((t) => t.id === x)).join());
   ok(`${cid}: every radar topic is there`, radar.filter((t) => t.course === cid).every((r) => list.some((t) => t.id === r.topic)));
   ok(`${cid}: exam frequency 0..1 on every topic`, list.every((t) => t.freq >= 0 && t.freq <= 1 && t.of > 0));
-  ok(`${cid}: buckets partition the cards`, list.every((t) => ['reading', 'theory', 'practice', 'sheet', 'exam', 'extra'].reduce((a, b) => a + t[b].length, 0) === t.ids.length));
+  ok(`${cid}: buckets partition the cards`, list.every((t) => ['reading', 'theory', 'practice', 'sheet', 'exam', 'extra', 'out'].reduce((a, b) => a + t[b].length, 0) === t.ids.length));
   const empty = list.filter((t) => !t.counted.length).map((t) => t.id); if (empty.length) console.log(`  ${cid}: topics without counted cards: ${empty.join(', ')}`);
   ok(`${cid}: at most 3 topics without cards`, empty.length <= 3, empty.join());
   const sq = (sheets[cid]?.sheets || []).flatMap((s) => s.questions.map((q) => q.enc?.id)).filter(Boolean), inT = list.flatMap((t) => t.sheets.flatMap((g) => g.q.map((x) => x.id)));
@@ -48,7 +48,10 @@ ok('due reviews are picked first inside a topic', suggestNext({ 'solid-state': [
 ok('counted cards exclude simulations and the sandbox', [...encOf.values()].filter((e) => e.type === 'sandbox' || e.sim).every((e) => !isCounted(e)));
 // exam relevance: a 'low' card (mostly maths) weighs less in mastery and comes after the other open cards of its topic
 { const lowId = 'qm-sheet-s7q3', t = T.courses.qm.find((x) => x.ids.includes(lowId));
-  ok('RELEVANCE marks qm-sheet-s7q3 low and every listed id is a real card', relevanceOf(lowId) === 'low' && Object.keys(RELEVANCE).every((id) => allIds.has(id)) && Object.values(RELEVANCE).every((v) => ['low', 'normal', 'high'].includes(v)));
+  { const qmPr = T.courses.qm.map((t) => t.practice.map((id) => encOf.get(id)?.type === 'derive')); // QM: calculations before derivations
+    ok('QM practice: calculation cards come before derivation cards in every topic', qmPr.every((a) => a.every((d, i) => !i || d >= a[i - 1])) && qmPr.some((a) => a.includes(true) && a.includes(false)));
+    ok('teleportation cards are out of scope: in no bucket, not counted', T.courses.qm.every((t) => t.out.every((id) => !t.counted.includes(id) && !t.practice.includes(id) && !t.theory.includes(id))) && T.courses.qm.some((t) => t.out.length)); }
+  ok('RELEVANCE marks qm-sheet-s7q3 low and every listed id is a real card', relevanceOf(lowId) === 'low' && Object.keys(RELEVANCE).every((id) => allIds.has(id)) && Object.values(RELEVANCE).every((v) => ['low', 'normal', 'high', 'out'].includes(v)));
   if (t) { const onlyLow = { isPassed: (id) => id === lowId }, allButLow = { isPassed: (id) => id !== lowId };
     ok('a low card weighs less in mastery', t.counted.includes(lowId) && topicStatus(t, onlyLow).mastery < 1 / t.counted.length && topicStatus(t, allButLow).mastery > 1 - 1 / t.counted.length, t.key);
     const nx = nextInTopic(t, { isPassed: () => false }); ok('the low card is never the first suggestion of its topic', nx && nx.id !== lowId, nx?.id);

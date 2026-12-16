@@ -290,7 +290,7 @@ export function buildTopics(radar, catalog, sheetsByCourse = {}) {
     const src = all.filter((t) => t.course === c.id);
     const ids = [...order.filter((id) => src.some((t) => t.topic === id)), ...src.map((t) => t.topic).filter((id) => !order.includes(id))];
     const list = ids.map((id, i) => { const t = src.find((x) => x.topic === id);
-      const o = { key: `${c.id}/${id}`, id, course: c.id, label: t.label, note: t.note || '', crown: !!t.crown, n: i + 1, count: t.count || 0, of: t.of || 0, freq: t.of ? t.count / t.of : 0, rooms: t.rooms || [], ids: [], counted: [], sheets: [] };
+      const o = { key: `${c.id}/${id}`, id, course: c.id, label: t.label, note: t.note || '', crown: !!t.crown, n: i + 1, count: t.count || 0, of: t.of || 0, freq: t.of ? t.count / t.of : 0, rooms: t.rooms || [], ids: [], counted: [], sheets: [], out: [], scope: SCOPE[`${c.id}/${id}`] || null };
       for (const b of BUCKETS) o[b] = []; return o; });
     const by = new Map(list.map((t) => [t.id, t]));
     for (const r of c.rooms) for (const e of r.encounters) {
@@ -298,6 +298,7 @@ export function buildTopics(radar, catalog, sheetsByCourse = {}) {
       const a = assignTopic(c.id, r.slug, e, list), t = by.get(a.topic);
       if (!t) { unassigned.push(e.id); continue; }
       via[a.via] = (via[a.via] || 0) + 1; topicOf.set(e.id, t.key);
+      if (isOutOfScope(e.id)) { t.ids.push(e.id); t.out.push(e.id); continue; } // not in this year's exam: kept, labelled, never planned
       t.ids.push(e.id); t[bucketOf(e)].push(e.id); if (isCounted(e)) t.counted.push(e.id);
     }
     // exercise sheets under their topic: a question goes to the topic of its card
@@ -317,12 +318,25 @@ export function buildTopics(radar, catalog, sheetsByCourse = {}) {
 // and weighs less in mastery), 'high' = a card that the old exams ask almost word for word. Anything not listed is 'normal'.
 export const RELEVANCE = {
   'qm-sheet-s7q3': 'low', // Degeneracies: generating functions / counting of oscillator states, a maths exercise
+  // 'out' = not in this year's exam (the lecturer, last QM lecture, 2026-12-16: quantum teleportation was only touched, not covered).
+  // These cards stay in the game and can be opened, but runs, suggestions, mastery and tower clears leave them out.
+  'qm-ent-L5': 'out', 'qm-ent-D5': 'out', 'qm-ent-c3': 'out', 'qm-read-10b': 'out', 'qm-gap-L4': 'out',
 };
-export const RELEVANCE_WEIGHT = { low: 0.3, normal: 1, high: 1.5 };
+// Topics the lecturer confirmed as exam material for this year (last QM lecture, 2026-12-16): the whole perturbation theory chapter
+// (first order, degenerate, time-dependent up to Fermi's golden rule) and the EPR paradox with Bell's inequality. Their exam
+// weight is at least SCOPE_MIN_FREQ, even where the old exams asked them rarely.
+export const SCOPE = {
+  'qm/pt-nondegenerate': 'confirmed', 'qm/pt-degenerate': 'confirmed', 'qm/pt-time-dependent': 'confirmed', 'qm/epr-entanglement': 'confirmed',
+};
+export const SCOPE_MIN_FREQ = 0.6;
+export const SCOPE_NOTE = 'Lecturer, last lecture (16 Dec 2026): exam relevant this year';
+export const OUT_TAG = 'not in this year\u2019s exam';
+export const RELEVANCE_WEIGHT = { out: 0, low: 0.3, normal: 1, high: 1.5 };
 export const LOW_RELEVANCE_TAG = 'mostly maths, low exam weight';
 export const relevanceOf = (id) => RELEVANCE[id] || 'normal';
 export const relWeight = (id) => RELEVANCE_WEIGHT[relevanceOf(id)] ?? 1;
 export const isLowRelevance = (id) => relevanceOf(id) === 'low';
+export const isOutOfScope = (id) => relevanceOf(id) === 'out';
 // the same ids with the low-relevance cards moved to the end (stable otherwise)
 export const lowLast = (ids) => { const lo = ids.filter(isLowRelevance); return lo.length ? [...ids.filter((id) => !isLowRelevance(id)), ...lo] : ids; };
 
@@ -336,7 +350,7 @@ export function topicStatus(t, st) {
   return { n, done, seen, due, mastery: w ? wd / w : 0, empty: n === 0 };
 }
 // Exam weight of a topic for the course totals and the suggestion: a topic no old exam asked still counts a little.
-export const weightOf = (t) => 0.15 + (t.freq || 0);
+export const weightOf = (t) => 0.15 + (t.scope === 'confirmed' ? Math.max(SCOPE_MIN_FREQ, t.freq || 0) : (t.freq || 0));
 // Course total weighted by exam frequency: sum(weight x mastery) / sum(weight), over topics with cards; also plain counts.
 export function courseMastery(list, st) {
   let w = 0, wm = 0, n = 0, done = 0, seen = 0, due = 0;

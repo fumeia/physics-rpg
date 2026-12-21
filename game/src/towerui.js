@@ -1,3 +1,4 @@
+import { activeCourses } from './shelf.js';
 // The Tower (Phase 2), screens and rules: the pixel-tower overview (one tower per course, floors = topics, boss floors, the crown),
 // the floor HUD inside the 3D crypt (rooms/crypt.js), and the game rules around the existing cards: hearts, floor keys, relics, XP and
 // level-ups, the boss timer, the assist level, the weakness rune pick, ambushes, echoes, side portals, the mixed floor and the
@@ -19,7 +20,7 @@ const COURSE = {
   'solid-state': { name: 'Solid State', short: 'SS', glyph: 'bricks', accent: '#c07a3e', tower: 'Tower of the Lattice' },
   astrophysics: { name: 'Astrophysics', short: 'Astro', glyph: 'sparkle', accent: '#8a5cd0', tower: 'Tower of the Night Sky' },
 };
-const ORDER = ['qm', 'solid-state', 'astrophysics'];
+const ORDER = activeCourses();
 
 export function createTower(ctx) {
   const { store } = ctx;
@@ -449,7 +450,7 @@ export function createTower(ctx) {
     for (let i = 0; i < items.length; i++) { x -= w[i]; if (x <= 0) return items[i]; } return items[items.length - 1];
   }
   function ambush(force) {
-    const r = run(); if (!r) return null; const cid = floorNow.cid === 'mixed' ? ORDER[Math.floor(rnd() * 3)] : floorNow.cid;
+    const r = run(); if (!r) return null; const cid = floorNow.cid === 'mixed' ? ORDER[Math.floor(rnd() * ORDER.length)] : floorNow.cid;
     const due = store.dueReviews().filter((id) => ctx.encIndex.has(id) && !r.ids.includes(id) && !(r.echo || []).includes(id));
     if (!force && due.length && rnd() < 0.35) { const id = due[Math.floor(rnd() * due.length)]; patchRun((x) => { x.echo = [...(x.echo || []), id]; }); ctx.toast(`${ic('ghost')} <b>Ambush!</b> An echo of a card that is due again jumps out.`, 3500); openDoor(id, { echo: true }); return id; }
     const items = ambushItems(cid).filter((it) => !force || it.sort === force); if (!items.length) return null;

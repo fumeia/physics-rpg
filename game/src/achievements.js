@@ -1,3 +1,4 @@
+import { activeCourses } from './shelf.js';
 // Achievements: small goals that make progress visible, each with an XP reward and (where it is a count) a progress bar.
 // Pure functions over the catalog and the store. An achievement: { id, title, desc, cat, xp, test(c) } plus, for counts,
 // prog(c) -> [have, need] (test is then have >= need). Unlocked ones are stored in the flag 'ach' as { id: 'YYYY-MM-DD' }.
@@ -42,7 +43,7 @@ export const ACH = [
   count('rooms5', 'course', 'Cartographer', 'Clear 5 rooms.', (c) => c.clearedRooms, 5, 60),
   ...['qm', 'solid-state', 'astrophysics'].flatMap((cid) => [[25, 30], [50, 60], [75, 90], [100, 200]].map(([p, xp]) =>
     count(`pct-${cid}-${p}`, 'course', `${SHORT[cid]}: ${p === 100 ? 'complete' : `${p}%`}`, `Get ${SHORT[cid]} to ${p}% done (campaign).`, (c) => c.pct[cid], p, xp))),
-  flag('balanced', 'course', 'Balanced diet', 'Have every course at least 30% done.', (c) => ['qm', 'solid-state', 'astrophysics'].every((k) => (c.pct[k] || 0) >= 30), 60),
+  flag('balanced', 'course', 'Balanced diet', 'Have every course at least 30% done.', (c) => activeCourses().every((k) => (c.pct[k] || 0) >= 30), 60),
   // runs and habits
   count('runs10', 'runs', 'Regular', 'Finish 10 daily runs.', (c) => c.runs, 10, 40),
   count('runs30', 'runs', 'Marathon', 'Finish 30 daily runs.', (c) => c.runs, 30, 100),

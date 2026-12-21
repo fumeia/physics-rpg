@@ -1,3 +1,4 @@
+import { activeCourses } from './shelf.js';
 // Daily missions: deterministic per calendar day, by question TYPE (exam-style MC, cross-course links, derivation,
 // estimation, experiment, exam boss), with streaks, ranks and an exam countdown. Pure logic: main.js wires it to the UI.
 export const EXAM_DATE = '2027-01-15'; // "mid-January 2027" (exact dates unknown)
@@ -19,7 +20,7 @@ export const examDateKnown = (course) => !!examDates[course];
 export const daysToExam = (d = new Date(), course = null) => {
   const days = (iso) => Math.ceil((new Date(iso + 'T00:00:00') - new Date(todayStr(d) + 'T00:00:00')) / 86400000);
   if (course) return Math.max(0, days(examDateOf(course)));
-  const all = ['qm', 'solid-state', 'astrophysics'].map((c) => days(examDateOf(c))), ahead = all.filter((x) => x >= 0);
+  const all = activeCourses().map((c) => days(examDateOf(c))), ahead = all.filter((x) => x >= 0);
   return Math.max(0, ahead.length ? Math.min(...ahead) : 0);
 };
 export const levelOf = (xp) => { const lv = Math.floor(Math.sqrt(xp / 60)) + 1, lo = 60 * (lv - 1) ** 2, hi = 60 * lv ** 2; return { lv, rank: RANKS[Math.min(RANKS.length - 1, lv - 1)], into: xp - lo, need: hi - lo }; };

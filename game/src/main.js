@@ -34,6 +34,7 @@ import { createSideQuests } from './sidequest.js';
 import { createTower } from './towerui.js';
 import { buildCrypt } from './rooms/crypt.js';
 import { ACH, context as achContext, unlockedNow, achHtml, nextUp } from './achievements.js';
+import { isShelved, setShelved, shelvedCourses } from './shelf.js';
 import { buildMissions, examPlan, levelOf, todayStr, yesterdayStr, dayBeforeYesterdayStr, daysToExam, setExamDates, examDateOf, examDateKnown, EXAM_DATE } from './missions.js';
 
 const $ = (id) => document.getElementById(id);
@@ -70,11 +71,12 @@ function renderStartStats() {
 const STEPS_PER_SECOND = 144; // QM simulation steps per second at speed 1x (one run takes about 10 s)
 
 // Courses: content folder, optional 3D set piece module (null = the QM bridge exhibit of the world itself)
-const COURSES = [
+const ALL = [
   { id: 'qm', dir: 'qm', name: 'Quantum Mechanics', bridge: true, module: './rooms/qm.js' },
   { id: 'solid-state', dir: 'solid-state', name: 'Solid State Physics', bridge: false, module: './rooms/solid-state.js' },
   { id: 'astrophysics', dir: 'astrophysics', name: 'Astrophysics', bridge: false, module: './rooms/astrophysics.js' },
 ];
+const COURSES = ALL.filter((c) => !isShelved(c.id)); // shelved courses (Profile: courses this semester) are not loaded at all
 // Console groups in a room, in study order
 const GROUPS = [
   { key: 'lesson', label: 'LIBRARY', types: ['lesson'], blurb: 'Theory and intuition cards with check questions' },
@@ -150,7 +152,8 @@ async function boot() {
   }).catch(() => {});
   progress(62, 'Loading the glossary...'); await glossP;
   progress(68, 'Loading your progress...'); await syncP; setExamDates(store.val('examDates', {})); renderStartStats();
-  store.pruneReviews(new Set(encIndex.keys()));
+  { const sh = (store.val('settings', {}) || {}).shelved; if (Array.isArray(sh) && setShelved(sh)) { location.reload(); return; } } // the profile (another device) shelved other courses: load those
+  if (!shelvedCourses().length) store.pruneReviews(new Set(encIndex.keys())); // with a course shelved its cards are not loaded: keep their reviews
   progress(74, 'Loading drills and connections...');
   try { const mf = await fetchJson('content/manifest.json'); const ds = await Promise.all((mf.drills || []).map((cid) => { const c = catalog.find((x) => x.id === cid); return c ? fetchJson(`content/${c.dir}/drills.json`).then((d) => [cid, d]) : null; })); for (const x of ds) if (x) setDrillData(x[0], x[1]); if (mf.radar) drillData.radar = await fetchJson('content/radar.json'); } catch (e) { console.warn('drills not loaded', e.message); }
   try { linksData = (await fetchJson('content/links.json')).links; } catch { linksData = []; }
@@ -627,6 +630,7 @@ function profileHtml() {
     <div><b>Time on exercises</b><div class="src">today ${fmtMin(studyToday())}; total ${fmtMin(store.activeTotal())}</div>${week.some(([, s]) => s >= 30) ? `<div class="spark">${week.map(([d, s]) => `<i title="${d}: ${fmtMin(s)}" style="height:${Math.max(3, Math.round(34 * s / mx))}px"></i>`).join('')}</div>` : '<div class="src">The last 7 days appear here as bars once you have done an exercise.</div>'}</div>
     <div><b>Settings</b><label class="labrow">mouse sensitivity <input type="range" id="set-sens" min="0.3" max="2.5" step="0.1" value="${st.sens}"></label><label class="labrow">graphics <select id="set-q"><option value="auto" ${st.quality === 'auto' ? 'selected' : ''}>automatic (follows the frame rate${quality ? `; now: ${quality.level}` : ''})</option><option value="high" ${st.quality === 'high' ? 'selected' : ''}>high quality</option><option value="medium" ${st.quality === 'medium' ? 'selected' : ''}>medium</option><option value="low" ${st.quality === 'low' ? 'selected' : ''}>fast (lower resolution, 30 fps)</option><option value="minimal" ${st.quality === 'minimal' ? 'selected' : ''}>minimal (half resolution, 30 fps)</option></select></label>
       <div class="examdates"><b>Exam dates</b> <span class="src">(leave empty while unknown: the game assumes ${EXAM_DATE}; everything that counts down recalculates when you set them)</span>${catalog.map((c) => `<label class="labrow">${c.name} <input type="date" data-exdate="${c.id}" value="${examDateKnown(c.id) ? examDateOf(c.id) : ''}"> <span class="src">${daysToExam(new Date(), c.id)} days</span></label>`).join('')}</div>
+      <div class="examdates"><b>Courses this semester</b> <span class="src">(a course switched off leaves the game: no tower, no run stops, no stats or countdown. Its cards and your progress are kept and come back when you switch it on again. The game reloads.)</span>${ALL.map((c) => `<label class="labrow"><input type="checkbox" data-shelf="${c.id}" ${isShelved(c.id) ? '' : 'checked'}> ${c.name}${isShelved(c.id) ? ' <span class="src">(off: later semester)</span>' : ''}</label>`).join('')}</div>
       <label class="labrow"><span><input type="checkbox" id="set-sound" ${st.sound ? 'checked' : ''}> sounds for right answers</span></label>
       <label class="labrow"><span><input type="checkbox" id="set-haptics" ${st.haptics !== false ? 'checked' : ''}> vibration</span></label>
       <label class="labrow">theme <select id="set-theme">${[['dark', 'dark'], ['light', 'light (white room)'], ['auto', 'like the phone']].map(([v, t]) => `<option value="${v}" ${themeChoice() === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
@@ -639,6 +643,13 @@ async function wireProfile() {
   const sens = $('set-sens'), q = $('set-q');
   const save = () => { store.setVal('settings', { ...(store.val('settings', {}) || {}), sens: +sens.value, quality: q.value, sound: $('set-sound').checked, haptics: $('set-haptics').checked }); applySettings(); refresh(); };
   document.querySelectorAll('[data-exdate]').forEach((inp) => (inp.onchange = () => { const v = inp.value, ed = { ...(store.val('examDates', {}) || {}) }; if (v) ed[inp.dataset.exdate] = v; else delete ed[inp.dataset.exdate]; store.setVal('examDates', ed); setExamDates(ed); dayMissions = null; refresh(); renderStartStats?.(); const n = inp.parentElement.querySelector('.src'); if (n) n.textContent = `${daysToExam(new Date(), inp.dataset.exdate)} days`; toast(`Exam date saved: ${findCourse(inp.dataset.exdate)?.name}, ${v || 'not set'}`); }));
+  document.querySelectorAll('[data-shelf]').forEach((cb) => (cb.onchange = () => {
+    const off = [...document.querySelectorAll('[data-shelf]')].filter((x) => !x.checked).map((x) => x.dataset.shelf);
+    if (off.length >= ALL.length) { cb.checked = true; toast('At least one course stays in the game.'); return; }
+    store.setVal('settings', { ...(store.val('settings', {}) || {}), shelved: off }); setShelved(off);
+    toast(`${findCourse(cb.dataset.shelf)?.name || ALL.find((x) => x.id === cb.dataset.shelf).name} ${cb.checked ? 'is back in the game' : 'is out of the game for now (nothing deleted)'}. Reloading...`);
+    Promise.resolve(pushNow?.()).catch(() => {}).finally(() => setTimeout(() => location.reload(), 900));
+  }));
   sens.oninput = save; q.onchange = save; $('set-sound').onchange = () => { save(); if ($('set-sound').checked) sfx.right(); }; $('set-haptics').onchange = () => { save(); if ($('set-haptics').checked) sfx.wrong(); };
   $('set-theme').onchange = (e) => { setThemeChoice(e.target.value); reloadWithout(); };
   $('set-ctl').onchange = (e) => { setControlsChoice(e.target.value); reloadWithout('touch'); };
@@ -1864,7 +1875,7 @@ const testHooks = { failFrames: 0 };
 function exposeTestApi() {
   window.__game = {
     teleport: (x, z, yaw, pitch) => player.teleport(x, z, yaw, pitch),
-    open: (id) => openById(id), openGroup: (key) => openGroup(groups.find((g) => g.key === key)),
+    open: (id) => openById(id), openGroup: (key) => openGroup(groups.find((g) => g.key === key)), overlay: (k) => openOverlay(k),
     loadRoom: (c, r) => loadRoom(c, r), close: () => closePanel(),
     activeBy: () => (store.snapshot.flags || {}).activeBy || {},
     syncState: () => ({ ...sync }), groundworkFor: (id) => groundworkFor(encIndex.get(id).enc), needGroundwork: (id, why) => needGroundwork(encIndex.get(id).enc, why, false), runStops: () => campaign?.runInfo().r.stops.map((s) => ({ id: s.id, kind: s.kind, mode: s.mode || null })) || [], parked: () => campaign?.parked() || {}, syncNow: () => pushNow(), solvedIds: () => Object.keys(store.snapshot.solved || {}),

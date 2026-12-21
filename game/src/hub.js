@@ -7,12 +7,13 @@
 // the campaign used (campaign.openPortal), so all 21 former practice portals live here as places or codex cards.
 // main.js owns the overlays; this file only draws the hub and calls ctx hooks.
 import { ic } from './icons.js';
+import { isShelved } from './shelf.js';
 
 const COURSES = [
   { id: 'qm', num: 'I', name: 'Quantum', full: 'Quantum Mechanics', glyph: 'portal' },
   { id: 'solid-state', num: 'II', name: 'Solid State', full: 'Solid State Physics', glyph: 'bricks' },
   { id: 'astrophysics', num: 'III', name: 'Astro', full: 'Astrophysics', glyph: 'sparkle' },
-];
+].filter((c) => !isShelved(c.id)); // shelved courses get no tower card
 // the courtyard: [portal key, icon, name, what it is]. Order: the timed and quick places first, then learning, then repair.
 export const PLACES = [
   ['exam', 'crown', 'Crown', 'Mock exam: a full old exam, timed and graded'],

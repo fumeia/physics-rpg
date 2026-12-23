@@ -2,6 +2,7 @@
 // script order, with exam frequency and mastery), a daily run laid out as a path of stops, and the run summary.
 // Logic lives in campaign.js and topics.js; this file only renders and stores (flags: run, runLog, runsPrev, reread, handIn).
 import { buildRun } from './campaign.js';
+import { isShelved } from './shelf.js';
 import { buildTopics, topicStatus, courseMastery, rankTopics, suggestNext, lowLast, isOutOfScope, SCOPE_NOTE } from './topics.js';
 import { ic } from './icons.js';
 import { todayStr, daysToExam, examDateOf, examDateKnown } from './missions.js';
@@ -311,7 +312,8 @@ export function createCampaign(ctx) {
       const failed = store.activityOn(old.date).some((a) => a.id === x.id && !a.ok); if (old.touched?.[x.id] || failed) carryAdd(x, failed ? 'failed' : 'started', today0() - 1); }
     const c = carried(), keep = {}, lead = [];
     for (const [id, v] of Object.entries(c)) {
-      if (cleared(id) || !ctx.encIndex.has(id)) continue; // passed in the meantime: done with it
+      if (cleared(id)) continue; // passed in the meantime: done with it
+      if (!ctx.encIndex.has(id)) { keep[id] = v; continue; } // its course is switched off: kept for when it comes back
       if (v.day >= today0()) { keep[id] = v; continue; } // moved today: it opens tomorrow's run, not a second run today
       if (fresh.stops.some((x) => x.id === id)) fresh.stops = fresh.stops.filter((x) => x.id !== id);
       lead.push({ id, kind: v.kind || 'sheet', course: v.course, min: v.min || 20, why: v.why === 'moved' ? 'You moved it here yesterday ("Not today"): it opens today\u2019s run' : v.why === 'failed' ? 'Carried over: you tried it yesterday and it did not work out yet' : 'Carried over: you started it yesterday and did not finish it' });
@@ -344,6 +346,10 @@ export function createCampaign(ctx) {
   }
   function run() {
     let r = store.val('run', null); if (!r || r.date !== todayStr()) { const old = r; r = withCarry(freshRun(), old); r.n = 1; store.setVal('run', r); return r; }
+    // stops of a course switched off since the run was planned (Profile: courses this semester): not planned before it started,
+    // dropped from it after (their cards are not loaded)
+    const gone = (x) => (x.course && isShelved(x.course)) || (!x.action && !x.mode && !ctx.encIndex.has(x.id));
+    if (r.stops?.some(gone)) { r = r.startedAt ? { ...r, stops: r.stops.filter((x) => !gone(x)) } : { ...withCarry(freshRun(r.minutes > 0 ? runMinutes() : undefined), null), n: r.n || 1 }; r.est = r.stops.reduce((a, y) => a + (y.min || 0), 0); store.setVal('run', r); }
     // a run not started yet whose new material is already dealt with (e.g. missed and now scheduled for review): plan it again
     if (!r.startedAt && !r.summarized && r.stops.some((s) => ['read', 'theory', 'sheet'].includes(s.kind) && cleared(s.id))) { r = { ...freshRun(r.minutes > 0 ? runMinutes() : undefined), n: r.n || 1 }; store.setVal('run', r); }
     // a run planned before core mode (version 2: script, sheets, old exams; reading parts) with nothing done yet: plan it again

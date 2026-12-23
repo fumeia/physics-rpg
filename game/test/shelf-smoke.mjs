@@ -13,12 +13,13 @@ const ready = async () => { await p.waitForFunction(() => !!window.__game, null,
 const towers = async () => { await T(() => window.__game.hub.open('spread')); await p.waitForTimeout(300); return T(() => [...document.querySelectorAll('#hub .hb-card[data-hb^="tower:"]')].map((x) => x.dataset.hb.slice(6))); };
 await p.goto(`http://127.0.0.1:${server.address().port}/index.html?test=1`); await T(() => localStorage.clear()); await p.reload(); await ready();
 ck('before: three towers on the hub', (await towers()).length === 3);
+const before = await T(() => window.__game.runStops().map((s) => s.id)); ck('before: today\'s run has solid-state stops', before.some((id) => id.startsWith('ss-')), before.join());
 const ssDone = await T(() => { window.__game.finish('ss-bon-c1', true, 0); return window.__game.solvedIds().filter((id) => id.startsWith('ss-')); });
 // switch solid state off on the Profile page
 await T(() => window.__game.overlay('profile')); await p.waitForSelector('[data-shelf="solid-state"]', { timeout: 5000 });
 await Promise.all([p.waitForEvent('load', { timeout: 20000 }), p.uncheck('[data-shelf="solid-state"]')]); await ready();
 const tw = await towers(); ck('off: hub shows only QM and astro towers', tw.join() === 'qm,astrophysics', tw.join());
-const stops = await T(() => window.__game.runStops().map((s) => s.id)); ck('off: the run has no solid-state stop', stops.length > 0 && !stops.some((id) => id.startsWith('ss-')), stops.join());
+const stops = await T(() => window.__game.runStops().map((s) => s.id)); ck('off: today\'s run (planned before) has no solid-state stop', stops.length > 0 && !stops.some((id) => id.startsWith('ss-')), stops.join());
 await T(() => window.__game.tower.open()); await p.waitForTimeout(400);
 const tabs = await T(() => [...document.querySelectorAll('.tw-tab')].map((x) => [...x.classList].find((c) => c.startsWith('c-'))).join()); ck('off: tower tabs QM and astro only', tabs === 'c-qm,c-astrophysics', tabs);
 const kept = await T(() => window.__game.solvedIds().filter((id) => id.startsWith('ss-'))); ck('off: solid-state progress is kept', ssDone.length > 0 && ssDone.every((id) => kept.includes(id)), `${ssDone} / ${kept}`);

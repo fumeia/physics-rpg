@@ -126,6 +126,7 @@ export const PIN = {
   'qm-sheet-s9q8': 'zeeman-finestructure',
   'qm-gap-D2': 'zeeman-finestructure',
   'qm-am-D4': 'angular-momentum',
+  'qm-am-Q2': 'angular-momentum', 'qm-am-c4': 'angular-momentum', 'qm-am-c5': 'angular-momentum', 'qm-am-D6': 'angular-momentum', 'qm-am-D7': 'angular-momentum', // index notation and Pauli products (sheet 9 Q7)
   'qm-am-c2': 'angular-momentum',
   'qm-wm-c2': 'box-well-parity',
   'qm-sheet-s3q1': 'box-well-parity',

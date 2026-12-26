@@ -766,6 +766,113 @@
    ]
   },
   {
+   "type": "quiz",
+   "xp": 30,
+   "passMark": 0.75,
+   "id": "qm-am-Q2",
+   "title": "Index notation: free or summed?",
+   "source": [
+    {
+     "file": "materials/quantum-mechanics/exercises/Exercises 9.pdf",
+     "where": "HS25 Question 3 (this year's sheet 9 Q7); this card is extra training for it, not an original exam question"
+    },
+    {
+     "file": "materials/quantum-mechanics/scripts/QM25.Kap1+2+3+4+5+6+7+8+9+10+11.pdf",
+     "where": "Ch. 7.5"
+    }
+   ],
+   "questions": [
+    {
+     "q": "In $\\sigma_j\\sigma_k=\\delta_{jk}I+i\\varepsilon_{jkl}\\sigma_l$, which indices are summed?",
+     "options": [
+      "$j$ and $k$",
+      "$j$, $k$ and $l$",
+      "Only $l$",
+      "None"
+     ],
+     "correct": 2,
+     "explain": "$l$ appears twice in the term $\\varepsilon_{jkl}\\sigma_l$. $j$ and $k$ appear once in every term: they are free and label the equation."
+    },
+    {
+     "q": "How many matrix equations does $\\sigma_j\\sigma_k=\\delta_{jk}I+i\\varepsilon_{jkl}\\sigma_l$ stand for?",
+     "options": [
+      "$1$",
+      "$3$",
+      "$27$",
+      "$9$"
+     ],
+     "correct": 3,
+     "explain": "Two free indices with three values each: $3\\times3=9$ equations."
+    },
+    {
+     "q": "$\\delta_{jj}$, with the summation convention in three dimensions, equals",
+     "options": [
+      "$3$",
+      "$1$",
+      "$0$",
+      "$9$"
+     ],
+     "correct": 0,
+     "explain": "The index appears twice, so $\\delta_{jj}=\\delta_{11}+\\delta_{22}+\\delta_{33}=3$. The single entry $\\delta_{11}$ is $1$."
+    },
+    {
+     "q": "$x_j\\delta_{jk}=$",
+     "options": [
+      "$x_j$",
+      "$x_k$",
+      "$3x_k$",
+      "$x_1+x_2+x_3$"
+     ],
+     "correct": 1,
+     "explain": "$j$ is summed, and $\\delta_{jk}$ keeps only the term $j=k$. The free index $k$ must survive on both sides, which already rules out the others except $3x_k$."
+    },
+    {
+     "q": "$\\varepsilon_{jkl}x_jx_k=$",
+     "options": [
+      "$x_l^2$",
+      "$2x_l$",
+      "$0$",
+      "$\\vec x^{\\,2}$"
+     ],
+     "correct": 2,
+     "explain": "It is $(\\vec x\\times\\vec x)_l=0$: $\\varepsilon_{jkl}$ changes sign under $j\\leftrightarrow k$, while $x_jx_k$ (commuting components) does not, so the terms cancel in pairs."
+    },
+    {
+     "q": "Which of these is a legal index equation?",
+     "options": [
+      "$[L_j,L_k]=i\\hbar\\varepsilon_{jkl}L_l$",
+      "$[L_j,L_k]=i\\hbar L_l$",
+      "$[L_j,L_j]=i\\hbar\\varepsilon_{jkl}L_l$",
+      "$[L_j,L_k]=i\\hbar\\varepsilon_{jkl}L_k$"
+     ],
+     "correct": 0,
+     "explain": "The free indices must be the same on both sides. Left: $j,k$. In $\\varepsilon_{jkl}L_l$ the $l$ is summed and $j,k$ stay free. The others have different free indices left and right."
+    },
+    {
+     "q": "$(\\vec x\\cdot\\vec\\sigma)(\\vec y\\cdot\\vec\\sigma)$ written with indices is",
+     "options": [
+      "$x_jy_j\\,\\sigma_j\\sigma_j$",
+      "$x_jy_k\\,\\sigma_j\\sigma_k$",
+      "$x_jy_k\\,\\sigma_k\\sigma_j$",
+      "$x_jy_j\\,I$"
+     ],
+     "correct": 1,
+     "explain": "Two separate sums need two different letters. An index appearing four times is not allowed, and the order of the matrices has to stay: $\\sigma_j\\sigma_k\\neq\\sigma_k\\sigma_j$ for $j\\ne k$."
+    },
+    {
+     "q": "$\\sigma_3\\sigma_2=$",
+     "options": [
+      "$i\\sigma_1$",
+      "$-i\\sigma_1$",
+      "$\\sigma_1$",
+      "$3I$"
+     ],
+     "correct": 1,
+     "explain": "$j=3,k=2$: $\\delta_{32}=0$, and only $l=1$ survives with $\\varepsilon_{321}=-1$. One cell of the table, no sum over $j,k$."
+    }
+   ]
+  },
+  {
    "type": "derive",
    "xp": 30,
    "id": "qm-am-D1",
@@ -957,6 +1064,132 @@
     "unit $\\langle\\vec\\sigma\\rangle$ forces an eigenvector of $\\vec e\\cdot\\vec\\sigma$ with eigenvalue $+1$",
     "$b/a=e^{i\\varphi}\\tan\\frac\\theta2$",
     "half-angle spinor and $P=\\cos^2\\frac\\theta2=(1+e_3)/2$"
+   ]
+  },
+  {
+   "type": "derive",
+   "xp": 30,
+   "id": "qm-am-D6",
+   "title": "Pauli commutator, and the spin that precesses",
+   "source": {
+    "file": "materials/quantum-mechanics/exercises/Exercises 9.pdf",
+    "where": "HS25 Question 3 (this year's sheet 9 Q7); this card is extra training for it, not an original exam question; script Ch. 7.5"
+   },
+   "goal": "From $\\sigma_j\\sigma_k=\\delta_{jk}I+i\\varepsilon_{jkl}\\sigma_l$ find $[\\sigma_j,\\sigma_k]$ and $\\{\\sigma_j,\\sigma_k\\}$, then $[\\vec a\\cdot\\vec\\sigma,\\vec b\\cdot\\vec\\sigma]$. Apply it to $H=\\frac{\\hbar\\omega}2\\vec n\\cdot\\vec\\sigma$: show $\\frac{d}{dt}\\langle\\vec\\sigma\\rangle=\\omega\\,\\vec n\\times\\langle\\vec\\sigma\\rangle$.",
+   "given": [
+    "$\\varepsilon_{kjl}=-\\varepsilon_{jkl}$, $\\delta_{kj}=\\delta_{jk}$",
+    "Ehrenfest: $\\frac d{dt}\\langle A\\rangle=\\frac i\\hbar\\langle[H,A]\\rangle$"
+   ],
+   "steps": [
+    {
+     "prompt": "Find $[\\sigma_j,\\sigma_k]$ and $\\{\\sigma_j,\\sigma_k\\}$ for fixed $j,k$.",
+     "reveal": "Swapping $j\\leftrightarrow k$ keeps $\\delta_{jk}$ and flips $\\varepsilon_{jkl}$: $\\sigma_k\\sigma_j=\\delta_{jk}I-i\\varepsilon_{jkl}\\sigma_l$. So $[\\sigma_j,\\sigma_k]=2i\\varepsilon_{jkl}\\sigma_l$ and $\\{\\sigma_j,\\sigma_k\\}=2\\delta_{jk}I$.",
+     "hints": [
+      "Write the rule a second time with $j$ and $k$ exchanged. Which part changes sign?",
+      "$\\delta$ is symmetric, $\\varepsilon$ antisymmetric. Subtract and add the two lines."
+     ],
+     "explain": "<p>$j$ and $k$ are free here, so this is again a table: 9 commutators at once. Example: $j=1,k=2$ gives $[\\sigma_1,\\sigma_2]=2i\\sigma_3$. The commutator keeps the antisymmetric part of the product, the anticommutator the symmetric part.</p>"
+    },
+    {
+     "prompt": "Now with vectors: $[\\vec a\\cdot\\vec\\sigma,\\vec b\\cdot\\vec\\sigma]$.",
+     "reveal": "$a_jb_k[\\sigma_j,\\sigma_k]=2i\\,\\varepsilon_{jkl}a_jb_k\\sigma_l=2i(\\vec a\\times\\vec b)\\cdot\\vec\\sigma$.",
+     "hints": [
+      "Write both dot products as sums with different letters and pull the numbers $a_j$, $b_k$ out of the commutator.",
+      "Which vector has the components $\\varepsilon_{jkl}a_jb_k$?"
+     ],
+     "explain": "<p>Now $j,k,l$ all appear twice, so everything is summed and no free index is left: one matrix equation. $a_j,b_k$ are numbers and commute with everything. $\\varepsilon_{jkl}a_jb_k=(\\vec a\\times\\vec b)_l$, e.g. $l=3$: $a_1b_2-a_2b_1$.</p>"
+    },
+    {
+     "prompt": "Use Ehrenfest for $A=\\vec b\\cdot\\vec\\sigma$ with a fixed vector $\\vec b$.",
+     "reveal": "$\\frac d{dt}\\langle\\vec b\\cdot\\vec\\sigma\\rangle=\\frac i\\hbar\\frac{\\hbar\\omega}2\\,2i\\,(\\vec n\\times\\vec b)\\cdot\\langle\\vec\\sigma\\rangle=-\\omega(\\vec n\\times\\vec b)\\cdot\\langle\\vec\\sigma\\rangle$.",
+     "hints": [
+      "$[H,A]=\\frac{\\hbar\\omega}2[\\vec n\\cdot\\vec\\sigma,\\vec b\\cdot\\vec\\sigma]$: the previous step with $\\vec a=\\vec n$.",
+      "Collect the factors: $\\frac i\\hbar\\cdot\\frac{\\hbar\\omega}2\\cdot2i$."
+     ],
+     "explain": "<p>Taking $\\vec b\\cdot\\vec\\sigma$ handles all three components at once: $\\vec b=\\hat e_1$ gives $\\langle\\sigma_1\\rangle$ and so on. The factors give $\\frac i\\hbar\\cdot\\frac{\\hbar\\omega}2\\cdot2i=i^2\\omega=-\\omega$.</p>"
+    },
+    {
+     "prompt": "Read off $\\frac d{dt}\\langle\\vec\\sigma\\rangle$ and describe the motion.",
+     "reveal": "$-(\\vec n\\times\\vec b)\\cdot\\vec s=\\vec b\\cdot(\\vec n\\times\\vec s)$ with $\\vec s=\\langle\\vec\\sigma\\rangle$. This holds for every $\\vec b$, so $\\dot{\\vec s}=\\omega\\,\\vec n\\times\\vec s$: $\\vec s$ rotates about $\\vec n$ with angular velocity $\\omega$. That is the rotation $U(\\omega t\\,\\vec n)=e^{-iHt/\\hbar}$ of sheet 9 Q7.",
+     "hints": [
+      "Bring $\\vec b$ to the front with the cyclic rule of the triple product.",
+      "$(\\vec n\\times\\vec b)\\cdot\\vec s=\\vec b\\cdot(\\vec s\\times\\vec n)$. An equation $\\vec b\\cdot\\vec u=\\vec b\\cdot\\vec v$ for all $\\vec b$ means $\\vec u=\\vec v$."
+     ],
+     "explain": "<p>Check with $\\vec n=\\hat e_3$: $\\dot s_1=-\\omega s_2$, $\\dot s_2=\\omega s_1$, $\\dot s_3=0$, a rotation in the 12 plane. The component along the axis stays fixed because $\\vec n\\cdot\\vec\\sigma$ commutes with $H$.</p>"
+    }
+   ],
+   "keyPoints": [
+    "$[\\sigma_j,\\sigma_k]=2i\\varepsilon_{jkl}\\sigma_l$, $\\{\\sigma_j,\\sigma_k\\}=2\\delta_{jk}I$",
+    "$[\\vec a\\cdot\\vec\\sigma,\\vec b\\cdot\\vec\\sigma]=2i(\\vec a\\times\\vec b)\\cdot\\vec\\sigma$",
+    "$\\dot{\\vec s}=\\omega\\,\\vec n\\times\\vec s$: precession about $\\vec n$"
+   ]
+  },
+  {
+   "type": "derive",
+   "xp": 30,
+   "id": "qm-am-D7",
+   "title": "Index technique for $\\vec L$: $[L_j,x_k]$ and $\\vec L^2$",
+   "source": {
+    "file": "materials/quantum-mechanics/exercises/Exercises 12.pdf",
+    "where": "Question 2 (vector operators); this card trains its index technique; FS26 Question 3 (i) uses the same contractions with $\\varepsilon_{jkl}$"
+   },
+   "goal": "With $L_j=\\varepsilon_{jab}x_ap_b$ show $[L_j,x_k]=i\\hbar\\varepsilon_{jkl}x_l$ and $[L_j,\\vec x^{\\,2}]=0$, then $\\vec L^{\\,2}=\\vec x^{\\,2}\\vec p^{\\,2}-(\\vec x\\cdot\\vec p)^2+i\\hbar\\,\\vec x\\cdot\\vec p$.",
+   "given": [
+    "$[x_a,p_b]=i\\hbar\\delta_{ab}$",
+    "$\\varepsilon_{jab}\\varepsilon_{jcd}=\\delta_{ac}\\delta_{bd}-\\delta_{ad}\\delta_{bc}$"
+   ],
+   "steps": [
+    {
+     "prompt": "Before computing: which indices of $[L_j,x_k]=i\\hbar\\varepsilon_{jkl}x_l$ are free, and how many equations is it?",
+     "reveal": "$j$ and $k$ are free, $l$ is summed: 9 equations. Example $j=3,k=1$: $[L_3,x_1]=i\\hbar\\varepsilon_{312}x_2=i\\hbar x_2$.",
+     "hints": [
+      "Count how often each letter appears in the term on the right."
+     ],
+     "explain": "<p>The same structure as $\\sigma_j\\sigma_k$: one cell of a $3\\times3$ table per pair. In $L_j=\\varepsilon_{jab}x_ap_b$ the indices $a,b$ are summed and only $j$ is free, so you may rename $a,b$ but you must not call them $j$ or $k$.</p>"
+    },
+    {
+     "prompt": "Compute $[L_j,x_k]$.",
+     "reveal": "$\\varepsilon_{jab}x_a[p_b,x_k]=\\varepsilon_{jab}x_a(-i\\hbar\\delta_{bk})=-i\\hbar\\varepsilon_{jak}x_a=i\\hbar\\varepsilon_{jka}x_a$.",
+     "hints": [
+      "$x_a$ commutes with $x_k$, so only $[p_b,x_k]$ remains.",
+      "$\\delta_{bk}$ is summed over $b$: it replaces $b$ by $k$. Then swap two indices of $\\varepsilon$."
+     ],
+     "explain": "<p>Two standard moves: a $\\delta$ with a summed index renames that index, and swapping two neighbouring indices of $\\varepsilon$ costs a sign. $a$ is a summed letter, so calling it $l$ changes nothing.</p>"
+    },
+    {
+     "prompt": "Show $[L_j,\\vec x^{\\,2}]=0$.",
+     "reveal": "$[L_j,x_kx_k]=[L_j,x_k]x_k+x_k[L_j,x_k]=2i\\hbar\\varepsilon_{jkl}x_lx_k=0$, because $\\varepsilon_{jkl}$ is antisymmetric in $k,l$ and $x_lx_k$ is symmetric.",
+     "hints": [
+      "$\\vec x^{\\,2}=x_kx_k$, with $k$ summed. Use the product rule.",
+      "What happens to $\\varepsilon_{jkl}x_lx_k$ when you rename $k\\leftrightarrow l$?"
+     ],
+     "explain": "<p>Renaming the two summed letters cannot change the value, but it flips the sign of $\\varepsilon$. So the expression equals minus itself and is zero. FS26 Q3 (i) uses the same argument for $\\varepsilon_{jkl}\\partial_k\\partial_l$.</p>"
+    },
+    {
+     "prompt": "Write $\\vec L^{\\,2}=L_jL_j$ with the $\\varepsilon\\varepsilon$ rule, without reordering yet.",
+     "reveal": "$\\varepsilon_{jab}\\varepsilon_{jcd}\\,x_ap_bx_cp_d=x_ap_bx_ap_b-x_ap_bx_bp_a$.",
+     "hints": [
+      "The second $L_j$ needs new summed letters: $\\varepsilon_{jcd}x_cp_d$.",
+      "$\\delta_{ac}\\delta_{bd}$ sets $c=a$, $d=b$. $\\delta_{ad}\\delta_{bc}$ sets $d=a$, $c=b$."
+     ],
+     "explain": "<p>Using $a,b$ again in the second factor would make each letter appear four times, and the mixed terms would be lost. It is the same mistake as writing $(\\vec x\\cdot\\vec\\sigma)(\\vec y\\cdot\\vec\\sigma)=x_jy_j\\sigma_j\\sigma_j$.</p>"
+    },
+    {
+     "prompt": "Reorder both terms and combine.",
+     "reveal": "First term: $x_a(x_ap_b-i\\hbar\\delta_{ab})p_b=\\vec x^{\\,2}\\vec p^{\\,2}-i\\hbar\\,\\vec x\\cdot\\vec p$. Second term: $p_bx_b=x_bp_b-3i\\hbar$, so $x_ap_bx_bp_a=x_ax_bp_bp_a-3i\\hbar\\,\\vec x\\cdot\\vec p$. With $(\\vec x\\cdot\\vec p)^2=x_ap_ax_bp_b=x_ax_bp_ap_b-i\\hbar\\,\\vec x\\cdot\\vec p$ it becomes $(\\vec x\\cdot\\vec p)^2-2i\\hbar\\,\\vec x\\cdot\\vec p$. Difference: $\\vec L^{\\,2}=\\vec x^{\\,2}\\vec p^{\\,2}-(\\vec x\\cdot\\vec p)^2+i\\hbar\\,\\vec x\\cdot\\vec p$.",
+     "hints": [
+      "Use $p_bx_a=x_ap_b-i\\hbar\\delta_{ab}$ to move every $x$ to the left.",
+      "In the second term $p_bx_b$ has $b$ summed: $\\delta_{bb}=3$, not $1$.",
+      "Express $x_ax_bp_ap_b$ through $(\\vec x\\cdot\\vec p)^2$; that costs one more $i\\hbar\\,\\vec x\\cdot\\vec p$."
+     ],
+     "explain": "<p>Here $\\delta_{bb}=3$ is right, because $b$ really is summed. Compare $\\sigma_j\\sigma_k$, where $\\delta_{jk}$ has two free indices and is $0$ or $1$. For $\\hbar\\to0$ the classical identity $(\\vec x\\times\\vec p)^2=\\vec x^{\\,2}\\vec p^{\\,2}-(\\vec x\\cdot\\vec p)^2$ comes back.</p>"
+    }
+   ],
+   "keyPoints": [
+    "free index: one equation per value; summed index: may be renamed",
+    "$[L_j,x_k]=i\\hbar\\varepsilon_{jkl}x_l$",
+    "symmetric times antisymmetric, summed, is $0$",
+    "$\\varepsilon_{jab}\\varepsilon_{jcd}=\\delta_{ac}\\delta_{bd}-\\delta_{ad}\\delta_{bc}$, $\\delta_{bb}=3$"
    ]
   },
   {
@@ -1407,6 +1640,445 @@
      "tol": 0.02,
      "hint": "Weight of the $+\\hbar$ eigenvector: $|\\frac12|^2\\cdot2=\\frac12$.",
      "bonus": true
+    }
+   ]
+  },
+  {
+   "type": "calc",
+   "fight": "normal",
+   "xp": 40,
+   "id": "qm-am-c4",
+   "title": "Multiply two Pauli vectors, component by component",
+   "source": [
+    {
+     "file": "materials/quantum-mechanics/exercises/Exercises 9.pdf",
+     "where": "HS25 Question 3 (this year's sheet 9 Q7); this card is extra training for it, not an original exam question"
+    }
+   ],
+   "problem": "Compute $(\\vec a\\cdot\\vec\\sigma)(\\vec b\\cdot\\vec\\sigma)$ in the form $c_0\\,I+i(c_1\\sigma_1+c_2\\sigma_2+c_3\\sigma_3)$ from the nine cells $\\sigma_j\\sigma_k=\\delta_{jk}I+i\\varepsilon_{jkl}\\sigma_l$: first with components, then for $\\vec a=(1,2,0)$, $\\vec b=(3,1,2)$. Source: training for sheet 9 Q7 (i).",
+   "symbols": [
+    [
+     "$\\vec a,\\vec b$",
+     "given real vectors"
+    ],
+    [
+     "$a_jb_k$",
+     "weight of the product $\\sigma_j\\sigma_k$ in the double sum"
+    ],
+    [
+     "$c_0$",
+     "coefficient of the identity $I$"
+    ],
+    [
+     "$c_1,c_2,c_3$",
+     "coefficients of $i\\sigma_1,i\\sigma_2,i\\sigma_3$"
+    ]
+   ],
+   "vars": {
+    "a1": 1,
+    "a2": 2,
+    "a3": 0,
+    "b1": 3,
+    "b2": 1,
+    "b3": 2
+   },
+   "derivation": [
+    {
+     "title": "Method",
+     "html": "<p>Write both factors as sums with different letters: $\\sum_{j,k}a_jb_k\\,\\sigma_j\\sigma_k$. Collect the diagonal cells for $I$, and for each $\\sigma_l$ the two cells that produce it, which come with opposite signs. The result is $(\\vec a\\cdot\\vec b)I+i(\\vec a\\times\\vec b)\\cdot\\vec\\sigma$.</p>"
+    },
+    {
+     "title": "Check with the matrices",
+     "html": "<p>$\\vec a\\cdot\\vec\\sigma=\\begin{pmatrix}0&1-2i\\\\1+2i&0\\end{pmatrix}$, $\\vec b\\cdot\\vec\\sigma=\\begin{pmatrix}2&3-i\\\\3+i&-2\\end{pmatrix}$. The upper left entry of the product is $(1-2i)(3+i)=5-5i=c_0+ic_3$.</p>"
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "choice",
+     "prompt": "Which expression is the correct starting point?",
+     "options": [
+      "$\\sum_ja_jb_j\\,\\sigma_j\\sigma_j$",
+      "$\\sum_{j,k}\\sigma_j\\sigma_k=3I$",
+      "$\\sum_{j,k}a_jb_k\\,\\sigma_j\\sigma_k$",
+      "$\\sum_{j,k}a_jb_k\\,I$"
+     ],
+     "correct": 2,
+     "why": {
+      "0": "One letter for both sums drops all mixed terms, and with them the cross product.",
+      "1": "The weights $a_jb_k$ are missing: every cell would count the same.",
+      "3": "$\\sigma_j\\sigma_k$ is $I$ only for $j=k$."
+     }
+    },
+    {
+     "id": "s2",
+     "kind": "symbolic",
+     "prompt": "The coefficient $c_0$ of $I$ (type <code>a1</code>, <code>a2</code>, ..., <code>b3</code>).",
+     "answer": "a1*b1+a2*b2+a3*b3",
+     "symbols": {
+      "a1": [
+       -3,
+       3
+      ],
+      "a2": [
+       -3,
+       3
+      ],
+      "a3": [
+       -3,
+       3
+      ],
+      "b1": [
+       -3,
+       3
+      ],
+      "b2": [
+       -3,
+       3
+      ],
+      "b3": [
+       -3,
+       3
+      ]
+     },
+     "units": [
+      "dimensionless",
+      "action",
+      "energy"
+     ],
+     "unit": "dimensionless",
+     "latex": "c_0=\\vec a\\cdot\\vec b",
+     "hint": "Only the cells with $j=k$ give $I$: $a_1b_1+a_2b_2+a_3b_3$.",
+     "wrong": [
+      "3",
+      "a1*b1"
+     ]
+    },
+    {
+     "id": "s3",
+     "kind": "symbolic",
+     "prompt": "The coefficient $c_1$ of $i\\sigma_1$ (type <code>a1</code>, <code>a2</code>, ..., <code>b3</code>).",
+     "answer": "a2*b3-a3*b2",
+     "symbols": {
+      "a1": [
+       -3,
+       3
+      ],
+      "a2": [
+       -3,
+       3
+      ],
+      "a3": [
+       -3,
+       3
+      ],
+      "b1": [
+       -3,
+       3
+      ],
+      "b2": [
+       -3,
+       3
+      ],
+      "b3": [
+       -3,
+       3
+      ]
+     },
+     "units": [
+      "dimensionless",
+      "action",
+      "energy"
+     ],
+     "unit": "dimensionless",
+     "latex": "c_1=a_2b_3-a_3b_2",
+     "hint": "$\\sigma_1$ comes from $\\sigma_2\\sigma_3=i\\sigma_1$ and $\\sigma_3\\sigma_2=-i\\sigma_1$, with weights $a_2b_3$ and $a_3b_2$.",
+     "wrong": [
+      "a3*b2-a2*b3",
+      "a2*b3+a3*b2"
+     ]
+    },
+    {
+     "id": "s4",
+     "kind": "symbolic",
+     "prompt": "The coefficient $c_2$ of $i\\sigma_2$. Watch the sign (type <code>a1</code>, <code>a2</code>, ..., <code>b3</code>).",
+     "answer": "a3*b1-a1*b3",
+     "symbols": {
+      "a1": [
+       -3,
+       3
+      ],
+      "a2": [
+       -3,
+       3
+      ],
+      "a3": [
+       -3,
+       3
+      ],
+      "b1": [
+       -3,
+       3
+      ],
+      "b2": [
+       -3,
+       3
+      ],
+      "b3": [
+       -3,
+       3
+      ]
+     },
+     "units": [
+      "dimensionless",
+      "action",
+      "energy"
+     ],
+     "unit": "dimensionless",
+     "latex": "c_2=a_3b_1-a_1b_3",
+     "hint": "The positive (cyclic) cell is $\\sigma_3\\sigma_1=i\\sigma_2$, so $c_2=a_3b_1-a_1b_3$.",
+     "wrong": [
+      "a1*b3-a3*b1"
+     ]
+    },
+    {
+     "id": "s5",
+     "kind": "numeric",
+     "prompt": "Now the numbers: $c_3$ (of $i\\sigma_3$) for $\\vec a=(1,2,0)$, $\\vec b=(3,1,2)$.",
+     "answer": "a1*b2-a2*b1",
+     "unit": "dimensionless",
+     "units": [
+      "dimensionless",
+      "action",
+      "energy"
+     ],
+     "tol": 0.01,
+     "hint": "Cells 12 and 21: $a_1b_2(i\\sigma_3)+a_2b_1(-i\\sigma_3)$."
+    },
+    {
+     "id": "s6",
+     "kind": "symbolic",
+     "prompt": "Swap the order: in $[\\vec a\\cdot\\vec\\sigma,\\vec b\\cdot\\vec\\sigma]=i\\,\\vec d\\cdot\\vec\\sigma$, what is $d_1$ (type <code>a1</code>, <code>a2</code>, ..., <code>b3</code>)?",
+     "answer": "2*(a2*b3-a3*b2)",
+     "symbols": {
+      "a1": [
+       -3,
+       3
+      ],
+      "a2": [
+       -3,
+       3
+      ],
+      "a3": [
+       -3,
+       3
+      ],
+      "b1": [
+       -3,
+       3
+      ],
+      "b2": [
+       -3,
+       3
+      ],
+      "b3": [
+       -3,
+       3
+      ]
+     },
+     "units": [
+      "dimensionless",
+      "action",
+      "energy"
+     ],
+     "unit": "dimensionless",
+     "latex": "d_1=2(a_2b_3-a_3b_2)",
+     "hint": "Swapping changes the sign of the cross product but not of the dot product. So in the difference $I$ cancels and the cross product doubles: $\\vec d=2\\,\\vec a\\times\\vec b$.",
+     "wrong": [
+      "a2*b3-a3*b2"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "calc",
+   "fight": "normal",
+   "xp": 50,
+   "id": "qm-am-c5",
+   "title": "Spin along $\\vec a$, measured along $\\vec b$: the Pauli product at work",
+   "source": [
+    {
+     "file": "materials/quantum-mechanics/exercises/Exercises 9.pdf",
+     "where": "HS25 Question 3 (this year's sheet 9 Q7); this card is extra training for it, not an original exam question"
+    },
+    {
+     "file": "materials/quantum-mechanics/scripts/QM25.Kap1+2+3+4+5+6+7+8+9+10+11.pdf",
+     "where": "Ch. 7.5; Ch. 10, eq. (10.11) for the EPR pair"
+    }
+   ],
+   "problem": "A spin-1/2 is prepared with spin $+$ along the unit vector $\\vec a$. Then the spin along the unit vector $\\vec b$ is measured, with $\\vec a\\cdot\\vec b=\\cos\\theta$. Find the probability of $+$ without writing down a spinor. Then use it for the two spins of an EPR pair (singlet). Source: training that combines sheet 9 Q7 (i) with script (10.11).",
+   "symbols": [
+    [
+     "$\\vec a,\\vec b$",
+     "unit vectors (preparation and measurement axis)"
+    ],
+    [
+     "$\\theta$",
+     "angle between $\\vec a$ and $\\vec b$"
+    ],
+    [
+     "$P_{\\vec n}$",
+     "projector on spin $+$ along $\\vec n$"
+    ],
+    [
+     "$\\mathrm{tr}$",
+     "trace of a $2\\times2$ matrix"
+    ]
+   ],
+   "vars": {
+    "ab": 0.4444444444444444
+   },
+   "derivation": [
+    {
+     "title": "Method",
+     "html": "<p>The state is the projector $P_{\\vec a}=\\frac12(I+\\vec a\\cdot\\vec\\sigma)$, and the probability is $p=\\mathrm{tr}(P_{\\vec a}P_{\\vec b})$. Multiply out into four terms. The single $\\sigma$'s have trace zero, and $(\\vec a\\cdot\\vec\\sigma)(\\vec b\\cdot\\vec\\sigma)=(\\vec a\\cdot\\vec b)I+i(\\vec a\\times\\vec b)\\cdot\\vec\\sigma$ has trace $2\\,\\vec a\\cdot\\vec b$.</p>"
+    },
+    {
+     "title": "Result",
+     "html": "<p>$p=\\frac14(2+2\\,\\vec a\\cdot\\vec b)=\\frac12(1+\\cos\\theta)=\\cos^2\\frac\\theta2$. For the singlet, a result $+$ along $\\vec a$ on spin 1 leaves spin 2 with spin $-$ along $\\vec a$, so $P(+,+)=\\frac12\\cdot\\frac12(1-\\vec a\\cdot\\vec b)$.</p>"
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "choice",
+     "prompt": "Which operator projects on spin $+$ along $\\vec n$?",
+     "options": [
+      "$\\frac12(I+\\vec n\\cdot\\vec\\sigma)$",
+      "$\\vec n\\cdot\\vec\\sigma$",
+      "$I+\\vec n\\cdot\\vec\\sigma$",
+      "$\\frac12(I-\\vec n\\cdot\\vec\\sigma)$"
+     ],
+     "correct": 0,
+     "why": {
+      "1": "It squares to $I$, not to itself, and has the eigenvalue $-1$.",
+      "2": "Its square is $2(I+\\vec n\\cdot\\vec\\sigma)$: the factor $\\frac12$ is missing.",
+      "3": "This gives $1$ on the state with eigenvalue $-1$: spin $-$ along $\\vec n$."
+     }
+    },
+    {
+     "id": "s2",
+     "kind": "symbolic",
+     "prompt": "Type $\\mathrm{tr}[(\\vec a\\cdot\\vec\\sigma)(\\vec b\\cdot\\vec\\sigma)]$ (symbol <code>theta</code>).",
+     "answer": "2*cos(theta)",
+     "symbols": {
+      "theta": [
+       0.2,
+       2.8
+      ]
+     },
+     "units": [
+      "dimensionless",
+      "action",
+      "energy",
+      "momentum"
+     ],
+     "unit": "dimensionless",
+     "latex": "2\\,\\vec a\\cdot\\vec b=2\\cos\\theta",
+     "hint": "Use the product formula. $\\mathrm{tr}\\,I=2$, and the cross product term is traceless.",
+     "wrong": [
+      "cos(theta)",
+      "3*cos(theta)"
+     ]
+    },
+    {
+     "id": "s3",
+     "kind": "symbolic",
+     "prompt": "Type the probability $p$ of $+$ along $\\vec b$.",
+     "answer": "(1+cos(theta))/2",
+     "symbols": {
+      "theta": [
+       0.2,
+       2.8
+      ]
+     },
+     "units": [
+      "dimensionless",
+      "action",
+      "energy",
+      "momentum"
+     ],
+     "unit": "dimensionless",
+     "latex": "p=\\tfrac12(1+\\cos\\theta)=\\cos^2\\tfrac\\theta2",
+     "hint": "$p=\\frac14\\mathrm{tr}[(I+\\vec a\\cdot\\vec\\sigma)(I+\\vec b\\cdot\\vec\\sigma)]$: four terms, two of them traceless.",
+     "wrong": [
+      "cos(theta)**2",
+      "cos(theta)"
+     ]
+    },
+    {
+     "id": "s4",
+     "kind": "numeric",
+     "prompt": "$\\vec a=\\frac13(1,2,2)$, $\\vec b=\\frac13(-2,1,2)$: the number $p$.",
+     "answer": "(1+ab)/2",
+     "unit": "dimensionless",
+     "units": [
+      "dimensionless",
+      "action",
+      "energy"
+     ],
+     "tol": 0.01,
+     "hint": "$\\vec a\\cdot\\vec b=\\frac19(-2+2+4)=\\frac49$."
+    },
+    {
+     "id": "s5",
+     "kind": "symbolic",
+     "prompt": "EPR pair in the singlet: spin 1 is measured along $\\vec a$, spin 2 along $\\vec b$. Type the joint probability $P(+,+)$.",
+     "answer": "(1-cos(theta))/4",
+     "symbols": {
+      "theta": [
+       0.2,
+       2.8
+      ]
+     },
+     "units": [
+      "dimensionless",
+      "action",
+      "energy",
+      "momentum"
+     ],
+     "unit": "dimensionless",
+     "latex": "P(+,+)=\\tfrac14(1-\\cos\\theta)=\\tfrac12\\sin^2\\tfrac\\theta2",
+     "hint": "Spin 1 gives $+$ with probability $\\frac12$. Then spin 2 points along $-\\vec a$: use s3 with $\\vec a\\to-\\vec a$.",
+     "wrong": [
+      "(1+cos(theta))/4",
+      "(1-cos(theta))/2"
+     ]
+    },
+    {
+     "id": "s6",
+     "kind": "symbolic",
+     "prompt": "Type the correlation $C=P(+,+)+P(-,-)-P(+,-)-P(-,+)$.",
+     "answer": "-cos(theta)",
+     "symbols": {
+      "theta": [
+       0.2,
+       2.8
+      ]
+     },
+     "units": [
+      "dimensionless",
+      "action",
+      "energy",
+      "momentum"
+     ],
+     "unit": "dimensionless",
+     "latex": "C=-\\vec a\\cdot\\vec b=-\\cos\\theta",
+     "hint": "$P(-,-)=P(+,+)$, and the four probabilities add up to 1, so $C=4P(+,+)-1$.",
+     "wrong": [
+      "cos(theta)",
+      "-cos(theta)**2"
+     ]
     }
    ]
   },

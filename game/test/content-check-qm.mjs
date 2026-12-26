@@ -317,6 +317,16 @@ hooks.push(() => {
     ok('am spinor <sigma> = e', near(ex[0], Math.sin(th) * Math.cos(ph), 1e-12) && near(ex[1], Math.sin(th) * Math.sin(ph), 1e-12) && near(ex[2], Math.cos(th), 1e-12));
     ok('am c1 symbolic P+, <Sz>, DSz', near(symAt(S, 'qm-am-c1', 's2', { theta: th }), Math.cos(th / 2) ** 2) && near(symAt(S, 'qm-am-c1', 's3', { hbar: 1, theta: th }), ex[2] / 2) && near(symAt(S, 'qm-am-c1', 's4', { hbar: 1, theta: th }), Math.sqrt(0.25 - (ex[2] / 2) ** 2)));
     ok('am c1 bonus 0.433', near(calcNum(S, 'qm-am-c1').s5, Math.sqrt(3) / 4)); }
+  // index-notation cards (sheet 9 Q7): c4, c5 against explicit 2x2 matrix products [[re,im]...]
+  { const m2 = (A, B) => [0, 1].map((i) => [0, 1].map((j) => [0, 1].reduce(([r, q], k) => [r + A[i][k][0] * B[k][j][0] - A[i][k][1] * B[k][j][1], q + A[i][k][0] * B[k][j][1] + A[i][k][1] * B[k][j][0]], [0, 0])));
+    const vs = ([x, y, z], c0 = 0) => [[[c0 + z, 0], [x, -y]], [[x, y], [c0 - z, 0]]], a = [1, 2, 0], b = [3, 1, 2], X = m2(vs(a), vs(b)), Y = m2(vs(b), vs(a)), c4 = { ...calcNum(S, 'qm-am-c4'), ...Object.fromEntries(['s2', 's3', 's4', 's6'].map((k) => [k, symAt(S, 'qm-am-c4', k, { a1: 1, a2: 2, a3: 0, b1: 3, b2: 1, b3: 2 })])) };
+    // M = c0 I + i c.sigma: M11 = c0 + i c3, M12 = i c1 + c2
+    ok('am c4 product coefficients', near(c4.s2, X[0][0][0]) && near(c4.s5, X[0][0][1]) && near(c4.s3, X[0][1][1]) && near(c4.s4, X[0][1][0]), JSON.stringify(c4));
+    ok('am c4 commutator', near(c4.s6, X[0][1][1] - Y[0][1][1]));
+    const p = (u, v) => { const M = m2(vs(u, 1), vs(v, 1)); return (M[0][0][0] + M[1][1][0]) / 4; }, th = 0.9, u = [0, 0, 1], v = [Math.sin(th), 0, Math.cos(th)], sy = (k) => symAt(S, 'qm-am-c5', k, { theta: th });
+    ok('am c5 probabilities', near(sy('s3'), p(u, v)) && near(calcNum(S, 'qm-am-c5').s4, p([1 / 3, 2 / 3, 2 / 3], [-2 / 3, 1 / 3, 2 / 3])));
+    const amp = (s, t) => { const e = (n, k) => (k > 0 ? [Math.cos(n / 2), Math.sin(n / 2)] : [-Math.sin(n / 2), Math.cos(n / 2)]), x = e(0, s), y = e(th, t); return ((x[0] * y[1] - x[1] * y[0]) / Math.SQRT2) ** 2; }; // singlet amplitude
+    ok('am c5 singlet', near(sy('s5'), amp(1, 1)) && near(sy('s6'), amp(1, 1) + amp(-1, -1) - amp(1, -1) - amp(-1, 1))); }
   // FS26 Q3: oscillator triplet: L3 matrix on (psi1,psi2,psi3), eigen-decomposition; c3 and b3
   { const L3t = [[C(0, 0), C(0, -1), C(0, 0)], [C(0, 1), C(0, 0), C(0, 0)], [C(0, 0), C(0, 0), C(0, 0)]]; // columns: L3 psi1 = i psi2, L3 psi2 = -i psi1, L3 psi3 = 0
     const app = (v) => L3t.map((row) => row.reduce((s, x, k) => C(s.re + x.re * v[k].re - x.im * v[k].im, s.im + x.re * v[k].im + x.im * v[k].re), C(0, 0)));

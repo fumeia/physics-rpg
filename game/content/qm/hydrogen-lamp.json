@@ -1543,7 +1543,7 @@
    ],
    "keyPoints": [
     "(i) $S_+\\psi=D_+\\psi=0$: add and subtract, $L_+\\psi=0$ and $aJ_+\\psi=0$; $L_+\\psi=0$ means $\\psi$ is a superposition of $m=l$ states $|n,l,l\\rangle$",
-    "(ii) $[L_3,J_+]=\\hbar J_+$, $[L_+,J_+]=0$, $[L_-,J_+]=2\\hbar J_3$: $J_+$ raises $l$ and $m$ together, and it must annihilate the state, which is only possible at $l=n-1$",
+    "(ii) $[L_3,J_+]=\\hbar J_+$, $[L_+,J_+]=0$, $[L_-,J_+]=-2\\hbar J_3$: $J_+$ raises $l$ and $m$ together, and it must annihilate the state, which is only possible at $l=n-1$",
     "(iii) $L_+\\psi=0$ and $L^2\\psi=\\hbar^2(n-1)n\\psi$ give the angular dependence $\\sin^{n-1}\\theta e^{i(n-1)\\phi}$; the radial part follows from the radial equation ($u\\sim r^ne^{-r/na}$)",
     "(v) $S^2=D^2=\\hbar^2\\frac{n^2-1}4$: apply $S_-$ and $D_-$ up to $2s=n-1$ times each; $n^2$ states",
     "A.7: $s=\\frac32$, $4^2=16$"

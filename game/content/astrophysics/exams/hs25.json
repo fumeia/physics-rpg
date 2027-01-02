@@ -1,0 +1,1366 @@
+{
+ "about": "HS25 winter session and HS25 practice exam (Refregier): missing original problems and worked solutions",
+ "papers": [
+  {
+   "id": "HS25",
+   "label": "HS25 winter (4 February 2026)",
+   "minutes": 180,
+   "points": 113,
+   "style": "refregier",
+   "mc": "astro-exam-MC-W25",
+   "problems": [
+    "astro-ex-hs25q1",
+    "astro-light-b1",
+    "astro-ex-hs25q3",
+    "astro-dyn-b1",
+    "astro-exam-b1",
+    "astro-exam-b2",
+    "astro-cosmo-b1"
+   ]
+  },
+  {
+   "id": "HS25P",
+   "label": "HS25 practice exam",
+   "minutes": 180,
+   "points": 109,
+   "style": "refregier",
+   "mc": "astro-exam-MC-P25",
+   "problems": [
+    "astro-ex-pr25q1",
+    "astro-ex-pr25q2",
+    "astro-ex-pr25q3",
+    "astro-ex-pr25q4",
+    "astro-ex-pr25q5",
+    "astro-exam-b6",
+    "astro-ex-pr25q7"
+   ]
+  }
+ ],
+ "items": [
+  {
+   "room": "photometry-radiation",
+   "enc": {
+    "type": "boss",
+    "xp": 60,
+    "id": "astro-ex-hs25q1",
+    "title": "The Sun for the naked eye (HS25 winter Q1)",
+    "source": {
+     "file": "materials/astrophysics/old-exams/Astro_I_2025_Winter_Session_with_Solutions.pdf",
+     "where": "Open Question 1 [Sun: eye resolution and magnitudes, 6 points], HS25 winter session"
+    },
+    "paper": "HS25",
+    "q": 1,
+    "points": 6,
+    "minutes": 12,
+    "instructions": "Solve on paper under the timer, then hand in.",
+    "statement": [
+     "The Sun has a radius $R_\\odot=6.9570\\times10^8$ m and an apparent magnitude seen from 1 astronomical unit (1 AU $=1.495\\times10^{11}$ m) away of $m_\\odot=-26.8$.",
+     "Note: For both of these questions you can ignore the effect of the expansion of the universe as well as the extinction due to the ISM.",
+     "(a) [3 points] The average human eye can resolve details in objects with an angular diameter of 1 arcminute or larger. How far away from the Sun would an observer need to be to no longer be able to resolve it with the naked eye? Express your answer in AU. Hint: You can use the small angle approximation.",
+     "(b) [3 points] Under optimal conditions, the human eye can detect sources with an apparent magnitude as faint as $m\\sim7$. Use this information to determine the distance at which a human would no longer be able to see the Sun with the naked eye. Express your answer in parsecs."
+    ],
+    "finalAnswers": [
+     {
+      "id": "da",
+      "prompt": "(a) Distance at which the Sun is no longer resolved, in AU.",
+      "answer": "2*Rsun/(pi/180/60)/AU",
+      "vars": {
+       "Rsun": 695700000.0,
+       "AU": 149500000000.0
+      },
+      "tol": 0.03
+     },
+     {
+      "id": "db",
+      "prompt": "(b) Distance at which the Sun is no longer visible to the naked eye, in pc.",
+      "answer": "10**((7+26.8)/5)*AU/pc",
+      "vars": {
+       "AU": 149500000000.0,
+       "pc": 3.085677581e+16
+      },
+      "tol": 0.04
+     }
+    ],
+    "keyPoints": [
+     "(a) Small angle approximation with the full diameter: $\\theta\\simeq2R_\\odot/d$.",
+     "(a) $1'=\\frac{1}{60}\\frac{\\pi}{180}=2.91\\times10^{-4}$ rad, so $d=4.8\\times10^{12}$ m $\\simeq32$ AU.",
+     "(b) $m-m_\\odot=-2.5\\log_{10}(F/F_\\odot)$ and $F\\propto d^{-2}$ give $m-m_\\odot=5\\log_{10}(d/1\\,\\text{AU})$.",
+     "(b) $d=10^{33.8/5}$ AU $=5.8\\times10^6$ AU $\\simeq28$ pc."
+    ],
+    "sol": {
+     "topic": "magnitudes",
+     "intro": "<p>The Sun has a radius $R_\\odot=6.9570\\times10^8$ m and an apparent magnitude seen from 1 astronomical unit (1 AU $=1.495\\times10^{11}$ m) away of $m_\\odot=-26.8$.</p><p>Note: For both of these questions you can ignore the effect of the expansion of the universe as well as the extinction due to the ISM.</p>",
+     "idea": "Both parts ask \"how far away until a limit is reached?\". Part (a) uses an angle, which falls as $1/d$. Part (b) uses a flux, which falls as $1/d^2$, and the magnitude scale translates the flux ratio into $5\\log_{10}$ of the distance ratio.",
+     "parts": [
+      {
+       "id": "a",
+       "pts": 3,
+       "q": "The average human eye can resolve details in objects with an angular diameter of 1 arcminute or larger. How far away from the Sun would an observer need to be to no longer be able to resolve it with the naked eye? Express your answer in AU. Hint: You can use the small angle approximation.",
+       "plan": "Write the angular diameter of the Sun as (diameter)/(distance), set it equal to 1 arcminute in radians, and solve for the distance.",
+       "hints": [
+        "How does the angle under which you see a disc depend on its size and its distance?",
+        "Small angle approximation: $\\theta\\simeq2R_\\odot/d$ with $\\theta$ in radians. The Sun's full diameter is $2R_\\odot$.",
+        "$1'=\\frac{1}{60}\\cdot\\frac{\\pi}{180}$ rad $=2.909\\times10^{-4}$ rad. The limiting distance is the one where $\\theta$ equals this value."
+       ],
+       "solution": "<p><b>Geometry.</b> From a distance $d$ you see the Sun as a disc of diameter $2R_\\odot$. The line to the centre, the radius $R_\\odot$ and the line to the edge form a right-angled triangle. Half the angular diameter $\\theta$ satisfies $\\tan(\\theta/2)=R_\\odot/d$. For a small angle in radians $\\tan x\\simeq x$, so $$\\theta\\simeq\\frac{2R_\\odot}{d}.$$</p><p><b>Condition.</b> The angle gets smaller as $d$ grows. The eye resolves the disc as long as $\\theta\\ge\\theta_{\\min}=1'$. The largest distance is where $\\theta=\\theta_{\\min}$: $$d=\\frac{2R_\\odot}{\\theta_{\\min}}.$$</p><p><b>Convert the angle to radians.</b> One arcminute is $1/60$ of a degree and one degree is $\\pi/180$ rad: $$\\theta_{\\min}=\\frac{1}{60}\\cdot\\frac{\\pi}{180}=2.909\\times10^{-4}\\ \\text{rad}.$$</p><p><b>Insert the numbers.</b> $$d=\\frac{2\\cdot6.957\\times10^{8}\\ \\text{m}}{2.909\\times10^{-4}}=4.78\\times10^{12}\\ \\text{m}.$$</p><p>Divide by $1\\ \\text{AU}=1.495\\times10^{11}$ m: $$d=\\frac{4.78\\times10^{12}}{1.495\\times10^{11}}\\ \\text{AU}\\simeq32\\ \\text{AU}.$$</p><p>This is just outside the orbit of Neptune (30 AU). Farther out the Sun looks like a point, a very bright star.</p>",
+       "why": "<p>The small angle formula (angle = size / distance) is the basic tool for every \"can you resolve it\" question. It works only with the angle in radians, because $\\tan x\\simeq x$ holds only in radians. The same formula gives the size of an object from its angle and its distance, and it defines the parsec: 1 AU seen from 1 pc spans 1 arcsecond.</p>",
+       "lost": "Using $R_\\odot$ instead of the diameter $2R_\\odot$ (gives 16 AU), or putting the angle in degrees or arcminutes into $\\theta=2R_\\odot/d$.",
+       "check": "From Earth (1 AU) the Sun has an angular diameter of about half a degree, more precisely $32'$. Since $\\theta\\propto1/d$, it shrinks to $1'$ at 32 AU. No metres are needed for this check.",
+       "fa": [
+        "da"
+       ]
+      },
+      {
+       "id": "b",
+       "pts": 3,
+       "q": "Under optimal conditions, the human eye can detect sources with an apparent magnitude as faint as $m\\sim7$. Use this information to determine the distance at which a human would no longer be able to see the Sun with the naked eye. Express your answer in parsecs.",
+       "plan": "Magnitude difference gives the flux ratio, the inverse square law turns the flux ratio into a distance ratio. The reference point is the Sun at 1 AU with $m=-26.8$.",
+       "hints": [
+        "By what factor must the Sun's flux drop so that its magnitude goes from $-26.8$ to $7$?",
+        "Use $m_1-m_2=-2.5\\log_{10}(F_1/F_2)$ together with $F\\propto1/d^2$.",
+        "The square in $F\\propto d^{-2}$ comes out of the logarithm as a factor 2, so $m-m_\\odot=5\\log_{10}\\left(\\frac{d}{1\\,\\text{AU}}\\right)$."
+       ],
+       "solution": "<p><b>Two situations, same star.</b> Situation 1: the Sun at $d_1=1$ AU, magnitude $m_\\odot=-26.8$, flux $F_\\odot$. Situation 2: the Sun at the unknown distance $d$, magnitude $m=7$, flux $F$.</p><p><b>Definition of the magnitude scale.</b> The fainter source has the larger magnitude: $$m-m_\\odot=-2.5\\log_{10}\\frac{F}{F_\\odot}.$$</p><p><b>Inverse square law.</b> The luminosity $L$ of the Sun is the same in both situations. The flux at distance $d$ is $F=L/(4\\pi d^2)$, so $L$ and $4\\pi$ cancel in the ratio: $$\\frac{F}{F_\\odot}=\\left(\\frac{1\\ \\text{AU}}{d}\\right)^2.$$</p><p><b>Combine.</b> The exponent 2 comes in front of the logarithm, and $-\\log_{10}(1/y)=\\log_{10}y$: $$\\begin{aligned}m-m_\\odot&=-2.5\\cdot2\\,\\log_{10}\\frac{1\\ \\text{AU}}{d}\\\\&=5\\log_{10}\\frac{d}{1\\ \\text{AU}}.\\end{aligned}$$</p><p><b>Solve for $d$.</b> Divide by 5 and raise 10 to the power of both sides: $$d=10^{(m-m_\\odot)/5}\\ \\text{AU}.$$</p><p><b>Numbers.</b> $m-m_\\odot=7-(-26.8)=33.8$ and $33.8/5=6.76$: $$d=10^{6.76}\\ \\text{AU}=5.75\\times10^{6}\\ \\text{AU}.$$</p><p>Convert to parsec with $1\\ \\text{pc}=3.0857\\times10^{16}$ m: $$d=\\frac{5.75\\times10^{6}\\cdot1.495\\times10^{11}}{3.0857\\times10^{16}}\\ \\text{pc}\\simeq28\\ \\text{pc}.$$</p>",
+       "why": "<p>A magnitude difference is a logarithm of a flux ratio. For one and the same source the luminosity cancels, and only the distance ratio survives. This is the distance modulus $m-M=5\\log_{10}(d/10\\,\\text{pc})$ with another reference distance: there the reference is 10 pc, here it is 1 AU. You may use any reference point for which you know the magnitude.</p><p>Physically, 28 pc is tiny compared with the 8 kpc to the Galactic centre. Almost all stars you see by eye at larger distances are much more luminous than the Sun.</p>",
+       "lost": "Sign errors: $7-(-26.8)=33.8$, not $19.8$. Or using $2.5$ instead of $5$ after the square has been taken out of the logarithm, which squares the distance.",
+       "check": "Go through the absolute magnitude. $M_\\odot=m_\\odot-5\\log_{10}(10\\,\\text{pc}/1\\,\\text{AU})=-26.8-31.6=4.8$, the known value. Then $7-4.8=2.2=5\\log_{10}(d/10\\,\\text{pc})$ gives $d=10\\cdot10^{0.44}\\simeq28$ pc.",
+       "fa": [
+        "db"
+       ]
+      }
+     ],
+     "read": [
+      "astro-light-L1",
+      "astro-light-L2"
+     ],
+     "script": "Choudhuri §1.1, pp. 1-3 (AU and parsec), §1.4, pp. 8-9 (magnitude scale)",
+     "twins": [
+      "astro-ex-ss24q1",
+      "astro-book-1-2",
+      "astro-book-3-6",
+      "astro-ex-pr25q1"
+     ]
+    }
+   }
+  },
+  {
+   "room": "stellar-forge",
+   "enc": {
+    "type": "boss",
+    "xp": 70,
+    "id": "astro-ex-hs25q3",
+    "title": "A main sequence star of 10 solar masses (HS25 winter Q3)",
+    "source": {
+     "file": "materials/astrophysics/old-exams/Astro_I_2025_Winter_Session_with_Solutions.pdf",
+     "where": "Open Question 3 [10 solar mass main sequence star, 7 points], HS25 winter session"
+    },
+    "paper": "HS25",
+    "q": 3,
+    "points": 7,
+    "minutes": 14,
+    "instructions": "Solve on paper under the timer, then hand in.",
+    "statement": [
+     "A main sequence star has a mass of $10\\,M_\\odot$.",
+     "(a) [3 points] Derive an expression for the surface temperature of the star, $T_{\\rm eff\\star}$, in terms of the surface temperature of the Sun, $T_{\\rm eff\\odot}$, and the mass of the Sun, $M_\\odot$. Given that $T_{\\rm eff\\odot}\\simeq5770$ K, compute the value of $T_{\\rm eff\\star}$. Hint: Use the scaling relations $L\\propto M^3$ and $L\\propto T_{\\rm eff}^6$ for main sequence stars.",
+     "(b) [3 points] Compute the peak wavelength, $\\lambda_{\\rm max\\star}$, of the radiation emitted by this star and compare it the peak wavelength of the Sun, $\\lambda_{\\rm max\\odot}$. You can assume that stars emit thermal black body radiation. Hint: Use Wien's displacement law $\\lambda_{\\rm max}T=b=2.898\\times10^{-3}$ m K.",
+     "(c) [1 point] Does the star appear to be more red or blue compared to the Sun?"
+    ],
+    "finalAnswers": [
+     {
+      "id": "T",
+      "prompt": "(a) Surface temperature $T_{\\rm eff\\star}$ in K.",
+      "answer": "Ts*sqrt(10)",
+      "vars": {
+       "Ts": 5770
+      },
+      "tol": 0.02
+     },
+     {
+      "id": "ls",
+      "prompt": "(b) Peak wavelength of the star in nm.",
+      "answer": "b/(Ts*sqrt(10))*1e9",
+      "vars": {
+       "b": 0.002898,
+       "Ts": 5770
+      },
+      "tol": 0.02
+     },
+     {
+      "id": "lsun",
+      "prompt": "(b) Peak wavelength of the Sun in nm.",
+      "answer": "b/Ts*1e9",
+      "vars": {
+       "b": 0.002898,
+       "Ts": 5770
+      },
+      "tol": 0.02
+     }
+    ],
+    "keyPoints": [
+     "(a) $T_{\\rm eff}^6\\propto L\\propto M^3$, so $T_{\\rm eff}\\propto M^{1/2}$.",
+     "(a) $T_{\\rm eff\\star}=(M_\\star/M_\\odot)^{1/2}\\,T_{\\rm eff\\odot}=\\sqrt{10}\\cdot5770$ K $\\simeq18\\,250$ K.",
+     "(b) $\\lambda_{\\max\\star}=b/T\\simeq159$ nm and $\\lambda_{\\max\\odot}\\simeq502$ nm, so the star peaks at the shorter wavelength.",
+     "(c) Bluer, because the spectrum peaks at a shorter wavelength."
+    ],
+    "sol": {
+     "topic": "hr-diagram",
+     "intro": "<p>A main sequence star has a mass of $10\\,M_\\odot$.</p>",
+     "idea": "Two scaling relations for the same quantity $L$ can be set equal, which gives $T_{\\rm eff}$ as a power of $M$. Dividing by the same relation for the Sun removes the unknown constant. Wien's law then turns the temperature into a colour.",
+     "parts": [
+      {
+       "id": "a",
+       "pts": 3,
+       "q": "Derive an expression for the surface temperature of the star, $T_{\\rm eff\\star}$, in terms of the surface temperature of the Sun, $T_{\\rm eff\\odot}$, and the mass of the Sun, $M_\\odot$. Given that $T_{\\rm eff\\odot}\\simeq5770$ K, compute the value of $T_{\\rm eff\\star}$. Hint: Use the scaling relations $L\\propto M^3$ and $L\\propto T_{\\rm eff}^6$ for main sequence stars.",
+       "plan": "Eliminate $L$ from the two scaling relations to get $T_{\\rm eff}\\propto M^{1/2}$. Then form the ratio star to Sun so that the constant cancels.",
+       "hints": [
+        "You have two relations with the same left side $L$. What follows for the right sides?",
+        "Get $T_{\\rm eff}\\propto M^{\\text{power}}$ first. A proportionality becomes an equation when you divide the star by the Sun.",
+        "$T_{\\rm eff}^6\\propto M^3$. Take the sixth root on both sides."
+       ],
+       "solution": "<p><b>Eliminate the luminosity.</b> Both relations hold for every star on the main sequence. So the two right sides are proportional to each other: $$T_{\\rm eff}^6\\propto L\\propto M^3.$$</p><p>Take the sixth root. The exponent becomes $3/6=1/2$: $$T_{\\rm eff}\\propto M^{1/2}.$$</p><p><b>Turn the proportionality into an equation.</b> It means $T_{\\rm eff}=C\\,M^{1/2}$ with a constant $C$ that is the same for all main sequence stars. Write this once for the star and once for the Sun and divide. $C$ cancels: $$\\frac{T_{\\rm eff\\star}}{T_{\\rm eff\\odot}}=\\left(\\frac{M_\\star}{M_\\odot}\\right)^{1/2}.$$</p><p>So the expression asked for is $$T_{\\rm eff\\star}=\\left(\\frac{M_\\star}{M_\\odot}\\right)^{1/2}T_{\\rm eff\\odot}.$$</p><p><b>Numbers.</b> $M_\\star/M_\\odot=10$ and $\\sqrt{10}=3.162$: $$T_{\\rm eff\\star}=3.162\\cdot5770\\ \\text{K}\\simeq1.82\\times10^{4}\\ \\text{K}.$$</p>",
+       "why": "<p>A scaling relation says how a quantity changes from star to star. It never gives an absolute value by itself, so you always need one reference star. The Sun is the natural one.</p><p>Where the two relations come from (Choudhuri §3.4): hydrostatic equilibrium, the ideal gas law and radiative energy transport give $L\\propto M^3$ and $T\\propto M/R$. With $L=4\\pi R^2\\sigma T_{\\rm eff}^4$ and $T_{\\rm eff}\\propto T$ this gives $L\\propto M^2T^2$, and with $L\\propto M^3$ it follows that $M\\propto T^2$, so $L\\propto T_{\\rm eff}^6$.</p>",
+       "lost": "Writing $T_{\\rm eff}\\propto M^2$ (root taken the wrong way round), or putting $M=10$ into $L\\propto M^3$ and treating the result as watts.",
+       "check": "Direction: heavier main sequence stars are hotter, so the answer must be above 5770 K. Both hints must give the same luminosity: $10^3$ from the mass, and $(18246/5770)^6=3.162^6=10^3$ from the temperature.",
+       "fa": [
+        "T"
+       ]
+      },
+      {
+       "id": "b",
+       "pts": 3,
+       "q": "Compute the peak wavelength, $\\lambda_{\\rm max\\star}$, of the radiation emitted by this star and compare it the peak wavelength of the Sun, $\\lambda_{\\rm max\\odot}$. You can assume that stars emit thermal black body radiation. Hint: Use Wien's displacement law $\\lambda_{\\rm max}T=b=2.898\\times10^{-3}$ m K.",
+       "plan": "Solve Wien's law for $\\lambda_{\\max}$ and use it twice, once with the star's temperature and once with the Sun's.",
+       "hints": [
+        "Which law connects the colour of a black body to its temperature?",
+        "$\\lambda_{\\max}=b/T_{\\rm eff}$: the hotter the body, the shorter the peak wavelength.",
+        "The ratio is $\\lambda_{\\max\\star}/\\lambda_{\\max\\odot}=T_{\\rm eff\\odot}/T_{\\rm eff\\star}=1/\\sqrt{10}$."
+       ],
+       "solution": "<p>The surface of a star radiates approximately like a black body at the temperature $T_{\\rm eff}$. Wien's law solved for the wavelength is $\\lambda_{\\max}=b/T_{\\rm eff}$.</p><p><b>The star.</b> $$\\lambda_{\\max\\star}=\\frac{2.898\\times10^{-3}\\ \\text{m K}}{18246\\ \\text{K}}=1.59\\times10^{-7}\\ \\text{m}=159\\ \\text{nm}.$$</p><p><b>The Sun.</b> $$\\lambda_{\\max\\odot}=\\frac{2.898\\times10^{-3}\\ \\text{m K}}{5770\\ \\text{K}}=5.02\\times10^{-7}\\ \\text{m}=502\\ \\text{nm}.$$</p><p><b>Comparison.</b> $\\lambda_{\\max\\star}\\lt\\lambda_{\\max\\odot}$. The star's peak lies at a wavelength shorter by the factor $$\\frac{\\lambda_{\\max\\star}}{\\lambda_{\\max\\odot}}=\\frac{T_{\\rm eff\\odot}}{T_{\\rm eff\\star}}=\\frac{1}{\\sqrt{10}}=0.316.$$</p><p>159 nm is in the far ultraviolet. 502 nm is in the middle of the visible range (blue-green).</p>",
+       "why": "<p>Wien's law comes from setting $dB_\\lambda/d\\lambda=0$ for the Planck function. The Planck function depends on $\\lambda$ and $T$ in its exponent only through the product $\\lambda T$, so the maximum sits at a fixed value of this product. Raising $T$ therefore moves the peak to shorter $\\lambda$ in exact inverse proportion.</p>",
+       "lost": "Forgetting the comparison: the question asks for both wavelengths and a statement which one is shorter. Another slip is a power of ten ($1.59\\times10^{-7}$ m is 159 nm, not 15.9 nm).",
+       "check": "Multiply back: $502\\ \\text{nm}\\cdot0.316=159$ nm. The two results are consistent with the temperature ratio of part (a).",
+       "fa": [
+        "ls",
+        "lsun"
+       ]
+      },
+      {
+       "id": "c",
+       "pts": 1,
+       "q": "Does the star appear to be more red or blue compared to the Sun?",
+       "plan": "Compare the peak wavelengths from part (b): shorter means bluer.",
+       "hints": [
+        "Blue light has the shorter wavelength, red light the longer one.",
+        "The peak at 159 nm is in the ultraviolet. Ask how the visible part of this spectrum (400 to 700 nm) is tilted."
+       ],
+       "solution": "<p>The star appears <b>bluer</b> than the Sun.</p><p>Reason: its spectrum peaks at $159$ nm, a shorter wavelength than the Sun's $502$ nm. The peak itself is in the ultraviolet and invisible. But the whole visible range (400 to 700 nm) then lies on the long-wavelength side of the peak, where the intensity falls with increasing $\\lambda$. So the star emits more blue light than red light, and the eye sees it as blue-white. Such a star is a B star.</p>",
+       "why": "<p>Colour is a thermometer. Astronomers measure it as the colour index $B-V$, the magnitude in blue light minus the magnitude in visual light. A hotter star has a smaller $B-V$. This is the horizontal axis of the Hertzsprung-Russell diagram.</p>",
+       "lost": "Writing only \"bluer\" without the reason. The point is for the link between the shorter peak wavelength and the colour.",
+       "check": "Known stars: Rigel and Spica are hot and blue, Betelgeuse is cool (about 3500 K) and red. An 18 000 K star belongs to the first group.",
+       "fa": []
+      }
+     ],
+     "read": [
+      "astro-forge-L3",
+      "astro-light-L3",
+      "astro-forge-L4"
+     ],
+     "script": "Choudhuri §3.4, pp. 74-77 (eqs. 3.37-3.42), §2.2.1, p. 25 (Planck law)",
+     "twins": [
+      "astro-book-3-7",
+      "astro-ex-pr25q2",
+      "astro-book-2-1"
+     ]
+    }
+   }
+  },
+  {
+   "room": "photometry-radiation",
+   "enc": {
+    "type": "boss",
+    "xp": 60,
+    "id": "astro-ex-pr25q1",
+    "title": "Is the Moon a calibrator for a CMB telescope? (HS25 practice Q1)",
+    "source": {
+     "file": "materials/astrophysics/old-exams/Astro_I_2025_Practice_Exam_with_Solutions.pdf",
+     "where": "Open Question 1 [Moon and telescope, 6 points], HS25 practice exam"
+    },
+    "paper": "HS25P",
+    "q": 1,
+    "points": 6,
+    "minutes": 12,
+    "instructions": "Solve on paper under the timer, then hand in.",
+    "statement": [
+     "The moon has an angular extent of $0.5^\\circ$ when observed from earth. A telescope measuring the cosmic microwave background (CMB) could use the thermal emission of the moon as a calibration source.",
+     "However, to do so the moon would ideally be unresolved, that is it's angular extent should be smaller than the resolution of the telescope.",
+     "Defining resolution by making use of the Rayleigh criterion for a diffraction-limited circular aperture and assuming a CMB telescope observes at a frequency of 150 GHz with a mirror of diameter $D=6$ m, would the moon be unresolved for this telescope?",
+     "[6 points]"
+    ],
+    "finalAnswers": [
+     {
+      "id": "lam",
+      "prompt": "Observing wavelength in mm.",
+      "answer": "c/1.5e11*1e3",
+      "vars": {},
+      "tol": 0.02
+     },
+     {
+      "id": "th",
+      "prompt": "Angular resolution of the telescope in arcminutes.",
+      "answer": "1.22*c/1.5e11/6*180/pi*60",
+      "vars": {},
+      "tol": 0.03
+     },
+     {
+      "id": "ratio",
+      "prompt": "Angular size of the Moon divided by the resolution.",
+      "answer": "30/(1.22*c/1.5e11/6*180/pi*60)",
+      "vars": {},
+      "tol": 0.05
+     }
+    ],
+    "keyPoints": [
+     "Wavelength: $\\lambda=c/\\nu\\simeq2$ mm.",
+     "Rayleigh criterion $\\theta\\simeq1.22\\lambda/D$.",
+     "$\\theta\\simeq4.1\\times10^{-4}$ rad $\\simeq1.4'$.",
+     "$1.4'\\ll30'$: the Moon is resolved and not well suited as a calibration source."
+    ],
+    "sol": {
+     "topic": "angular-size",
+     "intro": "<p>The moon has an angular extent of $0.5^\\circ$ when observed from earth. A telescope measuring the cosmic microwave background (CMB) could use the thermal emission of the moon as a calibration source. However, to do so the moon would ideally be unresolved, that is its angular extent should be smaller than the resolution of the telescope.</p>",
+     "idea": "Diffraction sets the smallest angle a telescope can separate, $\\theta\\simeq1.22\\lambda/D$. Compute it and compare it with the size of the Moon in the same unit.",
+     "parts": [
+      {
+       "id": "1",
+       "pts": 4,
+       "q": "Define the resolution by making use of the Rayleigh criterion for a diffraction-limited circular aperture. The CMB telescope observes at a frequency of 150 GHz with a mirror of diameter $D=6$ m. What is its angular resolution?",
+       "plan": "Turn the frequency into a wavelength, then apply $\\theta\\simeq1.22\\lambda/D$ and convert radians to arcminutes.",
+       "hints": [
+        "What limits the sharpness of an image when the optics are perfect?",
+        "Rayleigh criterion: $\\theta\\simeq1.22\\,\\lambda/D$ in radians. You need $\\lambda=c/\\nu$."
+       ],
+       "solution": "<p><b>Wavelength.</b> $$\\lambda=\\frac c\\nu=\\frac{2.998\\times10^8\\ \\text{m/s}}{1.5\\times10^{11}\\ \\text{Hz}}=2.0\\times10^{-3}\\ \\text{m}=2\\ \\text{mm}.$$</p><p><b>Rayleigh criterion.</b> A circular mirror of diameter $D$ spreads the light of a point source into a disc with a first dark ring at the angle $1.22\\lambda/D$. Two points closer than this angle blur into one: $$\\theta\\simeq1.22\\,\\frac\\lambda D=1.22\\cdot\\frac{2.0\\times10^{-3}\\ \\text{m}}{6\\ \\text{m}}=4.1\\times10^{-4}\\ \\text{rad}.$$</p><p><b>Convert.</b> One radian is $180/\\pi$ degrees and one degree is 60 arcminutes: $$\\theta=4.1\\times10^{-4}\\cdot\\frac{180}{\\pi}\\cdot60\\ \\text{arcmin}\\simeq1.4\\ \\text{arcmin}.$$</p>",
+       "why": "<p>The mirror cuts a piece out of the incoming wave, and a wave limited to the width $D$ spreads by an angle of about $\\lambda/D$. The factor 1.22 comes from the circular shape. Only the ratio $\\lambda/D$ counts, so at long wavelengths you need large dishes.</p>",
+       "lost": "Leaving out the conversion from radians, or putting the frequency in GHz into $c/\\nu$ without the factor $10^9$.",
+       "check": "1 arcminute is $2.9\\times10^{-4}$ rad, so $4.1\\times10^{-4}$ rad must be a bit more than 1 arcminute.",
+       "fa": [
+        "lam",
+        "th"
+       ]
+      },
+      {
+       "id": "2",
+       "pts": 2,
+       "q": "Would the moon be unresolved for this telescope?",
+       "plan": "Put both angles in the same unit and compare.",
+       "hints": [
+        "Unresolved means: object smaller than the resolution angle.",
+        "$0.5^\\circ=30'$. Compare this with the result of step 1."
+       ],
+       "solution": "<p>The Moon is unresolved if its angular size is smaller than $\\theta$. In arcminutes the Moon has $$0.5^\\circ=0.5\\cdot60'=30'.$$</p><p>The telescope resolves $\\theta\\simeq1.4'$. The ratio is $$\\frac{30'}{1.4'}\\simeq21.$$</p><p>The Moon is about 21 times larger than the smallest resolvable angle. So the Moon is <b>resolved</b>. It is not a point source for this telescope and it is not well suited as a calibration source in the sense of the question.</p>",
+       "why": "<p>A point source is a good calibrator because its image shows the response of the telescope itself. An extended source such as the Moon gives an image that mixes the source and the response. A planet, with a size below 1 arcminute, works better.</p>",
+       "lost": "Turning the criterion around. A small resolution angle means a good telescope, which resolves the Moon.",
+       "check": "Ask for which mirror the Moon would be unresolved: $D\\lt1.22\\lambda/0.5^\\circ=0.28$ m. A 6 m mirror is far larger, so the Moon is resolved.",
+       "fa": [
+        "ratio"
+       ]
+      }
+     ],
+     "read": [
+      "astro-light-L1"
+     ],
+     "script": "Choudhuri §1.7.1, pp. 15-18 (resolution of a telescope, eq. 1.13)",
+     "twins": [
+      "astro-ex-hs25q1",
+      "astro-book-1-3"
+     ],
+     "ptsEstimated": true
+    }
+   }
+  },
+  {
+   "room": "stellar-forge",
+   "enc": {
+    "type": "boss",
+    "xp": 100,
+    "id": "astro-ex-pr25q2",
+    "title": "Mass-luminosity relation from stellar structure (HS25 practice Q2)",
+    "source": {
+     "file": "materials/astrophysics/old-exams/Astro_I_2025_Practice_Exam_with_Solutions.pdf",
+     "where": "Open Question 2 [Radiative stellar structure, 10 points], HS25 practice exam"
+    },
+    "paper": "HS25P",
+    "q": 2,
+    "points": 10,
+    "minutes": 20,
+    "instructions": "Solve on paper under the timer, then hand in.",
+    "statement": [
+     "For a star in hydrostatic equilibrium undergoing primarily radiative energy transport, derive the approximate stellar mass-luminosity scaling relation, $L\\propto M^3$.",
+     "(a) [3 points] Start by using the condition of hydrostatic equilibrium, $$\\frac{dP}{dr}=-\\frac{GM_r\\,\\rho(r)}{r^2},$$ to find a scaling relation for the pressure $P$ in terms of the radius, $R$, and mass, $M$, of the star.",
+     "(b) [3 points] Use the result from a) and the equation of state for an ideal gas to write a scaling relation for the temperature $T$ in terms of $M$ and the star's radius, $R$.",
+     "(c) [4 points] Finally combine the results of a) and b) with the condition for radiative energy transport, $$\\frac{dT}{dr}=-\\frac{3}{4a_Bc}\\frac{\\chi\\rho(r)}{T^3}\\frac{L_r}{4\\pi r^2},$$ assuming the opacity $\\chi$ is constant, to arrive at the result, $L\\propto M^3$."
+    ],
+    "finalAnswers": [
+     {
+      "id": "pM",
+      "prompt": "(a) $P\\propto M^xR^y$: exponent $x$.",
+      "answer": "2",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "pR",
+      "prompt": "(a) Exponent $y$ of $R$ in $P$.",
+      "answer": "-4",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "tM",
+      "prompt": "(b) $T\\propto M^xR^y$: exponent $x$.",
+      "answer": "1",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "tR",
+      "prompt": "(b) Exponent $y$ of $R$ in $T$.",
+      "answer": "-1",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "L",
+      "prompt": "(c) Exponent of $M$ in $L$.",
+      "answer": "3",
+      "vars": {},
+      "tol": 0.01
+     }
+    ],
+    "keyPoints": [
+     "(a) $P/R\\propto M\\rho/R^2$ with $\\rho\\propto M/R^3$ gives $P\\propto M^2/R^4$.",
+     "(b) Ideal gas $P\\propto\\rho T$, so $T\\propto PR^3/M\\propto M/R$.",
+     "(c) $T/R\\propto\\rho L/(T^3R^2)$, so $L\\propto(TR)^4/M$.",
+     "(c) $TR\\propto M$ gives $L\\propto M^3$."
+    ],
+    "sol": {
+     "topic": "hydrostatic",
+     "intro": "<p>For a star in hydrostatic equilibrium undergoing primarily radiative energy transport, derive the approximate stellar mass-luminosity scaling relation, $L\\propto M^3$.</p>",
+     "idea": "Turn each differential equation of stellar structure into a power law: replace $d/dr$ by $1/R$, $M_r$ by $M$, $L_r$ by $L$ and $\\rho$ by $M/R^3$. Three such relations are enough to eliminate $P$ and $T$, and the radius cancels by itself.",
+     "parts": [
+      {
+       "id": "a",
+       "pts": 3,
+       "q": "Start by using the condition of hydrostatic equilibrium, $$\\frac{dP}{dr}=-\\frac{GM_r\\,\\rho(r)}{r^2},$$ to find a scaling relation for the pressure $P$ in terms of the radius, $R$, and mass, $M$, of the star.",
+       "plan": "Replace the derivative by $P/R$ and every other quantity by its typical value, then solve for $P$.",
+       "hints": [
+        "The pressure falls from its central value to about zero over the distance $R$. How large is $|dP/dr|$ roughly?",
+        "Use $|dP/dr|\\sim P/R$, $M_r\\sim M$, $r\\sim R$ and $\\rho\\propto M/R^3$."
+       ],
+       "solution": "<p><b>Left side.</b> The pressure drops from $P$ in the interior to nearly 0 at the surface over the length $R$. So the size of the gradient is $$\\left|\\frac{dP}{dr}\\right|\\sim\\frac PR.$$</p><p><b>Right side.</b> Use typical values: $M_r\\to M$, $r\\to R$, and the mean density $\\rho\\propto M/R^3$. Drop $G$: $$\\frac{GM_r\\rho}{r^2}\\propto\\frac{M}{R^2}\\cdot\\frac{M}{R^3}=\\frac{M^2}{R^5}.$$</p><p><b>Equate and multiply by $R$.</b> $$\\frac PR\\propto\\frac{M^2}{R^5}\\ \\Rightarrow\\ P\\propto\\frac{M^2}{R^4}.$$</p><p>The minus sign only says that $P$ falls outwards. It plays no role in the scaling.</p>",
+       "why": "<p>This works if all stars have the same internal shape and differ only in scale. Then the ratio of the true gradient to $P/R$ is the same number in each star, and it drops out of a proportionality.</p>",
+       "lost": "Using $\\rho$ as an independent quantity instead of $M/R^3$, or losing one power of $R$ when multiplying out.",
+       "check": "Pressure is force per area: $(GM^2/R^2)/R^2=GM^2/R^4$. The units agree.",
+       "fa": [
+        "pM",
+        "pR"
+       ]
+      },
+      {
+       "id": "b",
+       "pts": 3,
+       "q": "Use the result from a) and the equation of state for an ideal gas to write a scaling relation for the temperature $T$ in terms of $M$ and the star's radius, $R$.",
+       "plan": "The ideal gas law gives $T\\propto P/\\rho$. Insert $P$ from (a) and $\\rho\\propto M/R^3$.",
+       "hints": [
+        "Which law connects $P$, $\\rho$ and $T$?",
+        "$P=\\frac{\\rho k_BT}{\\mu m_p}$, so $T\\propto P/\\rho$."
+       ],
+       "solution": "<p><b>Ideal gas.</b> With the mean mass per particle $\\mu m_p$, the same constant in all stars considered, $$P=\\frac{\\rho\\,k_BT}{\\mu m_p}\\ \\Rightarrow\\ P\\propto\\rho T\\ \\Rightarrow\\ T\\propto\\frac P\\rho.$$</p><p><b>Density.</b> $\\rho\\propto M/R^3$, so dividing by $\\rho$ means multiplying by $R^3/M$: $$T\\propto P\\cdot\\frac{R^3}{M}.$$</p><p><b>Insert (a).</b> $$T\\propto\\frac{M^2}{R^4}\\cdot\\frac{R^3}{M}=\\frac MR.$$</p>",
+       "why": "<p>This is the virial theorem in short form: the thermal energy per particle $k_BT$ is of the order of the gravitational energy per particle $GMm_p/R$. A star that shrinks gets hotter.</p>",
+       "lost": "Dividing by the density the wrong way round, which gives $M^3/R^7$.",
+       "check": "$k_BT\\sim GMm_p/R$ is an energy on both sides and has the same powers of $M$ and $R$.",
+       "fa": [
+        "tM",
+        "tR"
+       ]
+      },
+      {
+       "id": "c",
+       "pts": 4,
+       "q": "Finally combine the results of a) and b) with the condition for radiative energy transport, $$\\frac{dT}{dr}=-\\frac{3}{4a_Bc}\\frac{\\chi\\rho(r)}{T^3}\\frac{L_r}{4\\pi r^2},$$ assuming the opacity $\\chi$ is constant, to arrive at the result, $L\\propto M^3$.",
+       "plan": "Scale the transport equation in the same way, solve it for $L$, insert $\\rho\\propto M/R^3$ and then $TR\\propto M$.",
+       "hints": [
+        "Treat $dT/dr$ as you treated $dP/dr$ in (a).",
+        "$\\frac TR\\propto\\frac{\\rho L}{T^3R^2}$. Solve for $L$.",
+        "You reach $L\\propto(TR)^4/M$. Part (b) tells you what $TR$ is."
+       ],
+       "solution": "<p><b>Scale the equation.</b> $|dT/dr|\\to T/R$, $L_r\\to L$, $r\\to R$. The factors $a_B$, $c$, $\\chi$ and the numbers are constant: $$\\frac TR\\propto\\frac{\\rho}{T^3}\\,\\frac{L}{R^2}.$$</p><p><b>Solve for $L$.</b> Multiply by $T^3R^2/\\rho$: $$L\\propto\\frac{T^4R}{\\rho}.$$</p><p><b>Insert the density</b> $\\rho\\propto M/R^3$: $$L\\propto\\frac{T^4R\\cdot R^3}{M}=\\frac{(TR)^4}{M}.$$</p><p><b>Insert (b).</b> $T\\propto M/R$ means $TR\\propto M$: $$L\\propto\\frac{M^4}{M}=M^3.$$</p><p>The radius has cancelled.</p>",
+       "why": "<p>No nuclear physics was used. The luminosity is fixed by how fast radiation leaks out of a star whose temperature is dictated by gravity. Fusion adjusts until it supplies exactly this power. With $L\\propto M^3$ the lifetime is $\\propto M/L\\propto M^{-2}$.</p>",
+       "lost": "Writing $T$ instead of $T^4$ after collecting terms: one $T$ comes from $dT/dr$ and three from $T^3$.",
+       "check": "All powers of $R$ must cancel, since the target contains only $M$. If an $R$ is left, look for a wrong power in $\\rho$.",
+       "fa": [
+        "L"
+       ]
+      }
+     ],
+     "read": [
+      "astro-forge-L3",
+      "astro-rt-L5",
+      "astro-forge-L1"
+     ],
+     "script": "Choudhuri §3.2.1, pp. 62-64, §3.2.3, pp. 66-67, §3.4, pp. 74-75 (eqs. 3.33-3.37)",
+     "twins": [
+      "astro-ex-hs25q3",
+      "astro-exam-b1",
+      "astro-forge-b1",
+      "astro-forge-b2"
+     ]
+    }
+   }
+  },
+  {
+   "room": "stellar-forge",
+   "enc": {
+    "type": "boss",
+    "xp": 80,
+    "id": "astro-ex-pr25q3",
+    "title": "Thermal and gravitational energy of the Sun (HS25 practice Q3)",
+    "source": {
+     "file": "materials/astrophysics/old-exams/Astro_I_2025_Practice_Exam_with_Solutions.pdf",
+     "where": "Open Question 3 [Thermal energy of the Sun, 8 points], HS25 practice exam"
+    },
+    "paper": "HS25P",
+    "q": 3,
+    "points": 8,
+    "minutes": 16,
+    "instructions": "Solve on paper under the timer, then hand in.",
+    "statement": [
+     "Calculate the total thermal energy of the Sun from its mass and the fact that its internal temperature is of order $10^7$ K.",
+     "Show that this is of the same order of magnitude as a rough estimate of the Sun's gravitational potential energy.",
+     "For this approximate calculation, assume that the Sun is comprised entirely of ionized Hydrogen with thermal energy per particle is $\\frac32k_BT$.",
+     "[8 points]"
+    ],
+    "finalAnswers": [
+     {
+      "id": "U",
+      "prompt": "Thermal energy of the Sun in $10^{41}$ J ($T=10^7$ K).",
+      "answer": "1.5*2*Msun/mp*kB*1e7/1e41",
+      "vars": {},
+      "tol": 0.03
+     },
+     {
+      "id": "V",
+      "prompt": "Gravitational energy $GM_\\odot^2/(2R_\\odot)$ in $10^{41}$ J.",
+      "answer": "G*Msun**2/(2*Rsun)/1e41",
+      "vars": {},
+      "tol": 0.03
+     }
+    ],
+    "keyPoints": [
+     "Ionized hydrogen: $N=2M_\\odot/m_p\\simeq2.4\\times10^{57}$ particles.",
+     "$U_T=\\frac32Nk_BT\\simeq5\\times10^{41}$ J.",
+     "$|V|\\simeq GM_\\odot^2/(2R_\\odot)\\simeq2\\times10^{41}$ J.",
+     "Both are of order $10^{41}$ J, as the virial theorem leads you to expect."
+    ],
+    "sol": {
+     "topic": "virial",
+     "intro": "<p>For this approximate calculation, assume that the Sun is comprised entirely of ionized Hydrogen with thermal energy per particle $\\frac32k_BT$. Its mass is $M_\\odot=1.9884\\times10^{30}$ kg, its radius $R_\\odot=6.957\\times10^8$ m.</p>",
+     "idea": "Count the particles, give each one $\\frac32k_BT$, and compare with $GM^2/R$. That the two energies are similar is the virial theorem at work.",
+     "parts": [
+      {
+       "id": "1",
+       "pts": 4,
+       "q": "Calculate the total thermal energy of the Sun from its mass and the fact that its internal temperature is of order $10^7$ K.",
+       "plan": "Number of particles times $\\frac32k_BT$. Ionized hydrogen has two particles per proton mass.",
+       "hints": [
+        "How many free particles does one ionized hydrogen atom provide?",
+        "$N=2M_\\odot/m_p$: one proton and one electron per mass $m_p$ (the electron mass is negligible)."
+       ],
+       "solution": "<p><b>Number of particles.</b> The Sun contains $M_\\odot/m_p$ protons. Each comes with one free electron, which adds almost no mass but counts as a full particle with energy $\\frac32k_BT$: $$N=\\frac{2M_\\odot}{m_p}=\\frac{2\\cdot1.988\\times10^{30}}{1.673\\times10^{-27}}=2.38\\times10^{57}.$$</p><p><b>Thermal energy.</b> $$U_T=\\tfrac32Nk_BT.$$</p><p>With $T=10^7$ K, $k_BT=1.381\\times10^{-16}$ J: $$\\begin{aligned}U_T&=1.5\\cdot2.38\\times10^{57}\\cdot1.381\\times10^{-16}\\ \\text{J}\\\\&=4.9\\times10^{41}\\ \\text{J}.\\end{aligned}$$</p><p>So $U_T\\sim10^{41}$ J in order of magnitude.</p>",
+       "why": "<p>Equipartition gives every free particle $\\frac32k_BT$, whatever its mass. That is why the light electrons carry half of the thermal energy. The same counting gives the mean molecular weight $\\mu=\\frac12$ of ionized hydrogen.</p>",
+       "lost": "Forgetting the electrons, which halves the result.",
+       "check": "The thermal energy per kilogram is $3k_BT/m_p\\simeq2.5\\times10^{11}$ J/kg. Times $2\\times10^{30}$ kg gives $5\\times10^{41}$ J.",
+       "fa": [
+        "U"
+       ]
+      },
+      {
+       "id": "2",
+       "pts": 4,
+       "q": "Show that this is of the same order of magnitude as a rough estimate of the Sun's gravitational potential energy.",
+       "plan": "Estimate $|V|\\simeq GM_\\odot^2/(2R_\\odot)$, put in numbers and compare.",
+       "hints": [
+        "Which combination of $G$, $M_\\odot$ and $R_\\odot$ is an energy?",
+        "$|V|\\sim GM_\\odot^2/R_\\odot$ up to a factor of order 1. The pair counting estimate uses the factor $\\frac12$."
+       ],
+       "solution": "<p><b>Estimate.</b> Every pair of mass elements attracts, at typical distance $R_\\odot$. Adding all pairs and counting each pair once gives a factor $\\frac12$: $$|V|\\simeq\\frac{GM_\\odot^2}{2R_\\odot}.$$</p><p><b>Numbers.</b> $$\\begin{aligned}|V|&\\simeq\\frac{6.674\\times10^{-11}\\cdot(1.988\\times10^{30})^2}{2\\cdot6.957\\times10^8}\\ \\text{J}\\\\&=1.9\\times10^{41}\\ \\text{J}.\\end{aligned}$$</p><p><b>Comparison.</b> $$\\frac{U_T}{|V|}\\simeq\\frac{4.9\\times10^{41}}{1.9\\times10^{41}}\\simeq2.6.$$</p><p>Both energies are a few times $10^{41}$ J. They are of the same order of magnitude, as was to be shown.</p>",
+       "why": "<p>The virial theorem $2U_T+V=0$ demands $U_T=\\frac12|V|$ exactly. Our rough numbers give more thermal energy than that, for two reasons. The value $10^7$ K is nearer to the central temperature than to the mean (a few $10^6$ K). And the Sun is concentrated to its centre, so the true $|V|$ is larger than $GM^2/2R$. A uniform sphere already has $\\frac35GM^2/R$.</p>",
+       "lost": "Forgetting to square the mass, or claiming exact equality. The question asks for the order of magnitude.",
+       "check": "$GM_\\odot^2/R_\\odot=3.8\\times10^{41}$ J. Any prefactor between $\\frac12$ and 1.5 leaves the conclusion unchanged.",
+       "fa": [
+        "V"
+       ]
+      }
+     ],
+     "read": [
+      "astro-forge-L2"
+     ],
+     "script": "Choudhuri §3.2.2, pp. 64-66 (virial theorem for stars), Exercise 3.1, p. 89",
+     "twins": [
+      "astro-book-3-1",
+      "astro-ex-pr25q5",
+      "astro-exam-b5",
+      "astro-book-3-2"
+     ],
+     "ptsEstimated": true
+    }
+   }
+  },
+  {
+   "room": "interstellar-medium",
+   "enc": {
+    "type": "boss",
+    "xp": 60,
+    "id": "astro-ex-pr25q4",
+    "title": "The Strömgren radius of an HII region (HS25 practice Q4)",
+    "source": {
+     "file": "materials/astrophysics/old-exams/Astro_I_2025_Practice_Exam_with_Solutions.pdf",
+     "where": "Open Question 4 [HII region, 6 points], HS25 practice exam"
+    },
+    "paper": "HS25P",
+    "q": 4,
+    "points": 6,
+    "minutes": 12,
+    "instructions": "Solve on paper under the timer, then hand in.",
+    "statement": [
+     "For an HII region in a steady state, the rate of production of ionizing photons in the entire region, $N_\\gamma$, balances the rate of recombinations in the ionized gas.",
+     "Use this fact to derive the Strömgren radius of a steady state HII region, $$R_s=\\left(\\frac{3}{4\\pi}\\frac{N_\\gamma}{\\alpha n_pn_e}\\right)^{1/3},$$ where, $\\alpha$ is the recombination rate defined such that $\\alpha n_pn_e$ is the number of recombinations per unit time per unit volume.",
+     "Assume that the region is spherical.",
+     "[6 points]"
+    ],
+    "finalAnswers": [
+     {
+      "id": "ex",
+      "prompt": "With $n_p=n_e=n$: exponent of $n$ in $R_s$.",
+      "answer": "-2/3",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "Rs",
+      "prompt": "Extra number (not in the exam): $R_s$ in pc for $N_\\gamma=10^{49}$ s$^{-1}$, $\\alpha=2.6\\times10^{-19}$ m$^3$/s, $n_p=n_e=10^8$ m$^{-3}$.",
+      "answer": "(3*N/(4*pi*al*n**2))**(1/3)/pc",
+      "vars": {
+       "N": 1e+49,
+       "al": 2.6e-19,
+       "n": 100000000.0
+      },
+      "tol": 0.03
+     }
+    ],
+    "keyPoints": [
+     "Recombinations per time in the sphere: $\\frac43\\pi R_s^3\\alpha n_pn_e$.",
+     "Ionizations per time: $N_\\gamma$, one per photon.",
+     "Steady state: $\\frac43\\pi R_s^3\\alpha n_pn_e=N_\\gamma$.",
+     "Solve: $R_s=\\left(\\frac{3}{4\\pi}\\frac{N_\\gamma}{\\alpha n_pn_e}\\right)^{1/3}$."
+    ],
+    "sol": {
+     "topic": "ism",
+     "intro": "<p>For an HII region in a steady state, the rate of production of ionizing photons in the entire region, $N_\\gamma$, balances the rate of recombinations in the ionized gas. Here $\\alpha$ is the recombination rate defined such that $\\alpha n_pn_e$ is the number of recombinations per unit time per unit volume. Assume that the region is spherical.</p>",
+     "idea": "Steady state means gains equal losses. Photons ionize at the rate $N_\\gamma$, recombinations undo this at a fixed rate per volume. The ionized volume adjusts until both are equal.",
+     "parts": [
+      {
+       "id": "1",
+       "pts": 3,
+       "q": "Find the total number of recombinations per unit time in the whole spherical region of radius $R_s$.",
+       "plan": "Rate per volume times the volume of the sphere.",
+       "hints": [
+        "You know the recombinations per time and per volume. What do you multiply by?",
+        "The volume is $\\frac43\\pi R_s^3$, and $n_p,n_e$ are taken as uniform inside."
+       ],
+       "solution": "<p>$\\alpha n_pn_e$ is the number of recombinations per unit time in each unit volume. Take the densities $n_p$ and $n_e$ as uniform inside the region. Then the integral over the sphere is a product: $$\\int_{\\text{sphere}}\\alpha n_pn_e\\,dV=\\alpha n_pn_e\\int_0^{R_s}4\\pi r^2dr.$$</p><p>The integral is the volume of the sphere, $\\frac43\\pi R_s^3$. So $$\\frac{\\text{recombinations}}{\\text{time}}=\\frac43\\pi R_s^3\\,\\alpha n_pn_e.$$</p>",
+       "why": "<p>A recombination needs one proton and one electron to meet, so the rate per volume is proportional to both densities. The constant $\\alpha$ contains the capture cross section times the mean electron speed.</p>",
+       "lost": "Using the surface $4\\pi R_s^2$ instead of the volume. Recombination happens everywhere in the gas.",
+       "check": "Units: $\\alpha$ in m$^3$/s, times m$^{-6}$, times m$^3$ gives 1/s.",
+       "fa": []
+      },
+      {
+       "id": "2",
+       "pts": 3,
+       "q": "Use the steady state to derive the Strömgren radius, $$R_s=\\left(\\frac{3}{4\\pi}\\frac{N_\\gamma}{\\alpha n_pn_e}\\right)^{1/3}.$$",
+       "plan": "Each ionizing photon ionizes one atom, so the ionization rate is $N_\\gamma$. Equate it with step 1 and solve for $R_s$.",
+       "hints": [
+        "What does steady state say about ionizations and recombinations per time?",
+        "$N_\\gamma=\\frac43\\pi R_s^3\\,\\alpha n_pn_e$. Solve for $R_s^3$ and take the cube root."
+       ],
+       "solution": "<p><b>Ionizations.</b> Every ionizing photon is absorbed inside the region and ionizes one hydrogen atom. So the number of ionizations per time is $N_\\gamma$.</p><p><b>Steady state.</b> The number of ionized atoms does not change, so ionizations and recombinations per time are equal: $$N_\\gamma=\\frac43\\pi R_s^3\\,\\alpha n_pn_e.$$</p><p><b>Solve for the radius.</b> Multiply by 3 and divide by $4\\pi\\alpha n_pn_e$: $$R_s^3=\\frac{3}{4\\pi}\\,\\frac{N_\\gamma}{\\alpha n_pn_e}.$$</p><p>Take the cube root: $$R_s=\\left(\\frac{3}{4\\pi}\\,\\frac{N_\\gamma}{\\alpha n_pn_e}\\right)^{1/3}.$$</p><p><b>Number for the input field (not part of the exam).</b> $N_\\gamma=10^{49}$ s$^{-1}$, $\\alpha=2.6\\times10^{-19}$ m$^3$/s, $n_p=n_e=10^8$ m$^{-3}$ give $R_s^3=9.18\\times10^{50}$ m$^3$, so $R_s=9.72\\times10^{16}$ m $=3.15$ pc.</p>",
+       "why": "<p>If the region were smaller, photons would be left over and would ionize more gas at the edge, so it would grow. If it were larger, recombinations would win and it would shrink. The Strömgren radius is the stable balance. With $n_p=n_e=n$ it scales as $n^{-2/3}$: dense gas keeps the region small.</p>",
+       "lost": "Not saying why the ionization rate equals $N_\\gamma$. The result is given, so the points are for the argument.",
+       "check": "More photons give a larger region, denser gas a smaller one. Units: (1/s)/(m$^{-3}$/s) = m$^3$, and the cube root is a length.",
+       "fa": [
+        "ex",
+        "Rs"
+       ]
+      }
+     ],
+     "read": [
+      "astro-ism-L4"
+     ],
+     "script": "Choudhuri §6.6.4, pp. 185-187 (HII regions, eq. 6.67)",
+     "twins": [
+      "astro-exam-b2",
+      "astro-ism-b1"
+     ],
+     "ptsEstimated": true
+    }
+   }
+  },
+  {
+   "room": "galactic-dynamics",
+   "enc": {
+    "type": "boss",
+    "xp": 70,
+    "id": "astro-ex-pr25q5",
+    "title": "Virial theorem: mean squared velocity of a star system (HS25 practice Q5)",
+    "source": {
+     "file": "materials/astrophysics/old-exams/Astro_I_2025_Practice_Exam_with_Solutions.pdf",
+     "where": "Open Question 5 [Virial theorem, 7 points], HS25 practice exam"
+    },
+    "paper": "HS25P",
+    "q": 5,
+    "points": 7,
+    "minutes": 14,
+    "instructions": "Solve on paper under the timer, then hand in.",
+    "statement": [
+     "Derive a relationship for the mean squared velocity, $\\langle v^2\\rangle$, of a self-gravitating system of stars in virial equilibrium that has total mass $M$.",
+     "(a) [4 points] First, show that the time averaged kinetic and potential energies are $$\\bar K\\simeq\\frac12M\\langle v^2\\rangle,$$ and $$\\bar V\\simeq-\\frac{GM^2}{2\\langle R\\rangle}.$$ Here, you can assume all $N$ stars have equal mass $m$ and that the mean separation between stars is $\\langle R\\rangle$.",
+     "(b) [3 points] Use the virial theorem and the results from a) to show that $$\\langle v^2\\rangle=\\frac{GM}{2\\langle R\\rangle}.$$"
+    ],
+    "finalAnswers": [
+     {
+      "id": "np",
+      "prompt": "Check of the pair counting: number of pairs among 100 stars.",
+      "answer": "100*99/2",
+      "vars": {},
+      "tol": 0.001
+     },
+     {
+      "id": "v",
+      "prompt": "Extra number (not in the exam): $\\sqrt{\\langle v^2\\rangle}$ in km/s for $M=10^5M_\\odot$, $\\langle R\\rangle=5$ pc.",
+      "answer": "sqrt(G*1e5*Msun/(2*5*pc))/1e3",
+      "vars": {},
+      "tol": 0.03
+     }
+    ],
+    "keyPoints": [
+     "(a) $\\bar K=\\frac12Nm\\langle v^2\\rangle=\\frac12M\\langle v^2\\rangle$.",
+     "(a) Number of pairs $N(N-1)/2\\simeq N^2/2$.",
+     "(a) $\\bar V\\simeq-\\frac{N^2}{2}\\frac{Gm^2}{\\langle R\\rangle}=-\\frac{GM^2}{2\\langle R\\rangle}$.",
+     "(b) $2\\bar K+\\bar V=0$ gives $\\langle v^2\\rangle=\\frac{GM}{2\\langle R\\rangle}$."
+    ],
+    "sol": {
+     "topic": "virial",
+     "intro": "<p>Derive a relationship for the mean squared velocity, $\\langle v^2\\rangle$, of a self-gravitating system of stars in virial equilibrium that has total mass $M$.</p>",
+     "idea": "Write kinetic and potential energy of $N$ equal stars with $M=Nm$. The kinetic energy has $N$ terms, the potential energy has one term per pair, about $N^2/2$. The virial theorem connects them.",
+     "parts": [
+      {
+       "id": "a",
+       "pts": 4,
+       "q": "First, show that the time averaged kinetic and potential energies are $$\\bar K\\simeq\\frac12M\\langle v^2\\rangle,$$ and $$\\bar V\\simeq-\\frac{GM^2}{2\\langle R\\rangle}.$$ Here, you can assume all $N$ stars have equal mass $m$ and that the mean separation between stars is $\\langle R\\rangle$.",
+       "plan": "Add $\\frac12mv_i^2$ over all stars, and add $-Gm^2/\\langle R\\rangle$ over all pairs. Use $Nm=M$ and $N-1\\simeq N$.",
+       "hints": [
+        "How many terms does each sum have: one per star, or one per pair?",
+        "The number of pairs among $N$ stars is $\\frac{N(N-1)}{2}$.",
+        "For large $N$: $\\frac{N(N-1)}{2}m^2\\simeq\\frac{(Nm)^2}{2}$."
+       ],
+       "solution": "<p><b>Kinetic energy.</b> Add the energies of all stars. The sum of $v_i^2$ is $N$ times its mean value: $$\\bar K=\\sum_{i=1}^N\\tfrac12mv_i^2=\\tfrac12m\\,N\\langle v^2\\rangle=\\tfrac12M\\langle v^2\\rangle,$$ because $Nm=M$.</p><p><b>Number of pairs.</b> Each of the $N$ stars has $N-1$ partners. This product counts every pair twice, so $$N_{\\rm pairs}=\\frac{N(N-1)}{2}.$$</p><p><b>Potential energy.</b> One pair at the typical separation $\\langle R\\rangle$ has the energy $-Gm^2/\\langle R\\rangle$. So $$\\bar V\\simeq-\\frac{N(N-1)}{2}\\,\\frac{Gm^2}{\\langle R\\rangle}.$$</p><p>For a large number of stars $N-1\\simeq N$: $$\\bar V\\simeq-\\frac{G(Nm)^2}{2\\langle R\\rangle}=-\\frac{GM^2}{2\\langle R\\rangle}.$$</p>",
+       "why": "<p>The number of stars disappears from the result. Only the total mass and the size matter, so the same formulas hold for a cluster of $10^5$ stars and for a galaxy of $10^{11}$ stars. Using one mean separation for all pairs is the approximation behind the sign $\\simeq$.</p>",
+       "lost": "Counting pairs as $N^2$ or $N(N-1)$, which makes $\\bar V$ twice too large.",
+       "check": "Test the pair formula with $N=3$: $3\\cdot2/2=3$ pairs, which you can count on a triangle.",
+       "fa": [
+        "np"
+       ]
+      },
+      {
+       "id": "b",
+       "pts": 3,
+       "q": "Use the virial theorem and the results from a) to show that $$\\langle v^2\\rangle=\\frac{GM}{2\\langle R\\rangle}.$$",
+       "plan": "Insert both energies into $2\\bar K+\\bar V=0$ and divide by $M$.",
+       "hints": [
+        "What does the virial theorem say about $\\bar K$ and $\\bar V$ in a steady self-gravitating system?",
+        "$2\\bar K+\\bar V=0$. Insert (a) and solve for $\\langle v^2\\rangle$."
+       ],
+       "solution": "<p>For a self-gravitating system in a steady state the virial theorem holds: $$2\\bar K+\\bar V=0.$$</p><p>Insert the results of (a). The factor 2 cancels the $\\frac12$ in $\\bar K$: $$M\\langle v^2\\rangle-\\frac{GM^2}{2\\langle R\\rangle}=0.$$</p><p>Bring the second term to the right side and divide by $M$: $$\\langle v^2\\rangle=\\frac{GM}{2\\langle R\\rangle}.$$</p><p><b>Number for the input field (not part of the exam).</b> $M=10^5M_\\odot$ and $\\langle R\\rangle=5$ pc give $\\langle v^2\\rangle=4.30\\times10^7$ m$^2$/s$^2$, so $\\sqrt{\\langle v^2\\rangle}=6.6$ km/s.</p>",
+       "why": "<p>This formula weighs stellar systems. Measure velocities from Doppler shifts and the size from the image, then solve for $M$. Applied to galaxy clusters it gave the first evidence for dark matter (Zwicky 1933).</p>",
+       "lost": "Writing $\\bar K+\\bar V=0$. That is the condition for a system that is just unbound, not for equilibrium.",
+       "check": "Compare with a circular orbit, $v^2=GM/R$: same form, a prefactor of order 1. The total energy $\\bar K+\\bar V=-\\bar K$ is negative, so the system is bound.",
+       "fa": [
+        "v"
+       ]
+      }
+     ],
+     "read": [
+      "astro-dyn-L5",
+      "astro-forge-L2"
+     ],
+     "script": "Choudhuri §7.2, pp. 199-201 (virial theorem in stellar dynamics, eqs. 7.7-7.9)",
+     "twins": [
+      "astro-exam-b5",
+      "astro-ex-pr25q3",
+      "astro-exam-b1",
+      "astro-book-9-5"
+     ]
+    }
+   }
+  },
+  {
+   "room": "expanding-universe",
+   "enc": {
+    "type": "boss",
+    "xp": 120,
+    "id": "astro-ex-pr25q7",
+    "title": "A universe with only a cosmological constant (HS25 practice Q7)",
+    "source": {
+     "file": "materials/astrophysics/old-exams/Astro_I_2025_Practice_Exam_with_Solutions.pdf",
+     "where": "Open Question 7 [Cosmological constant, 12 points], HS25 practice exam"
+    },
+    "paper": "HS25P",
+    "q": 7,
+    "points": 12,
+    "minutes": 24,
+    "instructions": "Solve on paper under the timer, then hand in.",
+    "statement": [
+     "Einstein's cosmological constant is one of the possible models for dark energy. Consider a spatially flat homogeneous and isotropic universe dominated by a cosmological constant $\\Lambda$, which can be modelled as a fluid with an energy density $\\rho_\\Lambda c^2$, independent of time.",
+     "(a) [3 points] The Friedmann equation is given by $$\\frac{\\dot a^2}{a^2}=\\frac{8\\pi G}{3}\\rho-\\frac{kc^2}{a^2}.$$ Write down the Friedmann equation for a flat universe whose energy density is dominated by dark energy. You can assume that the universe contains neither matter nor radiation.",
+     "(b) [3 points] Rewrite this version of the Friedmann equation in terms of the Hubble parameter $H$. What is the time dependence of $H$?",
+     "(c) [3 points] Use the result from b) and the definition of the Hubble parameter to write an expression for the time derivative $\\frac{da}{dt}$ of the scale factor $a$, in terms of $H$.",
+     "(d) [3 points] Show that the solution of the equation from c) is that the scale factor grows exponentially with time and give the coefficient in the argument of the exponential."
+    ],
+    "finalAnswers": [
+     {
+      "id": "H",
+      "prompt": "Extra number (not in the exam): $H$ in km/s/Mpc for $\\rho_\\Lambda=6\\times10^{-27}$ kg/m$^3$.",
+      "answer": "sqrt(8*pi*G*rho/3)*1e6*pc/1e3",
+      "vars": {
+       "rho": 6e-27
+      },
+      "tol": 0.03
+     },
+     {
+      "id": "t2",
+      "prompt": "Extra number: time in Gyr in which $a$ doubles, for the same $\\rho_\\Lambda$.",
+      "answer": "log(2)/sqrt(8*pi*G*rho/3)/yr/1e9",
+      "vars": {
+       "rho": 6e-27,
+       "yr": 31557600
+      },
+      "tol": 0.03
+     }
+    ],
+    "keyPoints": [
+     "(a) $k=0$ and $\\rho=\\rho_\\Lambda$: $\\dot a^2/a^2=\\frac{8\\pi G}{3}\\rho_\\Lambda$.",
+     "(b) $H^2=\\frac{8\\pi G}{3}\\rho_\\Lambda$, constant in time.",
+     "(c) $\\frac{da}{dt}=Ha$.",
+     "(d) $da/a=H\\,dt$ gives $a\\propto e^{Ht}$ with the coefficient $H=\\sqrt{8\\pi G\\rho_\\Lambda/3}$."
+    ],
+    "sol": {
+     "topic": "friedmann",
+     "intro": "<p>Einstein's cosmological constant is one of the possible models for dark energy. Consider a spatially flat homogeneous and isotropic universe dominated by a cosmological constant $\\Lambda$, which can be modelled as a fluid with an energy density $\\rho_\\Lambda c^2$, independent of time.</p>",
+     "idea": "A constant density makes the right side of the Friedmann equation constant. So $H$ is constant, and $\\dot a=Ha$ is the equation of exponential growth.",
+     "parts": [
+      {
+       "id": "a",
+       "pts": 3,
+       "q": "The Friedmann equation is given by $$\\frac{\\dot a^2}{a^2}=\\frac{8\\pi G}{3}\\rho-\\frac{kc^2}{a^2}.$$ Write down the Friedmann equation for a flat universe whose energy density is dominated by dark energy. You can assume that the universe contains neither matter nor radiation.",
+       "plan": "Translate the words: flat means $k=0$, only dark energy means $\\rho=\\rho_\\Lambda$.",
+       "hints": [
+        "Which term of the equation describes curvature?",
+        "Flat: $k=0$. No matter and no radiation: $\\rho=\\rho_\\Lambda$."
+       ],
+       "solution": "<p><b>Flat.</b> The curvature parameter is $k=0$, so the term $kc^2/a^2$ vanishes.</p><p><b>Content.</b> In general $\\rho$ is the sum of matter, radiation and dark energy. The first two are absent, so $\\rho=\\rho_\\Lambda$, a constant in time.</p><p>Insert both: $$\\frac{\\dot a^2}{a^2}=\\frac{8\\pi G}{3}\\,\\rho_\\Lambda.$$</p>",
+       "why": "<p>Matter thins out as $a^{-3}$ and radiation as $a^{-4}$, while $\\rho_\\Lambda$ stays the same. So in an expanding universe dark energy wins in the end. This equation is a good model of our far future.</p>",
+       "lost": "Keeping $\\rho\\propto a^{-3}$ out of habit, or writing an extra factor $c^2$. Here $\\rho_\\Lambda$ is a mass density, the energy density is $\\rho_\\Lambda c^2$.",
+       "check": "Units: $G\\rho$ is 1/s$^2$, the same as $(\\dot a/a)^2$.",
+       "fa": []
+      },
+      {
+       "id": "b",
+       "pts": 3,
+       "q": "Rewrite this version of the Friedmann equation in terms of the Hubble parameter $H$. What is the time dependence of $H$?",
+       "plan": "Use the definition $H=\\dot a/a$ and look at what the right side depends on.",
+       "hints": [
+        "How is the Hubble parameter defined?",
+        "$H=\\dot a/a$, so the left side is $H^2$. Is anything on the right side a function of time?"
+       ],
+       "solution": "<p><b>Definition.</b> The Hubble parameter is $H=\\dot a/a$. The left side of (a) is its square: $$H^2=\\frac{8\\pi G}{3}\\,\\rho_\\Lambda.$$</p><p>Take the positive root for an expanding universe: $$H=\\sqrt{\\frac{8\\pi G\\rho_\\Lambda}{3}}.$$</p><p><b>Time dependence.</b> $G$ is a constant of nature and $\\rho_\\Lambda$ does not depend on time. So $H$ has <b>no time dependence</b>, it is constant.</p><p><b>Number for the input field (not part of the exam).</b> $\\rho_\\Lambda=6\\times10^{-27}$ kg/m$^3$ gives $H=1.83\\times10^{-18}$ s$^{-1}=56.5$ km/s/Mpc.</p>",
+       "why": "<p>In a universe with matter or radiation $H$ falls as $1/t$, because the density falls. Only a density that does not dilute keeps $H$ constant.</p>",
+       "lost": "Answering only with the formula. The question also asks for the time dependence, and the reason is that $\\rho_\\Lambda$ is constant.",
+       "check": "The value has the same size as today's Hubble constant (about 70 km/s/Mpc), because dark energy already makes up most of our universe.",
+       "fa": [
+        "H"
+       ]
+      },
+      {
+       "id": "c",
+       "pts": 3,
+       "q": "Use the result from b) and the definition of the Hubble parameter to write an expression for the time derivative $\\frac{da}{dt}$ of the scale factor $a$, in terms of $H$.",
+       "plan": "Multiply the definition $H=\\dot a/a$ by $a$.",
+       "hints": [
+        "Write $\\dot a$ as $da/dt$ in the definition of $H$.",
+        "$\\frac1a\\frac{da}{dt}=H$. Solve for the derivative."
+       ],
+       "solution": "<p>The dot means the derivative with respect to time, so the definition of $H$ reads $$H=\\frac{\\dot a}{a}=\\frac1a\\,\\frac{da}{dt}.$$</p><p>Multiply by $a$: $$\\frac{da}{dt}=H\\,a.$$</p><p>This relation holds in every universe. Part (b) adds the special information that $H$ is a constant here. So the growth rate of $a$ is proportional to $a$ itself, with a fixed factor.</p>",
+       "why": "<p>An equation of the form (rate) = constant times (quantity) describes exponential growth. The same equation governs a black hole feeding at the Eddington limit, with $1/t_S$ in place of $H$.</p>",
+       "lost": "Writing $da/dt=H$ and losing the factor $a$.",
+       "check": "Units: $a$ may be a pure number or a length. $Ha$ then has this unit per second, as $da/dt$ must.",
+       "fa": []
+      },
+      {
+       "id": "d",
+       "pts": 3,
+       "q": "Show that the solution of the equation from c) is that the scale factor grows exponentially with time and give the coefficient in the argument of the exponential.",
+       "plan": "Separate the variables, integrate with constant $H$, and exponentiate.",
+       "hints": [
+        "Bring all $a$ to one side and all $t$ to the other.",
+        "$\\frac{da}{a}=H\\,dt$, and $H$ may be taken out of the integral because it is constant."
+       ],
+       "solution": "<p><b>Separate.</b> Divide (c) by $a$ and multiply by $dt$: $$\\frac{da}{a}=H\\,dt.$$</p><p><b>Integrate</b> from a reference time $t_0$ with $a(t_0)=a_0$ to the time $t$. $H$ is constant and leaves the integral: $$\\int_{a_0}^{a}\\frac{da'}{a'}=H\\int_{t_0}^tdt'\\ \\Rightarrow\\ \\ln\\frac{a}{a_0}=H\\,(t-t_0).$$</p><p><b>Exponentiate.</b> $$a(t)=a_0\\,e^{H(t-t_0)}\\propto e^{Ht}.$$</p><p>The coefficient in the exponent is the Hubble parameter, $$H=\\sqrt{\\frac{8\\pi G\\rho_\\Lambda}{3}}.$$</p><p><b>Number for the input field (not part of the exam).</b> The scale factor doubles in the time $\\ln2/H=3.78\\times10^{17}$ s $=12.0$ Gyr for the value of $H$ in (b).</p>",
+       "why": "<p>The expansion accelerates: $\\ddot a=H^2a\\gt0$. Matter and radiation give power laws with slowing expansion instead. Inflation in the very early universe uses the same solution with a much larger density. Such a universe has no Big Bang at a finite time, since $a$ reaches zero only for $t\\to-\\infty$.</p>",
+       "lost": "Integrating from $a=0$ as in the radiation problem. Here $\\ln0$ diverges, so you need a reference value $a_0$.",
+       "check": "Differentiate: $\\frac{d}{dt}a_0e^{H(t-t_0)}=H\\,a$. This is the equation of (c).",
+       "fa": [
+        "t2"
+       ]
+      }
+     ],
+     "read": [
+      "astro-cosmo-L4",
+      "astro-cosmo-L3"
+     ],
+     "script": "Choudhuri §10.4, pp. 308-312 (Friedmann equation), §14.2, pp. 421-425 (cosmological constant)",
+     "twins": [
+      "astro-cosmo-b1",
+      "astro-ex-ss24q7",
+      "astro-exam-b2",
+      "astro-book-14-3",
+      "astro-cosmo-b2"
+     ]
+    }
+   }
+  }
+ ],
+ "sol": {
+  "astro-light-b1": {
+   "topic": "blackbody",
+   "intro": "<p>In cosmological observations of fluctuations in the cosmic microwave background (CMB), thermal dust emission in our galaxy can act as a systematic foreground.</p>",
+   "idea": "Everything is the Planck function at one fixed frequency. At fixed $\\nu$ only the factor $1/(e^{h\\nu/k_BT}-1)$ depends on temperature, so derivatives and ratios reduce to this factor. Optical depth enters as a simple multiplier.",
+   "parts": [
+    {
+     "id": "a",
+     "pts": 4,
+     "q": "The specific intensity, $I_\\nu$, of thermal emission of an optically thick object depends only on its temperature $T$ and is given by $B_\\nu(T)$. Show that for all frequencies, $\\nu$, this specific intensity increases as the temperature increases. Use, $$B_\\nu(T)=\\frac{2h}{c^2}\\frac{\\nu^3}{e^{\\frac{h\\nu}{k_BT}}-1}.$$",
+     "plan": "Hold $\\nu$ fixed, differentiate $B_\\nu$ with respect to $T$ with the chain rule, and show that every factor in the result is positive.",
+     "hints": [
+      "What does \"increases with $T$ at fixed $\\nu$\" mean as a statement about a derivative?",
+      "Chain rule: write $x=h\\nu/(k_BT)$ and use $\\frac{dx}{dT}=-\\frac{x}{T}$.",
+      "$\\frac{d}{dx}(e^x-1)^{-1}=-\\frac{e^x}{(e^x-1)^2}$. The two minus signs multiply to a plus."
+     ],
+     "solution": "<p>\"Increases with $T$ at every frequency\" means $\\partial B_\\nu/\\partial T\\gt0$, where $\\nu$ is held fixed. So we compute this derivative.</p><p><b>Substitution.</b> Define $x=\\frac{h\\nu}{k_BT}$. Then $$B_\\nu=\\frac{2h\\nu^3}{c^2}\\,\\frac{1}{e^x-1}.$$</p><p>The prefactor contains no $T$. The temperature sits only in $x$.</p><p><b>Inner derivative.</b> Since $x\\propto T^{-1}$, $$\\frac{\\partial x}{\\partial T}=-\\frac{h\\nu}{k_BT^2}.$$</p><p><b>Outer derivative.</b> With $\\frac{d}{dx}(e^x-1)^{-1}=-(e^x-1)^{-2}e^x$: $$\\frac{d}{dx}\\frac{1}{e^x-1}=-\\frac{e^x}{(e^x-1)^2}.$$</p><p><b>Chain rule.</b> Multiply prefactor, outer and inner derivative. The two minus signs cancel: $$\\begin{aligned}\\frac{\\partial B_\\nu}{\\partial T}&=\\frac{2h\\nu^3}{c^2}\\cdot\\frac{e^x}{(e^x-1)^2}\\cdot\\frac{h\\nu}{k_BT^2}\\\\[4pt]&=\\frac{2h^2\\nu^4}{c^2k_BT^2}\\,\\frac{e^{h\\nu/k_BT}}{\\left(e^{h\\nu/k_BT}-1\\right)^2}.\\end{aligned}$$</p><p><b>Sign.</b> Look at each factor for $\\nu\\gt0$ and $T\\gt0$. The prefactor $2h^2\\nu^4/(c^2k_BT^2)$ is positive. The exponential $e^{h\\nu/k_BT}$ is positive. The denominator is a square of a number that is not zero, because $h\\nu/k_BT\\gt0$ means $e^{h\\nu/k_BT}\\gt1$. So $$\\frac{\\partial B_\\nu}{\\partial T}\\gt0\\quad\\text{for all }\\nu.$$</p><p>The specific intensity of thermal emission from an optically thick object therefore grows with temperature at every frequency.</p>",
+     "why": "<p>The result means that two Planck curves of different temperature never cross. The hotter body is brighter at every frequency, also far from its peak. This is why a brightness measured at a single frequency is enough to define a temperature (the brightness temperature).</p><p>The derivative $\\partial B_\\nu/\\partial T$ is a formula worth having on the sheet. It converts a small temperature fluctuation of the CMB into an intensity fluctuation, $\\delta I_\\nu=\\frac{\\partial B_\\nu}{\\partial T}\\delta T$.</p><p>An argument without calculus is also valid: if $T$ grows, $h\\nu/k_BT$ falls, so $e^{h\\nu/k_BT}-1$ falls and stays positive, so its inverse grows.</p>",
+     "lost": "Losing one of the two minus signs, or arguing with Wien's law. Wien only says that the peak moves. It does not show that the curve rises at every frequency.",
+     "check": "Low-frequency limit: $e^x\\simeq1+x$ gives $\\partial B_\\nu/\\partial T\\to2k_B\\nu^2/c^2$, which is the derivative of the Rayleigh-Jeans law $B_\\nu=2k_BT\\nu^2/c^2$.",
+     "fa": []
+    },
+    {
+     "id": "b",
+     "pts": 4,
+     "q": "The CMB is observed as a near perfect blackbody spectrum characterised by a temperature of $T_{\\rm CMB}=2.73$ K. A typical CMB intensity fluctuation is of amplitude $10^{-5}B_\\nu(T_{\\rm CMB})$. Thermally emitting dust in our galaxy is typically observed with a temperature of $T_d=20$ K. Assuming this dust emission was also optically thick everywhere, show that, at $\\nu=100$ GHz, the thermal dust emission would be $\\sim1.8\\times10^6$ times brighter than the magnitude of this CMB fluctuation.",
+     "plan": "Form the ratio dust/fluctuation. The factor $2h\\nu^3/c^2$ cancels because both are taken at the same $\\nu$. Only two exponentials have to be evaluated.",
+     "hints": [
+      "Which parts of $B_\\nu(20\\,\\text{K})$ and $B_\\nu(2.73\\,\\text{K})$ are the same at 100 GHz?",
+      "Ratio $=\\dfrac{B_\\nu(T_d)}{10^{-5}B_\\nu(T_{\\rm CMB})}=10^5\\,\\dfrac{e^{x_{\\rm CMB}}-1}{e^{x_d}-1}$ with $x=h\\nu/k_BT$.",
+      "At 100 GHz $h\\nu/k_B=4.80$ K. So $x_d=4.80/20=0.24$ and $x_{\\rm CMB}=4.80/2.73=1.76$."
+     ],
+     "solution": "<p>\"Optically thick\" means that the dust radiates with $I_\\nu=B_\\nu(T_d)$. We need $$\\mathcal R=\\frac{B_\\nu(T_d)}{10^{-5}\\,B_\\nu(T_{\\rm CMB})}\\quad\\text{at }\\nu=100\\ \\text{GHz}.$$</p><p><b>Cancel the common factor.</b> Both Planck functions contain $2h\\nu^3/c^2$ at the same $\\nu$: $$\\mathcal R=10^5\\cdot\\frac{1/(e^{x_d}-1)}{1/(e^{x_{\\rm CMB}}-1)},\\qquad x=\\frac{h\\nu}{k_BT}.$$</p><p><b>The exponents.</b> First the common temperature scale: $$\\frac{h\\nu}{k_B}=\\frac{6.626\\times10^{-34}\\cdot10^{11}}{1.381\\times10^{-23}}\\ \\text{K}=4.80\\ \\text{K}.$$</p><p>Then $$x_d=\\frac{4.80}{20}=0.240,\\qquad x_{\\rm CMB}=\\frac{4.80}{2.73}=1.758.$$</p><p><b>The two factors.</b> $$\\frac{1}{e^{0.240}-1}=\\frac{1}{0.271}=3.69,$$ $$\\frac{1}{e^{1.758}-1}=\\frac{1}{4.80}=0.208.$$</p><p><b>The ratio.</b> $$\\mathcal R=10^5\\cdot\\frac{3.69}{0.208}=1.77\\times10^6\\simeq1.8\\times10^6.$$</p><p>So optically thick dust would be about two million times brighter than the signal we want to measure.</p>",
+     "why": "<p>In ratios at one frequency all prefactors of the Planck law drop out. Keep $h\\nu/k_B$ as a temperature: 4.80 K for every 100 GHz. Comparing it with $T$ shows at once which regime applies. For the dust $x_d=0.24$ is small, so Rayleigh-Jeans is nearly right ($1/x_d=4.2$ instead of $3.7$). For the CMB $x=1.76$ is not small, so the full Planck formula is needed.</p><p>The huge number has two sources: the factor $10^5$ because the fluctuation is so small, and a factor 18 because the dust is hotter.</p>",
+     "lost": "Using Rayleigh-Jeans for both, which gives $10^5\\cdot20/2.73=7\\times10^5$. At 100 GHz the CMB is not in this limit. Another slip: forgetting the factor $10^{-5}$.",
+     "check": "The ratio must be larger than the Rayleigh-Jeans value $7.3\\times10^5$, because the Planck law falls below Rayleigh-Jeans, and much more so for the cold CMB. $1.8\\times10^6$ fits.",
+     "fa": [
+      "ratio"
+     ]
+    },
+    {
+     "id": "c",
+     "pts": 2,
+     "q": "There is in fact an observational window where the CMB fluctuations are brighter than thermal dust emission in some regions of the sky and at some frequencies. This is due to the fact that the thermal dust is not optically thick and instead emits with a modified blackbody (sometimes referred to as a greybody) spectrum which can be modelled as: $$I_\\nu=\\tau_\\nu B_\\nu(T_d)\\quad\\text{where}\\quad\\tau_\\nu=\\tau_{353}\\left(\\frac{\\nu}{353\\ \\text{GHz}}\\right)^\\beta,$$ where $\\tau_{353}$ is the optical thickness at 353 GHz. Using typical values of $T_d=20$ K and $\\beta=1.6$, for what values of $\\tau_{353}$ would the CMB fluctuation of amplitude given in part b) be brighter than the thermal dust at $\\nu=100$ GHz?",
+     "plan": "The real dust is fainter than in (b) by the factor $\\tau_{100}$. Demand that this factor beats $1.8\\times10^6$, then convert $\\tau_{100}$ into $\\tau_{353}$ with the power law.",
+     "hints": [
+      "By what factor must the dust be dimmed compared with part (b) so that it drops below the fluctuation?",
+      "Condition: $\\tau_{100}B_\\nu(T_d)\\lt10^{-5}B_\\nu(T_{\\rm CMB})$, which is $\\tau_{100}\\lt1/\\mathcal R$ with $\\mathcal R$ from (b).",
+      "$\\tau_{100}=\\tau_{353}\\,(100/353)^{1.6}=0.133\\,\\tau_{353}$."
+     ],
+     "solution": "<p><b>Condition.</b> The CMB fluctuation is brighter than the dust if $$\\tau_{100}\\,B_\\nu(T_d)\\lt10^{-5}B_\\nu(T_{\\rm CMB}).$$</p><p>Divide by $B_\\nu(T_d)$. On the right side the inverse of the ratio $\\mathcal R$ from part (b) appears: $$\\tau_{100}\\lt\\frac{1}{\\mathcal R}=\\frac{1}{1.77\\times10^6}=5.65\\times10^{-7}.$$</p><p><b>Convert to 353 GHz.</b> The power law at $\\nu=100$ GHz says $$\\tau_{100}=\\tau_{353}\\left(\\frac{100}{353}\\right)^{1.6}=0.133\\,\\tau_{353}.$$</p><p>Solve for $\\tau_{353}$: $$\\tau_{353}\\lt\\frac{5.65\\times10^{-7}}{0.133}\\simeq4.2\\times10^{-6}.$$</p><p>Only very thin dust, with $\\tau_{353}\\lesssim4.2\\times10^{-6}$, leaves the CMB fluctuation visible. Such clean patches exist at high Galactic latitude.</p>",
+     "why": "<p>For an optically thin layer that only emits, the transfer equation gives $I_\\nu=B_\\nu(1-e^{-\\tau_\\nu})\\simeq\\tau_\\nu B_\\nu$. So $\\tau_\\nu$ measures how close the layer comes to a full black body.</p><p>Dust has $\\tau_\\nu\\propto\\nu^{1.6}$, so it gets fainter quickly towards low frequencies. That is why the optical depth is measured at 353 GHz, where dust dominates, and then scaled down to 100 GHz, where the CMB is observed.</p>",
+     "lost": "Turning the power law the wrong way round. At 353 GHz the dust is thicker than at 100 GHz, so the limit on $\\tau_{353}$ must be larger than the limit on $\\tau_{100}$.",
+     "check": "$(353/100)^{1.6}=7.5$ and $5.65\\times10^{-7}\\cdot7.5=4.2\\times10^{-6}$. All optical depths are far below 1, so the thin approximation used in the model is fine.",
+     "fa": [
+      "tau"
+     ]
+    }
+   ],
+   "read": [
+    "astro-light-L3",
+    "astro-rt-L2"
+   ],
+   "script": "Choudhuri §2.2.1, pp. 23-26 (Planck law, eq. 2.6), §2.2.3, pp. 28-30 (optical depth)",
+   "twins": [
+    "astro-ex-ss24q2",
+    "astro-book-2-1",
+    "astro-book-2-5"
+   ]
+  },
+  "astro-dyn-b1": {
+   "topic": "stellar-dynamics",
+   "intro": "<p>A Plummer sphere is a collisionless stellar system of self-gravitating particles of mass $m$ which is spherically symmetric and has a phase-space distribution function of the following form $$f(\\mathcal E)=\\begin{cases}f_0(-\\mathcal E)^{7/2},&\\mathcal E\\lt0,\\\\0,&\\mathcal E\\ge0,\\end{cases}$$ where $f_0$ is a constant, and $\\mathcal E=\\frac{v^2}{2}+\\Phi(r)$ is the energy (per unit mass) and is a constant of motion.</p>",
+   "idea": "The distribution function tells how many stars have which velocity. Integrating it over all velocities gives the density as a function of the potential (a). Once the potential is known, its first derivative gives the circular velocity (b) and the Poisson equation gives the density as a function of radius (c).",
+   "parts": [
+    {
+     "id": "a",
+     "pts": 6,
+     "q": "For the above distribution function, show that the mass density $$\\rho(\\Phi)\\propto(-\\Phi)^5.$$ Hints: Using the relation between the density $\\rho$ and the distribution function $f$, show that $\\rho(r)=4\\pi m\\int_0^{v_{\\max}}f_0(-\\mathcal E)^{7/2}v^2dv$ and relate $v_{\\max}$ to the potential $\\Phi$. Define $x=v^2/(-2\\Phi)$ and make a change of variable in the integral. Note that $\\int_0^1x^{1/2}(1-x)^{7/2}dx=\\frac{7\\pi}{256}$ is a constant.",
+     "plan": "Density is mass times the integral of $f$ over velocity space. The cut-off $\\mathcal E\\lt0$ sets the upper limit $v_{\\max}$. The substitution $x=v^2/(-2\\Phi)$ pulls every power of $\\Phi$ out of the integral, and what remains is a pure number.",
+     "hints": [
+      "$f$ counts stars per volume of space and per volume of velocity space. What do you integrate over to get the stars per volume of space?",
+      "$f$ depends only on $|\\vec v|$, so $d^3v=4\\pi v^2dv$. Stars with $\\mathcal E\\lt0$ have $v\\lt v_{\\max}=\\sqrt{-2\\Phi}$.",
+      "With $x=v^2/(-2\\Phi)$: $-\\mathcal E=-\\Phi(1-x)$ and $v^2dv\\propto(-\\Phi)^{3/2}x^{1/2}dx$. Count the powers of $(-\\Phi)$."
+     ],
+     "solution": "<p><b>Step 1: density from the distribution function.</b> $f\\,d^3x\\,d^3v$ is the number of particles in the small volume $d^3x$ with velocities in $d^3v$. Integrating over all velocities gives the number density, and each particle has the mass $m$: $$\\rho(r)=m\\int f(\\mathcal E)\\,d^3v.$$</p><p>$f$ depends on the velocity only through its magnitude $v$. So use spherical shells in velocity space, $d^3v=4\\pi v^2dv$: $$\\rho(r)=4\\pi m\\int_0^\\infty f(\\mathcal E)\\,v^2\\,dv.$$</p><p><b>Step 2: the upper limit.</b> At a fixed place $r$ the potential $\\Phi(r)$ is a fixed negative number. $f$ is zero unless $$\\mathcal E=\\frac{v^2}{2}+\\Phi\\lt0\\ \\Leftrightarrow\\ v\\lt v_{\\max}=\\sqrt{-2\\Phi}.$$</p><p>$v_{\\max}$ is the escape velocity at $r$. Faster stars would not be bound. So $$\\rho=4\\pi mf_0\\int_0^{v_{\\max}}(-\\mathcal E)^{7/2}\\,v^2\\,dv.$$</p><p><b>Step 3: change of variable.</b> Use $x=\\frac{v^2}{-2\\Phi}$, which runs from 0 (at $v=0$) to 1 (at $v=v_{\\max}$). Express everything in $x$.</p><p>The energy, with $v^2/2=-\\Phi x$: $$-\\mathcal E=-\\Phi-\\frac{v^2}{2}=-\\Phi-(-\\Phi)x=(-\\Phi)(1-x).$$</p><p>The velocity and its differential: $$v=(-2\\Phi)^{1/2}x^{1/2},\\qquad dv=\\tfrac12(-2\\Phi)^{1/2}x^{-1/2}dx.$$</p><p>Therefore $$\\begin{aligned}v^2dv&=(-2\\Phi)\\,x\\cdot\\tfrac12(-2\\Phi)^{1/2}x^{-1/2}dx\\\\&=\\tfrac12(-2\\Phi)^{3/2}\\,x^{1/2}dx\\\\&=\\sqrt2\\,(-\\Phi)^{3/2}\\,x^{1/2}dx.\\end{aligned}$$</p><p>In the last line $2^{3/2}/2=\\sqrt2$ was used.</p><p><b>Step 4: insert.</b> At fixed $r$ the factor $(-\\Phi)$ is a constant and comes out of the integral: $$\\begin{aligned}\\rho&=4\\pi mf_0\\int_0^1(-\\Phi)^{7/2}(1-x)^{7/2}\\\\&\\qquad\\quad\\cdot\\sqrt2\\,(-\\Phi)^{3/2}x^{1/2}dx\\\\[4pt]&=4\\sqrt2\\,\\pi mf_0\\,(-\\Phi)^{5}\\int_0^1x^{1/2}(1-x)^{7/2}dx.\\end{aligned}$$</p><p>The powers add up: $\\frac72+\\frac32=5$.</p><p><b>Step 5: the integral is a number.</b> With the given value $7\\pi/256$: $$\\rho(\\Phi)=4\\sqrt2\\,\\pi\\cdot\\frac{7\\pi}{256}\\,mf_0(-\\Phi)^5=\\frac{7\\sqrt2\\,\\pi^2}{64}\\,mf_0\\,(-\\Phi)^5.$$</p><p>All factors in front are constants, so $\\rho(\\Phi)\\propto(-\\Phi)^5$.</p>",
+     "why": "<p>Jeans' theorem says that any function of a constant of motion, such as $f(\\mathcal E)$, is a steady solution of the collisionless Boltzmann equation. So you may choose $f(\\mathcal E)$ freely and you get a possible galaxy model. The price is that density and potential must still fit together through the Poisson equation.</p><p>The substitution is a scaling argument. $x$ measures the kinetic energy in units of the largest allowed one. After this step the integral no longer knows the place $r$, and the whole dependence on $r$ sits in the power of $(-\\Phi)$. For a general $f\\propto(-\\mathcal E)^{p}$ the same steps give $\\rho\\propto(-\\Phi)^{p+3/2}$.</p>",
+     "lost": "Forgetting the $4\\pi v^2$ of the velocity volume, or losing the factor $x^{-1/2}$ from $dv$. Then the power of $(-\\Phi)$ or the integrand does not match the hint.",
+     "check": "Count powers before you start: $(-\\mathcal E)^{7/2}$ gives $7/2$, and $v^2dv$ has the dimension of $v^3\\propto(-\\Phi)^{3/2}$. The sum is 5. The leftover integral must be the one in the hint.",
+     "fa": []
+    },
+    {
+     "id": "b",
+     "pts": 4,
+     "q": "Using the results from part (a) and the Poisson equation, one can show that the potential has the following radial dependence $$\\Phi(r)=-\\frac{GM}{\\sqrt{r^2+a^2}},$$ where $a$ is a parameter and $M$ is the total mass. (Note: you do not need to derive this equation.) Find an explicit expression for the circular velocity profile $v_c(r)$ of the Plummer sphere. Hint: Start by equating the centripetal acceleration to the gravitational acceleration $d\\Phi/dr$.",
+     "plan": "On a circular orbit gravity supplies the centripetal acceleration: $v_c^2/r=d\\Phi/dr$. Differentiate the given potential and solve for $v_c$.",
+     "hints": [
+      "What keeps a star on a circular orbit of radius $r$?",
+      "$\\frac{v_c^2}{r}=\\frac{d\\Phi}{dr}$. You need the derivative of $(r^2+a^2)^{-1/2}$.",
+      "Chain rule: $\\frac{d}{dr}(r^2+a^2)^{-1/2}=-r\\,(r^2+a^2)^{-3/2}$."
+     ],
+     "solution": "<p><b>Force balance.</b> The gravitational acceleration points inwards and has the magnitude $d\\Phi/dr$ (the potential rises outwards). On a circular orbit it equals the centripetal acceleration: $$\\frac{v_c^2}{r}=\\frac{d\\Phi}{dr}.$$</p><p><b>Derivative of the potential.</b> Write $\\Phi=-GM\\,(r^2+a^2)^{-1/2}$. The chain rule gives the outer factor $-\\frac12(r^2+a^2)^{-3/2}$ and the inner factor $2r$: $$\\begin{aligned}\\frac{d\\Phi}{dr}&=-GM\\cdot\\left(-\\tfrac12\\right)(r^2+a^2)^{-3/2}\\cdot2r\\\\&=\\frac{GMr}{(r^2+a^2)^{3/2}}.\\end{aligned}$$</p><p><b>Solve for $v_c$.</b> Multiply by $r$: $$v_c^2=\\frac{GMr^2}{(r^2+a^2)^{3/2}}.$$</p><p>Take the square root. The exponent $3/2$ becomes $3/4$: $$v_c(r)=\\sqrt{GM}\\;\\frac{r}{(r^2+a^2)^{3/4}}.$$</p><p><b>Number for the input field.</b> At $r=a$: $v_c=\\sqrt{GM/a}\\cdot2^{-3/4}=0.595\\sqrt{GM/a}$. For $M=10^{11}M_\\odot$ and $a=1$ kpc, $\\sqrt{GM/a}=656$ km/s, so $v_c=390$ km/s.</p>",
+     "why": "<p>The circular velocity is a probe of the gravitational field only. It does not matter that the stars of a Plummer sphere actually move on random orbits. $v_c$ is the speed a test particle would need for a circular orbit.</p><p>The two limits show the physics. For $r\\ll a$, $v_c\\propto r$, as inside a ball of constant density. For $r\\gg a$, $v_c\\to\\sqrt{GM/r}$, the Kepler law outside all the mass. In between there is a maximum at $r=\\sqrt2\\,a$.</p>",
+     "lost": "Forgetting the inner derivative $2r$, or writing $v_c^2=d\\Phi/dr$ without the factor $r$. Units reveal this: $d\\Phi/dr$ is an acceleration, not a velocity squared.",
+     "check": "Large $r$: the $a^2$ drops out and $v_c=\\sqrt{GM}\\,r/r^{3/2}=\\sqrt{GM/r}$, the Kepler result.",
+     "fa": [
+      "vc"
+     ]
+    },
+    {
+     "id": "c",
+     "pts": 4,
+     "q": "Using the form for $\\Phi(r)$ given in part (b) and the Poisson equation, $$\\frac{1}{r^2}\\frac{d}{dr}\\left(r^2\\frac{d\\Phi}{dr}\\right)=4\\pi G\\,\\rho(r),$$ derive an explicit expression for the density profile $\\rho(r)$ of the Plummer sphere. What is the density at the centre of the Plummer sphere?",
+     "plan": "Work from the inside out: take $d\\Phi/dr$ from (b), multiply by $r^2$, differentiate, divide by $r^2$ and by $4\\pi G$. Then set $r=0$.",
+     "hints": [
+      "You already have $d\\Phi/dr$. Which operations does the left side of the Poisson equation ask for next, and in which order?",
+      "$r^2\\frac{d\\Phi}{dr}=GM\\,r^3(r^2+a^2)^{-3/2}$. Use the product rule.",
+      "After the product rule take out the common factor $3r^2(r^2+a^2)^{-5/2}$. The bracket left over is $(r^2+a^2)-r^2=a^2$."
+     ],
+     "solution": "<p><b>Step 1.</b> From part (b), times $r^2$: $$r^2\\frac{d\\Phi}{dr}=GM\\,r^3\\,(r^2+a^2)^{-3/2}.$$</p><p><b>Step 2: product rule.</b> Differentiate $r^3$ and then the bracket (outer factor $-\\frac32(r^2+a^2)^{-5/2}$, inner factor $2r$): $$\\begin{aligned}\\frac{d}{dr}\\left(r^2\\frac{d\\Phi}{dr}\\right)&=GM\\Big[3r^2(r^2+a^2)^{-3/2}\\\\&\\qquad\\quad-3r^4(r^2+a^2)^{-5/2}\\Big].\\end{aligned}$$</p><p><b>Step 3: common factor.</b> Write $(r^2+a^2)^{-3/2}=(r^2+a^2)(r^2+a^2)^{-5/2}$ in the first term: $$\\begin{aligned}[\\dots]&=3r^2(r^2+a^2)^{-5/2}\\left[(r^2+a^2)-r^2\\right]\\\\&=3a^2r^2(r^2+a^2)^{-5/2}.\\end{aligned}$$</p><p><b>Step 4: divide by $r^2$ and by $4\\pi G$.</b> The $r^2$ and the $G$ cancel: $$\\rho(r)=\\frac{1}{4\\pi G}\\cdot\\frac{3GMa^2}{(r^2+a^2)^{5/2}}=\\frac{3M}{4\\pi}\\,\\frac{a^2}{(r^2+a^2)^{5/2}}.$$</p><p><b>Step 5: nicer form.</b> Take $a^2$ out of the bracket, $(r^2+a^2)^{5/2}=a^5(1+r^2/a^2)^{5/2}$: $$\\rho(r)=\\frac{3M}{4\\pi a^3}\\left(1+\\frac{r^2}{a^2}\\right)^{-5/2}.$$</p><p><b>Centre.</b> At $r=0$ the bracket is 1: $$\\rho(0)=\\frac{3M}{4\\pi a^3}.$$</p><p><b>Numbers for the input fields.</b> $M=10^{11}M_\\odot$, $a=1000$ pc: $\\rho(0)=\\frac{3\\cdot10^{11}}{4\\pi\\cdot10^9}=23.9\\,M_\\odot/\\text{pc}^3$. At $r=a$ the density has dropped by the factor $2^{-5/2}=0.177$.</p>",
+     "why": "<p>The Poisson equation works in both directions. Usually it gives the potential of a known mass distribution. Here we read it backwards and ask which mass makes this potential.</p><p>$\\rho(0)$ equals the total mass divided by the volume of a sphere of radius $a$. So $a$ is the size of the core. Inside it the density is almost constant, outside it falls as $r^{-5}$.</p>",
+     "lost": "Stopping the product rule after one term, or cancelling $r^2$ before differentiating. The factor $r^2$ inside the derivative must be differentiated too.",
+     "check": "Consistency with (a): $\\rho\\propto(r^2+a^2)^{-5/2}$ and $-\\Phi\\propto(r^2+a^2)^{-1/2}$, so $\\rho\\propto(-\\Phi)^5$. This closes the circle.",
+     "fa": [
+      "rho0",
+      "rhoa"
+     ]
+    }
+   ],
+   "read": [
+    "astro-dyn-L4",
+    "astro-dyn-L2"
+   ],
+   "script": "Choudhuri §7.5, pp. 207-210 (distribution function, Boltzmann equation), §9.2.2, pp. 267-268 (circular velocity). The Plummer sphere itself is not in the book.",
+   "twins": [
+    "astro-dyn-b2",
+    "astro-book-7-4",
+    "astro-book-7-1",
+    "astro-exam-b6"
+   ]
+  },
+  "astro-exam-b1": {
+   "topic": "jeans-bremsstrahlung",
+   "intro": "<p>Consider the total X-ray luminosity due to thermal bremsstrahlung emission from the ionised plasma at temperature $T$ in the intracluster medium of a galaxy cluster. We will derive an approximate scaling relation between this observed luminosity and the total mass of the cluster.</p>",
+   "idea": "Four short scaling steps in a row: integrate over frequency, use the virial theorem for the temperature, eliminate the radius with constant mean density, collect the powers of $M$. Constants never matter, only which quantities vary from cluster to cluster.",
+   "parts": [
+    {
+     "id": "a",
+     "pts": 3,
+     "q": "Given the emissivity of thermal bremsstrahlung due to the scattering of electrons and protons (assuming the Gaunt factor is roughly constant with $\\nu$ and $T$ in the relevant regime), $$\\epsilon_\\nu\\propto n_en_p\\,T^{-1/2}e^{\\frac{-h\\nu}{k_BT}}.$$ Show that the bolometric luminosity integrated over the cluster volume, $$L_X=\\int dV\\int_0^\\infty\\epsilon_\\nu d\\nu\\propto\\int\\rho_g^2T^{1/2}dV.$$ Use the fact that the plasma is neutral such that the number densities of electrons and protons $n_e,n_p$ are equal, and that the mean molecular weight per electron, $\\mu_e$ is constant such that the gas density $\\rho_g=\\mu_en_em_p$.",
+     "plan": "Do the frequency integral first: only the exponential depends on $\\nu$, and it gives one power of $T$. Then replace $n_en_p$ by $\\rho_g^2$.",
+     "hints": [
+      "Which factors in $\\epsilon_\\nu$ depend on $\\nu$? Everything else can leave the $\\nu$ integral.",
+      "$\\int_0^\\infty e^{-h\\nu/k_BT}d\\nu=\\frac{k_BT}{h}$.",
+      "The powers of $T$ combine as $T^{-1/2}\\cdot T=T^{1/2}$, and $n_en_p=n_e^2\\propto\\rho_g^2$."
+     ],
+     "solution": "<p><b>Frequency integral.</b> At one place in the cluster $n_e$, $n_p$ and $T$ are fixed numbers. Only the exponential depends on $\\nu$: $$\\int_0^\\infty\\epsilon_\\nu\\,d\\nu\\propto n_en_p\\,T^{-1/2}\\int_0^\\infty e^{-h\\nu/k_BT}\\,d\\nu.$$</p><p>The antiderivative of $e^{-h\\nu/k_BT}$ is $-\\frac{k_BT}{h}e^{-h\\nu/k_BT}$. Insert the limits: $$\\int_0^\\infty e^{-h\\nu/k_BT}d\\nu=\\left[-\\frac{k_BT}{h}e^{-h\\nu/k_BT}\\right]_0^\\infty=\\frac{k_BT}{h}.$$</p><p>At infinity the exponential is 0, at $\\nu=0$ it is 1. The constants $k_B$ and $h$ can be dropped in a proportionality: $$\\int_0^\\infty\\epsilon_\\nu\\,d\\nu\\propto n_en_p\\,T^{-1/2}\\cdot T=n_en_p\\,T^{1/2}.$$</p><p><b>Densities.</b> Neutral plasma means $n_p=n_e$, so $n_en_p=n_e^2$. From $\\rho_g=\\mu_en_em_p$ we get $n_e=\\rho_g/(\\mu_em_p)$. Since $\\mu_e$ and $m_p$ are constant, $$n_en_p=n_e^2=\\frac{\\rho_g^2}{\\mu_e^2m_p^2}\\propto\\rho_g^2.$$</p><p><b>Volume integral.</b> $\\rho_g$ and $T$ may change from place to place, so they stay inside: $$L_X=\\int dV\\int_0^\\infty\\epsilon_\\nu\\,d\\nu\\propto\\int\\rho_g^2\\,T^{1/2}\\,dV.$$</p>",
+     "why": "<p>Bremsstrahlung is a two-body process: one electron passes one proton. The rate is proportional to the product of both densities, so the emission goes as density squared. That is why the X-ray image of a cluster is so bright in the centre.</p><p>The factor $T^{1/2}$ has a simple reading. The spectrum is flat with height $\\propto T^{-1/2}$ up to a cut-off at $h\\nu\\sim k_BT$, so its width is $\\propto T$. Height times width gives $T^{1/2}$.</p>",
+     "lost": "Leaving $T^{-1/2}$ in the result because the $T$ from the frequency integral was forgotten.",
+     "check": "Choudhuri eq. (8.71): $\\epsilon=1.4\\times10^{-40}\\,T^{1/2}n_en_iZ^2\\bar g$ W m$^{-3}$. Same powers.",
+     "fa": []
+    },
+    {
+     "id": "b",
+     "pts": 3,
+     "q": "Assuming the intracluster gas is in virial equilibrium, supported against gravity by its thermal energy, derive a scaling relation for the gas temperature in terms of the total cluster mass, $M$, and a characteristic radius, $\\langle R\\rangle$. First, let the total potential energy, $$\\bar V\\propto\\frac{-GM^2}{\\langle R\\rangle}.$$ For the kinetic term, start with a kinetic energy per particle $\\propto k_BT$ and, by relating the number of gas particles $N$, each of mass $\\mu_em_p$ to the total gas mass, $M_g$, write a relationship for the total kinetic energy. For the final relationship assume the mass of the gas is a constant fraction, $f_g$ of the total cluster mass so $M_g=f_gM$.",
+     "plan": "Write $\\bar K=N\\times$(energy per particle) with $N=M_g/(\\mu_em_p)$. Then set $\\bar K\\propto-\\bar V$ and solve for $T$.",
+     "hints": [
+      "How many gas particles are there if the gas mass is $M_g$ and each particle has the mass $\\mu_em_p$?",
+      "$\\bar K\\propto Nk_BT$ with $N=\\frac{f_gM}{\\mu_em_p}$, so $\\bar K\\propto MT$.",
+      "The virial theorem $2\\bar K+\\bar V=0$ means $\\bar K\\propto-\\bar V$, so $MT\\propto M^2/\\langle R\\rangle$."
+     ],
+     "solution": "<p><b>Kinetic energy.</b> Each gas particle has a mean thermal energy $\\propto k_BT$. With $N$ particles $$\\bar K\\propto N\\,k_BT.$$</p><p>The number of particles is the gas mass divided by the mass of one particle. Insert $M_g=f_gM$: $$N=\\frac{M_g}{\\mu_em_p}=\\frac{f_gM}{\\mu_em_p}.$$</p><p>Therefore $$\\bar K\\propto\\frac{f_gk_B}{\\mu_em_p}\\,M\\,T\\propto M\\,T,$$ because $f_g$, $k_B$, $\\mu_e$ and $m_p$ are the same for every cluster.</p><p><b>Potential energy.</b> Given, with $G$ constant: $$-\\bar V\\propto\\frac{GM^2}{\\langle R\\rangle}\\propto\\frac{M^2}{\\langle R\\rangle}.$$</p><p>Here the total mass $M$ appears, because all the mass (mostly dark matter) makes the gravitational field.</p><p><b>Virial theorem.</b> $2\\bar K+\\bar V=0$ gives $\\bar K=-\\frac12\\bar V$, so $\\bar K\\propto-\\bar V$: $$M\\,T\\propto\\frac{M^2}{\\langle R\\rangle}.$$</p><p>Divide by $M$: $$T\\propto\\frac{M}{\\langle R\\rangle}.$$</p>",
+     "why": "<p>The gas temperature measures the depth of the potential well. A particle that falls into the cluster gains an energy $\\sim GMm_p/\\langle R\\rangle$, and collisions turn it into heat. The same relation $T\\propto M/R$ holds inside a star. With $M=10^{15}M_\\odot$ and a radius of about 1 Mpc it gives temperatures near $10^8$ K, which is why clusters shine in X-rays.</p><p>The potential term for the gas alone would be $\\propto GMM_g/\\langle R\\rangle=f_gGM^2/\\langle R\\rangle$. This has the same scaling, since $f_g$ is constant.</p>",
+     "lost": "Using $M_g$ and $M$ without the link $M_g=f_gM$, so that two different masses remain in the result. Or dropping the mass in $\\bar K$, which gives $T\\propto M^2/\\langle R\\rangle$.",
+     "check": "Compare with a single particle: $k_BT\\sim GMm_p/R$ has the units of an energy on both sides and the same scaling $T\\propto M/R$.",
+     "fa": []
+    },
+    {
+     "id": "c",
+     "pts": 2,
+     "q": "Using this result, show that if we further simplify by assuming, $M\\propto\\langle R\\rangle^3$ one finds, $$T\\propto M^{2/3}.$$",
+     "plan": "Solve $M\\propto\\langle R\\rangle^3$ for $\\langle R\\rangle$ and insert it into $T\\propto M/\\langle R\\rangle$.",
+     "hints": [
+      "You want $T$ as a power of $M$ alone. Which quantity must go?",
+      "$\\langle R\\rangle\\propto M^{1/3}$."
+     ],
+     "solution": "<p><b>Eliminate the radius.</b> $M\\propto\\langle R\\rangle^3$ says that all clusters have the same mean density. Take the cube root: $$\\langle R\\rangle\\propto M^{1/3}.$$</p><p><b>Insert</b> into the result of (b): $$T\\propto\\frac{M}{\\langle R\\rangle}\\propto\\frac{M}{M^{1/3}}=M^{1-1/3}=M^{2/3}.$$</p><p>So a cluster with 8 times more mass has gas that is $8^{2/3}=4$ times hotter.</p>",
+     "why": "<p>The assumption of equal mean density is well motivated. A cluster stops growing (it virialises) when its mean density reaches a fixed multiple of the density of the universe at that time. All clusters observed at the same epoch therefore have roughly the same mean density.</p>",
+     "lost": "Using $\\langle R\\rangle\\propto M^3$ instead of $M^{1/3}$.",
+     "check": "The exponent must be between 0 and 1: the radius grows with mass, so $T$ grows more slowly than $M$ itself.",
+     "fa": [
+      "aT"
+     ]
+    },
+    {
+     "id": "d",
+     "pts": 3,
+     "q": "Finally, by roughly approximating the integral as, $$L_X\\propto\\int\\rho_g^2T^{1/2}dV\\propto\\rho_g^2T^{1/2}\\langle R\\rangle^3,$$ and using the same assumptions as above, derive the mass-luminosity scaling relation, $$L_X\\propto M^{4/3}.$$",
+     "plan": "Express each of the three factors $\\rho_g^2$, $T^{1/2}$ and $\\langle R\\rangle^3$ as a power of $M$ and add the exponents.",
+     "hints": [
+      "How does the mean gas density depend on $M$ if $M\\propto\\langle R\\rangle^3$?",
+      "$\\rho_g\\propto M_g/\\langle R\\rangle^3\\propto M/\\langle R\\rangle^3$, which is the same for all clusters.",
+      "$T^{1/2}\\propto(M^{2/3})^{1/2}=M^{1/3}$ and $\\langle R\\rangle^3\\propto M$."
+     ],
+     "solution": "<p>Take the three factors one by one.</p><p><b>Density.</b> The mean gas density is gas mass over volume. With $M_g=f_gM$ and $M\\propto\\langle R\\rangle^3$: $$\\rho_g\\propto\\frac{M_g}{\\langle R\\rangle^3}\\propto\\frac{M}{\\langle R\\rangle^3}\\propto M^0.$$</p><p>It is the same number for every cluster, so $\\rho_g^2$ is a constant.</p><p><b>Temperature.</b> From (c): $$T^{1/2}\\propto\\left(M^{2/3}\\right)^{1/2}=M^{1/3}.$$</p><p><b>Volume.</b> $$\\langle R\\rangle^3\\propto M.$$</p><p><b>Together.</b> $$L_X\\propto\\rho_g^2\\,T^{1/2}\\,\\langle R\\rangle^3\\propto M^0\\cdot M^{1/3}\\cdot M=M^{4/3}.$$</p>",
+     "why": "<p>The luminosity is mostly volume ($\\propto M$) with a small correction because heavier clusters are hotter ($\\propto M^{1/3}$). Together with (c) you can also write $L_X\\propto T^2$, a relation between two quantities that can both be measured.</p><p>Such a relation makes $L_X$ a cheap mass estimate: count photons instead of measuring galaxy velocities. Real clusters follow a steeper law, because in small clusters the gas is pushed out by supernovae and active galaxies, so $f_g$ is not exactly constant.</p>",
+     "lost": "Setting $\\rho_g^2\\propto M^2$ and forgetting that the volume grows as well. Then the exponent comes out as $10/3$.",
+     "check": "Add exponents: $0+\\frac13+1=\\frac43$. Using (c), $L_X\\propto M^{4/3}=(M^{2/3})^2\\propto T^2$.",
+     "fa": [
+      "aL"
+     ]
+    }
+   ],
+   "read": [
+    "astro-agn-L2",
+    "astro-agn-L4"
+   ],
+   "script": "Choudhuri §8.12, pp. 253-254 (bremsstrahlung, eqs. 8.70-8.71), §9.5, pp. 286-291 (clusters, hot gas), §7.2, pp. 199-201 (virial theorem)",
+   "twins": [
+    "astro-ex-pr25q2",
+    "astro-ex-pr25q5",
+    "astro-book-11-5"
+   ]
+  },
+  "astro-exam-b2": {
+   "topic": "eddington",
+   "intro": "<p>Consider a black hole of mass $M_{\\rm BH}(t)$ accreting mass at a rate $$\\dot M_{\\rm acc}\\equiv\\frac{dM_{\\rm acc}}{dt}.$$ A fraction $\\eta=0.1$ of the rest-mass energy of the accreted material is converted into radiation, producing a luminosity $$L=\\eta\\,\\dot M_{\\rm acc}c^2.$$ The remaining fraction of the accreted mass is added to the black hole, leading to its mass increase $$\\dot M_{\\rm BH}\\equiv\\frac{dM_{\\rm BH}}{dt}.$$</p><p>Assume that the black hole radiates at the Eddington luminosity $$L_{\\rm Edd}=\\frac{4\\pi GM_{\\rm BH}m_pc}{\\sigma_T},$$ where $m_p$ is the proton mass, $\\sigma_T$ is the Thomson scattering cross section and $G$ is the gravitational constant.</p>",
+   "idea": "The Eddington luminosity is proportional to the mass, so the maximum feeding rate is proportional to the mass too. A growth rate proportional to the size itself always gives an exponential.",
+   "parts": [
+    {
+     "id": "a",
+     "pts": 6,
+     "q": "Write a differential equation governing the growth of $M_{\\rm BH}(t)$ in terms of $\\eta$, $L_{\\rm Edd}$, and fundamental constants. Substitute the expression for $L_{\\rm Edd}$ and show that the solution to the differential equation is $$M_{\\rm BH}(t)=M_{\\rm BH}(0)\\,e^{t/t_S}.$$ Give an expression for the Salpeter time $t_S$ and show that it is approximately equal to $t_S\\simeq5.0\\times10^7$ yr.",
+     "plan": "Luminosity gives $\\dot M_{\\rm acc}$, the fraction $1-\\eta$ gives $\\dot M_{\\rm BH}$, the Eddington formula makes the right side proportional to $M_{\\rm BH}$. Separate variables and integrate. At the end put in numbers.",
+     "hints": [
+      "Of every kilogram that falls in, how much becomes radiation and how much stays in the black hole?",
+      "$\\dot M_{\\rm acc}=\\frac{L_{\\rm Edd}}{\\eta c^2}$ and $\\dot M_{\\rm BH}=(1-\\eta)\\dot M_{\\rm acc}$.",
+      "The equation has the form $\\dot M_{\\rm BH}=M_{\\rm BH}/t_S$. Read off $1/t_S$ as the factor in front of $M_{\\rm BH}$."
+     ],
+     "solution": "<p><b>Step 1: accretion rate from the luminosity.</b> Solve $L=\\eta\\dot M_{\\rm acc}c^2$ for $\\dot M_{\\rm acc}$ and set $L=L_{\\rm Edd}$: $$\\dot M_{\\rm acc}=\\frac{L_{\\rm Edd}}{\\eta c^2}.$$</p><p><b>Step 2: growth of the black hole.</b> The fraction $\\eta$ of the infalling mass leaves as radiation. The fraction $1-\\eta$ is added to the black hole: $$\\frac{dM_{\\rm BH}}{dt}=(1-\\eta)\\,\\dot M_{\\rm acc}=\\frac{1-\\eta}{\\eta}\\,\\frac{L_{\\rm Edd}}{c^2}.$$</p><p>This is the differential equation in terms of $\\eta$, $L_{\\rm Edd}$ and constants.</p><p><b>Step 3: insert the Eddington luminosity.</b> One factor $c$ cancels: $$\\frac{dM_{\\rm BH}}{dt}=\\frac{1-\\eta}{\\eta}\\,\\frac{4\\pi Gm_p}{\\sigma_Tc}\\,M_{\\rm BH}.$$</p><p>Everything in front of $M_{\\rm BH}$ is constant in time. It has the unit 1/s, so call it $1/t_S$: $$\\frac{dM_{\\rm BH}}{dt}=\\frac{M_{\\rm BH}}{t_S},\\qquad t_S=\\frac{\\eta}{1-\\eta}\\,\\frac{c\\,\\sigma_T}{4\\pi Gm_p}.$$</p><p><b>Step 4: solve.</b> Bring all $M_{\\rm BH}$ to the left and all $t$ to the right, and integrate from time 0 to $t$: $$\\int_{M_{\\rm BH}(0)}^{M_{\\rm BH}(t)}\\frac{dM}{M}=\\int_0^t\\frac{dt'}{t_S}.$$</p><p>The left side is $\\ln M_{\\rm BH}(t)-\\ln M_{\\rm BH}(0)$: $$\\ln\\frac{M_{\\rm BH}(t)}{M_{\\rm BH}(0)}=\\frac{t}{t_S}\\ \\Rightarrow\\ M_{\\rm BH}(t)=M_{\\rm BH}(0)\\,e^{t/t_S}.$$</p><p><b>Step 5: numbers.</b> Numerator and denominator of the constant part: $$c\\,\\sigma_T=2.998\\times10^8\\cdot6.652\\times10^{-29}=1.994\\times10^{-20},$$ $$\\begin{aligned}4\\pi Gm_p&=4\\pi\\cdot6.674\\times10^{-11}\\cdot1.673\\times10^{-27}\\\\&=1.403\\times10^{-36}\\end{aligned}$$ (both in SI units). Their ratio is $1.42\\times10^{16}$ s. The efficiency factor is $0.1/0.9=0.111$: $$t_S=0.111\\cdot1.42\\times10^{16}\\ \\text{s}=1.58\\times10^{15}\\ \\text{s}.$$</p><p>One year has $3.156\\times10^7$ s, so $$t_S=\\frac{1.58\\times10^{15}}{3.156\\times10^7}\\ \\text{yr}\\simeq5.0\\times10^7\\ \\text{yr}.$$</p>",
+     "why": "<p>The Eddington luminosity is the largest luminosity at which gravity can still pull the gas in against the radiation pressure on the electrons. So it caps the feeding rate. A heavier black hole may shine more brightly, may eat more and grows faster. The growth rate per unit mass is the same at all masses, which is the definition of exponential growth.</p><p>$t_S$ contains no mass at all, only constants of nature and $\\eta$. A more efficient engine (larger $\\eta$) grows more slowly, because less infall is needed to reach the limit and more of it is radiated away.</p><p>The steps \"write the balance, separate the variables, integrate\" are the same as for the Friedmann equation.</p>",
+     "lost": "Forgetting the factor $(1-\\eta)$, which gives $t_S=4.5\\times10^7$ yr. Or using $\\dot M_{\\rm BH}=\\eta\\dot M_{\\rm acc}$: $\\eta$ is the part that is radiated, not the part that stays.",
+     "check": "Units: $c\\sigma_T/(Gm_p)$ is (m/s)(m$^2$)/(m$^3$ kg$^{-1}$ s$^{-2}\\cdot$kg) $=$ s. The value $c\\sigma_T/(4\\pi Gm_p)=0.45$ Gyr is worth remembering. With $\\eta/(1-\\eta)=1/9$ it gives 50 million years.",
+     "fa": [
+      "tS"
+     ]
+    },
+    {
+     "id": "b",
+     "pts": 2,
+     "q": "Using the above results, estimate the time required for the black hole to double its mass.",
+     "plan": "Set $M_{\\rm BH}(t)=2M_{\\rm BH}(0)$ in the exponential law and take the logarithm.",
+     "hints": [
+      "What is $M_{\\rm BH}(t)/M_{\\rm BH}(0)$ at the doubling time?",
+      "$e^{t_{\\rm dbl}/t_S}=2$. Take the natural logarithm of both sides."
+     ],
+     "solution": "<p>The doubling time $t_{\\rm dbl}$ is defined by $M_{\\rm BH}(t_{\\rm dbl})=2M_{\\rm BH}(0)$. Insert the solution from (a): $$2M_{\\rm BH}(0)=M_{\\rm BH}(0)\\,e^{t_{\\rm dbl}/t_S}.$$</p><p>$M_{\\rm BH}(0)$ cancels. The doubling time is the same for every starting mass. Take the natural logarithm: $$\\ln2=\\frac{t_{\\rm dbl}}{t_S}\\ \\Rightarrow\\ t_{\\rm dbl}=t_S\\ln2.$$</p><p>With $\\ln2=0.693$: $$t_{\\rm dbl}=0.693\\cdot5.0\\times10^7\\ \\text{yr}\\simeq3.5\\times10^7\\ \\text{yr}.$$</p>",
+     "why": "<p>This is the half-life formula of radioactive decay with the sign reversed.</p><p>It also shows a real puzzle. Quasars with $10^9M_\\odot$ existed less than 1 Gyr after the Big Bang. Growing from $10\\,M_\\odot$ to $10^9M_\\odot$ needs $\\ln(10^8)=18.4$ Salpeter times, about 0.92 Gyr, of uninterrupted feeding at the limit.</p>",
+     "lost": "Using $\\log_{10}2=0.301$ instead of $\\ln2=0.693$, or answering $2t_S$.",
+     "check": "The doubling time must be a bit shorter than $t_S$, because after one $t_S$ the mass has already grown by the factor $e=2.72$.",
+     "fa": [
+      "td"
+     ]
+    }
+   ],
+   "read": [
+    "astro-agn-L3",
+    "astro-deg-L4"
+   ],
+   "script": "Choudhuri §5.6, pp. 147-148 (Eddington luminosity, eq. 5.38), §9.4.3, pp. 282-284 (black hole as central engine)",
+   "twins": [
+    "astro-agn-b1",
+    "astro-forge-b1",
+    "astro-book-3-5"
+   ]
+  },
+  "astro-cosmo-b1": {
+   "topic": "friedmann",
+   "intro": "<p>The early universe was hot, dense, and dominated by radiation. Consider a spatially flat ($k=0$) universe containing only radiation.</p>",
+   "idea": "The content of the universe decides how $\\rho$ depends on $a$. Put this into the Friedmann equation, separate the variables and you have $a(t)$. The temperature follows because radiation cools as $1/a$. Then one known point ($1$ s, $1.5\\times10^{10}$ K) calibrates the cosmic clock.",
+   "parts": [
+    {
+     "id": "a",
+     "pts": 4,
+     "q": "The energy density of radiation scales with the scale factor as $\\rho\\propto a^{-4}$. Starting from the Friedmann equation for a flat universe $$\\left(\\frac{\\dot a}{a}\\right)^2=\\frac{8\\pi G}{3}\\rho$$ show that the scale factor scales as $a(t)\\propto t^{1/2}$ in this case. You may assume that, at the Big Bang, $t=0$ and $a(0)=0$.",
+     "plan": "Insert $\\rho=\\rho_0(a_0/a)^4$, take the square root, bring all $a$ to one side with $da$ and all $t$ to the other side, integrate from the Big Bang.",
+     "hints": [
+      "The Friedmann equation contains $\\dot a$, $a$ and $\\rho$. How can you remove $\\rho$?",
+      "After the square root you have $\\frac{\\dot a}{a}=\\frac{C}{a^2}$ with a constant $C$. Separate the variables.",
+      "$a\\,da=C\\,dt$, integrated from $a=0$ at $t=0$."
+     ],
+     "solution": "<p><b>Step 1: write the density with today's values.</b> $\\rho\\propto a^{-4}$ means $\\rho\\,a^4$ is constant in time. Call the density and the scale factor today $\\rho_0$ and $a_0$: $$\\rho=\\rho_0\\left(\\frac{a_0}{a}\\right)^4.$$</p><p><b>Step 2: insert into the Friedmann equation.</b> $$\\left(\\frac{\\dot a}{a}\\right)^2=\\frac{8\\pi G\\rho_0a_0^4}{3}\\cdot\\frac{1}{a^4}.$$</p><p><b>Step 3: square root.</b> The universe expands, so $\\dot a\\gt0$ and we take the positive root. Collect all constants in one letter $C$: $$\\frac{\\dot a}{a}=\\frac{C}{a^2},\\qquad C=\\sqrt{\\frac{8\\pi G\\rho_0a_0^4}{3}}.$$</p><p><b>Step 4: separate the variables.</b> Multiply by $a^2$ and write $\\dot a=da/dt$: $$a\\,\\frac{da}{dt}=C\\ \\Rightarrow\\ a\\,da=C\\,dt.$$</p><p><b>Step 5: integrate</b> from the Big Bang ($t'=0$, $a'=0$) to the time $t$: $$\\int_0^aa'\\,da'=C\\int_0^tdt'\\ \\Rightarrow\\ \\tfrac12a^2=C\\,t.$$</p><p><b>Step 6: solve for $a$.</b> $$a(t)=\\sqrt{2C\\,t}\\propto t^{1/2}.$$</p>",
+     "why": "<p>This scheme solves every flat single-component universe. With $\\rho\\propto a^{-n}$ you get $a^{n/2-1}da\\propto dt$ and $a\\propto t^{2/n}$. Radiation has $n=4$, so $t^{1/2}$. Matter has $n=3$, so $t^{2/3}$. The case $n=0$ (cosmological constant) is different: $da/a\\propto dt$ gives an exponential.</p><p>Why $a^{-4}$: the number of photons per volume falls as $a^{-3}$, and the energy of each photon falls as $a^{-1}$ because its wavelength is stretched.</p>",
+     "lost": "Cancelling the $a$ on the left too early, so that $\\dot a=C/a^2$ instead of $\\dot a=C/a$. This gives $t^{1/3}$.",
+     "check": "Insert the result: $a\\propto t^{1/2}$ gives $\\dot a/a=\\frac{1}{2t}$, so the left side is $\\frac{1}{4t^2}$. The right side is $\\propto a^{-4}\\propto t^{-2}$. Both sides fall as $t^{-2}$.",
+     "fa": []
+    },
+    {
+     "id": "b",
+     "pts": 4,
+     "q": "The energy density of blackbody radiation is related to its temperature $T$ by the Stefan-Boltzmann law, $\\rho\\propto T^4$. Using the results from part (a), show that the temperature of the universe evolves with cosmic time as $T(t)\\propto t^{-1/2}$.",
+     "plan": "Two expressions for the same $\\rho$, one with $T$ and one with $a$. Equate them to get $T\\propto1/a$ and insert $a(t)$.",
+     "hints": [
+      "You know $\\rho$ as a function of $T$ and $\\rho$ as a function of $a$. What does that give?",
+      "$T^4\\propto a^{-4}$, so $T\\propto a^{-1}$. Then use (a)."
+     ],
+     "solution": "<p><b>Link temperature and scale factor.</b> The same energy density of the radiation is described in two ways: $$\\rho\\propto T^4\\quad\\text{and}\\quad\\rho\\propto a^{-4}.$$</p><p>So $T^4\\propto a^{-4}$. Take the fourth root (both quantities are positive): $$T\\propto\\frac1a.$$</p><p><b>Insert the time dependence.</b> From part (a), $a(t)\\propto t^{1/2}$: $$T(t)\\propto\\frac{1}{a(t)}\\propto\\frac{1}{t^{1/2}}=t^{-1/2}.$$</p>",
+     "why": "<p>$T\\propto1/a$ has a direct physical meaning. The expansion stretches every wavelength in proportion to $a$. A Planck spectrum whose wavelengths are all stretched by the same factor is again a Planck spectrum, with a temperature lower by this factor (Wien: $\\lambda_{\\max}T$ is constant).</p><p>$T\\propto1/a$ holds at all later times too, also when matter dominates. Only the step $a\\propto t^{1/2}$ needs the radiation-dominated universe.</p>",
+     "lost": "Writing $T\\propto a$ (wrong direction), or jumping from $\\rho\\propto T^4$ to the time law without showing the link $T\\propto1/a$.",
+     "check": "Shortcut that must agree: $\\left(\\dot a/a\\right)^2\\propto t^{-2}\\propto\\rho\\propto T^4$, so $T\\propto t^{-1/2}$. And the universe cools as time goes on, so the exponent must be negative.",
+     "fa": []
+    },
+    {
+     "id": "c",
+     "pts": 4,
+     "q": "Big Bang Nucleosynthesis took place when the universe has cooled to a temperature of $T_{\\rm BBN}\\approx10^9$ K. Assuming that the universe is radiation dominated throughout this epoch, and given that the temperature at $t=1$ s was approximately $T\\approx1.5\\times10^{10}$ K, estimate the age of the universe $t_{\\rm BBN}$ when nucleosynthesis took place.",
+     "plan": "Write $T\\propto t^{-1/2}$ for the two times and divide. The unknown constant cancels. Solve for $t_{\\rm BBN}$, which brings a square.",
+     "hints": [
+      "You know one point of the curve $T(t)=K\\,t^{-1/2}$. How do you get another one without computing $K$?",
+      "$\\frac{T_{\\rm BBN}}{T_1}=\\left(\\frac{t_{\\rm BBN}}{t_1}\\right)^{-1/2}$ with $T_1=1.5\\times10^{10}$ K at $t_1=1$ s.",
+      "Solve for the time: $t_{\\rm BBN}=t_1\\left(T_1/T_{\\rm BBN}\\right)^2$."
+     ],
+     "solution": "<p><b>Ratio.</b> From (b), $T(t)=K\\,t^{-1/2}$ with an unknown constant $K$. Write it for $t_1=1$ s with $T_1=1.5\\times10^{10}$ K, and for $t_{\\rm BBN}$. Divide, so that $K$ cancels: $$\\frac{T_{\\rm BBN}}{T_1}=\\left(\\frac{t_{\\rm BBN}}{t_1}\\right)^{-1/2}=\\left(\\frac{t_1}{t_{\\rm BBN}}\\right)^{1/2}.$$</p><p><b>Solve for the time.</b> Square both sides and invert: $$t_{\\rm BBN}=t_1\\left(\\frac{T_1}{T_{\\rm BBN}}\\right)^2.$$</p><p><b>Numbers.</b> $$t_{\\rm BBN}=1\\ \\text{s}\\cdot\\left(\\frac{1.5\\times10^{10}}{10^9}\\right)^2=15^2\\ \\text{s}=225\\ \\text{s}.$$</p><p>So nucleosynthesis took place a bit less than 4 minutes after the Big Bang.</p><p><b>Extension in the input field</b> ($T=3\\times10^8$ K): $t=(1.5\\times10^{10}/3\\times10^8)^2\\ \\text{s}=50^2\\ \\text{s}=2500\\ \\text{s}\\simeq42$ minutes.</p>",
+     "why": "<p>The temperature acts as a clock. Once one point of $T(t)$ is known, every event with a known temperature gets a time. Choudhuri (10.68) derives the constant itself from $G$, $c$ and $a_B$: $T\\simeq1.5\\times10^{10}\\ \\text{K}\\cdot(t/1\\,\\text{s})^{-1/2}$.</p><p>Why $10^9$ K: nuclear fusion has to start with deuterium. Above $10^9$ K the many energetic photons destroy it at once. Below it deuterium survives and helium forms within minutes.</p>",
+     "lost": "Forgetting the square: 15 s instead of 225 s. Or inverting the ratio, which gives $4\\times10^{-3}$ s, a time before the reference point at which the universe was hotter.",
+     "check": "Cooler means later, so the answer must be larger than 1 s. The famous name \"the first three minutes\" has the right size.",
+     "fa": [
+      "tbbn",
+      "tmin"
+     ]
+    }
+   ],
+   "read": [
+    "astro-cosmo-L4",
+    "astro-early-L1",
+    "astro-early-L3"
+   ],
+   "script": "Choudhuri §10.7, pp. 322-324 (radiation-dominated universe, eqs. 10.65-10.69), §11.3, pp. 331-334 (nucleosynthesis)",
+   "twins": [
+    "astro-ex-ss24q7",
+    "astro-ex-pr25q7",
+    "astro-book-10-4",
+    "astro-cosmo-b2"
+   ]
+  },
+  "astro-exam-b6": {
+   "topic": "galaxy-structure",
+   "intro": "<p>In the solar neighbourhood, the Milky Way has a flat rotation curve, with $v(r)=v_c$, where the circular velocity $v_c$ is a constant, implying a density profile $\\rho(r)\\propto r^{-2}$.</p>",
+   "idea": "A flat rotation curve means $M_r\\propto r$. The escape velocity needs the potential, and that integral must be split at the cut-off $R$, because the enclosed mass follows a different law inside and outside. A star that is still bound then gives a lower limit on $R$.",
+   "parts": [
+    {
+     "id": "a",
+     "pts": 3,
+     "q": "In the case of a flat rotation curve with a cut-off radius $R$, beyond which the mass density is zero, derive an expression for the enclosed mass, $M_r$, as a function of radius, $r$.",
+     "plan": "Integrate $4\\pi r^2\\rho$ with $\\rho\\propto r^{-2}$ up to $r$. Beyond $R$ nothing is added. Fix the constant with the total mass $M$.",
+     "hints": [
+      "How do you get the mass inside $r$ from the density?",
+      "$M_r=\\int_0^r4\\pi r'^2\\rho(r')\\,dr'$. With $\\rho=K/r'^2$ the integrand is constant."
+     ],
+     "solution": "<p><b>Inside, $r\\lt R$.</b> Write $\\rho=K/r^2$ with a constant $K$ and add up spherical shells: $$M_r=\\int_0^r4\\pi r'^2\\,\\frac{K}{r'^2}\\,dr'=4\\pi K\\,r.$$</p><p>So $M_r\\propto r$.</p><p><b>Constant.</b> At $r=R$ all the mass $M$ is enclosed: $4\\pi KR=M$, so $4\\pi K=M/R$.</p><p><b>Outside, $r\\ge R$.</b> The density is zero, so the enclosed mass stays at $M$. Together: $$M_r=\\begin{cases}M\\,\\dfrac rR,&r\\lt R,\\\\[6pt]M,&r\\ge R.\\end{cases}$$</p>",
+     "why": "<p>The rotation curve says the same directly: $v_c^2=GM_r/r$ constant means $M_r=v_c^2r/G$. Comparing both forms gives $v_c^2=GM/R$, which part (b) needs. Visible stars do not provide a mass that grows like this, which is the case for a dark halo.</p>",
+     "lost": "Giving only the inner formula. The case $r\\ge R$ belongs to the answer.",
+     "check": "Both formulas give $M$ at $r=R$, so $M_r$ is continuous. Inside, $GM_r/r=GM/R$ does not depend on $r$, as a flat curve demands.",
+     "fa": []
+    },
+    {
+     "id": "b",
+     "pts": 6,
+     "q": "Use this expression to show that the escape velocity from the galaxy from any radius $r\\lt R$ is $$v_{\\rm esc}^2=2v_c^2\\left(1+\\ln\\frac Rr\\right).$$ Proceed by calculating the escape velocity at radius $r$ by relating the kinetic and gravitational potential energies for a particle, $$\\frac12mv_{\\rm esc}^2\\equiv-\\int_\\infty^r\\frac{GM_{r'}m}{r'^2}\\,dr'.$$",
+     "plan": "Cancel $m$, flip the limits to get rid of the minus sign, split the integral at $R$, insert the matching $M_{r'}$ in each piece, then use $v_c^2=GM/R$.",
+     "hints": [
+      "Which $M_{r'}$ applies on the way from $r$ to $R$, and which one from $R$ to infinity?",
+      "$\\frac12v_{\\rm esc}^2=\\int_r^R\\frac{GM_{r'}}{r'^2}dr'+\\int_R^\\infty\\frac{GM}{r'^2}dr'$.",
+      "Inside, $\\frac{GM_{r'}}{r'^2}=\\frac{GM}{R}\\frac1{r'}$, which integrates to a logarithm."
+     ],
+     "solution": "<p><b>Set up.</b> The mass $m$ cancels. Exchanging the limits removes the minus sign: $$\\tfrac12v_{\\rm esc}^2=\\int_r^\\infty\\frac{GM_{r'}}{r'^2}\\,dr'.$$</p><p><b>Split at $R$,</b> since $M_{r'}$ changes its form there: $$\\tfrac12v_{\\rm esc}^2=\\int_r^R\\frac{GM}{r'^2}\\frac{r'}{R}\\,dr'+\\int_R^\\infty\\frac{GM}{r'^2}\\,dr'.$$</p><p><b>Inner piece.</b> $$\\frac{GM}{R}\\int_r^R\\frac{dr'}{r'}=\\frac{GM}{R}\\ln\\frac Rr.$$</p><p><b>Outer piece.</b> $$GM\\left[-\\frac1{r'}\\right]_R^\\infty=\\frac{GM}{R}.$$</p><p><b>Add.</b> $$\\tfrac12v_{\\rm esc}^2=\\frac{GM}{R}\\left(1+\\ln\\frac Rr\\right).$$</p><p><b>Replace $GM/R$.</b> By definition $v_c^2=GM_r/r$. With $M_r=Mr/R$ this is $v_c^2=GM/R$. Multiply by 2: $$v_{\\rm esc}^2=2v_c^2\\left(1+\\ln\\frac Rr\\right).$$</p>",
+     "why": "<p>The right side is the work per mass needed to climb from $r$ to infinity. The escape velocity therefore depends on the mass outside $r$ as well, which the circular velocity at $r$ cannot see. This is why fast stars near the Sun tell us how far the halo extends.</p>",
+     "lost": "Using $M_{r'}=Mr'/R$ all the way to infinity (the integral diverges), or stopping at $R$ and losing the term 1.",
+     "check": "At $r=R$ the logarithm is 0 and $v_{\\rm esc}^2=2v_c^2=2GM/R$, the usual escape velocity from a mass $M$.",
+     "fa": []
+    },
+    {
+     "id": "c",
+     "pts": 6,
+     "q": "The largest velocity measured for any star in the solar neighbourhood, at $r\\approx8$ kpc, is 440 km s$^{-1}$. Assuming that this star is still bound to the galaxy, find a lower limit, in kpc, to the cut-off radius $R$, and a lower limit, in $M_\\odot$, to the mass of the galaxy. Take the rotation velocity in the solar neighbourhood to be $v_c=230$ km s$^{-1}$.",
+     "plan": "Bound means $v\\lt v_{\\rm esc}$. Solve this inequality for $R$, then get the mass from $M=v_c^2R/G$.",
+     "hints": [
+      "What does bound say about the star's speed and $v_{\\rm esc}$ at 8 kpc?",
+      "$v_{\\rm esc}\\gt440$ km/s. Solve $v_{\\rm esc}^2=2v_c^2(1+\\ln\\frac Rr)$ for $R$.",
+      "$R\\gt r\\,\\exp\\left(\\frac{v^2}{2v_c^2}-1\\right)$ and $M=v_c^2R/G$."
+     ],
+     "solution": "<p><b>Condition.</b> A bound star is slower than the escape velocity: $v_{\\rm esc}\\gt v=440$ km/s. Insert (b): $$2v_c^2\\left(1+\\ln\\frac Rr\\right)\\gt v^2.$$</p><p><b>Solve for $R$.</b> Divide by $2v_c^2$, subtract 1, take the exponential: $$R\\gt r\\,\\exp\\left(\\frac{v^2}{2v_c^2}-1\\right).$$</p><p><b>Numbers.</b> $$\\frac{v^2}{2v_c^2}=\\frac{440^2}{2\\cdot230^2}=1.830,$$ $$R\\gt8\\ \\text{kpc}\\cdot e^{0.830}=8\\cdot2.293\\ \\text{kpc}=18.3\\ \\text{kpc}.$$</p><p><b>Mass inside 8 kpc.</b> $$M_{8\\,\\rm kpc}=\\frac{v_c^2\\cdot8\\ \\text{kpc}}{G}=9.8\\times10^{10}M_\\odot.$$</p><p>(In SI units: $(2.30\\times10^5)^2\\cdot2.469\\times10^{20}/6.674\\times10^{-11}$ kg $=1.96\\times10^{41}$ kg.)</p><p><b>Total mass.</b> $M_r\\propto r$ up to $R$: $$\\begin{aligned}M&=M_{8\\,\\rm kpc}\\,\\frac{R}{8\\ \\text{kpc}}\\\\&\\gt9.8\\times10^{10}M_\\odot\\cdot2.293\\\\&=2.2\\times10^{11}M_\\odot.\\end{aligned}$$</p>",
+     "why": "<p>The limit is a lower one because faster bound stars may exist that we have not seen. The true halo is larger: satellite galaxies show more than $10^{12}M_\\odot$. The exponential makes $R$ very sensitive to the speed, so one misjudged star changes the limit a lot.</p>",
+     "lost": "Copying the official key. It prints $9.8\\times10^{11}M_\\odot$, but its own product $9.8\\times10^{10}\\cdot18/8$ is $2.2\\times10^{11}$. Other slip: forgetting the $-1$ in the exponent.",
+     "check": "$R$ must exceed 8 kpc, and $M/M_{8\\,\\rm kpc}$ must equal $R/8$ kpc $\\simeq2.3$. This check exposes the error in the key.",
+     "fa": [
+      "R",
+      "M"
+     ]
+    }
+   ],
+   "read": [
+    "astro-dyn-L2"
+   ],
+   "script": "Choudhuri §9.2.2, pp. 267-269 (rotation curves, eqs. 9.5-9.7)",
+   "twins": [
+    "astro-dyn-b2",
+    "astro-dyn-b1",
+    "astro-book-1-1"
+   ],
+   "note": "The official solution prints $M\\gt9.8\\times10^{11}M_\\odot$ in (c). Its own factors $9.8\\times10^{10}\\cdot18/8$ give $2.2\\times10^{11}M_\\odot$, which is the correct value."
+  }
+ }
+}

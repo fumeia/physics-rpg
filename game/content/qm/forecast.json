@@ -1,0 +1,363 @@
+{
+ "about": "Which problem types to expect in the QM exam, ranked from the old papers, the sheets and the last lecture",
+ "method": "Every question of the 13 readable papers was sorted by technique. Gaberdiel's four-problem papers (HS18, FS19, HS21, FS22, HS25, FS26) count most, the newest most of all; techniques that are also on the sheets and topics the lecturer confirmed on 16 December get extra weight. HS20 and FS21 are scans without text and were not analysed. This year's lecturer has not set a paper we know, so chances and weights are judgements, not calculated probabilities. HS16_(1) is the regular exam of that session and HS16 its repeat. WKB (HS22), variational methods and scattering theory (HS14, FS16) are left out as unlikely.",
+ "papers": [
+  "HS14",
+  "FS16",
+  "HS16_(1)",
+  "HS16",
+  "HS18",
+  "FS19",
+  "HS21",
+  "FS22",
+  "HS22",
+  "HS23",
+  "FS24",
+  "HS25",
+  "FS26"
+ ],
+ "types": [
+  {
+   "id": "ho-pt",
+   "title": "Oscillator with ladder operators, then a perturbation",
+   "topics": [
+    "ho-ladder",
+    "pt-nondegenerate"
+   ],
+   "asked": {
+    "HS25": "Q3, 19 pt: ladder derivation, then $a^2+a^{\\dagger2}$, first and second order",
+    "FS24": "Q4, 30 pt: 2D oscillator, then $x^3$: matrix elements, corrected state",
+    "HS23": "Q4 (a), (b), 34 pt in total: ladder operators and matrix elements",
+    "FS19": "Q4, 21 pt: derivation, then $p^4$ to second order and $p^6$",
+    "HS16_(1)": "Q1.7: coherent states",
+    "HS16": "Q1.4: short oscillator question",
+    "FS16": "C.1-C.3: ladder solution, $q^3$ and $q^4$"
+   },
+   "chance": "very likely",
+   "weight": 0.95,
+   "pattern": "Write $H$ with $a,a^\\dagger$, give spectrum and ground state, act with the perturbation on $|n\\rangle$, read off the selection rules, insert into $E^{(1)}$ and $E^{(2)}$. Only the perturbation changes.",
+   "twist": "So far: $p^4$, $x^3$, $a^2+a^{\\dagger2}$. HS25 asked first and second order; FS26 had the oscillator only in 3D. Natural next: two terms of the same order, $x^4$ (sheet 14), a force that can also be solved exactly, or the corrected state used for an expectation value.",
+   "problems": [
+    "qm-ho-b1",
+    "qm-fc-a2",
+    "qm-va-hs25q3",
+    "qm-pf-b1",
+    "qm-va-fs19q4",
+    "qm-sheet-s14q1",
+    "qm-ex-fs24q4",
+    "qm-va-fs24q4"
+   ]
+  },
+  {
+   "id": "pt-degenerate",
+   "title": "Degenerate perturbation theory: build the block, diagonalise",
+   "topics": [
+    "pt-degenerate",
+    "zeeman-finestructure"
+   ],
+   "asked": {
+    "FS26": "Q4, 21 pt: fine structure, the block is diagonal by symmetry",
+    "HS23": "Q4 (f), 12 pt: $\\lambda m\\omega^2xy$ on the 2D oscillator",
+    "FS22": "Q4, 15 pt: derivation, then $\\omega L_z$ on three oscillator states",
+    "HS18": "Q4, 20 pt: derivation, then $x^2$ in the 2D box"
+   },
+   "chance": "very likely",
+   "weight": 0.93,
+   "pattern": "Name the degenerate states, compute the matrix of $H'$ in that space, use parity or $L_z$ to see zeros, solve the small eigenvalue problem, give the zeroth-order states.",
+   "twist": "FS26 used symmetry so that no matrix had to be diagonalised. The natural next step is a block that really mixes states: Stark effect for $n=2$, spin-orbit plus Zeeman (sheet 14), or a spin-1 or two-qubit matrix. The general derivation may be asked as a small part.",
+   "problems": [
+    "qm-pf-b3",
+    "qm-fc-b4",
+    "qm-sheet-s14q2",
+    "qm-pf-b2",
+    "qm-va-fs26q4",
+    "qm-sheet-s14q3",
+    "qm-ho-b2"
+   ]
+  },
+  {
+   "id": "spin-addition",
+   "title": "Adding spins, coupling S1·S2, time evolution",
+   "topics": [
+    "spin-addition"
+   ],
+   "asked": {
+    "HS25": "Q4, 21 pt: two spins 1, highest weights, evolution of $|0;0\\rangle$",
+    "FS24": "Q3 (e)-(g), 12 pt: two spins 1, singlet state",
+    "HS23": "Q3, 24 pt: two spins 1/2, total-spin basis, evolution",
+    "HS22": "A.5, 3 pt: spin 3/2 with spin 1/2",
+    "FS19": "Q3 (ii), (iii), 9 pt: $D_1\\otimes D_1$ and its singlet",
+    "HS18": "Q3 (vi), 5 pt: eigenvalues of $\\vec L\\cdot\\vec S$",
+    "HS16_(1)": "Q1.4: short question",
+    "FS16": "D.1: allowed total angular momenta",
+    "HS14": "E.4, E.6: singlet and triplet, allowed values"
+   },
+   "chance": "very likely",
+   "weight": 0.92,
+   "pattern": "$\\vec S_1\\cdot\\vec S_2=\\frac12(\\vec S^2-\\vec S_1^2-\\vec S_2^2)$, allowed total spins, degeneracies, lowering from the top state, phases, back to the product basis, probability.",
+   "twist": "HS25 asked spin 1 with spin 1, and FS26 left the topic out, so it is due. Natural next: spin 1/2 with spin 1 (sheet 11), three spins 1/2 (sheet 12), a magnetic field on one spin, or the reduced state of one spin.",
+   "problems": [
+    "qm-sa-b1",
+    "qm-fc-a3",
+    "qm-sa-b2",
+    "qm-va-fs24q3",
+    "qm-sheet-s11q3",
+    "qm-sheet-s12q3",
+    "qm-ex-hs23q3"
+   ]
+  },
+  {
+   "id": "epr-bell",
+   "title": "Entangled pairs, reduced state, Bell and CHSH",
+   "topics": [
+    "epr-entanglement",
+    "density-matrices"
+   ],
+   "asked": {
+    "HS21": "Q3 (iii)-(v), 7 pt: singlet and measurements",
+    "FS19": "Q3 (iii)-(v), 8 pt: spin-1 EPR pair",
+    "HS16_(1)": "Q1.10: EPR paradox",
+    "FS16": "D.3-D.7: entanglement test, reduced density matrices",
+    "HS14": "E.3, E.5: density matrices, decoherence"
+   },
+   "chance": "very likely",
+   "weight": 0.9,
+   "pattern": "Write the state in the product basis, test for product form, get probabilities and the state after a measurement, trace out one partner, compute correlations with Pauli matrices.",
+   "twist": "Neither HS25 nor FS26 asked it, but this year's lecturer confirmed EPR and Bell and works in quantum information. No old paper contains a CHSH calculation, so the exact form is uncertain. Most natural: a spin problem that ends with a reduced density matrix or CHSH for a state that is not the singlet.",
+   "problems": [
+    "qm-fc-b3",
+    "qm-ent-b1",
+    "qm-ent-b2",
+    "qm-ent-b3",
+    "qm-fc-a3",
+    "qm-sheet-s13q3"
+   ]
+  },
+  {
+   "id": "single-spin",
+   "title": "One angular momentum: algebra, measurement, uncertainty",
+   "topics": [
+    "angular-momentum",
+    "spin-in-b-field",
+    "uncertainty"
+   ],
+   "asked": {
+    "FS26": "Q1, 20 pt: $j=1$, state after $L_1=\\hbar$, uncertainties",
+    "FS24": "Q3 (a)-(d), 13 pt: spin 1/2 and rotations",
+    "FS22": "Q2, 15 pt: algebra and uncertainties in $|l,m\\rangle$",
+    "HS21": "Q3 (i), (ii), 5 pt: commutators",
+    "FS19": "Q3 (i), 4 pt: expectation values for $j=1$",
+    "HS16_(1)": "Q2, 8 pt: spin 1 in a magnetic field",
+    "HS16": "Q3, 7 pt: spin 1 with $S_z$ and $S_x^2$",
+    "FS16": "D.2: spin precession",
+    "HS14": "E.1, E.2: Pauli matrices"
+   },
+   "chance": "very likely",
+   "weight": 0.86,
+   "pattern": "$L_\\pm$ on $|j,m\\rangle$, the matrices of $L_x,L_y$, eigenvectors of another component, squared overlaps as probabilities, $\\Delta L_j\\Delta L_k$ against $\\frac\\hbar2|\\langle L_l\\rangle|$.",
+   "twist": "FS26 opened with exactly this for $j=1$, so the same question again is unlikely. Next: a spin with a Hamiltonian (field, $S_x^2$, rotation by an angle), spin 3/2, or a sequence of Stern-Gerlach measurements.",
+   "problems": [
+    "qm-am-b1",
+    "qm-fc-b4",
+    "qm-am-b2",
+    "qm-sa-b2",
+    "qm-sheet-s11q2",
+    "qm-sheet-s9q3"
+   ]
+  },
+  {
+   "id": "box-expansion",
+   "title": "Box: eigenfunctions, expansion, energy probabilities, parity",
+   "topics": [
+    "box-well-parity"
+   ],
+   "asked": {
+    "FS26": "Q2, 20 pt: parabola in the box, reflection, $\\sum(2l+1)^{-6}$",
+    "HS23": "Q2 (a), (b), (f), 9 pt: superposition and its return time",
+    "HS21": "Q4 (iv), 3 pt: 3D box",
+    "FS19": "Q1, 21 pt: 2D box with exchange operator",
+    "HS18": "Q1 (i), 6 pt: box solutions",
+    "HS16": "Q1.9 and Q4 (a), (b): measurement, box with step",
+    "FS16": "A.3, 4 pt: 2D box",
+    "HS14": "A.6, 3 pt: return time"
+   },
+   "chance": "very likely",
+   "weight": 0.85,
+   "pattern": "Boundary conditions, normalised sines, $E_n$, symmetry operator that commutes with $H$, $c_n$ by an overlap integral, $P_n=|c_n|^2$, sum rule from $\\sum P_n=1$.",
+   "twist": "FS26 asked a given polynomial and the symmetry. HS25 had no box. The sudden wall is on sheet 3 and has not been asked in the readable papers: a moved wall, a sum rule from $\\langle H\\rangle$, a return time or a 2D box are natural.",
+   "problems": [
+    "qm-wm-b1",
+    "qm-fc-a1",
+    "qm-wm-b2",
+    "qm-sheet-s3q4",
+    "qm-sheet-s3q2",
+    "qm-ex-hs23q2"
+   ]
+  },
+  {
+   "id": "time-dependent-pt",
+   "title": "Time-dependent perturbation theory up to Fermi's golden rule",
+   "topics": [
+    "pt-time-dependent"
+   ],
+   "asked": {
+    "HS21": "Q4, 18 pt: interaction picture, field pulse on a charge in a box",
+    "FS16": "C.7: transition rate into the continuum",
+    "HS14": "D.3, D.4, 4 pt: golden rule, decay rate for a delta potential"
+   },
+   "chance": "likely",
+   "weight": 0.82,
+   "pattern": "First-order amplitude as a time integral, matrix element with a selection rule, $|c_f|^2$, and for a continuum the density of states.",
+   "twist": "Only one Gaberdiel paper asked it, and neither of the last two did. The lecturer confirmed it explicitly this year. Next: a pulse on an oscillator or on hydrogen, a cosine drive with resonance, or a golden-rule rate where the box length cancels.",
+   "problems": [
+    "qm-fc-a4",
+    "qm-ex-hs21q4"
+   ]
+  },
+  {
+   "id": "heisenberg-ehrenfest",
+   "title": "Heisenberg picture, Ehrenfest, conserved quantities",
+   "topics": [
+    "heisenberg-picture",
+    "ehrenfest-continuity",
+    "uncertainty"
+   ],
+   "asked": {
+    "HS23": "Q1 (c), 15 pt and Q4 (c), (d), 14 pt: free particle, oscillator, displaced state",
+    "FS24": "Q1 (c), 8 pt: position operators at two times",
+    "HS22": "A.4, A.6: commutator at later times, uncertainties",
+    "FS22": "Q3, 17 pt: propagator, equation of motion, matrix elements of $\\vec p$",
+    "HS21": "Q1, 10 pt: Ehrenfest",
+    "FS19": "Q2, 24 pt: Ehrenfest and oscillator",
+    "HS18": "Q2, 18 pt and Q3, 22 pt: uncertainty proof; Heisenberg picture",
+    "HS16_(1)": "Q1.5: both pictures",
+    "FS16": "C.5, 4 pt: $a_H(t)$",
+    "HS14": "D.1, D.2, 4 pt: free particle"
+   },
+   "chance": "likely",
+   "weight": 0.76,
+   "pattern": "$\\dot A_H=\\frac i\\hbar[H,A_H]+(\\partial_tA)_H$, two commutators, solve the linear equations, take expectation values in the initial state, compare with Ehrenfest.",
+   "twist": "Missing in HS25 and FS26 after many appearances, so it is due. Natural next: a particle in a constant force or a switched-off trap, spreading of the width, the commutator of positions at two times.",
+   "problems": [
+    "qm-fu-b2",
+    "qm-fc-b2",
+    "qm-ho-b2",
+    "qm-ho-b3",
+    "qm-fu-b1",
+    "qm-ex-fs22q3",
+    "qm-ex-hs21q1"
+   ]
+  },
+  {
+   "id": "central-rotational",
+   "title": "Rotational symmetry and the radial equation",
+   "topics": [
+    "central-potential",
+    "symmetry-operators",
+    "ho-2d-3d"
+   ],
+   "asked": {
+    "FS26": "Q3, 19 pt: $[H,L_j]=0$, 3D oscillator, $L_3$ on three functions",
+    "HS25": "Q1, 18 pt: circular well, $L$ in polar coordinates, Bessel series",
+    "HS21": "Q2, 15 pt: spherical well, $l=0$ and $l=1$",
+    "HS18": "Q3 (iv), (v), 7 pt: conserved $\\vec L$",
+    "HS16_(1)": "Q5, 10 pt: finite well, critical depth in 3D",
+    "HS16": "Q2, 5 pt: 3D oscillator, radial equation",
+    "HS14": "C.1, C.4: $\\vec L$ algebra, effective 1D equation"
+   },
+   "chance": "likely",
+   "weight": 0.74,
+   "pattern": "$[H,L]=0$ allows common eigenfunctions, separation, $u=rR$ with $u(0)=0$, solve $l=0$, boundary condition gives the energies, degeneracy $2l+1$.",
+   "twist": "HS25 took a disc, FS26 the 3D oscillator in Cartesian form. Next: a finite spherical well or shell with a critical strength (deuteron, sheet 4), a spherical shell, or a 2D oscillator with its rotation operator (sheet 7).",
+   "problems": [
+    "qm-am-b3",
+    "qm-fc-b1",
+    "qm-va-fs26q3",
+    "qm-ex-hs25q1",
+    "qm-ex-hs21q2",
+    "qm-sheet-s4q4",
+    "qm-sheet-s7q1"
+   ]
+  },
+  {
+   "id": "hydrogen",
+   "title": "Hydrogen: ground state, expectation values, corrections",
+   "topics": [
+    "hydrogen",
+    "zeeman-finestructure"
+   ],
+   "asked": {
+    "FS26": "Q4, 21 pt: $p^4$ correction, $\\langle1/r\\rangle$ and $\\langle1/r^2\\rangle$ for $n=2$",
+    "HS25": "Q2, 20 pt: ground state, uncertainty, sudden change of charge",
+    "HS14": "C.2, C.3, 4 pt: spectrum, broken degeneracy"
+   },
+   "chance": "likely",
+   "weight": 0.68,
+   "pattern": "Radial integrals with $\\int_0^\\infty r^ne^{-r/b}dr=n!\\,b^{n+1}$, angular parts by symmetry, quantum numbers $n,l,m$ and the degeneracy $n^2$.",
+   "twist": "Both of the last two papers used hydrogen, in HS25 the ground state and in FS26 the fine structure. If it returns, the sheets point to the Stark effect for $n=2$ or to spin-orbit coupling with the Zeeman effect.",
+   "problems": [
+    "qm-hl-b1",
+    "qm-pf-b2",
+    "qm-sheet-s14q2",
+    "qm-sheet-s14q3",
+    "qm-hl-b3"
+   ]
+  },
+  {
+   "id": "matching-1d",
+   "title": "Matching: finite well, delta, step, probability current",
+   "topics": [
+    "box-well-parity",
+    "scattering-1d",
+    "ehrenfest-continuity"
+   ],
+   "asked": {
+    "FS24": "Q2, 25 pt: symmetric finite well, graphical solution",
+    "HS23": "Q2 (c)-(e), 28 pt: delta in the middle of a box",
+    "HS22": "A.1: turning points",
+    "FS22": "Q1, 17 pt: continuity equation, step",
+    "HS18": "Q1, 13 of 19 pt: half box, critical depth",
+    "HS16_(1)": "Q4, 7 pt: delta plus step, bound and scattering states",
+    "FS16": "B, 19 pt: scattering",
+    "HS14": "A.2 and B: current, S-matrix"
+   },
+   "chance": "possible",
+   "weight": 0.55,
+   "pattern": "General solution in each region, decaying or outgoing waves, continuity of $\\psi$ and $\\psi'$ (jump for a delta), transcendental equation, graph, limit of a deep well.",
+   "twist": "Neither HS25 nor FS26 asked it, and sheets 4 to 6 train it, so it can come back. It may hide inside another problem: a delta shell in 3D, or a delta well as the initial state of a golden-rule problem.",
+   "problems": [
+    "qm-tunnel-b1",
+    "qm-ex-fs24q2",
+    "qm-ex-hs18q1",
+    "qm-sheet-s4q1",
+    "qm-sheet-s5q1",
+    "qm-fc-b1",
+    "qm-sheet-s6q1"
+   ]
+  },
+  {
+   "id": "finite-dim",
+   "title": "Finite-dimensional systems, projectors, measurement postulate",
+   "topics": [
+    "postulates"
+   ],
+   "asked": {
+    "FS24": "Q1 (a), (b), 12 pt: projectors, valid systems",
+    "HS23": "Q1 (a), (b), 9 pt: statements about the postulates",
+    "HS22": "B.1, 20 pt: three positions, discrete Fourier transform",
+    "HS16": "Q1.1, Q1.10: self-adjoint products, matrix form"
+   },
+   "chance": "possible",
+   "weight": 0.5,
+   "pattern": "Write the operator as a matrix or with projectors, diagonalise, probabilities $\\langle\\psi|P_a|\\psi\\rangle$, state after the measurement, exponentials of matrices with $M^2=1$.",
+   "twist": "Not a separate question in HS25 or FS26. The papers by Renner and HS22 asked it, and it fits a lecturer from quantum information. More likely as a tool inside a spin or qubit problem than as a full question.",
+   "problems": [
+    "qm-fu-b3",
+    "qm-ex-fs24q1",
+    "qm-ex-hs23q1",
+    "qm-sheet-s5q2",
+    "qm-sheet-s13q2"
+   ]
+  }
+ ]
+}

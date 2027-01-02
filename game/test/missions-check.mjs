@@ -23,6 +23,6 @@ for (const day of ['2026-10-14', '2026-10-15', '2026-10-18', '2026-12-31']) {
 const lq = linkQuestions(links, catalog, 6, rngFor('x')); ok('link questions: 4 distinct options, correct title present', lq.length >= 5 && lq.every((q) => new Set(q.options).size === 4 && q.correct >= 0 && q.explain));
 ok('levels grow with XP', levelOf(0).lv === 1 && levelOf(60).lv === 2 && levelOf(10000).lv > 8 && levelOf(10000).rank === 'Nobel candidate');
 ok('date helpers', todayStr(new Date('2026-03-05T12:00:00')) === '2026-03-05' && yesterdayStr(new Date('2026-03-01T12:00:00')) === '2026-02-28');
-ok('exam countdown', daysToExam(new Date('2027-01-14T12:00:00')) === 1 && daysToExam(new Date('2027-02-01T12:00:00')) === 0);
+ok('exam countdown', daysToExam(new Date('2027-01-14T12:00:00')) === 1 && daysToExam(new Date('2027-02-01T12:00:00')) === 9 && daysToExam(new Date('2027-03-01T12:00:00')) === 0);
 const plan = examPlan(catalog, () => false, new Date('2026-10-15T12:00:00')); ok('pace plan', plan.days > 80 && plan.perDay === Math.ceil(plan.left / plan.days), JSON.stringify(plan));
 console.log(fails ? `${fails} FAILED` : 'ALL PASS'); process.exit(fails ? 1 : 0);

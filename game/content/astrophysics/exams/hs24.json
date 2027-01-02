@@ -1,0 +1,1123 @@
+{
+ "about": "Astrophysics I HS24 (winter and summer session): papers, the four missing original problems, and worked solutions of all fourteen open questions.",
+ "papers": [
+  {
+   "id": "HS24",
+   "label": "HS24 winter (29 January 2025)",
+   "minutes": 180,
+   "points": 113,
+   "style": "refregier",
+   "mc": "astro-exam-MC-W24",
+   "problems": [
+    "astro-forge-b2",
+    "astro-nuc-b1",
+    "astro-ism-b1",
+    "astro-dyn-b2",
+    "astro-ex-ws24q5",
+    "astro-agn-b1",
+    "astro-cosmo-b2"
+   ]
+  },
+  {
+   "id": "HS24S",
+   "label": "HS24 summer (21 August 2025)",
+   "minutes": 180,
+   "points": 113,
+   "style": "refregier",
+   "mc": "astro-exam-MC-S24",
+   "problems": [
+    "astro-ex-ss24q1",
+    "astro-ex-ss24q2",
+    "astro-forge-b1",
+    "astro-exam-b4",
+    "astro-exam-b5",
+    "astro-exam-b3",
+    "astro-ex-ss24q7"
+   ]
+  }
+ ],
+ "items": [
+  {
+   "room": "active-galaxies",
+   "enc": {
+    "type": "boss",
+    "xp": 60,
+    "id": "astro-ex-ws24q5",
+    "title": "Spiral versus elliptical galaxies (HS24 winter Q5)",
+    "source": {
+     "file": "materials/astrophysics/old-exams/Astro_I_2024_Winter_Session_with_Solutions.pdf",
+     "where": "HS24 winter: Open Question 5 [6 points]"
+    },
+    "paper": "HS24",
+    "q": 5,
+    "points": 6,
+    "minutes": 12,
+    "instructions": "Solve on paper under the timer with your notes and a calculator, then enter the final numbers. Derivations and words are graded by you against the key points.",
+    "statement": [
+     "Briefly explain three differences in the properties of spiral and elliptical galaxies, describing how each property is exhibited in both types of galaxies.",
+     "How to answer: three headed points, each with one sentence for spirals and one for ellipticals (2 points each).",
+     "The two numbers asked at the end are a check of your knowledge. They are not part of the original question."
+    ],
+    "finalAnswers": [
+     {
+      "id": "disc",
+      "prompt": "Light profile of a spiral disc, $I=I_0e^{-r/r_d}$: $I(3r_d)/I_0$.",
+      "answer": "exp(-3)",
+      "vars": {},
+      "tol": 0.03
+     },
+     {
+      "id": "fj",
+      "prompt": "Random motion in ellipticals, $\\sigma\\propto L^{0.25}$ (Faber–Jackson): one elliptical is 16 times as luminous as another. By which factor is its velocity dispersion larger?",
+      "answer": "16**0.25",
+      "vars": {},
+      "tol": 0.03
+     }
+    ],
+    "keyPoints": [
+     "Morphology: spirals have a disk with spiral arms, a bulge and sometimes a bar. Ellipticals have smooth elliptical shapes.",
+     "Internal dynamics: the disk of a spiral is supported by circular motion, an elliptical by random motion.",
+     "Gas, stars and colour: spirals have much cold gas, active star formation, young stars and look bluer. Ellipticals have little cold gas, hardly any star formation, old stars and look redder.",
+     "Also accepted: environment (spirals in the field, ellipticals in clusters), clustering, light profile, luminosity function."
+    ],
+    "sol": {
+     "topic": "agn-morphology",
+     "intro": "<p>Briefly explain three differences in the properties of spiral and elliptical galaxies, describing how each property is exhibited in both types of galaxies.</p>",
+     "idea": "Use one story: a spiral is a rotating disk that still has cold gas, an elliptical is a cloud of old stars on random orbits. Each difference follows from this. Always say how the property looks in both types.",
+     "parts": [
+      {
+       "id": "1",
+       "pts": 2,
+       "q": "First difference: shape and distribution of light. Describe it for spirals and for ellipticals.",
+       "plan": "One sentence for each type: disk with arms and bulge against a smooth ellipsoid.",
+       "hints": [
+        "What do you see first in a photograph of each type?",
+        "Name the components of a spiral: disk, arms, bulge, sometimes a bar."
+       ],
+       "solution": "<p><b>Model answer.</b> Spirals have a flat disk with spiral arms, a central bulge and sometimes a bar. Ellipticals have a smooth, featureless elliptical shape without disk or arms.</p>\n<p><b>Extra detail.</b> The light of a spiral disk falls exponentially, $I=I_0e^{-r/r_d}$, where $r_d$ is the radius at which the intensity has fallen to 37 %. At $3r_d$ it is $e^{-3}=5$ % of the central value. The light of an elliptical follows the de Vaucouleurs law, where the logarithm of $I$ falls as $r^{1/4}$.</p>",
+       "why": "<p>Hubble classified galaxies by shape: E0 to E7 for ellipticals with increasing flattening, Sa to Sc for spirals with increasingly open arms, and SBa to SBc with a bar. The shape reflects the orbits of the stars, which is the second difference.</p>",
+       "lost": "Describing only one type. The question asks how each property shows in both.",
+       "check": "Does your answer contain one sentence about spirals and one about ellipticals?",
+       "fa": [
+        "disc"
+       ]
+      },
+      {
+       "id": "2",
+       "pts": 2,
+       "q": "Second difference: internal dynamics. Describe it for spirals and for ellipticals.",
+       "plan": "Ask what stops the stars from falling to the centre: ordered rotation or random motion.",
+       "hints": [
+        "What balances gravity in each type?",
+        "Rotation speed $v_c$ for spirals, velocity dispersion $\\sigma$ for ellipticals."
+       ],
+       "solution": "<p><b>Model answer.</b> In the disk of a spiral the stars and the gas move on nearly circular orbits in the same direction, so rotation balances gravity. An elliptical has little ordered rotation. Its stars move in random directions, and this random motion balances gravity.</p>\n<p><b>Extra detail.</b> The speeds follow the luminosity $L$ in both types. Ellipticals obey the Faber–Jackson relation $\\sigma\\propto L^{0.25}$. An elliptical that is 16 times as luminous has a dispersion larger by $16^{0.25}=2$. Spirals obey the similar Tully–Fisher relation for the rotation speed.</p>",
+       "why": "<p>Rotation around one axis makes a flat system. Random motion in all directions makes a thick one. So the dynamics explains the shapes. The virial theorem $2K+V=0$ holds for both, only the kind of kinetic energy differs.</p>",
+       "lost": "Saying that ellipticals \"do not move\". Their stars are as fast as those of a spiral, but without a common direction.",
+       "check": "Did you name the support against gravity for both types?",
+       "fa": [
+        "fj"
+       ]
+      },
+      {
+       "id": "3",
+       "pts": 2,
+       "q": "Third difference: gas, star formation and colour. Describe it for spirals and for ellipticals.",
+       "plan": "Follow the chain: cold gas, star formation, young stars, blue colour. Say that it is broken in ellipticals.",
+       "hints": [
+        "What do you need to form new stars?",
+        "Massive young stars are hot and blue, and they live only for a short time."
+       ],
+       "solution": "<p><b>Model answer.</b> Spirals contain a lot of cold gas and still form stars. They have young stellar populations and look bluer. Ellipticals have little cold gas and hardly any star formation. They have old stellar populations and look redder.</p>\n<p><b>Why blue means young.</b> Hot blue stars are massive and burn their fuel quickly. Without new stars they disappear, and the cooler, redder stars remain.</p>\n<p><b>A further difference you can use.</b> Environment: ellipticals are more common in galaxy clusters, spirals in low-density regions. Choudhuri gives about 10 % spirals in the centres of rich clusters and nearly 80 % among bright galaxies in low-density regions.</p>",
+       "why": "<p>Gas, stellar age and colour are one connected story. If you need three clearly separate points, count this as one and take the environment as another. In the official key colour, stellar population and gas are listed separately, so each of them can be a point of its own.</p>",
+       "lost": "Mixing up the colours. Spirals are bluer, ellipticals are redder.",
+       "check": "Cold gas, star formation and blue colour must all stand on the same side, with the spirals.",
+       "fa": []
+      }
+     ],
+     "ptsEstimated": true,
+     "read": [
+      "astro-agn-L1"
+     ],
+     "script": "Choudhuri §9.2.1-9.2.2, pp. 262-269",
+     "twins": [
+      "astro-dyn-b2",
+      "astro-book-9-1",
+      "astro-book-9-2",
+      "astro-exam-b5"
+     ]
+    }
+   }
+  },
+  {
+   "room": "photometry-radiation",
+   "enc": {
+    "type": "boss",
+    "xp": 40,
+    "id": "astro-ex-ss24q1",
+    "title": "Type Ia supernova in Andromeda (HS24 summer Q1)",
+    "source": {
+     "file": "materials/astrophysics/old-exams/Astro_I_2024_Summer_Session_with_Solutions.pdf",
+     "where": "HS24 summer: Open Question 1 [4 points]"
+    },
+    "paper": "HS24S",
+    "q": 1,
+    "points": 4,
+    "minutes": 8,
+    "instructions": "Solve on paper under the timer with your notes and a calculator, then enter the final numbers. Derivations and words are graded by you against the key points.",
+    "statement": [
+     "A Type Ia supernovae with peak absolute magnitude of $M=-19.3$ occurs in our neighbouring galaxy, Andromeda, which is at a distance of 765 kpc from us.",
+     "(a) (2 points) Ignoring the effects of extinction, at what apparent magnitude would we observe this event?",
+     "(b) (2 points) How bright would the supernovae appear relative to our closest star, Proxima Centauri, which has an apparent magnitude $m=11$?",
+     "Make this comparison as a flux ratio."
+    ],
+    "finalAnswers": [
+     {
+      "id": "m",
+      "prompt": "(a) Apparent magnitude $m$.",
+      "answer": "5*log10(765e3/10)-19.3",
+      "vars": {},
+      "tol": 0.02
+     },
+     {
+      "id": "R",
+      "prompt": "(b) Flux ratio $F_{\\rm SN}/F_{\\rm PC}$.",
+      "answer": "10**((11-(5*log10(765e3/10)-19.3))/2.5)",
+      "vars": {},
+      "tol": 0.04
+     }
+    ],
+    "keyPoints": [
+     "(a) Distance modulus $m-M=5\\log_{10}(d/10\\,{\\rm pc})$ with $d=7.65\\times10^5$ pc.",
+     "(a) $m=24.4-19.3=5.1$.",
+     "(b) $m_{\\rm PC}-m_{\\rm SN}=2.5\\log_{10}(F_{\\rm SN}/F_{\\rm PC})$, so the ratio is $10^{(11-5.12)/2.5}\\simeq225$."
+    ],
+    "sol": {
+     "topic": "magnitudes",
+     "intro": "<p>A Type Ia supernovae with peak absolute magnitude of $M=-19.3$ occurs in our neighbouring galaxy, Andromeda, which is at a distance of 765 kpc from us.</p>",
+     "idea": "Magnitudes are logarithms of fluxes. The distance modulus turns absolute magnitude and distance into apparent magnitude. A difference of magnitudes turns back into a flux ratio.",
+     "parts": [
+      {
+       "id": "a",
+       "pts": 2,
+       "q": "Ignoring the effects of extinction, at what apparent magnitude would we observe this event?",
+       "plan": "Convert 765 kpc to parsec and use the distance modulus.",
+       "hints": [
+        "Which formula connects $m$, $M$ and the distance?",
+        "$m=M+5\\log_{10}(d/10\\,{\\rm pc})$ with $d$ in pc."
+       ],
+       "solution": "<p>The absolute magnitude $M$ is the magnitude the object would have at 10 pc. The distance modulus corrects for the real distance $d$:</p>\n<p>$$m-M=5\\log_{10}\\frac{d}{10\\ {\\rm pc}} .$$</p>\n<p>Here $d=765$ kpc $=7.65\\times10^5$ pc, so $d/10\\ {\\rm pc}=7.65\\times10^4$. Its logarithm is 4.884, and five times this is 24.42. Solve for $m$:</p>\n<p>$$m=-19.3+24.42=5.12\\simeq5.1 .$$</p>",
+       "why": "<p>The flux falls as $1/d^2$ and magnitudes are $-2.5\\log_{10}$ of the flux. So the distance enters as $2.5\\times2=5$ times the logarithm. Type Ia supernovae have nearly the same peak luminosity. If you measure $m$, the same formula gives the distance.</p>",
+       "lost": "Leaving the distance in kpc. Then $m$ is wrong by 15 magnitudes.",
+       "check": "The event is farther away than 10 pc, so $m$ must be larger than $M$. A value of 5.1 is just visible to the naked eye (limit about 6).",
+       "fa": [
+        "m"
+       ]
+      },
+      {
+       "id": "b",
+       "pts": 2,
+       "q": "How bright would the supernovae appear relative to our closest star, Proxima Centauri, which has an apparent magnitude $m=11$? Make this comparison as a flux ratio.",
+       "plan": "Take the magnitude difference, divide by 2.5, and raise 10 to this power.",
+       "hints": [
+        "Which of the two objects is brighter?",
+        "$m_1-m_2=2.5\\log_{10}(F_2/F_1)$."
+       ],
+       "solution": "<p>Let SN be the supernova and PC Proxima Centauri. The object with the larger magnitude is fainter, so</p>\n<p>$$m_{\\rm PC}-m_{\\rm SN}=2.5\\log_{10}\\frac{F_{\\rm SN}}{F_{\\rm PC}} .$$</p>\n<p>The left side is $11-5.12=5.88$. Divide by 2.5 and take the power of ten:</p>\n<p>$$\\frac{F_{\\rm SN}}{F_{\\rm PC}}=10^{5.88/2.5}=10^{2.353}\\simeq225 .$$</p>\n<p>The supernova looks about 225 times brighter than Proxima Centauri, although it is more than 500 000 times farther away.</p>",
+       "why": "<p>Five magnitudes are exactly a factor 100. This defines the scale and explains the 2.5. Only the difference of magnitudes matters, so you never need the flux itself.</p>",
+       "lost": "Turning the sign around and getting 1/225. Smaller magnitude means brighter.",
+       "check": "5.88 magnitudes are a bit more than 5, so the ratio must be somewhat above 100.",
+       "fa": [
+        "R"
+       ]
+      }
+     ],
+     "read": [
+      "astro-light-L2"
+     ],
+     "script": "Choudhuri §1.4, pp. 8-9 (eqs. 1.7-1.8)",
+     "twins": [
+      "astro-ex-hs25q1",
+      "astro-book-1-2",
+      "astro-book-3-6"
+     ]
+    }
+   }
+  },
+  {
+   "room": "photometry-radiation",
+   "enc": {
+    "type": "boss",
+    "xp": 120,
+    "id": "astro-ex-ss24q2",
+    "title": "CMB: Rayleigh-Jeans limit, bolometer power, fluctuations (HS24 summer Q2)",
+    "source": {
+     "file": "materials/astrophysics/old-exams/Astro_I_2024_Summer_Session_with_Solutions.pdf",
+     "where": "HS24 summer: Open Question 2 [12 points]"
+    },
+    "paper": "HS24S",
+    "q": 2,
+    "points": 12,
+    "minutes": 24,
+    "instructions": "Solve on paper under the timer with your notes and a calculator, then enter the final numbers. Derivations and words are graded by you against the key points.",
+    "statement": [
+     "The cosmic microwave background is observed as a near perfect blackbody spectrum with temperature, $T_{\\rm CMB}=2.725$ K.",
+     "(a) (3 points) Starting from the blackbody spectrum, $B_\\nu(T)=\\frac{2h}{c^2}\\frac{\\nu^3}{e^{h\\nu/k_BT}-1}$, and by expanding the exponential term in the denominator to linear order, derive the Rayleigh-Jeans (RJ) limit for $h\\nu\\ll k_BT$, $B_{\\nu,{\\rm RJ}}(T)=\\frac{2k_BT}{c^2}\\nu^2$. For the CMB spectrum this holds when $h\\nu\\ll h\\nu_{\\rm RJ}=k_BT_{\\rm CMB}$. What is this upper limit $\\nu_{\\rm RJ}$ in GHz?",
+     "(b) (5 points) A CMB telescope is making a low frequency bolometric measurement of the CMB in the K-band from 18–27 GHz. Calculate the power from the CMB deposited on the telescope's sensor in units of pW $=10^{-12}$ W. Assume the telescope is uniformly sensitive to signals across this entire band, that the RJ limit holds and that the telescope collects radiation over an area of 3 m$^2$ from a patch of sky of 0.5 deg$^2$ at normal incidence to it.",
+     "(c) (4 points) The CMB is not perfectly uniform across the sky and its fluctuations can provide a wealth of cosmological information. It is more convenient to record these fluctuations as their small inferred temperature deviations around the CMB blackbody than in units of intensity. An intensity fluctuation $\\delta I_\\nu=0.05$ MJy/sr around the fiducial CMB spectrum is observed at 100 GHz. Using the definition of these fluctuation units, $\\delta I_\\nu=\\left.\\frac{dB_\\nu(T)}{dT}\\right|_{T=T_{\\rm CMB}}\\cdot\\delta T_{\\rm CMB}$, compute the equivalent temperature fluctuation $\\delta T_{\\rm CMB}$ in units of $\\mu$K. Note that 1 Jy $=10^{-26}$ W m$^{-2}$ Hz$^{-1}$ and that you may not assume the RJ limit holds here."
+    ],
+    "finalAnswers": [
+     {
+      "id": "nu",
+      "prompt": "(a) $\\nu_{\\rm RJ}$ in GHz.",
+      "answer": "kB*2.725/h/1e9",
+      "vars": {},
+      "tol": 0.02
+     },
+     {
+      "id": "P",
+      "prompt": "(b) Power in pW.",
+      "answer": "2*kB*2.725/c**2*((27e9)**3-(18e9)**3)/3*3*0.5*(pi/180)**2*1e12",
+      "vars": {},
+      "tol": 0.03
+     },
+     {
+      "id": "dT",
+      "prompt": "(c) $\\delta T_{\\rm CMB}$ in $\\mu$K.",
+      "answer": "0.05e6*1e-26*c**2*2.725/(2*h*(1e11)**3)*(exp(h*1e11/(kB*2.725))-1)**2/(h*1e11/(kB*2.725)*exp(h*1e11/(kB*2.725)))*1e6",
+      "vars": {},
+      "tol": 0.03
+     }
+    ],
+    "keyPoints": [
+     "(a) $e^x-1\\simeq x$ with $x=h\\nu/k_BT$ gives $2k_BT\\nu^2/c^2$. $\\nu_{\\rm RJ}=k_BT/h\\simeq57$ GHz.",
+     "(b) $P=\\int B_\\nu\\,d\\nu\\int dA\\int d\\Omega=\\frac{2k_BT}{c^2}\\cdot\\frac{\\nu_2^3-\\nu_1^3}{3}\\cdot A\\,\\Omega$, with $\\Omega=0.5(\\pi/180)^2$ sr.",
+     "(b) $P=1.77$ pW. The official key prints 2.5 pW because of an arithmetic error.",
+     "(c) $\\frac{dB_\\nu}{dT}=\\frac{2h\\nu^3}{c^2T}\\frac{xe^x}{(e^x-1)^2}$ with $x=1.76$, so $\\delta T\\simeq210\\ \\mu$K."
+    ],
+    "sol": {
+     "topic": "cmb",
+     "intro": "<p>The cosmic microwave background is observed as a near perfect blackbody spectrum with temperature, $T_{\\rm CMB}=2.725$ K.</p>",
+     "idea": "Everything comes from the Planck function: its low-frequency limit in (a), its integral over band, area and solid angle in (b), and its slope in temperature in (c).",
+     "parts": [
+      {
+       "id": "a",
+       "pts": 3,
+       "q": "Starting from the blackbody spectrum, $B_\\nu(T)=\\frac{2h}{c^2}\\frac{\\nu^3}{e^{h\\nu/k_BT}-1}$, and by expanding the exponential term in the denominator to linear order, derive the Rayleigh-Jeans (RJ) limit for $h\\nu\\ll k_BT$, $B_{\\nu,{\\rm RJ}}(T)=\\frac{2k_BT}{c^2}\\nu^2$. For the CMB spectrum this holds when $h\\nu\\ll h\\nu_{\\rm RJ}=k_BT_{\\rm CMB}$. What is this upper limit $\\nu_{\\rm RJ}$ in GHz?",
+       "plan": "Name the exponent $x$, use $e^x\\simeq1+x$, and cancel. Then set $h\\nu=k_BT$ for the limit.",
+       "hints": [
+        "Which quantity is small when $h\\nu\\ll k_BT$?",
+        "$e^x=1+x+\\dots$ for small $x=h\\nu/k_BT$."
+       ],
+       "solution": "<p><b>Expansion.</b> Define $x=h\\nu/k_BT$. For $h\\nu\\ll k_BT$ we have $x\\ll1$ and $e^x\\simeq1+x$. The 1 cancels in the denominator:</p>\n<p>$$e^{h\\nu/k_BT}-1\\simeq1+\\frac{h\\nu}{k_BT}-1=\\frac{h\\nu}{k_BT} .$$</p>\n<p>Insert this into the Planck function. Dividing by a fraction means multiplying by its inverse:</p>\n<p>$$B_\\nu\\simeq\\frac{2h\\nu^3}{c^2}\\cdot\\frac{k_BT}{h\\nu}=\\frac{2k_BT}{c^2}\\,\\nu^2 .$$</p>\n<p><b>Limit.</b> $h\\nu_{\\rm RJ}=k_BT_{\\rm CMB}$ gives</p>\n<p>$$\\begin{aligned}\\nu_{\\rm RJ}&=\\frac{k_BT_{\\rm CMB}}{h}=\\frac{1.381\\times10^{-23}\\times2.725}{6.626\\times10^{-34}}\\ {\\rm Hz}\\\\&=5.68\\times10^{10}\\ {\\rm Hz}\\simeq57\\ {\\rm GHz}.\\end{aligned}$$</p>",
+       "why": "<p>Planck's constant cancels. The RJ limit is the classical result: each mode of the radiation carries the energy $k_BT$. It works when a photon is much cheaper than the thermal energy.</p>",
+       "lost": "Keeping only $e^x\\simeq1$. Then the denominator is zero. You need the linear term.",
+       "check": "The result is proportional to $T$ and contains no $h$.",
+       "fa": [
+        "nu"
+       ]
+      },
+      {
+       "id": "b",
+       "pts": 5,
+       "q": "A CMB telescope is making a low frequency bolometric measurement of the CMB in the K-band from 18–27 GHz. Calculate the power from the CMB deposited on the telescope's sensor in units of pW $=10^{-12}$ W. Assume the telescope is uniformly sensitive to signals across this entire band, that the RJ limit holds and that the telescope collects radiation over an area of 3 m$^2$ from a patch of sky of 0.5 deg$^2$ at normal incidence to it.",
+       "plan": "Energy is intensity times area, solid angle, bandwidth and time. Integrate $\\nu^2$ over the band and convert the solid angle to steradian.",
+       "hints": [
+        "What does the unit of $B_\\nu$, W m$^{-2}$ Hz$^{-1}$ sr$^{-1}$, tell you to multiply with?",
+        "$P=A\\,\\Omega\\int_{\\nu_1}^{\\nu_2}B_{\\nu,{\\rm RJ}}\\,d\\nu$.",
+        "$\\int\\nu^2d\\nu=(\\nu_2^3-\\nu_1^3)/3$ and 1 deg$^2=(\\pi/180)^2$ sr."
+       ],
+       "solution": "<p><b>Set-up.</b> Specific intensity is energy per time, area, solid angle and frequency. At normal incidence $\\cos\\theta=1$, so $dE=B_\\nu\\,d\\nu\\,dA\\,d\\Omega\\,dt$. The intensity is the same over the area $A$ and the small patch $\\Omega$:</p>\n<p>$$P=\\frac{dE}{dt}=A\\,\\Omega\\int_{\\nu_1}^{\\nu_2}\\frac{2k_BT}{c^2}\\,\\nu^2\\,d\\nu .$$</p>\n<p><b>Frequency integral.</b> With $\\nu_1=18$ GHz and $\\nu_2=27$ GHz:</p>\n<p>$$\\begin{aligned}\\int\\nu^2d\\nu&=\\frac{\\nu_2^3-\\nu_1^3}{3}=\\frac{19683-5832}{3}\\times10^{27}\\\\&=4.617\\times10^{30}\\ {\\rm Hz}^3 .\\end{aligned}$$</p>\n<p><b>Solid angle.</b> $\\Omega=0.5\\times(\\pi/180)^2=1.523\\times10^{-4}$ sr.</p>\n<p><b>Prefactor.</b> $2k_BT/c^2=8.372\\times10^{-40}$ in SI units.</p>\n<p><b>Product.</b></p>\n<p>$$\\begin{aligned}P&=8.372\\times10^{-40}\\times4.617\\times10^{30}\\\\&\\quad\\times3\\times1.523\\times10^{-4}\\ {\\rm W}\\\\&=1.77\\times10^{-12}\\ {\\rm W}=1.77\\ {\\rm pW}.\\end{aligned}$$</p>\n<p>The official key writes the same formula but prints 2.5 pW. You get that number if you forget to subtract $18^3$.</p>",
+       "why": "<p>At 18 to 27 GHz, $x$ is 0.3 to 0.5, so the RJ limit is only a fair approximation. The full Planck function gives 1.43 pW, about 20 % less. The question tells you to use RJ.</p>",
+       "lost": "Leaving the solid angle in square degrees, converting with $\\pi/180$ only once, or cubing the bandwidth: $(27-18)^3$ is not $27^3-18^3$.",
+       "check": "Rough check: $B_\\nu$ at the middle, 22.5 GHz, times 9 GHz, 3 m$^2$ and $\\Omega$ gives 1.74 pW.",
+       "fa": [
+        "P"
+       ]
+      },
+      {
+       "id": "c",
+       "pts": 4,
+       "q": "The CMB is not perfectly uniform across the sky and its fluctuations can provide a wealth of cosmological information. It is more convenient to record these fluctuations as their small inferred temperature deviations around the CMB blackbody than in units of intensity. An intensity fluctuation $\\delta I_\\nu=0.05$ MJy/sr around the fiducial CMB spectrum is observed at 100 GHz. Using the definition of these fluctuation units, $\\delta I_\\nu=\\left.\\frac{dB_\\nu(T)}{dT}\\right|_{T=T_{\\rm CMB}}\\cdot\\delta T_{\\rm CMB}$, compute the equivalent temperature fluctuation $\\delta T_{\\rm CMB}$ in units of $\\mu$K. Note that 1 Jy $=10^{-26}$ W m$^{-2}$ Hz$^{-1}$ and that you may not assume the RJ limit holds here.",
+       "plan": "Differentiate the Planck function with the chain rule, write it with $x=h\\nu/k_BT$, and divide the intensity fluctuation by it.",
+       "hints": [
+        "How do you get $\\delta T$ from a known $\\delta I$ and a known slope?",
+        "$T$ sits only in $x=h\\nu/k_BT$, and $dx/dT=-x/T$.",
+        "$\\dfrac{dB_\\nu}{dT}=\\dfrac{2h\\nu^3}{c^2T}\\,\\dfrac{xe^x}{(e^x-1)^2}$."
+       ],
+       "solution": "<p><b>Derivative.</b> Write $B_\\nu=\\frac{2h\\nu^3}{c^2}(e^x-1)^{-1}$ with $x=h\\nu/k_BT$. The frequency is fixed. The chain rule needs two pieces:</p>\n<p>$$\\frac{d}{dx}(e^x-1)^{-1}=-\\frac{e^x}{(e^x-1)^2},\\qquad\\frac{dx}{dT}=-\\frac xT .$$</p>\n<p>The product of the two minus signs is plus:</p>\n<p>$$\\frac{dB_\\nu}{dT}=\\frac{2h\\nu^3}{c^2T}\\,\\frac{xe^x}{(e^x-1)^2} .$$</p>\n<p><b>Solve for the fluctuation.</b></p>\n<p>$$\\delta T=\\delta I_\\nu\\,\\frac{c^2T}{2h\\nu^3}\\,\\frac{(e^x-1)^2}{xe^x} .$$</p>\n<p><b>Numbers.</b></p>\n<ul><li>$x=h\\nu/k_BT=1.76$ at 100 GHz, so $e^x=5.82$ and $\\frac{(e^x-1)^2}{xe^x}=2.27$.</li><li>$\\delta I_\\nu=0.05\\times10^6\\times10^{-26}=5\\times10^{-22}$ W m$^{-2}$ Hz$^{-1}$ sr$^{-1}$.</li><li>$\\frac{c^2T}{2h\\nu^3}=1.848\\times10^{17}$ in SI units.</li></ul>\n<p>$$\\begin{aligned}\\delta T&=5\\times10^{-22}\\times1.848\\times10^{17}\\times2.27\\ {\\rm K}\\\\&=2.1\\times10^{-4}\\ {\\rm K}=210\\ \\mu{\\rm K}.\\end{aligned}$$</p>",
+       "why": "<p>For small changes a function is replaced by its slope: $\\delta I=(dB/dT)\\,\\delta T$. The advantage of temperature units is that a CMB fluctuation has the same $\\delta T$ at every frequency, while $\\delta I$ changes. That helps to separate the CMB from dust.</p>",
+       "lost": "Using the RJ slope $2k_B\\nu^2/c^2$. It gives 163 $\\mu$K, which is too small, because $x=1.76$ is not small. Also do not lose the factor $10^6$ of MJy.",
+       "check": "For $x\\to0$ the factor $(e^x-1)^2/(xe^x)$ goes to $x$ and the RJ slope comes back. Real fluctuations are of order 100 $\\mu$K.",
+       "fa": [
+        "dT"
+       ]
+      }
+     ],
+     "note": "The official key of (b) prints 2.5 pW. Its own formula gives 1.77 pW. The printed number results if the lower limit of the frequency integral is dropped. In (a) the text of the key shows 1 - x in the expansion, the correct sign is 1 + x.",
+     "read": [
+      "astro-light-L3",
+      "astro-rt-L1",
+      "astro-early-L5"
+     ],
+     "script": "Choudhuri §2.2.1, pp. 23-25 (specific intensity, flux); §10.5, pp. 315-316 (CMB spectrum)",
+     "twins": [
+      "astro-light-b1",
+      "astro-ex-pr25q1",
+      "astro-book-2-1"
+     ]
+    }
+   }
+  },
+  {
+   "room": "expanding-universe",
+   "enc": {
+    "type": "boss",
+    "xp": 110,
+    "id": "astro-ex-ss24q7",
+    "title": "Flat universe with equation of state w (HS24 summer Q7)",
+    "source": {
+     "file": "materials/astrophysics/old-exams/Astro_I_2024_Summer_Session_with_Solutions.pdf",
+     "where": "HS24 summer: Open Question 7 [11 points]"
+    },
+    "paper": "HS24S",
+    "q": 7,
+    "points": 11,
+    "minutes": 22,
+    "instructions": "Solve on paper under the timer with your notes and a calculator, then enter the final numbers. Derivations and words are graded by you against the key points.",
+    "statement": [
+     "Let us consider a flat homogeneous and isotropic universe filled with a general fluid with a density which scales as $\\rho(a)=\\rho_0\\left(\\frac{a_0}{a}\\right)^{3(1+w)}$ where $a$ is the scale factor, $w$ is the equation of state parameter assumed to be constant and greater than $-1$, and the subscripts 0 denote today's values.",
+     "(a) (2 points) Starting from the general form of the Friedmann equation, $\\left(\\frac{\\dot a}{a}\\right)^2=\\frac{8\\pi G}{3}\\rho-\\frac{kc^2}{a^2}$, derive a differential equation for $a(t)$ for the case stated above.",
+     "(b) (6 points) By integrating the equation from part (a), show that the solution scales as a power law $a(t)\\propto t^\\alpha$ and find an explicit expression for the exponent $\\alpha$. Hint: collect the factors which depend on the scale factor $a$ (including the differential $da$) on the left hand side and the others (including $dt$) on the right hand side of the equation, then integrate both sides from $a'=0$ to $a$, and from $t'=0$ to $t$ respectively.",
+     "(c) (3 points) What values of $w$ correspond to non-relativistic matter ($\\rho\\propto a^{-3}$) and radiation ($\\rho\\propto a^{-4}$)? What does the scaling solution for $a(t)$ from (b) reduce to in these special cases?"
+    ],
+    "finalAnswers": [
+     {
+      "id": "al",
+      "prompt": "(b) Check of your formula: $\\alpha$ for $w=-\\frac12$.",
+      "answer": "2/(3*(1-0.5))",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "am",
+      "prompt": "(c) $\\alpha$ for non-relativistic matter.",
+      "answer": "2/3",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "wr",
+      "prompt": "(c) $w$ for radiation.",
+      "answer": "1/3",
+      "vars": {},
+      "tol": 0.01
+     }
+    ],
+    "keyPoints": [
+     "(a) $k=0$: $\\frac{da}{dt}=\\sqrt{\\frac{8\\pi G\\rho_0a_0^{3(1+w)}}{3}}\\;a^{-(1+3w)/2}$.",
+     "(b) Separate: $a^{(1+3w)/2}da=C\\,dt$. Integrate: $\\frac{2}{3(1+w)}a^{3(1+w)/2}=Ct$.",
+     "(b) $\\alpha=\\frac{2}{3(1+w)}$.",
+     "(c) Matter: $w=0$, $a\\propto t^{2/3}$. Radiation: $w=\\frac13$, $a\\propto t^{1/2}$."
+    ],
+    "sol": {
+     "topic": "friedmann",
+     "intro": "<p>Let us consider a flat homogeneous and isotropic universe filled with a general fluid with a density which scales as $\\rho(a)=\\rho_0\\left(\\frac{a_0}{a}\\right)^{3(1+w)}$ where $a$ is the scale factor, $w$ is the equation of state parameter assumed to be constant and greater than $-1$, and the subscripts 0 denote today's values.</p>",
+     "idea": "A flat universe has no curvature term, so the Friedmann equation contains only $a$ and $t$. Separate the two variables, integrate each side from the Big Bang, and read off the power.",
+     "parts": [
+      {
+       "id": "a",
+       "pts": 2,
+       "q": "Starting from the general form of the Friedmann equation, $\\left(\\frac{\\dot a}{a}\\right)^2=\\frac{8\\pi G}{3}\\rho-\\frac{kc^2}{a^2}$, derive a differential equation for $a(t)$ for the case stated above.",
+       "plan": "Set $k=0$, insert $\\rho(a)$, take the square root and multiply by $a$.",
+       "hints": [
+        "What is $k$ for a flat universe?",
+        "Collect all powers of $a$: one from multiplying by $a$, and $-\\frac32(1+w)$ from the root of the density."
+       ],
+       "solution": "<p>Flat means $k=0$, so the curvature term vanishes. Insert the given density:</p>\n<p>$$\\left(\\frac{\\dot a}{a}\\right)^2=\\frac{8\\pi G}{3}\\,\\rho_0\\,a_0^{3(1+w)}\\,a^{-3(1+w)} .$$</p>\n<p>All constants go into one symbol:</p>\n<p>$$C=\\sqrt{\\frac{8\\pi G\\rho_0\\,a_0^{3(1+w)}}{3}} .$$</p>\n<p>Take the positive root, because the universe expands. Then multiply by $a$. The power of $a$ becomes $1-\\frac32(1+w)=-\\frac12(1+3w)$:</p>\n<p>$$\\frac{da}{dt}=C\\,a^{-(1+3w)/2} .$$</p>",
+       "why": "<p>The Friedmann equation needs one more input: how the density changes when space grows. This is what $w$ describes. Once $\\rho(a)$ is known, the expansion history follows from one first-order equation.</p>",
+       "lost": "An error in the exponent when you multiply by $a$. Write $1=\\frac22$ and add the exponents slowly.",
+       "check": "For $w=0$: $\\dot a\\propto a^{-1/2}$. A matter universe slows down as it grows.",
+       "fa": []
+      },
+      {
+       "id": "b",
+       "pts": 6,
+       "q": "By integrating the equation from part (a), show that the solution scales as a power law $a(t)\\propto t^\\alpha$ and find an explicit expression for the exponent $\\alpha$. Hint: collect the factors which depend on the scale factor $a$ (including the differential $da$) on the left hand side and the others (including $dt$) on the right hand side of the equation, then integrate both sides from $a'=0$ to $a$, and from $t'=0$ to $t$ respectively.",
+       "plan": "Bring all $a$ to the left and $dt$ to the right, integrate both sides from zero, and solve for $a$.",
+       "hints": [
+        "How do you solve an equation in which $\\dot a$ depends only on $a$?",
+        "Separate: $a^{(1+3w)/2}\\,da=C\\,dt$.",
+        "$\\frac12(1+3w)+1=\\frac32(1+w)$."
+       ],
+       "solution": "<p><b>Separate.</b> Multiply the result of (a) by $a^{(1+3w)/2}$ and by $dt$:</p>\n<p>$$a^{(1+3w)/2}\\,da=C\\,dt .$$</p>\n<p><b>Integrate.</b> The universe starts with $a=0$ at $t=0$. The primes mark the integration variables:</p>\n<p>$$\\int_0^a a'^{(1+3w)/2}\\,da'=C\\int_0^t dt' .$$</p>\n<p>Use the power rule $\\int x^pdx=x^{p+1}/(p+1)$ with $p+1=\\frac12(1+3w)+1=\\frac32(1+w)$. The assumption $w\\gt-1$ makes this number positive, so the lower limit gives zero:</p>\n<p>$$\\frac{a^{\\frac32(1+w)}}{\\frac32(1+w)}=C\\,t .$$</p>\n<p><b>Solve for $a$.</b> Multiply by $\\frac32(1+w)$ and raise both sides to the power $\\frac{2}{3(1+w)}$:</p>\n<p>$$a(t)=\\left[\\tfrac32(1+w)\\,C\\,t\\right]^{\\frac{2}{3(1+w)}} .$$</p>\n<p>The bracket contains $t$ only as a factor. So $a\\propto t^\\alpha$ with</p>\n<p>$$\\alpha=\\frac{2}{3(1+w)} .$$</p>\n<p><b>Check value.</b> $w=-\\frac12$ gives $\\alpha=\\frac{2}{3\\cdot\\frac12}=\\frac43$.</p>",
+       "why": "<p>The exponent tells you whether the expansion slows down or speeds up. For $\\alpha\\lt1$ it slows down. For $\\alpha\\gt1$ it accelerates, which needs $w\\lt-\\frac13$. For $w=-1$ the method fails, because $\\rho$ is constant. Then $\\dot a\\propto a$ and the growth is exponential. Also $H=\\dot a/a=\\alpha/t$, so the age is $\\alpha/H_0$.</p>",
+       "lost": "Forgetting the $+1$ of the power rule, or forgetting to invert the exponent when solving for $a$.",
+       "check": "Insert $a\\propto t^\\alpha$ into (a): the powers of $t$ must agree, $\\alpha-1=-\\frac12(1+3w)\\alpha$. This gives the same $\\alpha$.",
+       "fa": [
+        "al"
+       ]
+      },
+      {
+       "id": "c",
+       "pts": 3,
+       "q": "What values of $w$ correspond to non-relativistic matter ($\\rho\\propto a^{-3}$) and radiation ($\\rho\\propto a^{-4}$)? What does the scaling solution for $a(t)$ from (b) reduce to in these special cases?",
+       "plan": "Compare $3(1+w)$ with 3 and with 4, then put each $w$ into $\\alpha$.",
+       "hints": [
+        "Which power of $a$ does the density have for a given $w$?",
+        "Solve $3(1+w)=3$ and $3(1+w)=4$."
+       ],
+       "solution": "<p>The density scales as $\\rho\\propto a^{-3(1+w)}$.</p>\n<p><b>Matter.</b> $3(1+w)=3$ gives $w=0$. Then $\\alpha=\\frac{2}{3}$:</p>\n<p>$$a\\propto t^{2/3} .$$</p>\n<p><b>Radiation.</b> $3(1+w)=4$ gives $1+w=\\frac43$, so $w=\\frac13$. Then $\\alpha=\\frac{2}{3\\cdot4/3}=\\frac12$:</p>\n<p>$$a\\propto t^{1/2} .$$</p>\n<p>Both agree with the known solutions of the Friedmann equation for a flat matter universe and a flat radiation universe.</p>",
+       "why": "<p>$w$ is pressure divided by energy density, $P=w\\rho c^2$. Cold matter has almost no pressure. Radiation has one third. Matter is diluted by the volume $a^3$. Radiation loses another factor $a$, because each photon is redshifted.</p>",
+       "lost": "Swapping the two exponents. Radiation has the smaller one, $\\frac12$.",
+       "check": "More pressure means stronger deceleration, so $\\alpha$ must be smaller for radiation than for matter.",
+       "fa": [
+        "am",
+        "wr"
+       ]
+      }
+     ],
+     "read": [
+      "astro-cosmo-L3",
+      "astro-cosmo-L4"
+     ],
+     "script": "Choudhuri §10.4, pp. 308-311 (eq. 10.27); §10.5, p. 313 (eqs. 10.36-10.40); §10.6-10.7, pp. 317-323",
+     "twins": [
+      "astro-ex-pr25q7",
+      "astro-cosmo-b1",
+      "astro-cosmo-b2",
+      "astro-book-10-4"
+     ]
+    }
+   }
+  }
+ ],
+ "sol": {
+  "astro-forge-b2": {
+   "topic": "hydrostatic",
+   "intro": "<p>Consider a hypothetical star of radius $R$ with density $\\rho$ that is constant, independent of radial distance $r$ from the centre. The star is composed of a classical, non-relativistic, ideal gas of fully ionized hydrogen.</p>",
+   "idea": "Gravity and pressure balance in every layer. With a constant density the enclosed mass is known, so the force balance becomes one simple integral for $P(r)$. The gas law then turns pressure into temperature, and the temperature decides where the nuclear fire burns.",
+   "parts": [
+    {
+     "id": "a",
+     "pts": 4,
+     "q": "Using the hydrostatic equilibrium equation with the boundary condition $P(R)=0$, show that the pressure profile is $P(r)=\\frac{2\\pi}{3}G\\rho^2(R^2-r^2)$. Hint: integrate from $r$ to $R$.",
+     "plan": "Write the mass inside $r$, put it into $dP/dr=-GM_r\\rho/r^2$, and integrate from $r$ out to the surface, where the pressure is known to be zero.",
+     "hints": [
+      "Which mass pulls on a layer at radius $r$: the whole star, or only the part below the layer?",
+      "Use $M_r=\\frac43\\pi r^3\\rho$ in the hydrostatic equation and integrate from $r$ to $R$ with a new name $r'$ for the integration variable.",
+      "$\\dfrac{dP}{dr}=-\\dfrac{4\\pi}{3}G\\rho^2\\,r$. Only $r$ is left to integrate."
+     ],
+     "solution": "<p><b>Step 1: the mass that pulls.</b> A layer at radius $r$ feels only the mass inside the sphere of radius $r$. We call it $M_r$. The density is the same everywhere, so $M_r$ is volume times density:</p>\n<p>$$M_r=\\frac{4\\pi}{3}r^3\\rho .$$</p>\n<p><b>Step 2: insert it into hydrostatic equilibrium.</b></p>\n<p>$$\\begin{aligned}\\frac{dP}{dr}&=-\\frac{GM_r\\rho}{r^2}=-\\frac{G\\rho}{r^2}\\cdot\\frac{4\\pi}{3}r^3\\rho\\\\&=-\\frac{4\\pi}{3}G\\rho^2\\,r .\\end{aligned}$$</p>\n<p>Two powers of $r$ cancelled. The constant in front does not depend on $r$.</p>\n<p><b>Step 3: integrate from $r$ to $R$.</b> Here $r$ is a fixed radius, the one where we want to know the pressure. The variable that runs from $r$ to $R$ needs another name, so we call it $r'$. The left side is the integral of a derivative, which is the difference of the end values:</p>\n<p>$$\\int_r^R\\frac{dP}{dr'}\\,dr'=P(R)-P(r).$$</p>\n<p>The right side is</p>\n<p>$$\\begin{aligned}-\\frac{4\\pi}{3}G\\rho^2\\int_r^R r'\\,dr'&=-\\frac{4\\pi}{3}G\\rho^2\\left[\\frac{r'^2}{2}\\right]_r^R\\\\&=-\\frac{2\\pi}{3}G\\rho^2\\,(R^2-r^2).\\end{aligned}$$</p>\n<p><b>Step 4: use the boundary condition.</b> At the surface $P(R)=0$, so the left side is $-P(r)$. Both sides have a minus sign, which cancels:</p>\n<p>$$P(r)=\\frac{2\\pi}{3}G\\rho^2\\,(R^2-r^2).$$</p>\n<p><b>Numbers for the answer box.</b> The central pressure is the value at $r=0$: $P(0)=\\frac{2\\pi}{3}G\\rho^2R^2$. With $\\rho=1410$ kg m$^{-3}$ and $R=6.957\\times10^8$ m this is $2.094\\times6.674\\times10^{-11}\\times1.988\\times10^{6}\\times4.840\\times10^{17}=1.35\\times10^{14}$ Pa.</p>",
+     "why": "<p>Pressure at radius $r$ has to carry the weight of everything above $r$. That is why the natural integral runs from $r$ to the surface: we add up the weight of all the layers on top. The surface is the one place where we know the pressure without calculating, because nothing lies above it. The same move (force balance, then integrate from the place where the value is known) gives the density of an atmosphere, the pressure in an ocean, and the structure of white dwarfs.</p>",
+     "lost": "Using the total mass $M$ instead of $M_r$. Or integrating from $0$ to $r$ and forgetting the unknown constant $P(0)$. Both lose the key step.",
+     "check": "$P$ is zero at $r=R$, positive inside, and largest at the centre. Units: $G\\rho^2R^2$ is N m$^2$ kg$^{-2}\\cdot$ kg$^2$ m$^{-6}\\cdot$ m$^2$ = N m$^{-2}$.",
+     "fa": [
+      "Pc"
+     ]
+    },
+    {
+     "id": "b",
+     "pts": 4,
+     "q": "Using the equation of state, find the temperature profile $T(r)$.",
+     "plan": "Write the ideal gas law for ionized hydrogen, where each hydrogen atom gives two particles, and solve it for $T$.",
+     "hints": [
+      "How many free particles does one hydrogen atom give when it is fully ionized?",
+      "Ideal gas: $P=nk_BT$ with $n$ the number of all particles per volume.",
+      "$n=2\\rho/m_H$, because one proton and one electron share the mass $m_H$."
+     ],
+     "solution": "<p><b>Step 1: count the particles.</b> A volume with mass density $\\rho$ contains $\\rho/m_H$ hydrogen atoms per unit volume, where $m_H$ is the mass of a hydrogen atom. Each ionized atom gives one proton and one electron. Both are free particles and both make pressure. So the total number density is</p>\n<p>$$n=\\frac{2\\rho}{m_H}.$$</p>\n<p><b>Step 2: equation of state.</b> For a classical ideal gas</p>\n<p>$$P=nk_BT=\\frac{2\\rho}{m_H}k_BT .$$</p>\n<p><b>Step 3: solve for $T$ and insert $P(r)$ from (a).</b></p>\n<p>$$\\begin{aligned}T(r)&=\\frac{m_H}{2\\rho k_B}\\,P(r)\\\\&=\\frac{m_H}{2\\rho k_B}\\cdot\\frac{2\\pi}{3}G\\rho^2(R^2-r^2)\\\\&=\\frac{\\pi}{3}\\,\\frac{m_HG\\rho}{k_B}\\,(R^2-r^2).\\end{aligned}$$</p>\n<p>One factor $\\rho$ and the factor 2 cancelled. The profile has the same shape as the pressure, because the density is constant.</p>\n<p><b>Size.</b> With the mean density and radius of the Sun, $T(0)=5.8\\times10^6$ K. That is the right order of magnitude for a star (the real solar centre has $1.6\\times10^7$ K).</p>",
+     "why": "<p>Hydrostatic equilibrium fixes the pressure without knowing anything about the gas. The gas law is a second, independent statement: it says what temperature the gas must have to produce this pressure. A star is hot inside because its own weight demands the pressure. Nuclear reactions are a consequence of the temperature, not its cause.</p>",
+     "lost": "Writing $P=\\rho k_BT/m_H$ and forgetting the electrons. Then every temperature is too large by a factor 2.",
+     "check": "$T$ must be zero at the surface and of order $10^7$ K in the centre for solar numbers. If you get $10^3$ or $10^{10}$ K, a power of ten is wrong.",
+     "fa": []
+    },
+    {
+     "id": "c",
+     "pts": 4,
+     "q": "Assume that the nuclear energy production rate depends on temperature as $\\epsilon\\propto T^4$. At what radius does $\\epsilon$ decrease to 0.1 of its central value?",
+     "plan": "Take the ratio $\\epsilon(r)/\\epsilon(0)$, so that all constants cancel. Set it to 0.1, take the fourth root, and solve for $r/R$.",
+     "hints": [
+      "You are not given the constant in $\\epsilon\\propto T^4$. Which combination does not need it?",
+      "Form $\\epsilon(r)/\\epsilon(0)=[T(r)/T(0)]^4$ and use (b).",
+      "$\\left(1-\\dfrac{r^2}{R^2}\\right)^4=0.1$. Take the fourth root first."
+     ],
+     "solution": "<p><b>Step 1: a ratio removes the unknown constant.</b> Write $\\epsilon=C\\,T^4$ with an unknown constant $C$. Then</p>\n<p>$$\\frac{\\epsilon(r)}{\\epsilon(0)}=\\left(\\frac{T(r)}{T(0)}\\right)^4 .$$</p>\n<p>In $T(r)/T(0)$ the factor $\\frac{\\pi}{3}m_HG\\rho/k_B$ cancels as well:</p>\n<p>$$\\frac{T(r)}{T(0)}=\\frac{R^2-r^2}{R^2}=1-\\frac{r^2}{R^2}.$$</p>\n<p><b>Step 2: set the ratio to $\\alpha=0.1$.</b></p>\n<p>$$\\left(1-\\frac{r^2}{R^2}\\right)^4=\\alpha .$$</p>\n<p><b>Step 3: solve from the outside in.</b> Fourth root: $1-r^2/R^2=\\alpha^{1/4}$. Bring the 1 over and take the square root:</p>\n<p>$$\\frac rR=\\sqrt{1-\\alpha^{1/4}} .$$</p>\n<p><b>Step 4: numbers.</b> $0.1^{1/4}=\\sqrt{\\sqrt{0.1}}=\\sqrt{0.3162}=0.5623$. Then $1-0.5623=0.4377$ and $\\sqrt{0.4377}=0.66$.</p>\n<p>$$r\\simeq0.66\\,R .$$</p>",
+     "why": "<p>A power law in $T$ sharpens a smooth profile. The temperature at $0.66R$ is still 56 % of the central value, but the energy production is already down to 10 %. Real reactions are steeper still (the pp chain has about $T^4$, the CNO cycle about $T^{16}$ to $T^{20}$), so nuclear burning sits in a small core.</p>",
+     "lost": "Setting $T(r)=0.1\\,T(0)$ instead of $T^4$. Or taking the square root before the fourth root is isolated.",
+     "check": "Insert the answer: $1-0.66^2=0.564$ and $0.564^4=0.10$.",
+     "fa": [
+      "r"
+     ]
+    }
+   ],
+   "read": [
+    "astro-forge-L1",
+    "astro-nuc-L3"
+   ],
+   "script": "Choudhuri §3.2.1, pp. 62-64 (hydrostatic equilibrium, P = 2ρkT/m_H for ionized hydrogen)",
+   "twins": [
+    "astro-forge-b1",
+    "astro-ex-pr25q2",
+    "astro-book-5-4"
+   ]
+  },
+  "astro-nuc-b1": {
+   "topic": "nucleosynthesis",
+   "intro": "",
+   "idea": "One curve explains where nuclear energy comes from. Every reaction that moves nucleons up towards iron releases energy: fusion from the left, fission from the right. Stars use the steep left side.",
+   "parts": [
+    {
+     "id": "i",
+     "pts": 3,
+     "q": "Sketch a rough diagram of the binding energy per nucleon against atomic number, labelling the locations of H, He and Fe.",
+     "plan": "Draw the axes with units, put in four fixed points (H at 0, He at 7, Fe at 8.8, U at 7.6 MeV) and join them with the known shape: steep rise, flat top, slow fall.",
+     "hints": [
+      "What is the binding energy of a single proton?",
+      "Binding energy is the missing mass times $c^2$, divided by the number of nucleons $A$.",
+      "Fixed points: $^1$H 0, $^4$He 7.1, $^{56}$Fe 8.8, $^{235}$U 7.6, all in MeV per nucleon."
+     ],
+     "solution": "<p><b>What is plotted.</b> A nucleus with $Z$ protons and $A-Z$ neutrons weighs less than its free parts. The missing mass, times $c^2$, is the binding energy:</p>\n<p>$$E_B=\\left[Zm_p+(A-Z)m_n-m_{\\rm nuc}\\right]c^2 .$$</p>\n<p>We plot $f=E_B/A$, the binding energy per nucleon. It says how tightly one nucleon is bound on average.</p>\n<p><b>Axes.</b> Vertical: $E_B/A$ in MeV, from 0 to 10. Horizontal: the size of the nucleus. The question says atomic number $Z$. The textbook plots the mass number $A$. The shape is the same, because $A\\approx2Z$ to $2.5Z$. Write on the axis which one you use.</p>\n<p><b>Points to put in.</b></p>\n<table><tr><th>nucleus</th><th>$Z$</th><th>$A$</th><th>$E_B/A$ (MeV)</th></tr><tr><td>$^1$H</td><td>1</td><td>1</td><td>0</td></tr><tr><td>$^2$H</td><td>1</td><td>2</td><td>1.1</td></tr><tr><td>$^4$He</td><td>2</td><td>4</td><td>7.1</td></tr><tr><td>$^{12}$C</td><td>6</td><td>12</td><td>7.7</td></tr><tr><td>$^{56}$Fe</td><td>26</td><td>56</td><td>8.8</td></tr><tr><td>$^{235}$U</td><td>92</td><td>235</td><td>7.6</td></tr></table>\n<p><b>Shape.</b> The curve starts at 0 for hydrogen, because a single proton is bound to nothing. It rises very steeply and has a sharp local peak at $^4$He. Then it rises slowly to a broad maximum at iron. After iron it falls slowly to uranium.</p>\n<p><b>Where the He value comes from.</b> With atomic masses, $2\\times1.007825+2\\times1.008665-4.002603=0.030377$ u. One u is 931.5 MeV, so $E_B=28.3$ MeV and $E_B/A=7.07$ MeV.</p>",
+     "why": "<p>The shape has two causes. The nuclear force has a very short range, so a nucleon is attracted only by its neighbours. In a small nucleus most nucleons sit at the surface and have few neighbours, so small nuclei are weakly bound. The electric repulsion between protons has a long range and grows with $Z^2$, so very large nuclei are weakened again. Iron is the best compromise.</p>\n<p>Choudhuri quotes 6.6 MeV for helium. That number is the energy released per nucleon when four protons become helium (26.7 MeV divided by 4). It is a little smaller than 7.07 MeV, because two protons must first be turned into neutrons, which are heavier.</p>",
+     "lost": "No units or labels on the axes. Or hydrogen drawn at a finite height. Hydrogen sits at exactly zero.",
+     "check": "Is the maximum at iron, and is helium a spike that stands out from its neighbours? Is the right side falling much more gently than the left side rises?",
+     "fa": [
+      "fFe",
+      "fHe"
+     ]
+    },
+    {
+     "id": "ii",
+     "pts": 3,
+     "q": "Indicate on your diagram the general types of nuclear reactions and the region that is important for nuclear energy generation in stars.",
+     "plan": "Draw one arrow towards iron from each side: fusion on the left, fission on the right. Mark the part from H to He as the region used by stars and name the pp chain and the CNO cycle.",
+     "hints": [
+      "In which direction along the curve does a reaction have to go in order to release energy?",
+      "Energy is released when the products are more tightly bound than what you started with, so $E_B/A$ must increase.",
+      "Both arrows point towards iron: fusion from the left, fission from the right."
+     ],
+     "solution": "<p><b>Rule.</b> The energy released is the gain in total binding energy. The number of nucleons stays the same in a reaction. So energy is released exactly when $E_B/A$ goes up. On the sketch this means: move towards iron.</p>\n<p><b>Left of iron: fusion.</b> Two light nuclei join to a heavier one. Draw an arrow from H towards Fe and write \"fusion releases energy\". This works for nuclei lighter than $^{56}$Fe.</p>\n<p><b>Right of iron: fission.</b> A very heavy nucleus such as uranium splits into two nuclei of medium mass. Draw an arrow from U towards Fe and write \"fission releases energy\". This works for nuclei heavier than $^{56}$Fe.</p>\n<p><b>Region for stars.</b> Stars get their energy from fusion, so mark the left part of the plot. The most important step is H to He, by the pp chain (stars like the Sun) and the CNO cycle (hotter, more massive stars). It climbs about 7 MeV per nucleon at once. All later steps together, from He to Fe, give only about 1.7 MeV per nucleon.</p>\n<p><b>End of the road.</b> At iron the curve is flat. Fusion beyond iron costs energy, so a stellar core made of iron has no nuclear fuel left.</p>",
+     "why": "<p>The height of each step tells you how long a star can live on it. Hydrogen burning converts $6.7/939\\approx0.7$ % of the rest mass into energy, which is why main-sequence stars live so long. Helium burning gives about ten times less per kilogram. The same curve explains why reactors use uranium and why massive stars end with a collapsing iron core.</p>",
+     "lost": "Drawing the fission arrow away from iron. Or marking the whole curve as important for stars, without saying that it is the fusion side and without naming H to He.",
+     "check": "Say it in words: products must sit higher on the curve than the starting nuclei. Test this for He to C (7.1 to 7.7, released) and for Fe to U (8.8 to 7.6, costs energy).",
+     "fa": []
+    }
+   ],
+   "ptsEstimated": true,
+   "read": [
+    "astro-nuc-L1",
+    "astro-nuc-L3"
+   ],
+   "script": "Choudhuri §4.1, pp. 91-92 (Fig. 4.1); §4.3, pp. 97-100 (pp chain, CNO cycle)",
+   "twins": [
+    "astro-ex-pr25q3",
+    "astro-book-4-3"
+   ]
+  },
+  "astro-ism-b1": {
+   "topic": "galaxy-structure",
+   "intro": "<p>Suppose that, in our region of the galaxy, the number density $n(L)$ of stars with a particular luminosity $L$ is independent of position.</p>",
+   "idea": "A flux limit is a distance limit. Stars of luminosity $L$ that look brighter than $F_0$ are exactly the stars inside a sphere of radius $r_0=\\sqrt{L/4\\pi F_0}$. Volume goes as $r_0^3$ and $r_0$ goes as $F_0^{-1/2}$, which gives the power $-3/2$.",
+   "parts": [
+    {
+     "id": "a",
+     "pts": 6,
+     "q": "Show that the number of stars with luminosity $L$ observed to have a flux greater than some flux $F_0$ obeys $N(F\\gt F_0)\\propto F_0^{-3/2}$. Hint: $N(F\\gt F_0)$ is proportional to the volume of the sphere centered on us, with a radius at which the flux from a star with luminosity $L$ is $F_0$. Use the relation between luminosity, flux and distance.",
+     "plan": "Turn the flux limit into a maximum distance with $F=L/4\\pi r^2$. Then count the stars in the sphere with this radius.",
+     "hints": [
+      "All these stars have the same luminosity. What must be true about the distance of a star that looks brighter than $F_0$?",
+      "Solve $F=L/(4\\pi r^2)$ for the distance $r_0$ at which the flux is exactly $F_0$.",
+      "$N=n(L)\\cdot\\frac43\\pi r_0^3$ with $r_0=\\left(\\dfrac{L}{4\\pi F_0}\\right)^{1/2}$."
+     ],
+     "solution": "<p><b>Step 1: flux and distance.</b> A star with luminosity $L$ sends its light into all directions. At distance $r$ it is spread over a sphere of area $4\\pi r^2$, so the flux is</p>\n<p>$$F=\\frac{L}{4\\pi r^2}.$$</p>\n<p><b>Step 2: the limiting distance.</b> All stars considered here have the same $L$. Therefore a star looks brighter than $F_0$ exactly when it is closer than the distance $r_0$ where the flux equals $F_0$:</p>\n<p>$$F_0=\\frac{L}{4\\pi r_0^2}\\quad\\Rightarrow\\quad r_0=\\left(\\frac{L}{4\\pi F_0}\\right)^{1/2}.$$</p>\n<p><b>Step 3: count the stars.</b> The condition \"flux greater than $F_0$\" is the same as \"inside a sphere of radius $r_0$ around us\". The number density $n(L)$ does not depend on position, so the number is density times volume:</p>\n<p>$$\\begin{aligned}N(F\\gt F_0)&=n(L)\\,\\frac{4\\pi}{3}r_0^3\\\\&=n(L)\\,\\frac{4\\pi}{3}\\left(\\frac{L}{4\\pi F_0}\\right)^{3/2}.\\end{aligned}$$</p>\n<p><b>Step 4: read off the power.</b> $n(L)$, $L$ and the numbers do not depend on $F_0$. The only place where $F_0$ appears is the bracket, with power $3/2$ in the denominator:</p>\n<p>$$N(F\\gt F_0)\\propto F_0^{-3/2}.$$</p>\n<p><b>Numbers for the answer boxes.</b> If $F_0$ is made 10 times smaller, $N$ grows by $10^{3/2}=31.6$. For a star like the Sun and $F_0=10^{-12}$ W m$^{-2}$: $r_0=\\sqrt{3.828\\times10^{26}/(4\\pi\\times10^{-12})}=5.52\\times10^{18}$ m $=179$ pc.</p>",
+     "why": "<p>The power $-3/2$ is pure geometry: three dimensions of space divided by the two in the inverse-square law. It is called the Euclidean slope. In magnitudes the same law reads $N(m)\\propto10^{0.6m}$, because $F\\propto10^{-0.4m}$ and $0.4\\times1.5=0.6$. It is used for stars, galaxies, quasars and gamma-ray bursts as a test whether the sources fill space uniformly.</p>",
+     "lost": "Writing $N\\propto r_0^3$ and stopping there, without inserting $r_0\\propto F_0^{-1/2}$. Or the wrong direction: a smaller $F_0$ means a larger sphere and more stars.",
+     "check": "Lower the limit by a factor 4. Then $r_0$ doubles and the volume grows by 8, and indeed $4^{3/2}=8$.",
+     "fa": [
+      "x10",
+      "r0"
+     ]
+    },
+    {
+     "id": "b",
+     "pts": 4,
+     "q": "Explain why the same behavior will occur if the stars have a distribution of luminosities.",
+     "plan": "Apply (a) to each small range of luminosity and add up. Every range has the same factor $F_0^{-3/2}$, so the factor can be taken out of the sum.",
+     "hints": [
+      "Take two kinds of stars with luminosities $L_1$ and $L_2$. What is the total number brighter than $F_0$?",
+      "Use (a) for the stars with luminosity between $L$ and $L+dL$ and integrate over $L$.",
+      "The integrand is a function of $L$ times $F_0^{-3/2}$. The flux limit does not depend on $L$, so it comes out of the integral."
+     ],
+     "solution": "<p><b>Notation.</b> Now $n(L)$ has to be read as a distribution. We write $\\frac{dn}{dL}\\,dL$ for the number density of stars whose luminosity lies between $L$ and $L+dL$. This distribution is the same everywhere.</p>\n<p><b>Step 1: one small range of luminosity.</b> The stars in this range all have nearly the same luminosity, so (a) applies to them, with their own radius $r_0(L)$:</p>\n<p>$$dN=\\frac{dn}{dL}\\,dL\\cdot\\frac{4\\pi}{3}\\left(\\frac{L}{4\\pi F_0}\\right)^{3/2}.$$</p>\n<p><b>Step 2: add up all ranges.</b> Integrate over $L$. The flux limit $F_0$ is one fixed number for the whole survey and does not depend on $L$, so it can be taken out of the integral:</p>\n<p>$$\\begin{aligned}N(F\\gt F_0)&=\\int dL\\,\\frac{dn}{dL}\\,\\frac{4\\pi}{3}\\left(\\frac{L}{4\\pi F_0}\\right)^{3/2}\\\\&=F_0^{-3/2}\\cdot\\underbrace{\\frac{1}{3\\sqrt{4\\pi}}\\int dL\\,\\frac{dn}{dL}\\,L^{3/2}}_{\\text{a constant}} .\\end{aligned}$$</p>\n<p>(The numbers in front: $\\frac{4\\pi}{3}(4\\pi)^{-3/2}=\\frac{1}{3\\sqrt{4\\pi}}$.)</p>\n<p><b>Step 3: conclusion.</b> The remaining integral is a number that depends on the kinds of stars, not on $F_0$. So again $N\\propto F_0^{-3/2}$. The mixture of stars changes the height of the curve, not its slope.</p>\n<p><b>The same in one sentence, which is enough for the points:</b> for every luminosity the count is a constant times $F_0^{-3/2}$, and a sum of such terms is again a constant times $F_0^{-3/2}$.</p>",
+     "why": "<p>A power law has no built-in scale. If every class of stars follows the same power, the sum follows it too. The result needs one assumption: the mixture of luminosities must be the same at all distances. Bright stars are still counted out to larger distances than faint ones, because the integral has the weight $L^{3/2}$. That is why a list of the brightest stars in the sky is full of rare, very luminous stars (Malmquist bias).</p>",
+     "lost": "Saying only \"it still holds because density is uniform\". The point is given for the argument that the power of $F_0$ is the same for every $L$ and therefore factors out.",
+     "check": "Test with two classes: $N=(c_1+c_2)F_0^{-3/2}$. The bracket is a constant.",
+     "fa": []
+    },
+    {
+     "id": "c",
+     "pts": 2,
+     "q": "If we observed that the number $N(F\\gt F_0)$ does not grow with decreasing $F_0$ according to the relation in (a), what could be the reason?",
+     "plan": "Go through the assumptions of (a) one by one and ask which of them can fail: uniform density, pure inverse-square law, complete detection.",
+     "hints": [
+      "Which assumptions did you use in (a)?",
+      "Lower $F_0$ means larger distance. What changes at large distances in a real galaxy?"
+     ],
+     "solution": "<p>In (a) we used three assumptions. Each can fail.</p>\n<ol><li><b>Uniform density.</b> $n(L)$ may depend on position. A smaller $F_0$ means that we look farther away. At some distance we reach the edge of the Galaxy, or leave the thin disk. Then there are fewer stars than in a full sphere, and $N$ grows more slowly than $F_0^{-3/2}$.</li><li><b>Pure inverse-square law.</b> Dust between the stars absorbs light (extinction). A distant star then looks fainter than $L/4\\pi r^2$ and drops below the limit. This also makes $N$ grow more slowly.</li><li><b>Every star above the limit is counted.</b> Instruments miss faint stars, or cannot separate stars that lie close together in the sky.</li></ol>\n<p>One of these reasons with one sentence is enough for 2 points. The first is the one the lecturer names first.</p>",
+     "why": "<p>Turning the argument around is how star counts became a tool. The flux at which the counts leave the straight line tells you the distance to the edge of the system. Kapteyn did this around 1920 and concluded that we sit in the middle of a small galaxy. He did not know about dust. The extinction had made the edge look close and equally far in all directions.</p>",
+     "lost": "Giving a reason that concerns only the luminosities. Part (b) has just shown that a spread of luminosities does not change the slope.",
+     "check": "Your reason must act more strongly at large distance, because that is what small $F_0$ probes.",
+     "fa": []
+    }
+   ],
+   "read": [
+    "astro-ism-L2",
+    "astro-ism-L1"
+   ],
+   "script": "Choudhuri §6.1.1, pp. 153-155 (star counts, eqs. 6.1-6.3)",
+   "twins": [
+    "astro-book-6-1",
+    "astro-ex-hs25q1"
+   ]
+  },
+  "astro-dyn-b2": {
+   "topic": "galaxy-structure",
+   "intro": "<p>Let us build a simple model of a spherically symmetric galaxy. Assume that a point mass (a black hole) of mass $M_0=4\\times10^6M_\\odot$ is located at the center of the galaxy ($r=0$) and that the remainder of the mass has a density profile that decays as $r^{-2}$, where $r$ is the radial distance from the galaxy center.</p>",
+   "idea": "Velocities of orbiting stars weigh the mass inside the orbit. Here the inside mass has two parts, a fixed black hole and a smooth part that grows linearly with $r$. Write the enclosed mass, balance gravity against circular motion, and read off the unknown constant.",
+   "parts": [
+    {
+     "id": "a",
+     "pts": 4,
+     "q": "Show that the enclosed mass within a spherical region of radius $r$ can be expressed as $M_r=kr+M_0$, where $k$ is a constant to be determined later.",
+     "plan": "Add the point mass to the integral of the smooth density over spherical shells. The $r^2$ of the shell area cancels the $r^{-2}$ of the density.",
+     "hints": [
+      "What is the mass of a thin spherical shell of radius $r'$ and thickness $dr'$?",
+      "Write the density as $\\rho_s(r)=C/r^2$ and integrate $4\\pi r'^2\\rho_s(r')\\,dr'$ from 0 to $r$.",
+      "$4\\pi\\int_0^r\\dfrac{C}{r'^2}\\,r'^2\\,dr'=4\\pi C\\,r$."
+     ],
+     "solution": "<p><b>Step 1: two contributions.</b> The mass inside radius $r$ is the black hole plus the smooth matter inside $r$:</p>\n<p>$$M_r=M_0+M_r^{s}.$$</p>\n<p>The black hole sits at $r=0$, so it is inside every sphere, however small.</p>\n<p><b>Step 2: write the density with a constant.</b> \"Decays as $r^{-2}$\" means $\\rho_s(r)=C/r^2$ with some constant $C$.</p>\n<p><b>Step 3: integrate over shells.</b> A shell of radius $r'$ and thickness $dr'$ has area $4\\pi r'^2$, so its volume is $4\\pi r'^2dr'$. Here $r'$ runs from 0 to the fixed outer radius $r$:</p>\n<p>$$\\begin{aligned}M_r^{s}&=\\int_0^r4\\pi r'^2\\,\\rho_s(r')\\,dr'\\\\&=\\int_0^r4\\pi r'^2\\,\\frac{C}{r'^2}\\,dr'=4\\pi C\\int_0^rdr'\\\\&=4\\pi C\\,r .\\end{aligned}$$</p>\n<p><b>Step 4: name the constant.</b> With $k=4\\pi C$,</p>\n<p>$$M_r=kr+M_0 .$$</p>",
+     "why": "<p>Every shell of the same thickness has the same mass in an $r^{-2}$ profile, because its area grows exactly as fast as the density falls. So the mass grows linearly and never stops growing. This is the profile behind flat rotation curves and the simplest model of a dark matter halo.</p>",
+     "lost": "Leaving out the shell area $4\\pi r'^2$ and integrating $C/r'^2$ alone. That integral diverges at 0, which is the warning sign.",
+     "check": "For $r\\to0$ only the black hole is left: $M_r\\to M_0$. Units: $k$ is a mass per length.",
+     "fa": []
+    },
+    {
+     "id": "b",
+     "pts": 4,
+     "q": "Assuming circular motion and Newtonian gravity, show that the orbital velocity of a star at radius $r$ is given by $v=\\left[G\\left(k+\\frac{M_0}{r}\\right)\\right]^{1/2}$.",
+     "plan": "Set the centripetal acceleration equal to the gravity of the enclosed mass, insert $M_r$ and divide by $r$.",
+     "hints": [
+      "Which force keeps the star on its circle?",
+      "$\\dfrac{v^2}{r}=\\dfrac{GM_r}{r^2}$ for a spherical mass distribution.",
+      "$v^2=\\dfrac{G(kr+M_0)}{r}$. Divide each term by $r$."
+     ],
+     "solution": "<p><b>Step 1: force balance.</b> For a spherical mass distribution only the mass inside the orbit pulls, and it pulls as if it sat in the centre. A star on a circle of radius $r$ needs the centripetal acceleration $v^2/r$. Gravity provides it:</p>\n<p>$$\\frac{v^2}{r}=\\frac{GM_r}{r^2}\\quad\\Rightarrow\\quad v^2=\\frac{GM_r}{r}.$$</p>\n<p><b>Step 2: insert the mass from (a).</b></p>\n<p>$$v^2=\\frac Gr\\,(kr+M_0)=G\\left(k+\\frac{M_0}{r}\\right).$$</p>\n<p><b>Step 3: take the square root.</b></p>\n<p>$$v=\\left[G\\left(k+\\frac{M_0}{r}\\right)\\right]^{1/2}.$$</p>",
+     "why": "<p>The two terms are two regimes. Close to the centre $M_0/r$ wins and $v\\propto r^{-1/2}$, the Kepler law around a point mass. Far out $k$ wins and $v=\\sqrt{Gk}$ is constant, a flat rotation curve. The change happens where both terms are equal, at $r=M_0/k\\approx5$ pc for the numbers in (c). Seeing the Kepler rise in the centre of a galaxy is how black hole masses are measured.</p>",
+     "lost": "Using the total mass or only $M_0$ instead of $M_r$. Or writing $v^2/r=GM_r/r$, with a missing power of $r$.",
+     "check": "Set $k=0$: you get $v=\\sqrt{GM_0/r}$, the Kepler velocity. Set $M_0=0$: $v$ is constant.",
+     "fa": []
+    },
+    {
+     "id": "c",
+     "pts": 4,
+     "q": "If the orbital velocity is 110 km s$^{-1}$ at 2 pc, determine the value of $k$ in units of $M_\\odot$ pc$^{-1}$.",
+     "plan": "Solve (b) for $k$: $k=v^2/G-M_0/r$. Compute the first term in kg/m, convert it to solar masses per parsec, and subtract the second.",
+     "hints": [
+      "Which two terms do you need, and in which units are they easiest?",
+      "Square the velocity formula and solve for $k$.",
+      "$k=\\dfrac{v^2}{G}-\\dfrac{M_0}{r}$. To go from kg/m to $M_\\odot$/pc multiply by $3.086\\times10^{16}/1.988\\times10^{30}$."
+     ],
+     "solution": "<p><b>Step 1: solve for $k$.</b> Square the result of (b), divide by $G$, and bring $M_0/r$ to the other side:</p>\n<p>$$k=\\frac{v^2}{G}-\\frac{M_0}{r}.$$</p>\n<p><b>Step 2: first term in SI units.</b> $v=1.10\\times10^5$ m/s, so $v^2=1.21\\times10^{10}$ m$^2$ s$^{-2}$ and</p>\n<p>$$\\frac{v^2}{G}=\\frac{1.21\\times10^{10}}{6.674\\times10^{-11}}=1.813\\times10^{20}\\ \\frac{\\rm kg}{\\rm m}.$$</p>\n<p><b>Step 3: convert.</b> One parsec is $3.086\\times10^{16}$ m and one solar mass is $1.988\\times10^{30}$ kg. A mass per metre becomes a mass per parsec by multiplying with the number of metres in a parsec:</p>\n<p>$$\\begin{aligned}\\frac{v^2}{G}&=1.813\\times10^{20}\\times\\frac{3.086\\times10^{16}}{1.988\\times10^{30}}\\ \\frac{M_\\odot}{\\rm pc}\\\\&=2.81\\times10^6\\ \\frac{M_\\odot}{\\rm pc}.\\end{aligned}$$</p>\n<p><b>Step 4: second term.</b> $M_0/r=4\\times10^6M_\\odot/2\\ {\\rm pc}=2.00\\times10^6M_\\odot$/pc.</p>\n<p><b>Step 5: subtract.</b></p>\n<p>$$k=(2.81-2.00)\\times10^6=8.1\\times10^5\\ \\frac{M_\\odot}{\\rm pc}.$$</p>\n<p>The official key rounds on the way and prints $8.2\\times10^5$. Both are accepted.</p>",
+     "why": "<p>At 2 pc the black hole provides 71 % of the gravity and the smooth matter 29 %. The answer is the small difference of two similar numbers, so rounding errors grow. Keep three or four digits until the end.</p>\n<p>A useful number for your sheet: $G=4.30\\times10^{-3}$ pc (km/s)$^2M_\\odot^{-1}$. Then $v^2/G=12100/0.00430=2.81\\times10^6M_\\odot$/pc in one step, without any conversion.</p>",
+     "lost": "Forgetting to convert km/s to m/s (a factor $10^6$ in $v^2$), or dividing by the parsec instead of multiplying.",
+     "check": "Put $k$ back: $G(k+M_0/r)=0.00430\\times2.81\\times10^6=1.21\\times10^4$ (km/s)$^2$, which is $110^2$.",
+     "fa": [
+      "k"
+     ]
+    }
+   ],
+   "note": "The official key rounds v^2/G to 2.82e6 and gets k = 8.2e5 solar masses per pc. Without intermediate rounding it is 8.13e5. Both are inside the tolerance.",
+   "read": [
+    "astro-dyn-L2"
+   ],
+   "script": "Choudhuri §9.2.2, pp. 267-269 (rotation curve, eqs. 9.5-9.7); §6.2, pp. 160-166",
+   "twins": [
+    "astro-exam-b6",
+    "astro-dyn-b1",
+    "astro-book-1-1"
+   ]
+  },
+  "astro-agn-b1": {
+   "topic": "tde-quasar",
+   "intro": "<p>Quasars are often observed to exhibit variability with typical timescales on the order of a few days.</p>",
+   "idea": "A source cannot change its brightness faster than light can cross it. So a time gives a maximum size. A black hole must fit inside that size, and its size is proportional to its mass, so the size gives a maximum mass.",
+   "parts": [
+    {
+     "id": "a",
+     "pts": 4,
+     "q": "Assuming variability of a quasar is observed on a characteristic timescale of 3 days, obtain an approximate limit on the length scale of the region responsible for this emission. How does this length scale compare to the typical size of a galaxy like the Milky Way?",
+     "plan": "Causality: $D\\lesssim c\\,\\Delta t$. Insert 3 days in seconds, convert to parsec and compare with 10 kpc.",
+     "hints": [
+      "If the whole source flashed at the same instant, would we see the near side and the far side at the same time?",
+      "The light travel time across the source, $D/c$, must not be longer than the time of the variation.",
+      "$D\\lesssim c\\,\\Delta t$ with $\\Delta t=3\\times86400$ s."
+     ],
+     "solution": "<p><b>Step 1: the argument.</b> Let the emitting region have size $D$. Suppose the whole region became brighter at one instant. Light from the far side has to travel a distance $D$ more than light from the near side, so it arrives later by $D/c$. We would see the change smeared out over this time. A change seen within $\\Delta t$ therefore needs</p>\n<p>$$\\frac Dc\\lesssim\\Delta t\\quad\\Rightarrow\\quad D\\lesssim c\\,\\Delta t .$$</p>\n<p>In addition, no signal that could make the whole region change together travels faster than light. This gives the same limit.</p>\n<p><b>Step 2: numbers.</b> Three days are $3\\times86400=2.592\\times10^5$ s, so</p>\n<p>$$\\begin{aligned}D&\\lesssim2.998\\times10^8\\times2.592\\times10^5\\ {\\rm m}\\\\&=7.8\\times10^{13}\\ {\\rm m}=7.8\\times10^{10}\\ {\\rm km}.\\end{aligned}$$</p>\n<p>In parsec: $7.77\\times10^{13}/3.086\\times10^{16}=2.5\\times10^{-3}$ pc. This is about 520 times the distance from the Earth to the Sun.</p>\n<p><b>Step 3: comparison.</b> The Milky Way has a size of order 10 kpc $=10^4$ pc. The ratio is</p>\n<p>$$\\frac{D}{10^4\\ {\\rm pc}}\\approx2.5\\times10^{-7}.$$</p>\n<p>The emitting region is several million times smaller than the galaxy. The light does not come from the stars of the galaxy. It comes from a tiny region in the nucleus.</p>",
+     "why": "<p>This is one of the strongest arguments in astrophysics, because it uses only the speed of light. No telescope can resolve such a small region, but a light curve measures it. The same argument shows that a gamma-ray burst with millisecond pulses comes from an object of a few hundred kilometres at most.</p>",
+     "lost": "Writing the limit as a lower limit. It is an upper limit: the region can be smaller and still vary in 3 days. Also do not forget the comparison with the galaxy, which the question asks for.",
+     "check": "Three light-days must be much less than a parsec, because one parsec is 3.26 light-years. $3/(3.26\\times365)=2.5\\times10^{-3}$.",
+     "fa": [
+      "D"
+     ]
+    },
+    {
+     "id": "b",
+     "pts": 4,
+     "q": "From the result of question (a), derive an approximate upper limit for the mass of the supermassive black hole which powers the AGN. Express your answer in solar masses. Hint: Relate $D$ (the solution to part (a)) to the Schwarzschild radius.",
+     "plan": "The black hole must fit into the emitting region: $r_s=2GM/c^2\\lesssim D$. Solve for $M$.",
+     "hints": [
+      "Can the region that emits the light be smaller than the black hole itself?",
+      "Use $r_s=2GM/c^2$ and demand $r_s\\lesssim D$.",
+      "$M\\lesssim\\dfrac{Dc^2}{2G}$."
+     ],
+     "solution": "<p><b>Step 1: the size of a black hole.</b> Nothing can leave from inside the Schwarzschild radius</p>\n<p>$$r_s=\\frac{2GM}{c^2}.$$</p>\n<p>The light we see comes from gas outside of it. So the emitting region is at least as large as the black hole: $r_s\\lesssim D$.</p>\n<p><b>Step 2: solve for the mass.</b> Insert $r_s$ and multiply by $c^2/2G$:</p>\n<p>$$\\frac{2GM}{c^2}\\lesssim D\\quad\\Rightarrow\\quad M\\lesssim\\frac{Dc^2}{2G}.$$</p>\n<p><b>Step 3: numbers.</b></p>\n<p>$$\\begin{aligned}M&\\lesssim\\frac{7.77\\times10^{13}\\times(2.998\\times10^8)^2}{2\\times6.674\\times10^{-11}}\\ {\\rm kg}\\\\&=5.2\\times10^{40}\\ {\\rm kg}\\end{aligned}$$</p>\n<p>Divide by $M_\\odot=1.988\\times10^{30}$ kg:</p>\n<p>$$M\\lesssim2.6\\times10^{10}\\,M_\\odot .$$</p>",
+     "why": "<p>The Schwarzschild radius grows linearly with mass: 3 km for each solar mass. So a limit on size is at once a limit on mass. The result is an upper limit and real quasars are well below it, with $10^8$ to $10^9M_\\odot$. A lower limit comes from a different argument: the luminosity must not exceed the Eddington limit. Together the two arguments put the mass between two numbers.</p>\n<p>A factor 2 in $D$ (radius or diameter) does not matter here, because the argument is only good to an order of magnitude. Say so in the exam.</p>",
+     "lost": "Using $r_s=GM/c^2$ without the 2, or keeping $D$ in km while $c$ and $G$ are in metres.",
+     "check": "Use 3 km per solar mass: $7.8\\times10^{10}$ km $/\\,3$ km $=2.6\\times10^{10}$.",
+     "fa": [
+      "M"
+     ]
+    }
+   ],
+   "note": "The official key prints 5.3e40 kg. With unrounded numbers it is 5.23e40 kg. The mass in solar masses, 2.6e10, is the same.",
+   "read": [
+    "astro-agn-L3"
+   ],
+   "script": "Choudhuri §9.4, pp. 276-283 (active galaxies; Schwarzschild radius, eq. 9.22)",
+   "twins": [
+    "astro-exam-b2",
+    "astro-book-9-3"
+   ]
+  },
+  "astro-cosmo-b2": {
+   "topic": "friedmann",
+   "intro": "<p>For a matter-dominated closed universe, the solution of the Friedmann equation for the scale factor $a$ as a function of time $t$ is</p><p>$$\\begin{aligned}\\frac{a}{a_0}&=\\frac{\\Omega_{M,0}}{2(\\Omega_{M,0}-1)}(1-\\cos\\eta),\\\\H_0t&=\\frac{\\Omega_{M,0}}{2(\\Omega_{M,0}-1)^{3/2}}(\\eta-\\sin\\eta),\\end{aligned}$$</p><p>where $a_0$, $\\Omega_{M,0}$ and $H_0$ are the scale factor, the matter density parameter and the Hubble parameter today, respectively, and $\\eta$ is the conformal time.</p>",
+   "idea": "Time and size are both given as functions of one parameter $\\eta$. All you have to do is ask which $\\eta$ belongs to each event: 0 for the Big Bang, $\\pi$ for the largest size, $2\\pi$ for the Big Crunch. Then put this $\\eta$ into the formula for $t$.",
+   "parts": [
+    {
+     "id": "a",
+     "pts": 4,
+     "q": "Describe in words the evolution of the closed universe. Sketch $a$ vs $t$ approximately on a graph. On the graph, mark the Big Bang, turnaround, and Big Crunch (singularity after contraction), and give the corresponding values of the conformal time $\\eta$.",
+     "plan": "Look at $1-\\cos\\eta$: zero at 0, largest at $\\pi$, zero again at $2\\pi$. Check that $t$ always increases with $\\eta$. Draw a symmetric arch.",
+     "hints": [
+      "For which $\\eta$ is $a=0$, and for which is it largest?",
+      "Follow $1-\\cos\\eta$ while $\\eta$ grows from 0. Use $dt/d\\eta\\propto1-\\cos\\eta$ to see how the time runs.",
+      "$a=0$ at $\\eta=0$ and $2\\pi$. The maximum is at $\\eta=\\pi$, where $1-\\cos\\eta=2$."
+     ],
+     "solution": "<p><b>Step 1: $\\eta$ is a clock.</b> The derivative of the second equation is $H_0\\,dt/d\\eta=\\frac{\\Omega_{M,0}}{2(\\Omega_{M,0}-1)^{3/2}}(1-\\cos\\eta)$. This is never negative. So when $\\eta$ increases, $t$ increases too. We can follow the history by letting $\\eta$ grow from 0.</p>\n<p><b>Step 2: follow $a\\propto1-\\cos\\eta$.</b></p>\n<table><tr><th>event</th><th>$\\eta$</th><th>$a/a_0$</th><th>$t$</th></tr><tr><td>Big Bang</td><td>$0$</td><td>$0$</td><td>$0$</td></tr><tr><td>turnaround</td><td>$\\pi$</td><td>$\\frac{\\Omega_{M,0}}{\\Omega_{M,0}-1}$ (largest)</td><td>$\\frac12t_{\\rm univ}$</td></tr><tr><td>Big Crunch</td><td>$2\\pi$</td><td>$0$</td><td>$t_{\\rm univ}$</td></tr></table>\n<p>The largest value follows from $1-\\cos\\pi=2$, which cancels the 2 in the denominator.</p>\n<p><b>Step 3: the slope of the curve.</b> The expansion speed is $\\frac{da}{dt}=\\frac{da/d\\eta}{dt/d\\eta}\\propto\\frac{\\sin\\eta}{1-\\cos\\eta}$. Near $\\eta=0$ it is very large, so the curve starts vertically. At $\\eta=\\pi$ it is zero. For $\\eta$ between $\\pi$ and $2\\pi$ it is negative. At $\\eta=2\\pi$ the curve ends vertically.</p>\n<p><b>The sketch.</b> Horizontal axis $t$, vertical axis $a$. Draw one arch that is symmetric about its highest point: steep start at the origin (Big Bang, $\\eta=0$), flat top in the middle (turnaround, $\\eta=\\pi$), steep end back on the axis (Big Crunch, $\\eta=2\\pi$). Mark \"today\" somewhere on the rising half.</p>\n<p><b>In words.</b> The universe starts at the Big Bang with $a=0$ and expands. Gravity slows the expansion down. At the turnaround the expansion stops and the universe has its largest size. Then it contracts, faster and faster, until everything ends in the Big Crunch with $a=0$.</p>",
+     "why": "<p>The equation is the same as for a stone thrown upwards with less than the escape velocity. In the Friedmann equation a closed universe ($k=+1$) corresponds to a negative total energy, and a bound system must fall back. The curve is a cycloid, the path of a point on a rolling wheel.</p>",
+     "lost": "Drawing a parabola that starts with a finite slope, or giving $\\eta=\\pi/2$ for the turnaround. Also do not forget to label the axes and the three values of $\\eta$.",
+     "check": "The time from turnaround to crunch equals the time from bang to turnaround: $\\eta-\\sin\\eta$ is $\\pi$ at the middle and $2\\pi$ at the end.",
+     "fa": []
+    },
+    {
+     "id": "b",
+     "pts": 4,
+     "q": "Derive an expression for the total lifetime $t_{\\rm univ}$ of the closed universe, that is the time interval between the Big Bang and the Big Crunch in terms of $H_0$ and $\\Omega_{M,0}$.",
+     "plan": "Put $\\eta=2\\pi$ and $\\eta=0$ into the formula for $t$ and subtract.",
+     "hints": [
+      "At which two values of $\\eta$ is $a=0$?",
+      "$t_{\\rm univ}=t(\\eta=2\\pi)-t(\\eta=0)$.",
+      "$\\sin2\\pi=0$, so the bracket is simply $2\\pi$."
+     ],
+     "solution": "<p><b>Step 1: the two end points.</b> From (a): Big Bang at $\\eta=0$, Big Crunch at $\\eta=2\\pi$.</p>\n<p><b>Step 2: solve the second equation for $t$.</b> Divide by $H_0$:</p>\n<p>$$t(\\eta)=\\frac{1}{H_0}\\,\\frac{\\Omega_{M,0}}{2(\\Omega_{M,0}-1)^{3/2}}\\,(\\eta-\\sin\\eta).$$</p>\n<p><b>Step 3: insert.</b> For $\\eta=0$ the bracket is $0-0=0$. For $\\eta=2\\pi$ it is $2\\pi-0=2\\pi$. The 2 cancels the 2 in the denominator:</p>\n<p>$$\\begin{aligned}t_{\\rm univ}&=t(2\\pi)-t(0)\\\\&=\\frac{\\pi}{H_0}\\,\\frac{\\Omega_{M,0}}{(\\Omega_{M,0}-1)^{3/2}} .\\end{aligned}$$</p>\n<p><b>Numbers for the answer box.</b> $\\Omega_{M,0}=1.5$: $(0.5)^{3/2}=0.3536$ and $1.5/0.3536=4.243$. With $1/H_0=13.97$ Gyr the lifetime is $\\pi\\times13.97\\times4.243=186$ Gyr.</p>",
+     "why": "<p>The lifetime depends only on the density. A denser universe collapses sooner. For $\\Omega_{M,0}\\to1$ the lifetime goes to infinity: the universe with exactly the critical density is the border case that just never turns around.</p>",
+     "lost": "Stopping at $\\eta=\\pi$ (that is half the lifetime), or losing the factor 2 when it is cancelled.",
+     "check": "Units: $1/H_0$ is a time, everything else is a pure number. Limit: $\\Omega_{M,0}\\to1$ must give an infinite lifetime.",
+     "fa": [
+      "tu"
+     ]
+    },
+    {
+     "id": "c",
+     "pts": 4,
+     "q": "Assume that the universe is closed and that the universe is expanding today. Derive an upper limit for the value that the current Hubble parameter $H_0$ can have using the fact that the current age of the Sun is $t_\\odot$. Write this limit in terms of $\\Omega_{M,0}$ and $t_\\odot$.",
+     "plan": "Expanding today means that today lies before the turnaround. The Sun is younger than the universe. So $t_\\odot$ must be smaller than the turnaround time. Solve this for $H_0$.",
+     "hints": [
+      "On your sketch, in which half of the arch are we, if the universe is expanding today?",
+      "Chain of inequalities: age of the Sun, age of the universe, turnaround time.",
+      "$t_\\odot\\lt t_0\\lt t_{\\rm ta}$ with $t_{\\rm ta}=t(\\eta=\\pi)$."
+     ],
+     "solution": "<p><b>Step 1: the turnaround time.</b> Put $\\eta=\\pi$ into $t(\\eta)$. The bracket is $\\pi-\\sin\\pi=\\pi$:</p>\n<p>$$t_{\\rm ta}=\\frac{\\pi}{H_0}\\,\\frac{\\Omega_{M,0}}{2(\\Omega_{M,0}-1)^{3/2}} .$$</p>\n<p>This is half of $t_{\\rm univ}$, as it must be for a symmetric arch.</p>\n<p><b>Step 2: two facts.</b> Let $t_0$ be the age of the universe today.</p>\n<ul><li>The universe is expanding today, so today is before the turnaround: $t_0\\lt t_{\\rm ta}$.</li><li>The Sun was formed after the Big Bang, so it is younger than the universe: $t_\\odot\\lt t_0$.</li></ul>\n<p>Together: $t_\\odot\\lt t_{\\rm ta}$.</p>\n<p><b>Step 3: solve for $H_0$.</b> Insert $t_{\\rm ta}$, multiply by $H_0$ and divide by $t_\\odot$. Both are positive, so the inequality keeps its direction:</p>\n<p>$$H_0\\lt\\frac{\\pi}{t_\\odot}\\,\\frac{\\Omega_{M,0}}{2(\\Omega_{M,0}-1)^{3/2}} .$$</p>\n<p><b>Numbers for the answer box.</b> $\\Omega_{M,0}=1.5$ and $t_\\odot=4.6$ Gyr: $\\frac{\\pi}{4.6}\\times2.121=1.449$ Gyr$^{-1}$. One Gyr$^{-1}$ is 977.8 km s$^{-1}$ Mpc$^{-1}$, so the limit is about 1420 km s$^{-1}$ Mpc$^{-1}$.</p>",
+     "why": "<p>A large $H_0$ means that the universe expands fast and is therefore young. It must be old enough to contain the Sun. That is the whole idea of using ages against the Hubble parameter. The limit here is weak, because we only used \"before the turnaround\". A stronger limit uses the actual age $t_0$ at $a=a_0$, and the oldest stars instead of the Sun.</p>",
+     "lost": "Comparing $t_\\odot$ with the full lifetime $t_{\\rm univ}$. That ignores the information that the universe is expanding today and gives a limit that is too weak by a factor 2. Also watch the direction of the inequality.",
+     "check": "Units: $1/t_\\odot$ is the unit of $H_0$. A smaller $t_\\odot$ must allow a larger $H_0$.",
+     "fa": [
+      "Hmax"
+     ]
+    }
+   ],
+   "read": [
+    "astro-cosmo-L4",
+    "astro-cosmo-L2"
+   ],
+   "script": "Choudhuri §10.6.1, pp. 318-319 (eqs. 10.56-10.57, Fig. 10.5); §10.6.4, pp. 321-322",
+   "twins": [
+    "astro-ex-ss24q7",
+    "astro-cosmo-b1",
+    "astro-book-10-3",
+    "astro-book-10-4"
+   ]
+  },
+  "astro-forge-b1": {
+   "topic": "eddington",
+   "intro": "<p>The stability of a star relies on the balance between the effects of gravity and pressure within its comprising material.</p>",
+   "idea": "Balance the forces on a thin slab of gas. Then let radiation supply the whole pressure. The flux needed for this grows with the mass only, which gives a maximum luminosity.",
+   "parts": [
+    {
+     "id": "a",
+     "pts": 4,
+     "q": "By considering a differential volume element at radius $r$ in a spherical star, derive the condition for hydrostatic equilibrium, $\\frac{dP}{dr}=-\\frac{GM_r\\rho}{r^2}$, where $P$ and $\\rho$ are the pressure and density at radius $r$, respectively, and $M_r$ is the enclosed mass within radius $r$.",
+     "plan": "Take a slab of area $dA$ and thickness $dr$. Write the net pressure force and the gravity force, and set their sum to zero.",
+     "hints": [
+      "Which forces act on the lower face, on the upper face, and on the mass of the slab?",
+      "Net pressure force $=[P(r)-P(r+dr)]\\,dA$. Slab mass $=\\rho\\,dA\\,dr$.",
+      "$-dP\\,dA-\\dfrac{GM_r\\rho}{r^2}\\,dA\\,dr=0$."
+     ],
+     "solution": "<p>Count forces as positive when they point outward. The slab lies between $r$ and $r+dr$ and has area $dA$.</p>\n<p><b>Pressure.</b> The gas below pushes outward with $P(r)\\,dA$. The gas above pushes inward with $P(r+dr)\\,dA$. With $dP=P(r+dr)-P(r)$ the net force is</p>\n<p>$$F_P=[P(r)-P(r+dr)]\\,dA=-dP\\,dA .$$</p>\n<p><b>Gravity.</b> The slab has volume $dA\\,dr$ and mass $\\rho\\,dA\\,dr$. In a spherical star only the mass $M_r$ inside radius $r$ pulls on it, as if it sat at the centre:</p>\n<p>$$F_{\\rm grav}=-\\frac{GM_r\\rho}{r^2}\\,dA\\,dr .$$</p>\n<p><b>Equilibrium.</b> The slab does not accelerate, so $F_P+F_{\\rm grav}=0$:</p>\n<p>$$-dP\\,dA-\\frac{GM_r\\rho}{r^2}\\,dA\\,dr=0 .$$</p>\n<p>Divide by $dA\\,dr$ and solve for the derivative:</p>\n<p>$$\\frac{dP}{dr}=-\\frac{GM_r\\rho}{r^2}.$$</p>",
+     "why": "<p>Pressure itself does not hold the gas up. Only a pressure difference does. That is why the equation contains $dP/dr$. The equation holds for any kind of pressure: gas, radiation or degenerate electrons.</p>",
+     "lost": "Writing the sign without a reason, or using the total mass $M$ instead of $M_r$.",
+     "check": "The right side is negative, so pressure falls outward. Both sides have units N m$^{-3}$.",
+     "fa": []
+    },
+    {
+     "id": "b",
+     "pts": 4,
+     "q": "Using this result and assuming the pressure within the star is dominated by radiative pressure with absorption coefficient $\\alpha=\\chi\\rho$ for some opacity $\\chi$, derive the radiative luminosity required to perfectly balance gravitation at the surface of the star $r=R$. Express the answer in terms of the opacity $\\chi$ rather than absorption coefficient $\\alpha$. Hint: Make use of the relationship between radiative flux and radiative pressure, $F=-\\frac{c}{\\alpha}\\frac{dP}{dr}$.",
+     "plan": "Write the surface flux as $L/4\\pi R^2$, put hydrostatic equilibrium into the hint, and solve for $L$.",
+     "hints": [
+      "How are flux and luminosity related at the surface?",
+      "Replace $dP/dr$ in the hint by $-GM\\rho/R^2$.",
+      "$\\dfrac{L}{4\\pi R^2}=\\dfrac{c}{\\chi\\rho}\\cdot\\dfrac{GM\\rho}{R^2}$."
+     ],
+     "solution": "<p><b>Flux at the surface.</b> The luminosity passes through a sphere of area $4\\pi R^2$, so $F=L/4\\pi R^2$.</p>\n<p><b>Pressure gradient at the surface.</b> At $r=R$ the enclosed mass is the whole mass $M$. From (a):</p>\n<p>$$\\left.\\frac{dP}{dr}\\right|_R=-\\frac{GM\\rho}{R^2}.$$</p>\n<p><b>Combine.</b> Insert this and $\\alpha=\\chi\\rho$ into the hint. The two minus signs cancel:</p>\n<p>$$\\frac{L}{4\\pi R^2}=-\\frac{c}{\\chi\\rho}\\left(-\\frac{GM\\rho}{R^2}\\right)=\\frac{cGM}{\\chi R^2}.$$</p>\n<p>The density cancelled. Multiply by $4\\pi R^2$, and the radius cancels too:</p>\n<p>$$L=\\frac{4\\pi cGM}{\\chi}.$$</p>\n<p><b>Numbers for the answer boxes.</b> $M=20M_\\odot$ and $\\chi=0.04$ m$^2$ kg$^{-1}$ give $L=2.5\\times10^{32}$ W. Divided by $3.828\\times10^{26}$ W this is $6.5\\times10^5L_\\odot$.</p>",
+     "why": "<p>Radiation pushes because photons carry momentum. The flux and gravity both fall as $1/r^2$, so the radius drops out. Both forces act on each kilogram of gas, so the density drops out. The same limit applies to gas that falls onto a black hole.</p>",
+     "lost": "Leaving $\\alpha$ or $\\rho$ in the answer, or forgetting the area $4\\pi R^2$.",
+     "check": "The limit must grow with $M$ and fall with $\\chi$. One solar mass gives about $3.3\\times10^4L_\\odot$ for $\\chi=0.04$ m$^2$ kg$^{-1}$.",
+     "fa": [
+      "LEdd",
+      "Lsol"
+     ]
+    },
+    {
+     "id": "c",
+     "pts": 2,
+     "q": "What is the name of this luminosity limit?",
+     "plan": "Recall the name and say in one sentence what happens above the limit.",
+     "hints": [
+      "Which astronomer studied the role of radiation pressure in stars in the 1920s?",
+      "It is the same limit that caps the growth of black holes."
+     ],
+     "solution": "<p>It is the <b>Eddington limit</b>, or Eddington luminosity, written $L_{\\rm Edd}$.</p>\n<p>$$L_{\\rm Edd}=\\frac{4\\pi cGM}{\\chi}.$$</p>\n<p>If $L\\lt L_{\\rm Edd}$, gravity is stronger than the push of the radiation and the outer layers stay bound. If $L\\gt L_{\\rm Edd}$, radiation wins and blows the outer layers away.</p>",
+     "why": "<p>Main-sequence luminosity grows roughly as $M^3$, but the limit grows only as $M$. Above some mass a star would exceed its limit. This is one reason why very massive stars do not exist.</p>",
+     "lost": "Giving the name of another limit. The Chandrasekhar limit is a maximum mass of white dwarfs, not a luminosity.",
+     "check": "The name must belong to a luminosity, in watts, and not to a mass.",
+     "fa": []
+    }
+   ],
+   "read": [
+    "astro-forge-L1",
+    "astro-deg-L4"
+   ],
+   "script": "Choudhuri §3.2.1, pp. 62-63; §3.6.1, pp. 85-86 (eq. 3.44)",
+   "twins": [
+    "astro-forge-b2",
+    "astro-exam-b2",
+    "astro-book-3-5",
+    "astro-ex-pr25q2"
+   ]
+  },
+  "astro-exam-b4": {
+   "topic": "extinction",
+   "intro": "<p>For the observation of extragalactic objects the presence of intervening dust in our galaxy needs to be accounted for. The visual extinction $A_V$ is approximately proportional to the integrated column density of neutral hydrogen, $N_H=\\int n_H\\,ds$, along a line of sight. We consider an extragalactic object, assumed to be at infinity, so $A_V\\propto N_H=\\int_0^\\infty n_H\\,ds$.</p><p>The figure of the paper shows a triangle. Its corners are the Sun ($s=0$), the Galactic centre ($r=0$) at distance $d=8$ kpc from the Sun, and a point on the line of sight at distance $s$ from the Sun and $r(s)$ from the centre. The angle at the Sun is the latitude $b$.</p>",
+   "idea": "Express the distance from the Galactic centre by the distance $s$ along the line of sight. The integral becomes a Gaussian. The unknown constant drops out when you divide by the known case $b=0$.",
+   "parts": [
+    {
+     "id": "a",
+     "pts": 8,
+     "q": "Determine the radial distance $r(s)$ from the galactic centre of a position $s$ along the line of sight, using the cosine rule $C=\\sqrt{A^2+B^2-2AB\\cos\\gamma}$. Then show that for $n_H\\propto\\exp(-(r(s)/r_0)^2)$ and $A_V\\approx30$ towards the galactic centre ($l=0^\\circ$, $b=0^\\circ$), the extinction at $l=0^\\circ$ and small $b$ is $A_V(b)=30\\,\\frac{N_H(b)}{N_H(b=0)}=30\\exp\\left[\\frac{d^2}{r_0^2}(\\cos^2b-1)\\right]$. Hint: $\\int_0^\\infty e^{-(ax^2+bx+c)}dx\\approx\\int_{-\\infty}^\\infty e^{-(ax^2+bx+c)}dx=\\sqrt{\\frac{\\pi}{a}}\\,e^{\\frac{b^2}{4a}-c}$.",
+     "plan": "Cosine rule for $r^2$, insert into the exponent, read off the three coefficients of the Gaussian integral, and divide by the result at $b=0$.",
+     "hints": [
+      "Which two sides and which angle of the triangle do you know?",
+      "Sort the exponent by powers of $s$ and compare it with the hint. Rename the coefficients, because $b$ is already the latitude.",
+      "Linear coefficient $-2d\\cos b/r_0^2$, so its square over four times the quadratic one is $d^2\\cos^2b/r_0^2$."
+     ],
+     "solution": "<p><b>Step 1: geometry.</b> The sides next to the angle $b$ are $d$ and $s$. The side opposite to it is $r$:</p>\n<p>$$r(s)=\\sqrt{d^2+s^2-2ds\\cos b}.$$</p>\n<p><b>Step 2: column density.</b> Let $n_0$ be the density at the centre. Only $r^2$ appears in the exponent, so the root disappears:</p>\n<p>$$\\begin{aligned}N_H(b)&=n_0\\int_0^\\infty e^{-r(s)^2/r_0^2}\\,ds\\\\&=n_0\\int_0^\\infty e^{-(s^2-2ds\\cos b+d^2)/r_0^2}\\,ds .\\end{aligned}$$</p>\n<p><b>Step 3: compare with the hint.</b> Call the coefficients $\\alpha,\\beta,\\gamma$ to avoid confusion with the latitude $b$. The exponent is $-(\\alpha s^2+\\beta s+\\gamma)$ with</p>\n<p>$$\\alpha=\\frac{1}{r_0^2},\\quad\\beta=-\\frac{2d\\cos b}{r_0^2},\\quad\\gamma=\\frac{d^2}{r_0^2}.$$</p>\n<p>The lower limit may be moved to $-\\infty$, because the integrand peaks at $s=d\\cos b$, many widths $r_0$ away from $s=0$. Now</p>\n<p>$$\\frac{\\beta^2}{4\\alpha}=\\frac{4d^2\\cos^2b}{r_0^4}\\cdot\\frac{r_0^2}{4}=\\frac{d^2\\cos^2b}{r_0^2},\\qquad\\sqrt{\\frac{\\pi}{\\alpha}}=\\sqrt\\pi\\,r_0 .$$</p>\n<p>So</p>\n<p>$$N_H(b)=\\sqrt\\pi\\,n_0r_0\\exp\\left[\\frac{d^2}{r_0^2}(\\cos^2b-1)\\right].$$</p>\n<p><b>Step 4: normalise.</b> At $b=0$ the cosine is 1 and the exponential is 1, so $N_H(0)=\\sqrt\\pi\\,n_0r_0$. Since $A_V\\propto N_H$ and $A_V(0)=30$, the unknown constants cancel in the ratio:</p>\n<p>$$\\begin{aligned}A_V(b)&=30\\,\\frac{N_H(b)}{N_H(0)}\\\\&=30\\exp\\left[\\frac{d^2}{r_0^2}(\\cos^2b-1)\\right].\\end{aligned}$$</p>",
+     "why": "<p>Because $\\cos^2b-1=-\\sin^2b$, the exponent is $-(d\\sin b)^2/r_0^2$. The length $d\\sin b$ is the smallest distance between the line of sight and the Galactic centre. So the extinction is a Gaussian in this closest distance. Dividing by a known case to remove an unknown constant is a standard move in astrophysics.</p>",
+     "lost": "Mixing up the latitude $b$ with the coefficient $b$ of the hint, or losing the term $d^2/r_0^2$.",
+     "check": "At $b=0$ the formula gives 30. For larger $b$ it must decrease, because $\\cos^2b-1$ is negative.",
+     "fa": []
+    },
+    {
+     "id": "b",
+     "pts": 4,
+     "q": "Compute the numerical value of the extinction as well as the flux ratio between an observation with and without this extinction taken into account for $l=0^\\circ$, $b=15^\\circ$. Assume $r_0=1.2$ kpc. Hint: the extinction represents a magnitude difference, $A_V=m_{\\rm ext}-m_0$, where $m_{\\rm ext}$ and $m_0$ are the apparent magnitudes with and without extinction respectively.",
+     "plan": "Insert the numbers with at least four digits, then turn the magnitude difference into a flux ratio with $10^{-A_V/2.5}$.",
+     "hints": [
+      "Which form of the exponent avoids subtracting two nearly equal numbers?",
+      "Use $-\\sin^2b$ in place of $\\cos^2b-1$.",
+      "$A_V=2.5\\log_{10}(F_0/F_{\\rm ext})$."
+     ],
+     "solution": "<p><b>Extinction.</b> $d^2/r_0^2=(8/1.2)^2=44.44$ and $\\sin^215^\\circ=0.06699$. The exponent is $-44.44\\times0.06699=-2.977$:</p>\n<p>$$A_V(15^\\circ)=30\\,e^{-2.977}=30\\times0.0509=1.53 .$$</p>\n<p><b>Flux ratio.</b> A magnitude difference is a flux ratio. The fainter object has the larger magnitude:</p>\n<p>$$A_V=m_{\\rm ext}-m_0=2.5\\log_{10}\\frac{F_0}{F_{\\rm ext}} .$$</p>\n<p>Divide by 2.5, take the power of ten, and invert:</p>\n<p>$$\\frac{F_{\\rm ext}}{F_0}=10^{-1.53/2.5}=10^{-0.611}=0.24 .$$</p>\n<p>About a quarter of the visible light arrives.</p>",
+     "why": "<p>Extinction falls from 30 to 1.5 magnitudes within 15 degrees. This is why other galaxies are hard to see near the Galactic plane and much easier to observe away from it.</p>",
+     "lost": "Rounding $\\cos^2b$ to 0.93. The exponent multiplies the rounding error by 44, and you get 1.34 instead of 1.53.",
+     "check": "$F_{\\rm ext}/F_0$ must be smaller than 1. One magnitude is a factor 2.5, so 1.5 magnitudes are a factor of about 4.",
+     "fa": [
+      "AV",
+      "F"
+     ]
+    }
+   ],
+   "read": [
+    "astro-ism-L1",
+    "astro-light-L2"
+   ],
+   "script": "Choudhuri §6.1.3, pp. 157-160 (extinction); §6.1.4, p. 160 (Galactic coordinates)",
+   "twins": [
+    "astro-book-6-2",
+    "astro-ism-b1",
+    "astro-ex-ss24q1"
+   ]
+  },
+  "astro-exam-b5": {
+   "topic": "virial",
+   "intro": "<p>A collisionless self-gravitating system of total mass $M$ and composed of $N$ particles of identical mass $m$ is in virial equilibrium.</p>",
+   "idea": "Write the two energies as sums over particles and over pairs. The definitions of $\\sigma_v$ and $r_H$ are just names for the averages that appear. The virial theorem then links them.",
+   "parts": [
+    {
+     "id": "a",
+     "pts": 3,
+     "q": "Write an expression for the total kinetic energy $K$ of the system. Show that it can be written as $K=\\frac12M\\sigma_v^2$ where the velocity dispersion is $\\sigma_v^2=\\frac1N\\sum_{i=1}^Nv_i^2$ and $v_i$ is the velocity of particle $i$.",
+     "plan": "Sum $\\frac12mv_i^2$ over all particles and replace the sum by $N\\sigma_v^2$.",
+     "hints": [
+      "What is the kinetic energy of one particle $i$?",
+      "Solve the definition of $\\sigma_v^2$ for the sum $\\sum v_i^2$."
+     ],
+     "solution": "<p>The index $i$ numbers the particles from 1 to $N$. Add up their kinetic energies. The mass $m$ is the same for all, so it comes out of the sum:</p>\n<p>$$K=\\sum_{i=1}^N\\frac12mv_i^2=\\frac12m\\sum_{i=1}^Nv_i^2 .$$</p>\n<p>The definition of the dispersion, multiplied by $N$, says $\\sum_iv_i^2=N\\sigma_v^2$. Insert this:</p>\n<p>$$K=\\frac12mN\\sigma_v^2 .$$</p>\n<p>All particles together have the mass $M=Nm$, so</p>\n<p>$$K=\\frac12M\\sigma_v^2 .$$</p>",
+     "why": "<p>$\\sigma_v^2$ is the mean squared speed. The system has the same kinetic energy as one body of mass $M$ with speed $\\sigma_v$. Here $\\sigma_v$ contains all three directions. The dispersion along the line of sight is smaller: $\\sigma_{\\rm los}^2=\\sigma_v^2/3$ for isotropic motion.</p>",
+     "lost": "Writing the result down without showing where $M=Nm$ is used.",
+     "check": "If all particles have the same speed $v$, then $\\sigma_v=v$ and $K=\\frac12Mv^2$.",
+     "fa": []
+    },
+    {
+     "id": "b",
+     "pts": 3,
+     "q": "Write an expression for the total gravitational potential energy $V$ of the system. For large $N$, show that it can be written as $V\\simeq-\\frac{GM^2}{2r_H}$, where the harmonic radius $r_H$ is defined as $r_H^{-1}=\\frac{2}{N(N-1)}\\sum_{i\\gt j}\\frac{1}{r_{ij}}$, where $r_{ij}$ is the separation distance between particles $i$ and $j$ and the sum is over the $N(N-1)/2$ non-identical pairs $i,j$ of particles.",
+     "plan": "Sum $-Gm^2/r_{ij}$ over all pairs, replace the sum using the definition of $r_H$, then use $N-1\\simeq N$.",
+     "hints": [
+      "What is the potential energy of one pair?",
+      "The condition $i\\gt j$ counts every pair once. Solve the definition of $r_H$ for the sum.",
+      "$\\sum_{i\\gt j}1/r_{ij}=\\dfrac{N(N-1)}{2r_H}$."
+     ],
+     "solution": "<p><b>Sum over pairs.</b> One pair has the energy $-Gm^2/r_{ij}$. The condition $i\\gt j$ makes sure that each pair is counted once:</p>\n<p>$$V=-\\sum_{i\\gt j}\\frac{Gm^2}{r_{ij}}=-Gm^2\\sum_{i\\gt j}\\frac{1}{r_{ij}} .$$</p>\n<p><b>Insert $r_H$.</b> Solve its definition for the sum, by multiplying with $N(N-1)/2$:</p>\n<p>$$\\sum_{i\\gt j}\\frac{1}{r_{ij}}=\\frac{N(N-1)}{2\\,r_H} .$$</p>\n<p>So, still exactly,</p>\n<p>$$V=-\\frac{Gm^2N(N-1)}{2\\,r_H} .$$</p>\n<p><b>Large $N$.</b> Then $N(N-1)\\simeq N^2$. With $Nm=M$:</p>\n<p>$$V\\simeq-\\frac{G(Nm)^2}{2r_H}=-\\frac{GM^2}{2r_H} .$$</p>",
+     "why": "<p>$1/r_H$ is the average of $1/r_{ij}$ over all pairs. It is called harmonic because it averages the inverse distances. Close pairs count most, as they do in the energy.</p>",
+     "lost": "Counting every pair twice. Then the factor 2 in the denominator is missing.",
+     "check": "For $N=2$ the exact formula gives $r_H=r_{12}$ and $V=-Gm^2/r_{12}$.",
+     "fa": []
+    },
+    {
+     "id": "c",
+     "pts": 3,
+     "q": "Use these results and the virial theorem to show that $\\sigma_v^2=\\frac{GM}{2r_H}$.",
+     "plan": "Put (a) and (b) into $2K+V=0$ and solve for $\\sigma_v^2$.",
+     "hints": [
+      "What does the virial theorem say about $K$ and $V$ in a steady state?",
+      "$2\\cdot\\frac12M\\sigma_v^2-\\dfrac{GM^2}{2r_H}=0$."
+     ],
+     "solution": "<p>For a self-gravitating system in a steady state the virial theorem is $2K+V=0$. Insert (a) and (b):</p>\n<p>$$2\\cdot\\frac12M\\sigma_v^2-\\frac{GM^2}{2r_H}=0\\quad\\Rightarrow\\quad M\\sigma_v^2=\\frac{GM^2}{2r_H} .$$</p>\n<p>Divide by $M$:</p>\n<p>$$\\sigma_v^2=\\frac{GM}{2r_H} .$$</p>\n<p><b>Numbers for the answer box.</b> $M=10^{12}M_\\odot=1.988\\times10^{42}$ kg and $r_H=100$ kpc $=3.086\\times10^{21}$ m. Then $\\sigma_v^2=2.15\\times10^{10}$ m$^2$ s$^{-2}$ and $\\sigma_v=147$ km/s.</p>",
+     "why": "<p>Velocities and a size give a mass: $M=2r_H\\sigma_v^2/G$. This is how galaxies and clusters are weighed, and how dark matter in clusters was found.</p>",
+     "lost": "Writing $K+V=0$ or $K+2V=0$. The factor 2 belongs to the kinetic energy.",
+     "check": "The units of $GM/r$ are velocity squared. The total energy $K+V=-K$ is negative, as it must be for a bound system.",
+     "fa": [
+      "sig"
+     ]
+    }
+   ],
+   "read": [
+    "astro-dyn-L5"
+   ],
+   "script": "Choudhuri §7.2, pp. 199-201 (eqs. 7.1-7.9)",
+   "twins": [
+    "astro-ex-pr25q5",
+    "astro-exam-b1",
+    "astro-book-9-5",
+    "astro-dyn-b1"
+   ]
+  },
+  "astro-exam-b3": {
+   "topic": "tde-quasar",
+   "intro": "<p>Galaxies can be disrupted by the gravitational tidal effects of other nearby galaxies. To study this effect, let us consider a galaxy of mass $m$ and radius $r$ at a distance $d$ from a more massive galaxy of mass $M$.</p>",
+   "idea": "Tides are a difference of gravity across an object. Expand this difference for a small object, compare it with the object's own gravity, and solve for the distance where both are equal.",
+   "parts": [
+    {
+     "id": "a",
+     "pts": 4,
+     "q": "The tidal acceleration is the differential acceleration due to gravity between the centre and the outside of the smaller galaxy: $a_{\\rm tidal}=a_{\\rm grav}(d)-a_{\\rm grav}(d+r)$. Show that the tidal acceleration produced by the larger galaxy on the smaller galaxy is approximately $a_{\\rm tidal}\\simeq\\frac{2GMr}{d^3}$ assuming that $r$ is much smaller than $d$. Hint: use Newton's second law and gravitational force to find an expression for the acceleration. Then use a Taylor expansion appropriate for $r\\ll d$.",
+     "plan": "Write $GM/d^2-GM/(d+r)^2$, take $GM/d^2$ out, and expand $(1+r/d)^{-2}$ to first order.",
+     "hints": [
+      "What is the acceleration caused by the mass $M$ at distance $d$?",
+      "Factor out $1/d^2$ so that the small quantity $r/d$ appears.",
+      "$(1+x)^{-2}\\simeq1-2x$ for $x\\ll1$."
+     ],
+     "solution": "<p><b>Acceleration.</b> The force on a mass $m$ at distance $d$ is $GMm/d^2$. Newton's second law $F=ma$ gives $a_{\\rm grav}(d)=GM/d^2$.</p>\n<p><b>Difference.</b> Insert the distances $d$ and $d+r$ and take out $GM/d^2$:</p>\n<p>$$\\begin{aligned}a_{\\rm tidal}&=\\frac{GM}{d^2}-\\frac{GM}{(d+r)^2}\\\\&=\\frac{GM}{d^2}\\left[1-\\left(1+\\frac rd\\right)^{-2}\\right].\\end{aligned}$$</p>\n<p><b>Expansion.</b> Let $x=r/d\\ll1$. The Taylor series is $(1+x)^{-2}=1-2x+\\dots$ We keep the first order, because the zeroth order cancels:</p>\n<p>$$a_{\\rm tidal}\\simeq\\frac{GM}{d^2}\\left[1-1+\\frac{2r}{d}\\right]=\\frac{2GMr}{d^3} .$$</p>",
+     "why": "<p>The whole small galaxy falls towards the large one. A common acceleration does not deform it. Only the difference between its centre and its edge pulls it apart. This is minus the derivative of $GM/d^2$ times the size $r$, which explains $d^{-3}$.</p>",
+     "lost": "Expanding with the wrong sign, or stopping at zeroth order, which gives zero.",
+     "check": "The derivative gives the same: $-r\\,\\frac{d}{dd}\\left(GMd^{-2}\\right)=2GMr/d^3$.",
+     "fa": []
+    },
+    {
+     "id": "b",
+     "pts": 3,
+     "q": "The small galaxy will be significantly tidally disrupted if its surface gravitational acceleration is smaller than the tidal acceleration from the large galaxy. The surface acceleration from the self gravity of the smaller galaxy is $a_g\\simeq Gm/r^2$. Show that this is equal to the tidal acceleration if the distance $d$ between the two galaxies is equal to $d_{\\rm limit}=\\left(\\frac{2M}{m}\\right)^{1/3}r$.",
+     "plan": "Set $2GMr/d^3=Gm/r^2$ and solve for $d$.",
+     "hints": [
+      "Which two accelerations compete at the edge of the small galaxy?",
+      "Equate them, cancel $G$, and collect $d^3$ on one side."
+     ],
+     "solution": "<p>At the limiting distance both accelerations are equal:</p>\n<p>$$\\frac{2GMr}{d_{\\rm limit}^3}=\\frac{Gm}{r^2} .$$</p>\n<p>Cancel $G$. Multiply by $d_{\\rm limit}^3$ and by $r^2$, and divide by $m$:</p>\n<p>$$d_{\\rm limit}^3=\\frac{2M}{m}\\,r^3 .$$</p>\n<p>Take the cube root:</p>\n<p>$$d_{\\rm limit}=\\left(\\frac{2M}{m}\\right)^{1/3}r .$$</p>\n<p>The tidal acceleration grows when $d$ decreases. So the small galaxy is disrupted for $d\\lt d_{\\rm limit}$ and survives for $d\\gt d_{\\rm limit}$.</p>",
+     "why": "<p>Written as $m/r^3\\sim2M/d^3$, the rule compares two mean densities. An object is torn apart when its density is below about the density of the large mass spread over a sphere of radius $d$. The same formula holds for moons near planets and for stars near black holes.</p>",
+     "lost": "Losing a power of $r$: one $r$ comes from the tidal term and two from the surface gravity, together $r^3$.",
+     "check": "A heavier $M$ or a larger $r$ must increase the limit. A heavier $m$ must decrease it.",
+     "fa": []
+    },
+    {
+     "id": "c",
+     "pts": 3,
+     "q": "How close can a spiral galaxy like the Milky Way galaxy ($m\\approx10^{12}M_\\odot$, $r\\approx10$ kpc) come to a cD galaxy ($M\\approx10^{14}M_\\odot$) without being tidally disrupted? Give your answer in units of kpc.",
+     "plan": "Insert the mass ratio 100 and the radius 10 kpc into (b).",
+     "hints": [
+      "Do you need the masses in kilograms?",
+      "Only the ratio $2M/m=200$ enters. Take its cube root."
+     ],
+     "solution": "<p>Only the ratio of the masses enters, so the solar masses cancel: $M/m=10^{14}/10^{12}=100$. Insert this into (b):</p>\n<p>$$\\begin{aligned}d_{\\rm limit}&=(2\\times100)^{1/3}\\times10\\ {\\rm kpc}\\\\&=5.85\\times10\\ {\\rm kpc}\\simeq58.5\\ {\\rm kpc}.\\end{aligned}$$</p>\n<p>The spiral survives as long as it stays farther away than about 58 kpc. If it comes closer, the tides of the cD galaxy disrupt it significantly.</p>",
+     "why": "<p>58 kpc is not far beyond the size of a cD galaxy itself. So a spiral has to come almost into the cD galaxy to be destroyed. In the centres of clusters this happens, and cD galaxies grow by swallowing such galaxies.</p>",
+     "lost": "Taking a square root instead of a cube root, or forgetting the factor 2. Without the 2 you get 46 kpc.",
+     "check": "$d\\gg r$ was assumed in (a). Here $r/d=0.17$, so the expansion is good enough for an estimate.",
+     "fa": [
+      "d"
+     ]
+    }
+   ],
+   "read": [
+    "astro-agn-L4",
+    "astro-dyn-L2"
+   ],
+   "script": "Choudhuri §9.5, pp. 286-287 (colliding galaxies, cD galaxies). Tides are not derived in the book",
+   "twins": [
+    "astro-dyn-b2",
+    "astro-exam-b6",
+    "astro-agn-b1"
+   ]
+  }
+ }
+}

@@ -11,8 +11,8 @@ import { EST_MIN, estMin, setPace, isCoreEnc, setReadParts } from './campaign.js
 import { meanRetention, fading, forecast } from './memory.js';
 
 const ACT_ICON = { hunt: ic('search'), explain: ic('speech'), blitz: ic('zap') };
-const ICON = { deriv: ic('therefore'), forge: ic('hammer'), hunt: ic('search'), explain: ic('speech'), blitz: ic('zap'), warmup: ic('review'), theory: ic('list'), sheet: ic('pencil'), boss: ic('swords'), defend: ic('shield'), read: ic('book'), reread: ic('again'), pre: ic('bricks'), exam: ic('scale'), extra: ic('sparkle'), summary: ic('pen'), mix: ic('shuffle'), mock: ic('timer'), quest: ic('swords') };
-const KIND = { deriv: 'Derivation', forge: 'Forge', hunt: 'Mistake hunt', explain: 'Explain it', blitz: 'Blitz', warmup: 'Review', theory: 'Theory', sheet: 'Exercise', boss: 'Finisher', defend: 'Defend', read: 'Script reading', reread: 'Second pass', pre: 'Groundwork', exam: 'Old exam', extra: 'More', summary: 'My summary', mix: 'Mixed practice', mock: 'Mock exam', quest: 'Quest stop' };
+const ICON = { deriv: ic('therefore'), forge: ic('hammer'), hunt: ic('search'), explain: ic('speech'), blitz: ic('zap'), warmup: ic('review'), theory: ic('list'), sheet: ic('pencil'), boss: ic('swords'), defend: ic('shield'), read: ic('book'), reread: ic('again'), pre: ic('bricks'), exam: ic('scale'), extra: ic('sparkle'), paper: ic('timer'), plan: ic('speech'), mc: ic('list'), summary: ic('pen'), mix: ic('shuffle'), mock: ic('timer'), quest: ic('swords') };
+const KIND = { deriv: 'Derivation', forge: 'Forge', hunt: 'Mistake hunt', explain: 'Explain it', blitz: 'Blitz', warmup: 'Review', theory: 'Theory', sheet: 'Exercise', boss: 'Finisher', defend: 'Defend', read: 'Script reading', reread: 'Second pass', pre: 'Groundwork', exam: 'Old exam', extra: 'More', paper: 'Whole paper', plan: 'Plan from memory', mc: 'Multiple choice', summary: 'My summary', mix: 'Mixed practice', mock: 'Mock exam', quest: 'Quest stop' };
 // Run lengths follow the finish plan: the minutes a day still needed to be done by the target date (perDay). Short is half of it,
 // Normal all of it, Long one and a half times it, Auto what is left of it today. Older profiles stored minutes: mapped below.
 const LENGTHS = [['auto', 'Auto'], ['short', 'Short'], ['normal', 'Normal'], ['long', 'Long']];
@@ -62,7 +62,8 @@ export function createCampaign(ctx) {
   const isSetup = () => true; // nothing to set up any more: progress is by topic, not by lecture week
   const runMode = () => LEN_OF_MINUTES(store.val('runMinutes', 'auto')) || 'auto';
   const runCap = () => { const v = +store.val('runCap', 90); return Number.isFinite(v) && v >= 20 ? v : 90; }; // a daily run never asks for more than this (Normal); missed days do not pile up into the next run
-  const minutesOf = (mode) => { const fp = finishPlan(), d = Math.max(15, Math.min(runCap(), fp.perDay)); return Math.max(15, mode === 'auto' ? fp.todayLeft || 20 : Math.round(d * ({ short: 0.5, normal: 1, long: 1.5 }[mode] || 1))); };
+  const SPRINT_MIN = { short: 90, auto: 150, normal: 150, long: 240 };
+  const minutesOf = (mode) => { if (ctx.sprint?.()?.on()) return SPRINT_MIN[mode] || 150; const fp = finishPlan(), d = Math.max(15, Math.min(runCap(), fp.perDay)); return Math.max(15, mode === 'auto' ? fp.todayLeft || 20 : Math.round(d * ({ short: 0.5, normal: 1, long: 1.5 }[mode] || 1))); };
   const runMinutes = () => minutesOf(runMode());
   // ---- finish plan: everything (every topic's cards, sheets and the astro Choudhuri plan) done by a target date (default 15 Jan 2027).
   // Remaining work = the estimated minutes of every card not yet passed or in the review schedule, plus a few minutes per open review. Divided by the days left it gives the
@@ -236,6 +237,7 @@ export function createCampaign(ctx) {
   function setFocus(order) { store.setVal('runFocus', { date: todayStr(), order }); replan(runMinutes()); }
   function freshRun(minutes = runMinutes()) {
     const rv = store.snapshot.reviews || {}, due = store.dueReviews().filter((id) => ctx.encIndex.has(id) && !isOutOfScope(id)).sort((a, b) => (rv[a].due || 0) - (rv[b].due || 0));
+    const sp = ctx.sprint?.()?.run(minutes, { skip: snoozedNow }); if (sp) return { v: 2, sprint: true, date: todayStr(), minutes, stops: sp.stops, est: sp.minutes, startedAt: 0, xp0: store.xp, m0: masteryAll(), n: 1 };
     const r = buildRun({ topics: TC(), isPassed: cleared, due, minutes, encOf: (id) => ctx.encIndex.get(id)?.enc, isLocked: (id) => ctx.isLockedId(id) || snoozedNow(id), dueSoon: dueSoon(), defend: fadingIds(), reread: rereadStops(), examDays: Object.fromEntries(courses().map((c) => [c, daysToExam(new Date(), c)])), focus: focusToday() });
     // parked cards ("I need more groundwork first"): until their groundwork is passed, the groundwork stands in their place
     { const pk = parked(); let changed = false;
@@ -290,6 +292,7 @@ export function createCampaign(ctx) {
   const snoozedNow = (id) => { const d = snoozed()[id]; return Number.isFinite(d) && today0() - d < SNOOZE_DAYS; };
   function notToday(i) {
     const r = run(), s = r.stops[i]; if (!s) return null;
+    if (s.action === 'paper') { store.setVal('mock-skip', todayStr()); replan(); return null; } // a whole paper: normal stops today, offered again tomorrow
     const sz = snoozed(); sz[s.id] = today0(); carryAdd(s); for (const [k, d] of Object.entries(sz)) if (today0() - d >= SNOOZE_DAYS) delete sz[k]; store.setVal('snoozed', sz);
     const inRun = new Set(r.stops.map((x) => x.id)), ok = (id) => id && !inRun.has(id) && !cleared(id) && !ctx.isLockedId(id) && !snoozedNow(id) && ctx.encIndex.has(id);
     const t = topicOf(s.id), light = (tt) => tt ? [...tt.theory, ...lowLast(tt.practice.filter((id) => !ctx.encIndex.get(id)?.enc?.sheet)), ...tt.reading] : [];
@@ -309,7 +312,7 @@ export function createCampaign(ctx) {
   function withCarry(fresh, old) {
     // an earlier day's run: its stops you opened or failed but did not pass count as unfinished
     if (old && old.date !== todayStr() && old.stops) for (const x of old.stops) { if (x.action || x.mode || cleared(x.id)) continue;
-      const failed = store.activityOn(old.date).some((a) => a.id === x.id && !a.ok); if (old.touched?.[x.id] || failed) carryAdd(x, failed ? 'failed' : 'started', today0() - 1); }
+      const failed = store.activityOn(old.date).some((a) => a.id === x.id && !a.ok); if (failed && ctx.encIndex.get(x.id)?.enc.sol) continue; /* exam problems come back by their own schedule (sprint.js) */ if (old.touched?.[x.id] || failed) carryAdd(x, failed ? 'failed' : 'started', today0() - 1); }
     const c = carried(), keep = {}, lead = [];
     for (const [id, v] of Object.entries(c)) {
       if (cleared(id)) continue; // passed in the meantime: done with it
@@ -350,8 +353,9 @@ export function createCampaign(ctx) {
     // dropped from it after (their cards are not loaded)
     const gone = (x) => (x.course && isShelved(x.course)) || (!x.action && !x.mode && !ctx.encIndex.has(x.id));
     if (r.stops?.some(gone)) { r = r.startedAt ? { ...r, stops: r.stops.filter((x) => !gone(x)) } : { ...withCarry(freshRun(r.minutes > 0 ? runMinutes() : undefined), null), n: r.n || 1 }; r.est = r.stops.reduce((a, y) => a + (y.min || 0), 0); store.setVal('run', r); }
+    if (!r.sprint && !r.startedAt && !r.summarized && ctx.sprint?.()?.on()) { r = { ...withCarry(freshRun(), null), n: r.n || 1 }; store.setVal('run', r); }
     // a run not started yet whose new material is already dealt with (e.g. missed and now scheduled for review): plan it again
-    if (!r.startedAt && !r.summarized && r.stops.some((s) => ['read', 'theory', 'sheet'].includes(s.kind) && cleared(s.id))) { r = { ...freshRun(r.minutes > 0 ? runMinutes() : undefined), n: r.n || 1 }; store.setVal('run', r); }
+    if (!r.sprint && !r.startedAt && !r.summarized && r.stops.some((s) => ['read', 'theory', 'sheet'].includes(s.kind) && cleared(s.id))) { r = { ...freshRun(r.minutes > 0 ? runMinutes() : undefined), n: r.n || 1 }; store.setVal('run', r); }
     // a run planned before core mode (version 2: script, sheets, old exams; reading parts) with nothing done yet: plan it again
     if (!r.summarized && (r.v || 1) < 2 && !r.stops.some((s) => stopState(r, s) === 'done')) { r = { ...freshRun(), n: r.n || 1 }; store.setVal('run', r); }
     return r;
@@ -365,7 +369,7 @@ export function createCampaign(ctx) {
   }
   // bonus stops: the short practice acts (blitz, Forge, derivation drill, explain-it, mistake hunt, summary, mixed practice). Bonus is
   // bonus: they are not counted in the run's minutes and stops, and a run is complete without them. A mock exam is a real stop.
-  const isBonus = (s) => (!!s.action && s.kind !== 'mock') || !!s.optional; // quest stops (s.mode: drill dummy, anvil, altar, runes...) are optional bonus stops between the real ones, as before Phase 5 // optional: core mode's theory / exam / review extras
+  const isBonus = (s) => (!!s.action && s.kind !== 'mock' && s.kind !== 'paper') || !!s.optional; // quest stops (s.mode: drill dummy, anvil, altar, runes...) are optional bonus stops between the real ones, as before Phase 5 // optional: core mode's theory / exam / review extras
   const runInfo = () => { const r = run(), st = r.stops.map((s) => stopState(r, s)), core = r.stops.map((s, i) => [s, st[i]]).filter(([s]) => !isBonus(s));
     return { r, st, done: core.filter(([, x]) => x !== 'open').length, total: core.length, complete: (core.length > 0 && core.every(([, x]) => x !== 'open')) || !!r.ticked,
       coreMin: core.reduce((a, [s2]) => a + s2.min, 0), openMin: core.filter(([, x]) => x === 'open').reduce((a, [s2]) => a + s2.min, 0), bonusMin: r.stops.filter(isBonus).reduce((a, s2) => a + s2.min, 0), bonusN: r.stops.filter(isBonus).length }; };
@@ -386,7 +390,12 @@ export function createCampaign(ctx) {
     const nx = r.stops[i]; if (nx.action) { doAction(nx, true); return; }
     touch(nx.id); ctx.openQueue(r.stops.filter((s) => !s.action && !s.optional).map((s) => s.id), `Today\u2019s run`, nx.id);
   }
+  // for the exam desk: the run as a plain list, one stop opened, the length
+  const runList = () => { const { r, st } = runInfo(); return r.stops.map((s, i) => ({ i, id: s.id, kind: KIND[s.kind] || s.kind, title: s.action ? s.why : title(s.id), why: s.why, state: st[i] === 'started' ? 'open' : st[i], bonus: isBonus(s) })); };
+  function openStop(i) { const r = run(), s = r.stops[i]; if (!s) return; if (s.action) { doAction(s); return; } if (!r.startedAt) { r.startedAt = Date.now(); r.xp0 = store.xp; r.m0 = masteryAll(); store.setVal('run', r); } touch(s.id); ctx.openQueue(r.stops.filter((x) => !x.action && !x.optional).map((x) => x.id), 'Today\u2019s run', s.id); }
+  const setLen = (k) => { store.setVal('runMinutes', k); replan(runMinutes()); };
   function doAction(s, flow = false) { const r = run(); if (!r.startedAt) { r.startedAt = Date.now(); r.xp0 = store.xp; r.m0 = masteryAll(); } r.acted = { ...(r.acted || {}), [s.id]: Date.now() }; store.setVal('run', r);
+    if (s.action === 'paper' || s.action === 'plan') { ctx.openDesk(s.action, s.action === 'paper' ? { cid: s.course, id: s.arg } : s.arg); return; }
     if (s.mode && ctx.runMode) { // a quest stop: played in place; done when played through, then the run goes on (when walked with R / Start)
       ctx.runMode({ mode: s.mode, n: s.n, topic: s.topic || null, cid: s.cid || (s.kind === 'mock' ? s.arg : null), label: 'Today\u2019s run' }, () => { markStop(s.id); if (flow) setTimeout(() => { if (!ctx.blocking?.()) startRun(); }, 900); });
       return; }
@@ -655,6 +664,6 @@ export function createCampaign(ctx) {
   // for the Script tab of the study hub: second-pass state per course, and starting/stopping it from there
   function rereadInfo(cid) { const st = rereadState()[cid]; return st?.since ? { from: st.from, done: new Set(syncReread()[cid]?.done || []) } : null; }
   function setReread(cid, from) { const rs = { ...rereadState() }; if (from) rs[cid] = { from, since: Date.now(), done: [] }; else delete rs[cid]; store.setVal('reread', rs); replan(); }
-  return { markStop, questAfter, playAfter, setTab, tab: () => tab, openPortal, portalBadge, PORTALS, simsHtml, coursePct, bonusOpen, doBonus, previewRuns, focusToday, setFocus, groundwork, unpark, parked, rereadInfo, setReread, html, wire, startRun, onProgress, roomOverdue, stat, pace, handIn, grades, fadingIds, weekInfo, runStreak, bosses, payBosses, chipText, behindText, startLine, runInfo, isSetup,
+  return { runList, openStop, setLen, runLen: () => (runMode() === 'auto' ? 'normal' : runMode()), notToday, markStop, questAfter, playAfter, setTab, tab: () => tab, openPortal, portalBadge, PORTALS, simsHtml, coursePct, bonusOpen, doBonus, previewRuns, focusToday, setFocus, groundwork, unpark, parked, rereadInfo, setReread, html, wire, startRun, onProgress, roomOverdue, stat, pace, handIn, grades, fadingIds, weekInfo, runStreak, bosses, payBosses, chipText, behindText, startLine, runInfo, isSetup,
     topics: T, topicOf, topicStatus: (t) => topicStatus(t, tState()), courseMastery: courseM, masteryAll, next, roomsOfTopicOf: (id) => { const t = topicOf(id); return t ? [...new Set(t.ids.map((x) => ctx.encIndex.get(x)?.roomId).filter(Boolean))] : []; }, reset: () => { topicsCache = null; } };
 }

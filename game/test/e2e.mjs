@@ -170,10 +170,10 @@ await page.click('#next');
 // ================= boss =================
 await page.click('#boss-start');
 await page.fill('[data-fa="j2"]', '1.5'); await page.fill('[data-fa="R"]', '0.0294'); await page.fill('[data-fa="Tt"]', '0.9706');
-await page.click('#submit'); await page.waitForSelector('.kp');
-for (const c of await page.$$('.kp')) await c.check();
+await page.click('#submit'); await page.waitForSelector('.pc');
+for (const c of await page.$$('.pc')) await (await c.$$('[data-pt]')).at(-1).click();
 await page.click('#grade');
-check('boss defeated', /Boss defeated/.test(await text('#boss-final')));
+check('problem solved', /100 %/.test(await text('#boss-final')));
 await shot('06-boss');
 check('respawn queue holds the failed prediction', await page.evaluate(() => 'qm-tunnel-e1' in JSON.parse(localStorage.getItem('physics-rpg-v1')).reviews));
 await page.keyboard.press('Escape');

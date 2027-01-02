@@ -8,7 +8,7 @@ await p.goto(`http://127.0.0.1:${server.address().port}/index.html?test=1`);awai
 await p.evaluate(()=>{const t=document.getElementById('tut');if(t&&t.style.display!=='none')document.getElementById('tut-skip')?.click()});
 
 const results=[];const ck=(n,c)=>{results.push(c);console.log(`${c?'PASS':'FAIL'} ${n}`)};
-await p.keyboard.press('KeyX');await p.waitForTimeout(400);await p.selectOption('#ex-one','qm-fu-b1');await p.click('#ex-one-go');await p.waitForTimeout(500);
+await p.keyboard.press('KeyX'); await p.waitForSelector('[data-page="papers"]'); await p.click('[data-page="papers"]'); await p.click('[data-kind="exam"]');await p.waitForTimeout(400);await p.selectOption('#ex-one','qm-fu-b1');await p.click('#ex-one-go');await p.waitForTimeout(500);
 ck('hint buttons exist',await p.evaluate(()=>document.querySelectorAll('.hintbtn').length>=2));
 const xp0=await p.evaluate(()=>window.__game.state().xp);
 await p.click('[data-hint$=":start"]');await p.waitForTimeout(200);

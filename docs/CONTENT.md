@@ -97,3 +97,9 @@ problems from them) have the same field, in `notes/astrophysics/build/choudhuri/
 - Astro rooms are generated from `notes/astrophysics/build/rooms/*.mjs` by `node notes/astrophysics/build/build.mjs`,
   which also writes `codex.json` and markdown study guides. It uses three proposed encounter types (`lesson`, `quiz`,
   `derive`) for theory, intuition and exam multiple choice: the format is in `docs/ENGINE_REQUESTS.md` §3.
+
+## Exam sprint (from 60 days before an exam)
+The start screen is the exam desk (`game/src/desk.js`, key X). Worked problems, papers and the forecast live in `content/<course>/exams/*.json` and
+`content/<course>/forecast.json`, format in `docs/EXAM_FORMAT.md`; `game/src/problem.js` is the trainer (clock, correction by part, repair, plan from memory, whole paper),
+`game/src/sprint.js` picks the problems: types that come up most often first, repeated after 1, 3, 7 and 14 days until automatic, newest papers kept for mocks.
+Checks: `node game/test/sprint-check.mjs`, `node game/test/exam-content-check.mjs`, `node game/test/desk-smoke.mjs`.

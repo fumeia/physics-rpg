@@ -123,7 +123,7 @@ export function createHub(ctx) {
     const d = ctx.days(), nx = (() => { try { return ctx.campaign.next(); } catch { return null; } })();
     return `<header class="hb-top"><div class="hb-title"><b>${ic('flame')} The Camp</b>${d > 0 && d < 500 ? `<span>${d} days to the exam</span>` : ''}</div>
       ${nx ? `<button class="hb-next" data-hbopen="${esc(nx.id)}" title="The suggested next card: ${esc(nx.why || '')}">${ic('target')}<span><small>Next</small>${esc(plain(nx.topic.label))}</span></button>` : '<span></span>'}
-      <div class="hb-tools"><button class="hb-tool" data-hb="walk" title="Walk the halls (Esc)">${ic('door')}<span>Walk</span></button><button class="hb-tool" data-hb="gear" title="Settings, theme, sync, help">${ic('gear')}</button></div></header>
+      <div class="hb-tools"><button class="hb-tool" data-hb="desk" title="Exam desk: problems, papers, sheets (X)">${ic('scale')}<span>Exams</span></button><button class="hb-tool" data-hb="walk" title="Walk the halls (Esc)">${ic('door')}<span>Walk</span></button><button class="hb-tool" data-hb="gear" title="Settings, theme, sync, help">${ic('gear')}</button></div></header>
       <main class="hb-spread">${todayCard()}${COURSES.map(towerCard).join('')}${codexCard()}${logbookCard()}</main>
       ${bountyBoard()}
       <section class="hb-yard" aria-label="Free practice"><h4><span>Free practice</span></h4><div class="hb-places">${PLACES.map(place).join('')}</div></section>`;
@@ -146,7 +146,8 @@ export function createHub(ctx) {
     if (b.dataset.bounty) { ctx.startBounty?.(b.dataset.bounty); return; }
     if (b.dataset.hbopen) { ctx.openCard(b.dataset.hbopen); return; }
     const k = b.dataset.hb; if (!k) return;
-    if (k.startsWith('tower:')) ctx.openTower(k.slice(6));
+    if (k === 'desk') ctx.open(k);
+    else if (k.startsWith('tower:')) ctx.openTower(k.slice(6));
     else if (k === 'today') ctx.openLedger('today');
     else if (k === 'stats') ctx.openLedger('stats');
     else if (k === 'codex-spread') { view = 'codex'; render(); }

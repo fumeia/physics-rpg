@@ -1,0 +1,1303 @@
+{
+ "about": "Two complete expected papers built from the forecast of the old exams (constructed, not original exam problems)",
+ "papers": [
+  {
+   "id": "E1",
+   "label": "Expected paper 1 (our forecast, not a real exam)",
+   "minutes": 180,
+   "points": 80,
+   "style": "expected",
+   "problems": [
+    "qm-fc-a1",
+    "qm-fc-a2",
+    "qm-fc-a3",
+    "qm-fc-a4"
+   ]
+  },
+  {
+   "id": "E2",
+   "label": "Expected paper 2 (our forecast, not a real exam)",
+   "minutes": 180,
+   "points": 80,
+   "style": "expected",
+   "problems": [
+    "qm-fc-b1",
+    "qm-fc-b2",
+    "qm-fc-b3",
+    "qm-fc-b4"
+   ]
+  }
+ ],
+ "items": [
+  {
+   "room": "wave-mechanics-basics",
+   "enc": {
+    "type": "boss",
+    "xp": 120,
+    "id": "qm-fc-a1",
+    "title": "A box that opens on both sides",
+    "source": {
+     "file": "materials/quantum-mechanics/old-exams/",
+     "where": "Expected paper 1, Question 1 (our forecast, not an original exam problem; constructed)"
+    },
+    "constructed": true,
+    "points": 20,
+    "minutes": 45,
+    "instructions": "Solve on paper under the timer, then hand in. No calculator: type closed forms.",
+    "statement": [
+     "A particle of mass $m$ is in the ground state $\\psi$ of a box with walls at $x=\\pm\\frac a2$. At $t=0$ both walls are moved suddenly to $x=\\pm a$. The particle moves freely between the walls. Directly after the move the wave function is still $\\psi(x)$ for $|x|\\lt\\frac a2$ and zero for $\\frac a2\\lt|x|\\lt a$.",
+     "(i) Find the normalised eigenfunctions $\\varphi_n$ and energies $E_n$ of the new box $[-a,a]$, and write down the old ground state $\\psi$ and its energy $E_{\\rm old}$. [5 points]",
+     "(ii) Let $(P\\varphi)(x)=\\varphi(-x)$. Show that $[H,P]=0$ for the new Hamiltonian, and deduce which energies $E_n$ can be measured for $t\\gt0$. [4 points]",
+     "(iii) Calculate the probability $P_n$ to measure $E_n$ for odd $n$. Hint: $2\\cos A\\cos B=\\cos(A+B)+\\cos(A-B)$. [5 points]",
+     "(iv) What is the probability that the measured energy equals the old energy $E_{\\rm old}$? Show that nevertheless $\\langle H\\rangle=E_{\\rm old}$ for $t\\gt0$, and deduce $\\sum_{n\\,{\\rm odd}}\\frac{n^2}{(n^2-4)^2}=\\frac{\\pi^2}{16}$. [4 points]",
+     "(v) Find the first time $T\\gt0$ at which $|\\Psi(x,T)|^2=|\\psi(x)|^2$ because all occurring phases agree. [2 points]"
+    ],
+    "finalAnswers": [
+     {
+      "id": "r",
+      "prompt": "(i) $E_{\\rm old}/E_1$, with $E_1$ of the new box",
+      "answer": "4",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "p1",
+      "prompt": "(iii) $P_1$",
+      "answer": "64/(9*pi**2)",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "p3",
+      "prompt": "(iii) $P_3$",
+      "answer": "64/(25*pi**2)",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "s",
+      "prompt": "(iv) $\\sum_{n\\,\\rm odd}n^2/(n^2-4)^2$",
+      "answer": "pi**2/16",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "t",
+      "prompt": "(v) $T$ in units of $ma^2/\\hbar$",
+      "answer": "2/pi",
+      "vars": {},
+      "tol": 0.01
+     }
+    ],
+    "keyPoints": [
+     "(i) $\\varphi_n=a^{-1/2}\\sin\\frac{n\\pi(x+a)}{2a}$, $E_n=\\frac{n^2\\pi^2\\hbar^2}{8ma^2}$, $E_{\\rm old}=E_2$",
+     "(ii) $[H,P]=0$, initial state even, only odd $n$",
+     "(iii) $P_n=\\frac{64}{\\pi^2(n^2-4)^2}$",
+     "(iv) $P_2=0$, but $\\langle H\\rangle=E_{\\rm old}$",
+     "(v) $T=\\frac{2ma^2}{\\pi\\hbar}$"
+    ],
+    "sol": {
+     "topic": "box-well-parity",
+     "intro": "<p>A particle of mass $m$ is in the ground state $\\psi$ of a box with walls at $x=\\pm\\frac a2$. At $t=0$ both walls are moved suddenly to $x=\\pm a$. The particle moves freely between the walls. Directly after the move the wave function is still $\\psi(x)$ for $|x|\\lt\\frac a2$ and zero for $\\frac a2\\lt|x|\\lt a$.</p>",
+     "idea": "The state does not change in a sudden move, only the energy basis does. So everything is an expansion of the old ground state in the new eigenfunctions, and parity tells you which coefficients vanish before you integrate.",
+     "parts": [
+      {
+       "id": "i",
+       "pts": 5,
+       "q": "Find the normalised eigenfunctions $\\varphi_n$ and energies $E_n$ of the new box $[-a,a]$, and write down the old ground state $\\psi$ and its energy $E_{\\rm old}$.",
+       "plan": "Shift the standard box solution so that the left wall is at the origin, then read off width and energies.",
+       "hints": [
+        "What changes in the standard box if the left wall is not at zero?",
+        "Use the coordinate $y=x+a\\in[0,2a]$.",
+        "$\\varphi_n=\\sqrt{1/a}\\,\\sin\\frac{n\\pi(x+a)}{2a}$; for odd $n$ this is a cosine in $x$."
+       ],
+       "solution": "<p>Inside, $-\\frac{\\hbar^2}{2m}\\varphi''=E\\varphi$. With $y=x+a$ the walls are at $y=0$ and $y=2a$. The general solution is $A\\sin ky+B\\cos ky$ with $E=\\frac{\\hbar^2k^2}{2m}$. $\\varphi(y=0)=0$ gives $B=0$, and $\\varphi(y=2a)=0$ gives $2ka=n\\pi$, $n=1,2,\\dots$</p><p>Normalisation: $|A|^2\\int_0^{2a}\\sin^2(ky)\\,dy=|A|^2a=1$. So $$\\varphi_n=\\frac1{\\sqrt a}\\sin\\frac{n\\pi(x+a)}{2a},\\qquad E_n=\\frac{n^2\\pi^2\\hbar^2}{8ma^2}.$$ Use $\\sin(\\frac{n\\pi x}{2a}+\\frac{n\\pi}2)$. For odd $n$: $\\pm\\frac1{\\sqrt a}\\cos\\frac{n\\pi x}{2a}$. For even $n$: $\\pm\\frac1{\\sqrt a}\\sin\\frac{n\\pi x}{2a}$. The overall sign is free, and we take $+$.</p><p>The old box has width $a$, and its ground state is the cosine that vanishes at $\\pm\\frac a2$: $$\\psi=\\sqrt{\\frac2a}\\cos\\frac{\\pi x}a,\\qquad E_{\\rm old}=\\frac{\\pi^2\\hbar^2}{2ma^2}=4\\cdot\\frac{\\pi^2\\hbar^2}{8ma^2}=E_2.$$</p>",
+       "why": "<p>The energy depends only on the width, not on where the box sits. In a symmetric box the eigenfunctions are cosines (even) and sines (odd), alternating.</p>",
+       "lost": "Using width $a$ instead of $2a$ in the new normalisation and energies.",
+       "check": "$\\varphi_n(\\pm a)=0$, and doubling the width divides each energy by 4.",
+       "fa": [
+        "r"
+       ]
+      },
+      {
+       "id": "ii",
+       "pts": 4,
+       "q": "Let $(P\\varphi)(x)=\\varphi(-x)$. Show that $[H,P]=0$ for the new Hamiltonian, and deduce which energies $E_n$ can be measured for $t\\gt0$.",
+       "plan": "Show both terms of H are even, then use that eigenstates with different parity are orthogonal.",
+       "hints": [
+        "What does a second derivative do under $x\\to-x$?",
+        "Compare the parity of the initial state with the parity of each eigenfunction."
+       ],
+       "solution": "<p>Take any $\\varphi$. By the chain rule $\\partial_x[\\varphi(-x)]=-\\varphi'(-x)$ and $\\partial_x^2[\\varphi(-x)]=\\varphi''(-x)$, so $\\partial_x^2P\\varphi=P\\partial_x^2\\varphi$. The walls are symmetric, $V(-x)=V(x)$, so $VP\\varphi=PV\\varphi$. Together $[H,P]=0$.</p><p>From (i), $P\\varphi_n=\\varphi_n$ for odd $n$ and $P\\varphi_n=-\\varphi_n$ for even $n$. The initial state is even, $P\\psi=\\psi$. For even $n$, $c_n=\\langle\\varphi_n|\\psi\\rangle=\\langle\\varphi_n|P\\psi\\rangle=\\langle P\\varphi_n|\\psi\\rangle=-c_n$, where we used $P^\\dagger=P$. So $c_n=0$ for even $n$.</p><p>The time evolution only multiplies $c_n$ by a phase, so at every $t\\gt0$ only $E_n$ with odd $n$ can be found.</p>",
+       "why": "<p>A symmetry of H gives a conserved quantum number. Parity is +1 at the start, so it stays +1.</p>",
+       "lost": "Checking only the kinetic term and forgetting that the walls must be symmetric too.",
+       "check": "The integrand $\\varphi_n\\psi$ is odd for even $n$, so its integral over a symmetric interval is zero.",
+       "fa": []
+      },
+      {
+       "id": "iii",
+       "pts": 5,
+       "q": "Calculate the probability $P_n$ to measure $E_n$ for odd $n$. Hint: $2\\cos A\\cos B=\\cos(A+B)+\\cos(A-B)$.",
+       "plan": "Overlap integral only over the region where the old state is non-zero, then square.",
+       "hints": [
+        "Where is the initial state different from zero?",
+        "Substitute $u=\\pi x/a$, limits $\\pm\\frac\\pi2$.",
+        "$\\cos(\\frac\\pi2\\pm\\frac{n\\pi}4)=\\mp\\sin$; here you need $\\sin(\\frac{n\\pi}4+\\frac\\pi2)=\\cos\\frac{n\\pi}4$."
+       ],
+       "solution": "<p>$\\psi$ vanishes outside $|x|\\lt\\frac a2$. With $u=\\frac{\\pi x}a$, $dx=\\frac a\\pi du$: $$c_n=\\frac{\\sqrt2}a\\int_{-a/2}^{a/2}\\!\\cos\\tfrac{\\pi x}a\\cos\\tfrac{n\\pi x}{2a}dx=\\frac{\\sqrt2}\\pi\\int_{-\\pi/2}^{\\pi/2}\\!\\cos u\\cos\\tfrac{nu}2du.$$</p><p>The hint gives $\\cos u\\cos\\frac{nu}2=\\frac12[\\cos((1+\\frac n2)u)+\\cos((1-\\frac n2)u)]$. Since $\\int_{-\\pi/2}^{\\pi/2}\\cos(qu)du=\\frac2q\\sin\\frac{q\\pi}2$, and $\\sin(\\frac\\pi2\\pm\\frac{n\\pi}4)=\\cos\\frac{n\\pi}4$: $$\\begin{aligned}c_n&=\\frac{\\sqrt2}\\pi\\cos\\tfrac{n\\pi}4\\left[\\frac1{1+\\frac n2}+\\frac1{1-\\frac n2}\\right]\\\\&=\\frac{\\sqrt2}\\pi\\cos\\tfrac{n\\pi}4\\,\\frac{8}{4-n^2}.\\end{aligned}$$</p><p>For odd $n$, $\\cos^2\\frac{n\\pi}4=\\frac12$. So $$P_n=|c_n|^2=\\frac{64}{\\pi^2(n^2-4)^2},\\qquad P_1=\\frac{64}{9\\pi^2},\\quad P_3=\\frac{64}{25\\pi^2}.$$</p>",
+       "why": "<p>The probability of an energy is the squared overlap with its eigenstate. This is the one calculation behind every sudden-change problem.</p>",
+       "lost": "Integrating over the whole new box with the cosine continued past $\\frac a2$.",
+       "check": "$P_1+P_3=\\frac{64\\cdot34}{225\\pi^2}\\approx0.98$, just below 1.",
+       "fa": [
+        "p1",
+        "p3"
+       ]
+      },
+      {
+       "id": "iv",
+       "pts": 4,
+       "q": "What is the probability that the measured energy equals the old energy $E_{\\rm old}$? Show that nevertheless $\\langle H\\rangle=E_{\\rm old}$ for $t\\gt0$, and deduce $\\sum_{n\\,{\\rm odd}}\\frac{n^2}{(n^2-4)^2}=\\frac{\\pi^2}{16}$.",
+       "plan": "Locate the old energy in the new spectrum, then compute the mean energy twice: directly and through the probabilities.",
+       "hints": [
+        "Which new level has the old energy, and what is its parity?",
+        "$\\langle H\\rangle=\\frac{\\hbar^2}{2m}\\int|\\psi'|^2dx$ does not know about the walls.",
+        "Set $\\sum_nP_nE_n=E_2$."
+       ],
+       "solution": "<p>$E_{\\rm old}=E_2$ by (i). The state with $n=2$ is odd, so $P_2=0$ by (ii): the old energy is <b>never</b> found.</p><p>The mean energy is $\\langle H\\rangle=\\frac{\\hbar^2}{2m}\\int|\\psi'|^2dx$ (one partial integration, $\\psi$ vanishes at the walls). $\\psi$ is the same function before and after the move and is zero in the added region, so the integral keeps its value $E_{\\rm old}$. Since $H$ is constant in time afterwards, $\\langle H\\rangle$ stays there.</p><p>With $E_n=\\frac{n^2}4E_{\\rm old}$: $$E_{\\rm old}=\\sum_{n\\,\\rm odd}P_nE_n=E_{\\rm old}\\sum_{n\\,\\rm odd}\\frac{16\\,n^2}{\\pi^2(n^2-4)^2}.$$ Divide by $E_{\\rm old}$ and multiply by $\\frac{\\pi^2}{16}$ to get the stated sum.</p>",
+       "why": "<p>A wall that jumps away does no work on the particle, so the mean energy is conserved, although single results differ. Here symmetry even forbids the old value.</p>",
+       "lost": "Answering 1/2 from memory of sheet 3, where only one wall moves and parity is lost.",
+       "check": "First terms: $\\frac19+\\frac9{25}+\\frac{25}{441}\\approx0.53$, below $\\frac{\\pi^2}{16}\\approx0.62$.",
+       "fa": [
+        "s"
+       ]
+      },
+      {
+       "id": "v",
+       "pts": 2,
+       "q": "Find the first time $T\\gt0$ at which $|\\Psi(x,T)|^2=|\\psi(x)|^2$ because all occurring phases agree.",
+       "plan": "Only phase differences matter: find the common divisor of the energy differences.",
+       "hints": [
+        "Write the phases relative to $n=1$.",
+        "$n^2-1$ for odd $n$ is always a multiple of 8."
+       ],
+       "solution": "<p>$\\Psi(x,t)=e^{-iE_1t/\\hbar}\\sum_{n\\,\\rm odd}c_n\\,e^{-i(E_n-E_1)t/\\hbar}\\varphi_n$. The differences are $E_n-E_1=(n^2-1)\\frac{\\pi^2\\hbar^2}{8ma^2}$. With $n=2k+1$, $n^2-1=4k(k+1)$, which is $8,24,48,\\dots$, always a multiple of 8 because $k(k+1)$ is even.</p><p>All phases are 1 when the smallest one ($n=3$) is: $8\\cdot\\frac{\\pi^2\\hbar}{8ma^2}T=2\\pi$. This gives $$T=\\frac{2ma^2}{\\pi\\hbar}.$$</p>",
+       "why": "<p>A common phase is not observable. Commensurate energy differences make the wave packet come back exactly.</p>",
+       "lost": "Requiring $e^{-iE_nT/\\hbar}=1$ for every $n$, which gives a time that is 8 times too long.",
+       "check": "Units: $ma^2/\\hbar$ is a time.",
+       "fa": [
+        "t"
+       ]
+      }
+     ],
+     "read": [
+      "qm-wm-L4"
+     ],
+     "script": "§3.1, pp. 26-28 and §2.7, pp. 22-25",
+     "twins": [
+      "qm-wm-b1",
+      "qm-sheet-s3q4",
+      "qm-wm-b2"
+     ]
+    }
+   }
+  },
+  {
+   "room": "perturbation-forge",
+   "enc": {
+    "type": "boss",
+    "xp": 120,
+    "id": "qm-fc-a2",
+    "title": "Vibrations of a diatomic molecule",
+    "source": {
+     "file": "materials/quantum-mechanics/old-exams/",
+     "where": "Expected paper 1, Question 2 (our forecast, not an original exam problem; constructed)"
+    },
+    "constructed": true,
+    "points": 20,
+    "minutes": 45,
+    "instructions": "Solve on paper under the timer, then hand in. No calculator: type closed forms.",
+    "statement": [
+     "The distance of two atoms in a molecule is $r_0+x$. The relative motion (reduced mass $m$) has the Hamiltonian $H=\\frac{p^2}{2m}+V(x)$ with the Morse potential $V(x)=D\\left(1-e^{-\\alpha x}\\right)^2$, $D,\\alpha\\gt0$. Use $\\xi=x/x_0$ with $x_0=\\sqrt{\\hbar/m\\omega}$, so that $\\xi=\\frac1{\\sqrt2}(a+a^\\dagger)$, and the small number $\\chi=\\frac{\\hbar\\omega}{4D}$.",
+     "(i) Expand $V$ up to $x^4$. Show that $\\omega=\\alpha\\sqrt{2D/m}$ and $H\\approx\\hbar\\omega\\left[a^\\dagger a+\\frac12-\\frac{\\sqrt{2\\chi}}2\\xi^3+\\frac{7\\chi}{12}\\xi^4\\right]$. [4 points]",
+     "(ii) Compute $\\xi^2|0\\rangle$ and $\\xi^3|0\\rangle$ in the basis $|n\\rangle$. [4 points]",
+     "(iii) Calculate the first-order shift of the ground-state energy due to the cubic and due to the quartic term. [3 points]",
+     "(iv) Calculate the second-order shift due to the cubic term, and show that to order $\\chi$ the ground-state energy is $E_0=\\hbar\\omega\\left(\\frac12-\\frac\\chi4\\right)$. Why is the second order of the quartic term not needed? [5 points]",
+     "(v) Find the first-order correction to the state $|0\\rangle$ from the cubic term, and show that the mean bond length is larger than $r_0$ by $\\langle x\\rangle=\\frac34\\alpha x_0^2$. [4 points]"
+    ],
+    "finalAnswers": [
+     {
+      "id": "q",
+      "prompt": "(iii) quartic first-order shift in units of $\\chi\\hbar\\omega$",
+      "answer": "7/16",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "e2",
+      "prompt": "(iv) cubic second-order shift in units of $\\chi\\hbar\\omega$ (with sign)",
+      "answer": "-11/16",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "tot",
+      "prompt": "(iv) total shift in units of $\\chi\\hbar\\omega$ (with sign)",
+      "answer": "-1/4",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "x",
+      "prompt": "(v) $\\langle x\\rangle$ in units of $\\alpha x_0^2$",
+      "answer": "3/4",
+      "vars": {},
+      "tol": 0.01
+     }
+    ],
+    "keyPoints": [
+     "(i) $V=D[\\alpha^2x^2-\\alpha^3x^3+\\frac7{12}\\alpha^4x^4]$, $\\alpha^2x_0^2=2\\chi$",
+     "(ii) $\\xi^3|0\\rangle=\\frac1{2\\sqrt2}(3|1\\rangle+\\sqrt6|3\\rangle)$",
+     "(iii) cubic 0, quartic $\\frac7{16}\\chi\\hbar\\omega$",
+     "(iv) $-\\frac{11}{16}\\chi\\hbar\\omega$, total $-\\frac14\\chi\\hbar\\omega$",
+     "(v) $\\langle x\\rangle=\\frac34\\alpha x_0^2$"
+    ],
+    "sol": {
+     "topic": "pt-nondegenerate",
+     "intro": "<p>The distance of two atoms in a molecule is $r_0+x$. The relative motion (reduced mass $m$) has the Hamiltonian $H=\\frac{p^2}{2m}+V(x)$ with the Morse potential $V(x)=D\\left(1-e^{-\\alpha x}\\right)^2$, $D,\\alpha\\gt0$. Use $\\xi=x/x_0$ with $x_0=\\sqrt{\\hbar/m\\omega}$, so that $\\xi=\\frac1{\\sqrt2}(a+a^\\dagger)$, and the small number $\\chi=\\frac{\\hbar\\omega}{4D}$.</p>",
+     "idea": "Expand the potential around its minimum: the quadratic term is an oscillator, the cubic and quartic terms are the perturbation. The trap is the counting of orders: the cubic term in second order is as large as the quartic term in first order.",
+     "parts": [
+      {
+       "id": "i",
+       "pts": 4,
+       "q": "Expand $V$ up to $x^4$. Show that $\\omega=\\alpha\\sqrt{2D/m}$ and $H\\approx\\hbar\\omega\\left[a^\\dagger a+\\frac12-\\frac{\\sqrt{2\\chi}}2\\xi^3+\\frac{7\\chi}{12}\\xi^4\\right]$.",
+       "plan": "Square the Taylor series of the bracket, match the quadratic term, and rewrite all lengths in units of the oscillator length.",
+       "hints": [
+        "Expand the bracket first, then square it.",
+        "Match $D\\alpha^2x^2=\\frac12m\\omega^2x^2$.",
+        "$\\alpha^2x_0^2=2\\chi$."
+       ],
+       "solution": "<p>$1-e^{-\\alpha x}=\\alpha x-\\frac12\\alpha^2x^2+\\frac16\\alpha^3x^3-\\dots$ Squaring and keeping powers up to 4: $$V=D\\left[\\alpha^2x^2-\\alpha^3x^3+\\left(\\tfrac14+\\tfrac13\\right)\\alpha^4x^4\\right]$$ with $\\frac14+\\frac13=\\frac7{12}$.</p><p>$D\\alpha^2=\\frac12m\\omega^2$ gives $\\omega=\\alpha\\sqrt{2D/m}$. Then $\\alpha^2=\\frac{m\\omega^2}{2D}$, so $\\alpha^2x_0^2=\\frac{m\\omega^2}{2D}\\cdot\\frac\\hbar{m\\omega}=\\frac{\\hbar\\omega}{2D}=2\\chi$, and $D\\alpha^2x_0^2=\\frac12\\hbar\\omega$.</p><p>Insert $x=x_0\\xi$. The cubic term is $-D\\alpha^2x_0^2(\\alpha x_0)\\xi^3=-\\frac12\\hbar\\omega\\sqrt{2\\chi}\\,\\xi^3$. The quartic term is $\\frac7{12}D\\alpha^2x_0^2(\\alpha x_0)^2\\xi^4=\\frac7{12}\\cdot\\frac12\\hbar\\omega\\cdot2\\chi\\,\\xi^4=\\frac{7\\chi}{12}\\hbar\\omega\\,\\xi^4$. The kinetic and quadratic terms give $\\hbar\\omega(a^\\dagger a+\\frac12)$.</p>",
+       "why": "<p>Every smooth minimum is an oscillator plus corrections. Dimensionless variables show how small each correction is.</p>",
+       "lost": "Missing the cross term $2\\cdot\\alpha x\\cdot\\frac16\\alpha^3x^3$ in the quartic coefficient.",
+       "check": "$\\chi$ is dimensionless, and the cubic term has the size $\\sqrt\\chi$, the quartic $\\chi$.",
+       "fa": []
+      },
+      {
+       "id": "ii",
+       "pts": 4,
+       "q": "Compute $\\xi^2|0\\rangle$ and $\\xi^3|0\\rangle$ in the basis $|n\\rangle$.",
+       "plan": "Apply the sum of ladder operators one step at a time.",
+       "hints": [
+        "Do not expand the cube of operators; act three times.",
+        "$\\xi|n\\rangle=\\frac1{\\sqrt2}(\\sqrt n|n-1\\rangle+\\sqrt{n+1}|n+1\\rangle)$."
+       ],
+       "solution": "<p>Use $a|n\\rangle=\\sqrt n|n-1\\rangle$ and $a^\\dagger|n\\rangle=\\sqrt{n+1}|n+1\\rangle$.</p><p>$$\\begin{aligned}\\xi|0\\rangle&=\\tfrac1{\\sqrt2}|1\\rangle,\\\\\\xi^2|0\\rangle&=\\tfrac1{\\sqrt2}\\xi|1\\rangle=\\tfrac12\\left(|0\\rangle+\\sqrt2|2\\rangle\\right),\\\\\\xi^3|0\\rangle&=\\tfrac1{2\\sqrt2}\\left(|1\\rangle+\\sqrt2(\\sqrt2|1\\rangle+\\sqrt3|3\\rangle)\\right)\\\\&=\\tfrac1{2\\sqrt2}\\left(3|1\\rangle+\\sqrt6|3\\rangle\\right).\\end{aligned}$$ In the third line we used $(a+a^\\dagger)|0\\rangle=|1\\rangle$ and $(a+a^\\dagger)|2\\rangle=\\sqrt2|1\\rangle+\\sqrt3|3\\rangle$.</p>",
+       "why": "<p>Acting step by step on a concrete state avoids all operator ordering problems. All matrix elements needed later are now visible.</p>",
+       "lost": "Expanding the cube as if the two ladder operators commuted.",
+       "check": "Norm: $\\langle\\xi^6\\rangle=\\frac18(9+6)=\\frac{15}8$, the Gaussian moment $\\frac{1\\cdot3\\cdot5}{2^3}$.",
+       "fa": []
+      },
+      {
+       "id": "iii",
+       "pts": 3,
+       "q": "Calculate the first-order shift of the ground-state energy due to the cubic and due to the quartic term.",
+       "plan": "Expectation values in the unperturbed ground state.",
+       "hints": [
+        "What is the parity of the ground state?",
+        "$\\langle0|\\xi^4|0\\rangle$ is the squared norm of $\\xi^2|0\\rangle$."
+       ],
+       "solution": "<p>First order is $\\langle0|H'|0\\rangle$. Cubic: $\\xi^3|0\\rangle$ contains only $|1\\rangle$ and $|3\\rangle$, so $\\langle0|\\xi^3|0\\rangle=0$ (an odd operator between states of equal parity).</p><p>Quartic: $\\xi$ is hermitian, so $\\langle0|\\xi^4|0\\rangle=\\|\\xi^2|0\\rangle\\|^2=\\frac14(1+2)=\\frac34$. The shift is $$E^{(1)}_{\\rm quartic}=\\frac{7\\chi}{12}\\cdot\\frac34\\,\\hbar\\omega=\\frac{7}{16}\\chi\\,\\hbar\\omega.$$ The quartic term raises the energy because it makes the well narrower.</p>",
+       "why": "<p>Parity kills the first order of every odd perturbation. This is why the cubic term has to be taken to second order.</p>",
+       "lost": "Stopping here and claiming the result is complete to order χ.",
+       "check": "Gaussian moment: $\\langle\\xi^4\\rangle=3\\langle\\xi^2\\rangle^2=3\\cdot\\frac14$.",
+       "fa": [
+        "q"
+       ]
+      },
+      {
+       "id": "iv",
+       "pts": 5,
+       "q": "Calculate the second-order shift due to the cubic term, and show that to order $\\chi$ the ground-state energy is $E_0=\\hbar\\omega\\left(\\frac12-\\frac\\chi4\\right)$. Why is the second order of the quartic term not needed?",
+       "plan": "Two intermediate states, energy denominators −1 and −3, then add the quartic first order.",
+       "hints": [
+        "Which intermediate states does part (ii) allow?",
+        "$E^{(2)}=\\sum_{l\\ne0}\\frac{|\\langle l|H'|0\\rangle|^2}{E_0-E_l}$ with $E_0-E_l=-l\\hbar\\omega$.",
+        "$|\\langle1|\\xi^3|0\\rangle|^2=\\frac98$, $|\\langle3|\\xi^3|0\\rangle|^2=\\frac34$."
+       ],
+       "solution": "<p>The prefactor of $\\xi^3$ is $-\\frac{\\sqrt{2\\chi}}2\\hbar\\omega$, its square is $\\frac\\chi2(\\hbar\\omega)^2$. From (ii) only $l=1,3$ contribute, with $|\\langle1|\\xi^3|0\\rangle|^2=\\frac98$ and $|\\langle3|\\xi^3|0\\rangle|^2=\\frac68=\\frac34$: $$\\begin{aligned}E^{(2)}_{\\rm cubic}&=\\frac\\chi2(\\hbar\\omega)^2\\left[\\frac{9/8}{-\\hbar\\omega}+\\frac{3/4}{-3\\hbar\\omega}\\right]\\\\&=-\\frac\\chi2\\hbar\\omega\\left(\\frac98+\\frac14\\right)=-\\frac{11}{16}\\chi\\,\\hbar\\omega.\\end{aligned}$$</p><p>Both corrections are of order $\\chi$, so they must be added: $\\frac7{16}\\chi-\\frac{11}{16}\\chi=-\\frac\\chi4$. Hence $E_0=\\hbar\\omega(\\frac12-\\frac\\chi4)$.</p><p>The quartic term is itself of order $\\chi$, so its second order is of order $\\chi^2$. The mixed cubic and quartic second-order terms vanish by parity. Both can be dropped.</p>",
+       "why": "<p>Order by order means: collect equal powers of the small number, not equal numbers of perturbation steps. The exact Morse energies $\\hbar\\omega[(n+\\frac12)-\\chi(n+\\frac12)^2]$ agree for $n=0$.</p>",
+       "lost": "Wrong sign of the denominators: the second-order shift of a ground state is always negative.",
+       "check": "Exact formula at $n=0$: $-\\chi\\cdot\\frac14$. Correct.",
+       "fa": [
+        "e2",
+        "tot"
+       ]
+      },
+      {
+       "id": "v",
+       "pts": 4,
+       "q": "Find the first-order correction to the state $|0\\rangle$ from the cubic term, and show that the mean bond length is larger than $r_0$ by $\\langle x\\rangle=\\frac34\\alpha x_0^2$.",
+       "plan": "Write the corrected state with two terms, then take twice the cross term.",
+       "hints": [
+        "$|0^{(1)}\\rangle=\\sum_l\\frac{\\langle l|H'|0\\rangle}{E_0-E_l}|l\\rangle$.",
+        "$\\xi$ connects $|0\\rangle$ only to $|1\\rangle$, so one term is enough for $\\langle\\xi\\rangle$."
+       ],
+       "solution": "<p>$\\langle1|H'|0\\rangle=-\\frac{\\sqrt{2\\chi}}2\\hbar\\omega\\cdot\\frac3{2\\sqrt2}$, divided by $-\\hbar\\omega$. $\\langle3|H'|0\\rangle=-\\frac{\\sqrt{2\\chi}}2\\hbar\\omega\\cdot\\frac{\\sqrt6}{2\\sqrt2}$, divided by $-3\\hbar\\omega$: $$|\\Psi\\rangle=|0\\rangle+\\sqrt{2\\chi}\\left[\\frac3{4\\sqrt2}|1\\rangle+\\frac{\\sqrt6}{12\\sqrt2}|3\\rangle\\right].$$</p><p>To first order in $\\sqrt\\chi$, $\\langle\\xi\\rangle=2\\,{\\rm Re}\\langle0|\\xi|0^{(1)}\\rangle$, since $\\langle0|\\xi|0\\rangle=0$. Only $|1\\rangle$ contributes, with $\\langle0|\\xi|1\\rangle=\\frac1{\\sqrt2}$: $$\\langle\\xi\\rangle=2\\cdot\\frac1{\\sqrt2}\\cdot\\frac{3\\sqrt{2\\chi}}{4\\sqrt2}=\\frac34\\sqrt{2\\chi}.$$ With $\\sqrt{2\\chi}=\\alpha x_0$ and $x=x_0\\xi$ this is $\\langle x\\rangle=\\frac34\\alpha x_0^2\\gt0$.</p>",
+       "why": "<p>The potential is softer towards large distances, so the atom spends more time there. The same cubic term causes thermal expansion of solids.</p>",
+       "lost": "Forgetting the factor 2 from the cross term and its complex conjugate.",
+       "check": "$\\alpha x_0^2$ is a length, and the sign is towards the soft side.",
+       "fa": [
+        "x"
+       ]
+      }
+     ],
+     "read": [
+      "qm-pf-L1",
+      "qm-ho-L2"
+     ],
+     "script": "§11.1, pp. 114-118",
+     "twins": [
+      "qm-ho-b1",
+      "qm-pf-b1",
+      "qm-sheet-s14q1"
+     ]
+    }
+   }
+  },
+  {
+   "room": "spin-addition-stern-gerlach",
+   "enc": {
+    "type": "boss",
+    "xp": 120,
+    "id": "qm-fc-a3",
+    "title": "Three coupled qubits and the W state",
+    "source": {
+     "file": "materials/quantum-mechanics/old-exams/",
+     "where": "Expected paper 1, Question 3 (our forecast, not an original exam problem; constructed)"
+    },
+    "constructed": true,
+    "points": 21,
+    "minutes": 47,
+    "instructions": "Solve on paper under the timer, then hand in. No calculator: type closed forms.",
+    "statement": [
+     "Three spin-$\\frac12$ particles (qubits) are coupled by $H=\\frac\\omega\\hbar\\vec S_1\\cdot(\\vec S_2+\\vec S_3)$. Write $\\vec S_{23}=\\vec S_2+\\vec S_3$ and $\\vec S=\\vec S_1+\\vec S_{23}$. For qubits 2 and 3 use $|T_+\\rangle=|\\uparrow\\uparrow\\rangle$ and $|T_0\\rangle=\\frac1{\\sqrt2}(|\\uparrow\\downarrow\\rangle+|\\downarrow\\uparrow\\rangle)$. States are written as $|{\\rm qubit}\\,1\\rangle|{\\rm qubits}\\,2,3\\rangle$.",
+     "(i) Express $H$ through $\\vec S^2$, $\\vec S_1^2$ and $\\vec S_{23}^2$. Find all energies and their degeneracies. [5 points]",
+     "(ii) For $S_{23}=1$ construct $|S,M\\rangle=|\\frac32,\\frac12\\rangle$ and $|\\frac12,\\frac12\\rangle$ from $|\\uparrow\\rangle|T_0\\rangle$ and $|\\downarrow\\rangle|T_+\\rangle$. [5 points]",
+     "(iii) At $t=0$ the state is $|\\downarrow\\rangle|T_+\\rangle=|\\downarrow\\uparrow\\uparrow\\rangle$. Show that up to a global phase $|\\psi(t)\\rangle=\\frac{\\sqrt2}3\\left(1-e^{3i\\omega t/2}\\right)|\\uparrow\\rangle|T_0\\rangle+\\frac13\\left(1+2e^{3i\\omega t/2}\\right)|\\downarrow\\rangle|T_+\\rangle$. [5 points]",
+     "(iv) Find the probability $p(t)$ to measure qubit 1 in $|\\uparrow\\rangle$, its maximum, and the first time at which the state is a W state, that is $p=\\frac23$. [3 points]",
+     "(v) Calculate the reduced density matrix $\\rho_1$ of qubit 1 and its purity ${\\rm tr}\\,\\rho_1^2$ at the W time. Qubit 1 is then measured and found in $|\\uparrow\\rangle$. In which state are qubits 2 and 3, and are they entangled? [3 points]"
+    ],
+    "finalAnswers": [
+     {
+      "id": "emin",
+      "prompt": "(i) lowest energy in units of $\\hbar\\omega$ (with sign)",
+      "answer": "-1",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "pmax",
+      "prompt": "(iv) maximum of $p$",
+      "answer": "8/9",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "tw",
+      "prompt": "(iv) W time in units of $1/\\omega$",
+      "answer": "4*pi/9",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "pur",
+      "prompt": "(v) ${\\rm tr}\\,\\rho_1^2$",
+      "answer": "5/9",
+      "vars": {},
+      "tol": 0.01
+     }
+    ],
+    "keyPoints": [
+     "(i) $\\frac{\\hbar\\omega}2$ (4), $-\\hbar\\omega$ (2), $0$ (2)",
+     "(ii) coefficients $\\sqrt{2/3},\\sqrt{1/3}$",
+     "(iii) phases $e^{-i\\omega t/2}$ and $e^{i\\omega t}$",
+     "(iv) $p=\\frac89\\sin^2\\frac{3\\omega t}4$, $t_W=\\frac{4\\pi}{9\\omega}$",
+     "(v) purity $\\frac59$, pair in a Bell state"
+    ],
+    "sol": {
+     "topic": "spin-addition",
+     "intro": "<p>Three spin-$\\frac12$ particles (qubits) are coupled by $H=\\frac\\omega\\hbar\\vec S_1\\cdot(\\vec S_2+\\vec S_3)$. Write $\\vec S_{23}=\\vec S_2+\\vec S_3$ and $\\vec S=\\vec S_1+\\vec S_{23}$. For qubits 2 and 3 use $|T_+\\rangle=|\\uparrow\\uparrow\\rangle$ and $|T_0\\rangle=\\frac1{\\sqrt2}(|\\uparrow\\downarrow\\rangle+|\\downarrow\\uparrow\\rangle)$. States are written as $|{\\rm qubit}\\,1\\rangle|{\\rm qubits}\\,2,3\\rangle$.</p>",
+     "idea": "Qubit 1 sees the pair only through its total spin, so this is a spin-$\\frac12\\otimes1$ addition problem. Expand in total-spin states, attach phases, go back to the product basis.",
+     "parts": [
+      {
+       "id": "i",
+       "pts": 5,
+       "q": "Express $H$ through $\\vec S^2$, $\\vec S_1^2$ and $\\vec S_{23}^2$. Find all energies and their degeneracies.",
+       "plan": "Add spins 2 and 3 first, then add spin 1, then use the square trick.",
+       "hints": [
+        "Which two spins appear only as a sum?",
+        "$\\vec S^2=\\vec S_1^2+\\vec S_{23}^2+2\\vec S_1\\cdot\\vec S_{23}$."
+       ],
+       "solution": "<p>Squaring $\\vec S=\\vec S_1+\\vec S_{23}$ gives $H=\\frac\\omega{2\\hbar}\\left(\\vec S^2-\\vec S_1^2-\\vec S_{23}^2\\right)$, because spin operators of different particles commute. On states with quantum numbers $S,S_{23}$: $$E=\\frac{\\hbar\\omega}2\\left[S(S+1)-\\tfrac34-S_{23}(S_{23}+1)\\right].$$</p><p>$D_{1/2}\\otimes D_{1/2}=D_0\\oplus D_1$, so $S_{23}\\in\\{0,1\\}$.</p><ul><li>$S_{23}=1$, $S=\\frac32$: $E=\\frac{\\hbar\\omega}2(\\frac{15}4-\\frac34-2)=\\frac{\\hbar\\omega}2$, 4 states.</li><li>$S_{23}=1$, $S=\\frac12$: $E=\\frac{\\hbar\\omega}2(\\frac34-\\frac34-2)=-\\hbar\\omega$, 2 states.</li><li>$S_{23}=0$, $S=\\frac12$: $E=0$, 2 states.</li></ul>",
+       "why": "<p>A product of two spins is half the difference of squares. That turns a matrix problem of size 8 into quantum numbers.</p>",
+       "lost": "Forgetting the sector $S_{23}=0$, so that the degeneracies add up to 6 instead of 8.",
+       "check": "$4+2+2=8$, and the trace $4\\cdot\\frac12-2\\cdot1+0=0$.",
+       "fa": [
+        "emin"
+       ]
+      },
+      {
+       "id": "ii",
+       "pts": 5,
+       "q": "For $S_{23}=1$ construct $|S,M\\rangle=|\\frac32,\\frac12\\rangle$ and $|\\frac12,\\frac12\\rangle$ from $|\\uparrow\\rangle|T_0\\rangle$ and $|\\downarrow\\rangle|T_+\\rangle$.",
+       "plan": "Lower the highest state once, then take the orthogonal combination.",
+       "hints": [
+        "Start from $|\\frac32,\\frac32\\rangle=|\\uparrow\\rangle|T_+\\rangle$.",
+        "$S_-|s,m\\rangle=\\hbar\\sqrt{s(s+1)-m(m-1)}|s,m-1\\rangle$ for each part."
+       ],
+       "solution": "<p>The only state with $M=\\frac32$ is $|\\uparrow\\rangle|T_+\\rangle=|\\frac32,\\frac32\\rangle$. Apply $S_-=S_{1-}+S_{23-}$.</p><p>Left side: $\\hbar\\sqrt{\\frac{15}4-\\frac34}\\,|\\frac32,\\frac12\\rangle=\\hbar\\sqrt3\\,|\\frac32,\\frac12\\rangle$. Right side: $S_{1-}|\\uparrow\\rangle=\\hbar|\\downarrow\\rangle$ and $S_{23-}|T_+\\rangle=\\hbar\\sqrt2|T_0\\rangle$. So $$|\\tfrac32,\\tfrac12\\rangle=\\sqrt{\\tfrac23}|\\uparrow\\rangle|T_0\\rangle+\\sqrt{\\tfrac13}|\\downarrow\\rangle|T_+\\rangle.$$</p><p>The second state with $M=\\frac12$ and $S_{23}=1$ must be orthogonal to it: $$|\\tfrac12,\\tfrac12\\rangle=\\sqrt{\\tfrac13}|\\uparrow\\rangle|T_0\\rangle-\\sqrt{\\tfrac23}|\\downarrow\\rangle|T_+\\rangle.$$ Its overall sign is a convention.</p>",
+       "why": "<p>Lowering changes M but not S. Orthogonality then fixes the other multiplet.</p>",
+       "lost": "Lowering only one of the two parts.",
+       "check": "$S_+|\\frac12,\\frac12\\rangle\\propto\\sqrt{\\frac13}\\sqrt2-\\sqrt{\\frac23}=0$, as a highest state needs.",
+       "fa": []
+      },
+      {
+       "id": "iii",
+       "pts": 5,
+       "q": "At $t=0$ the state is $|\\downarrow\\rangle|T_+\\rangle=|\\downarrow\\uparrow\\uparrow\\rangle$. Show that up to a global phase $|\\psi(t)\\rangle=\\frac{\\sqrt2}3\\left(1-e^{3i\\omega t/2}\\right)|\\uparrow\\rangle|T_0\\rangle+\\frac13\\left(1+2e^{3i\\omega t/2}\\right)|\\downarrow\\rangle|T_+\\rangle$.",
+       "plan": "Invert the two lines of (ii), attach the energy phases, and collect product states.",
+       "hints": [
+        "Read the overlaps with the two energy states from (ii).",
+        "Phases: $e^{-i\\omega t/2}$ for $S=\\frac32$ and $e^{+i\\omega t}$ for $S=\\frac12$."
+       ],
+       "solution": "<p>The overlaps from (ii) give $|\\downarrow\\rangle|T_+\\rangle=\\sqrt{\\frac13}|\\frac32,\\frac12\\rangle-\\sqrt{\\frac23}|\\frac12,\\frac12\\rangle$. Each energy state gets $e^{-iEt/\\hbar}$: $$|\\psi(t)\\rangle=\\sqrt{\\tfrac13}e^{-i\\omega t/2}|\\tfrac32,\\tfrac12\\rangle-\\sqrt{\\tfrac23}e^{i\\omega t}|\\tfrac12,\\tfrac12\\rangle.$$</p><p>Insert (ii). Coefficient of $|\\uparrow\\rangle|T_0\\rangle$: $\\frac{\\sqrt2}3e^{-i\\omega t/2}-\\frac{\\sqrt2}3e^{i\\omega t}$. Coefficient of $|\\downarrow\\rangle|T_+\\rangle$: $\\frac13e^{-i\\omega t/2}+\\frac23e^{i\\omega t}$.</p><p>Take out the common phase $e^{-i\\omega t/2}$. Then $e^{i\\omega t}$ becomes $e^{3i\\omega t/2}$, and the stated formula follows.</p>",
+       "why": "<p>Time evolution is only phases in the energy basis. Interference of these phases moves the excitation between qubit 1 and the pair.</p>",
+       "lost": "Sign error in $e^{-iEt/\\hbar}$ for the negative energy $-\\hbar\\omega$.",
+       "check": "At $t=0$: coefficients $0$ and $1$.",
+       "fa": []
+      },
+      {
+       "id": "iv",
+       "pts": 3,
+       "q": "Find the probability $p(t)$ to measure qubit 1 in $|\\uparrow\\rangle$, its maximum, and the first time at which the state is a W state, that is $p=\\frac23$.",
+       "plan": "Square the first coefficient and use the half-angle formula.",
+       "hints": [
+        "$|1-e^{i\\theta}|^2=4\\sin^2\\frac\\theta2$.",
+        "Solve $\\sin^2\\frac{3\\omega t}4=\\frac34$."
+       ],
+       "solution": "<p>$p=\\frac29|1-e^{3i\\omega t/2}|^2$. With $|1-e^{i\\theta}|^2=2-2\\cos\\theta=4\\sin^2\\frac\\theta2$: $$p(t)=\\frac89\\sin^2\\frac{3\\omega t}4.$$ The maximum is $\\frac89$, so a complete flip never happens.</p><p>$p=\\frac23$ needs $\\sin^2\\frac{3\\omega t}4=\\frac34$, first at $\\frac{3\\omega t}4=\\frac\\pi3$, so $t=\\frac{4\\pi}{9\\omega}$. Then the state is, up to a phase, $\\sqrt{\\frac23}|\\uparrow\\rangle|T_0\\rangle+e^{i\\delta}\\sqrt{\\frac13}|\\downarrow\\rangle|T_+\\rangle$. All three product states with one spin down have probability $\\frac13$: a W state up to local phases.</p>",
+       "why": "<p>The frequency is the energy gap 3ħω/2 divided by ħ. The amplitude is set by how unequally the start state sits in the two energy states.</p>",
+       "lost": "Using the full angle $\\frac{3\\omega t}2$ inside $\\sin^2$.",
+       "check": "$p\\le1$, and $4\\cdot\\frac13\\cdot\\frac23=\\frac89$.",
+       "fa": [
+        "pmax",
+        "tw"
+       ]
+      },
+      {
+       "id": "v",
+       "pts": 3,
+       "q": "Calculate the reduced density matrix $\\rho_1$ of qubit 1 and its purity ${\\rm tr}\\,\\rho_1^2$ at the W time. Qubit 1 is then measured and found in $|\\uparrow\\rangle$. In which state are qubits 2 and 3, and are they entangled?",
+       "plan": "Trace over the orthogonal pair states, then project.",
+       "hints": [
+        "The states $|T_0\\rangle$ and $|T_+\\rangle$ are orthogonal.",
+        "Keep the part with qubit 1 up and normalise."
+       ],
+       "solution": "<p>Write $|\\psi\\rangle=c_\\uparrow|\\uparrow\\rangle|T_0\\rangle+c_\\downarrow|\\downarrow\\rangle|T_+\\rangle$. The partial trace sums over an orthonormal basis of the pair. The mixed terms carry $\\langle T_+|T_0\\rangle=0$, so they vanish: $$\\rho_1=\\begin{pmatrix}|c_\\uparrow|^2&0\\\\0&|c_\\downarrow|^2\\end{pmatrix}=\\begin{pmatrix}2/3&0\\\\0&1/3\\end{pmatrix}.$$ ${\\rm tr}\\,\\rho_1^2=\\frac49+\\frac19=\\frac59\\lt1$: qubit 1 is in a mixed state, so it is entangled with the pair.</p><p>After the result $\\uparrow$ the pair is in $|T_0\\rangle=\\frac1{\\sqrt2}(|\\uparrow\\downarrow\\rangle+|\\downarrow\\uparrow\\rangle)$. This is a Bell state, maximally entangled: with coefficient matrix $C$, $\\det C=-\\frac12\\ne0$.</p>",
+       "why": "<p>For a pure total state, a mixed part means entanglement. A W state keeps entanglement between the remaining qubits after one is measured.</p>",
+       "lost": "Writing off-diagonal elements although the partner states are orthogonal.",
+       "check": "${\\rm tr}\\,\\rho_1=1$ and the purity lies between $\\frac12$ and $1$.",
+       "fa": [
+        "pur"
+       ]
+      }
+     ],
+     "read": [
+      "qm-sa-L2",
+      "qm-sa-L3",
+      "qm-ent-L2"
+     ],
+     "script": "§9.2-9.5, pp. 94-102",
+     "twins": [
+      "qm-sa-b1",
+      "qm-sheet-s11q3",
+      "qm-ent-b2"
+     ]
+    }
+   }
+  },
+  {
+   "room": "perturbation-forge",
+   "enc": {
+    "type": "boss",
+    "xp": 120,
+    "id": "qm-fc-a4",
+    "title": "Ionising a one-dimensional atom",
+    "source": {
+     "file": "materials/quantum-mechanics/old-exams/",
+     "where": "Expected paper 1, Question 4 (our forecast, not an original exam problem; constructed)"
+    },
+    "constructed": true,
+    "points": 19,
+    "minutes": 43,
+    "instructions": "Solve on paper under the timer, then hand in. No calculator: type closed forms.",
+    "statement": [
+     "An electron in one dimension is bound by $V(x)=-\\alpha\\delta(x)$, $\\alpha\\gt0$. From $t=0$ on a weak oscillating field acts on it: $H'(t)=Fx\\cos\\omega t$.",
+     "(i) Find the normalised bound state $\\psi_0$ of $H_0=\\frac{p^2}{2m}-\\alpha\\delta(x)$ and its energy $E_0$. [4 points]",
+     "(ii) Write $|\\psi(t)\\rangle=\\sum_nc_n(t)e^{-iE_nt/\\hbar}|n\\rangle$ with $c_i(0)=1$. Derive to first order $c_f(t)=-\\frac i\\hbar\\int_0^t\\langle f|H'(t')|i\\rangle e^{i\\omega_{fi}t'}dt'$, $\\omega_{fi}=\\frac{E_f-E_i}\\hbar$. Explain why for large $t$ and $E_f\\gt E_i$ the rate into a continuum is $\\Gamma=\\frac{2\\pi}\\hbar\\left|\\frac F2\\langle f|x|i\\rangle\\right|^2\\rho(E_f)$ with $E_f=E_i+\\hbar\\omega$. [5 points]",
+     "(iii) The final states are plane waves $\\langle x|k\\rangle=\\frac1{\\sqrt L}e^{ikx}$ in a large periodic box of length $L$. Show that $|\\langle k|x|\\psi_0\\rangle|^2=\\frac{16\\kappa^3k^2}{L(\\kappa^2+k^2)^4}$. [4 points]",
+     "(iv) Show that the density of states, counting both directions $\\pm k$, is $\\rho(E)=\\frac{mL}{\\pi\\hbar^2k}$, and calculate the ionisation rate $\\Gamma$. [4 points]",
+     "(v) Which frequencies can ionise the atom in first order, and at which $\\hbar\\omega$ is $\\Gamma$ largest? [2 points]"
+    ],
+    "finalAnswers": [
+     {
+      "id": "g",
+      "prompt": "(iv) $\\Gamma$ at $k=\\kappa$ in units of $\\frac{mF^2}{\\hbar^3\\kappa^4}$",
+      "answer": "1/2",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "w",
+      "prompt": "(v) $\\hbar\\omega/|E_0|$ at the maximum",
+      "answer": "8/7",
+      "vars": {},
+      "tol": 0.01
+     }
+    ],
+    "keyPoints": [
+     "(i) $\\psi_0=\\sqrt\\kappa e^{-\\kappa|x|}$, $\\kappa=\\frac{m\\alpha}{\\hbar^2}$",
+     "(ii) first-order amplitude, resonant half $\\frac F2$",
+     "(iii) derivative of the Fourier transform",
+     "(iv) $\\Gamma=\\frac{8mF^2}{\\hbar^3}\\frac{\\kappa^3k}{(\\kappa^2+k^2)^4}$",
+     "(v) $\\hbar\\omega\\gt|E_0|$, maximum at $\\frac87|E_0|$"
+    ],
+    "sol": {
+     "topic": "pt-time-dependent",
+     "intro": "<p>An electron in one dimension is bound by $V(x)=-\\alpha\\delta(x)$, $\\alpha\\gt0$. From $t=0$ on a weak oscillating field acts on it: $H'(t)=Fx\\cos\\omega t$.</p>",
+     "idea": "First-order time-dependent perturbation theory gives Fermi's golden rule. What remains is a matrix element, which is the derivative of a Fourier transform, and a density of states in one dimension.",
+     "parts": [
+      {
+       "id": "i",
+       "pts": 4,
+       "q": "Find the normalised bound state $\\psi_0$ of $H_0=\\frac{p^2}{2m}-\\alpha\\delta(x)$ and its energy $E_0$.",
+       "plan": "Exponentials on both sides, continuity, and the jump of the derivative.",
+       "hints": [
+        "Which solutions of the free equation with negative energy decay?",
+        "Integrate the equation over $[-\\epsilon,\\epsilon]$: $\\psi'(0^+)-\\psi'(0^-)=-\\frac{2m\\alpha}{\\hbar^2}\\psi(0)$."
+       ],
+       "solution": "<p>For $x\\ne0$: $\\psi''=\\kappa^2\\psi$ with $E_0=-\\frac{\\hbar^2\\kappa^2}{2m}$. Decaying on both sides and continuous at $0$: $\\psi=Ae^{-\\kappa|x|}$.</p><p>Integrating the Schrödinger equation over $[-\\epsilon,\\epsilon]$ and letting $\\epsilon\\to0$ gives the jump $\\psi'(0^+)-\\psi'(0^-)=-\\frac{2m\\alpha}{\\hbar^2}\\psi(0)$. The left side is $-2\\kappa A$, so $\\kappa=\\frac{m\\alpha}{\\hbar^2}$ and $E_0=-\\frac{m\\alpha^2}{2\\hbar^2}$.</p><p>Norm: $|A|^2\\cdot2\\int_0^\\infty e^{-2\\kappa x}dx=\\frac{|A|^2}\\kappa=1$, so $\\psi_0=\\sqrt\\kappa\\,e^{-\\kappa|x|}$.</p>",
+       "why": "<p>The delta only enters through a kink of the wave function. There is exactly one bound state, so all other states are in the continuum.</p>",
+       "lost": "Wrong sign of the jump, which would give a growing exponential.",
+       "check": "$\\kappa$ is an inverse length because $\\alpha$ is energy times length.",
+       "fa": []
+      },
+      {
+       "id": "ii",
+       "pts": 5,
+       "q": "Write $|\\psi(t)\\rangle=\\sum_nc_n(t)e^{-iE_nt/\\hbar}|n\\rangle$ with $c_i(0)=1$. Derive to first order $c_f(t)=-\\frac i\\hbar\\int_0^t\\langle f|H'(t')|i\\rangle e^{i\\omega_{fi}t'}dt'$, $\\omega_{fi}=\\frac{E_f-E_i}\\hbar$. Explain why for large $t$ and $E_f\\gt E_i$ the rate into a continuum is $\\Gamma=\\frac{2\\pi}\\hbar\\left|\\frac F2\\langle f|x|i\\rangle\\right|^2\\rho(E_f)$ with $E_f=E_i+\\hbar\\omega$.",
+       "plan": "Insert the ansatz, project on one final state, replace the coefficients by their start values, and keep the resonant half of the cosine.",
+       "hints": [
+        "Project the Schrödinger equation on $\\langle f|$.",
+        "$\\cos\\omega t=\\frac12(e^{i\\omega t}+e^{-i\\omega t})$: which half can be resonant?",
+        "$\\int\\frac{\\sin^2(\\Omega t/2)}{(\\Omega/2)^2}d\\Omega=2\\pi t$."
+       ],
+       "solution": "<p>Insert the ansatz into $i\\hbar\\partial_t|\\psi\\rangle=(H_0+H')|\\psi\\rangle$. The terms with $E_n$ cancel. Projecting on $\\langle f|$ and multiplying by $e^{iE_ft/\\hbar}$: $$i\\hbar\\dot c_f=\\sum_n\\langle f|H'|n\\rangle e^{i\\omega_{fn}t}c_n.$$ $H'$ is already first order, so on the right use the start values $c_n=\\delta_{ni}$ and integrate from $0$ to $t$. This is the stated formula.</p><p>With $W=\\frac F2\\langle f|x|i\\rangle$ the cosine gives two terms, with phases $e^{i(\\omega_{fi}-\\omega)t'}$ and $e^{i(\\omega_{fi}+\\omega)t'}$. For $\\omega_{fi}\\gt0$ only the first can become stationary; the second oscillates quickly and stays small. With $\\Omega=\\omega_{fi}-\\omega$: $$|c_f|^2=\\frac{|W|^2}{\\hbar^2}\\,\\frac{\\sin^2(\\Omega t/2)}{(\\Omega/2)^2}.$$</p><p>Sum over final states: $\\int dE_f\\,\\rho(E_f)=\\hbar\\int d\\Omega\\,\\rho$. For large $t$ the function has a narrow peak at $\\Omega=0$ with area $2\\pi t$, so $\\rho$ and $W$ can be taken there: total probability $\\frac{|W|^2}{\\hbar^2}\\hbar\\rho\\,2\\pi t=\\Gamma t$, with the stated $\\Gamma$.</p>",
+       "why": "<p>Each single transition oscillates, but the peak becomes higher like t² and narrower like 1/t. Summed over a continuum this gives a constant rate.</p>",
+       "lost": "Using $F$ instead of $\\frac F2$ in the golden rule for a cosine.",
+       "check": "$\\Gamma$ has units energy²/(ħ·energy) = 1/time.",
+       "fa": []
+      },
+      {
+       "id": "iii",
+       "pts": 4,
+       "q": "The final states are plane waves $\\langle x|k\\rangle=\\frac1{\\sqrt L}e^{ikx}$ in a large periodic box of length $L$. Show that $|\\langle k|x|\\psi_0\\rangle|^2=\\frac{16\\kappa^3k^2}{L(\\kappa^2+k^2)^4}$.",
+       "plan": "Fourier transform of the exponential, then one derivative with respect to k.",
+       "hints": [
+        "Compute $\\int e^{-ikx}e^{-\\kappa|x|}dx$ first.",
+        "$xe^{-ikx}=i\\partial_ke^{-ikx}$."
+       ],
+       "solution": "<p>Split at $0$: $$\\int_{-\\infty}^\\infty e^{-ikx-\\kappa|x|}dx=\\frac1{\\kappa-ik}+\\frac1{\\kappa+ik}=\\frac{2\\kappa}{\\kappa^2+k^2}.$$ Since $xe^{-ikx}=i\\partial_ke^{-ikx}$: $$\\int xe^{-ikx-\\kappa|x|}dx=i\\,\\partial_k\\frac{2\\kappa}{\\kappa^2+k^2}=\\frac{-4i\\kappa k}{(\\kappa^2+k^2)^2}.$$</p><p>Multiply by $\\sqrt{\\kappa/L}$ from the two normalisations: $\\langle k|x|\\psi_0\\rangle=\\sqrt{\\frac\\kappa L}\\frac{-4i\\kappa k}{(\\kappa^2+k^2)^2}$. The square of the modulus is the claimed expression.</p><p>Using plane waves is allowed: $x\\psi_0$ is odd, so only the odd part $\\propto\\sin kx$ contributes, and it vanishes at $x=0$, where the delta sits.</p>",
+       "why": "<p>Parity selects odd final states, and these do not feel the delta at all. The bound state in momentum space does the rest.</p>",
+       "lost": "Forgetting the factor √κ of the bound state.",
+       "check": "Zero at $k=0$: the matrix element is odd in $k$.",
+       "fa": []
+      },
+      {
+       "id": "iv",
+       "pts": 4,
+       "q": "Show that the density of states, counting both directions $\\pm k$, is $\\rho(E)=\\frac{mL}{\\pi\\hbar^2k}$, and calculate the ionisation rate $\\Gamma$.",
+       "plan": "Count allowed k values, convert to energy, insert.",
+       "hints": [
+        "Periodic box: $k=\\frac{2\\pi}Ln$.",
+        "$\\rho=2\\cdot\\frac L{2\\pi}\\cdot\\frac{dk}{dE}$."
+       ],
+       "solution": "<p>Periodic boundary conditions allow $k=\\frac{2\\pi}Ln$, so there are $\\frac L{2\\pi}dk$ states in $dk$ for each direction. $E=\\frac{\\hbar^2k^2}{2m}$ gives $\\frac{dk}{dE}=\\frac m{\\hbar^2k}$. Both directions have the same squared matrix element, so $\\rho=2\\cdot\\frac L{2\\pi}\\cdot\\frac m{\\hbar^2k}=\\frac{mL}{\\pi\\hbar^2k}$.</p><p>Insert into the golden rule: $$\\begin{aligned}\\Gamma&=\\frac{2\\pi}\\hbar\\cdot\\frac{F^2}4\\cdot\\frac{16\\kappa^3k^2}{L(\\kappa^2+k^2)^4}\\cdot\\frac{mL}{\\pi\\hbar^2k}\\\\&=\\frac{8mF^2}{\\hbar^3}\\,\\frac{\\kappa^3k}{(\\kappa^2+k^2)^4}.\\end{aligned}$$ Here $k$ is fixed by $\\frac{\\hbar^2k^2}{2m}=\\hbar\\omega-|E_0|$.</p>",
+       "why": "<p>The box length is only a tool for counting. It must cancel in every physical rate.</p>",
+       "lost": "Counting only one direction, which loses a factor 2.",
+       "check": "$L$ has cancelled.",
+       "fa": [
+        "g"
+       ]
+      },
+      {
+       "id": "v",
+       "pts": 2,
+       "q": "Which frequencies can ionise the atom in first order, and at which $\\hbar\\omega$ is $\\Gamma$ largest?",
+       "plan": "Energy conservation for the threshold, one derivative for the maximum.",
+       "hints": [
+        "The final energy must be positive.",
+        "Maximise $\\ln k-4\\ln(\\kappa^2+k^2)$."
+       ],
+       "solution": "<p>The final state needs $E_f=\\hbar\\omega-|E_0|\\gt0$, so $\\hbar\\omega\\gt|E_0|=\\frac{m\\alpha^2}{2\\hbar^2}$. Below that no state has the right energy, whatever the field strength.</p><p>$\\frac d{dk}[\\ln k-4\\ln(\\kappa^2+k^2)]=\\frac1k-\\frac{8k}{\\kappa^2+k^2}=0$ gives $\\kappa^2=7k^2$. Since $\\hbar\\omega=\\frac{\\hbar^2}{2m}(\\kappa^2+k^2)$, the maximum is at $\\hbar\\omega=(1+\\frac17)|E_0|=\\frac87|E_0|$.</p>",
+       "why": "<p>This is the photoelectric effect: the frequency decides whether ionisation happens, the intensity decides how often.</p>",
+       "lost": "Maximising in k but reporting k instead of the photon energy.",
+       "check": "$\\Gamma\\to0$ at threshold and for large $\\omega$, so there is one maximum between.",
+       "fa": [
+        "w"
+       ]
+      }
+     ],
+     "read": [
+      "qm-pf-L4"
+     ],
+     "script": "§11.3.4, pp. 129-130",
+     "twins": [
+      "qm-sheet-s6q1",
+      "qm-sheet-s4q1"
+     ]
+    }
+   }
+  },
+  {
+   "room": "hydrogen-lamp",
+   "enc": {
+    "type": "boss",
+    "xp": 120,
+    "id": "qm-fc-b1",
+    "title": "The delta shell",
+    "source": {
+     "file": "materials/quantum-mechanics/old-exams/",
+     "where": "Expected paper 2, Question 1 (our forecast, not an original exam problem; constructed)"
+    },
+    "constructed": true,
+    "points": 20,
+    "minutes": 45,
+    "instructions": "Solve on paper under the timer, then hand in. No calculator: type closed forms.",
+    "statement": [
+     "A particle of mass $m$ in three dimensions is attracted by a thin spherical shell of radius $a$: $V(r)=-\\frac{\\hbar^2\\gamma}{2ma}\\,\\delta(r-a)$ with a dimensionless strength $\\gamma\\gt0$. We look for bound states, $E=-\\frac{\\hbar^2\\kappa^2}{2m}\\lt0$.",
+     "(i) Use $\\nabla^2=\\frac1r\\partial_r^2r-\\frac{\\vec L^2}{\\hbar^2r^2}$ and $\\psi=\\frac{u(r)}rY_{l,m}$ to derive $u''=\\left[\\kappa^2+\\frac{l(l+1)}{r^2}-\\frac\\gamma a\\delta(r-a)\\right]u$. Explain why this separation is possible. [4 points]",
+     "(ii) State the conditions on $u$ at $r=0$, $r=a$ and $r\\to\\infty$. [3 points]",
+     "(iii) Solve the case $l=0$. Show that $\\gamma=\\frac{2\\kappa a}{1-e^{-2\\kappa a}}$, and that there is exactly one bound state if $\\gamma\\gt1$ and none if $\\gamma\\le1$. [5 points]",
+     "(iv) Show that a bound state with angular momentum $l$ appears at $\\gamma_l=2l+1$. Hint: consider the threshold $\\kappa\\to0$. How many linearly independent bound states exist for $\\gamma=6$? You may use that for each $l$ there is exactly one bound level if $\\gamma\\gt\\gamma_l$. [5 points]",
+     "(v) Let $l=0$ and $\\gamma=\\frac83\\ln2$. Show that $\\kappa a=\\ln2$, and calculate the probability to find the particle outside the shell. [3 points]"
+    ],
+    "finalAnswers": [
+     {
+      "id": "gc",
+      "prompt": "(iii) critical strength for $l=0$",
+      "answer": "1",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "g1",
+      "prompt": "(iv) critical strength for $l=1$",
+      "answer": "3",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "n",
+      "prompt": "(iv) number of bound states for $\\gamma=6$",
+      "answer": "9",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "po",
+      "prompt": "(v) probability outside",
+      "answer": "9/(24-16*log(2))",
+      "vars": {},
+      "tol": 0.01
+     }
+    ],
+    "keyPoints": [
+     "(i) $u''=[\\kappa^2+\\frac{l(l+1)}{r^2}-\\frac\\gamma a\\delta(r-a)]u$",
+     "(ii) $u(0)=0$, jump $-\\frac\\gamma au(a)$",
+     "(iii) $\\gamma=\\frac{2\\kappa a}{1-e^{-2\\kappa a}}$, needs $\\gamma\\gt1$",
+     "(iv) $\\gamma_l=2l+1$, 9 states",
+     "(v) $P_{\\rm out}=\\frac9{24-16\\ln2}$"
+    ],
+    "sol": {
+     "topic": "central-potential",
+     "intro": "<p>A particle of mass $m$ in three dimensions is attracted by a thin spherical shell of radius $a$: $V(r)=-\\frac{\\hbar^2\\gamma}{2ma}\\,\\delta(r-a)$ with a dimensionless strength $\\gamma\\gt0$. We look for bound states, $E=-\\frac{\\hbar^2\\kappa^2}{2m}\\lt0$.</p>",
+     "idea": "Rotational symmetry reduces the problem to one dimension with a wall at $r=0$. The shell is a one-dimensional delta potential there. The wall is the reason why a minimum strength is needed.",
+     "parts": [
+      {
+       "id": "i",
+       "pts": 4,
+       "q": "Use $\\nabla^2=\\frac1r\\partial_r^2r-\\frac{\\vec L^2}{\\hbar^2r^2}$ and $\\psi=\\frac{u(r)}rY_{l,m}$ to derive $u''=\\left[\\kappa^2+\\frac{l(l+1)}{r^2}-\\frac\\gamma a\\delta(r-a)\\right]u$. Explain why this separation is possible.",
+       "plan": "Insert the ansatz, use the eigenvalue of L², multiply by r.",
+       "hints": [
+        "What is $\\vec L^2Y_{l,m}$?",
+        "Multiply by $-\\frac{2m}{\\hbar^2}r$."
+       ],
+       "solution": "<p>$V$ depends on $r$ only, so $[H,L_j]=0$. Hence $H,\\vec L^2,L_3$ have common eigenfunctions, and the angular part is $Y_{l,m}$ with $\\vec L^2Y_{l,m}=\\hbar^2l(l+1)Y_{l,m}$.</p><p>$\\frac1r\\partial_r^2\\left(r\\frac ur\\right)=\\frac{u''}r$. So $$-\\frac{\\hbar^2}{2m}\\left[\\frac{u''}r-\\frac{l(l+1)}{r^2}\\frac ur\\right]+V\\frac ur=E\\frac ur.$$ Multiply by $-\\frac{2mr}{\\hbar^2}$. With $E=-\\frac{\\hbar^2\\kappa^2}{2m}$ the right side becomes $\\kappa^2u$, and $\\frac{2m}{\\hbar^2}V=-\\frac\\gamma a\\delta(r-a)$. Solving for $u''$ gives the claim. The equation does not contain $m$ of $Y_{l,m}$, so each energy is $(2l+1)$-fold degenerate.</p>",
+       "why": "<p>Symmetry turns three dimensions into one. The price is the centrifugal term and the boundary condition at the origin.</p>",
+       "lost": "Losing the sign of the centrifugal term.",
+       "check": "Without shell and for $l=0$: $u''=\\kappa^2u$, the free equation.",
+       "fa": []
+      },
+      {
+       "id": "ii",
+       "pts": 3,
+       "q": "State the conditions on $u$ at $r=0$, $r=a$ and $r\\to\\infty$.",
+       "plan": "Regular at the origin, decaying at infinity, kink at the shell.",
+       "hints": [
+        "$\\psi=u/r$ must stay finite.",
+        "Integrate the radial equation over $[a-\\epsilon,a+\\epsilon]$."
+       ],
+       "solution": "<p>$\\psi=\\frac ur$ must be finite at the origin, so $u(0)=0$. For a bound state $u\\to0$ at infinity.</p><p>At the shell $u$ is continuous. Integrate the radial equation from $a-\\epsilon$ to $a+\\epsilon$: the finite terms vanish for $\\epsilon\\to0$, and the delta gives $$u'(a^+)-u'(a^-)=-\\frac\\gamma a\\,u(a).$$ Here $a^\\pm$ means the limit from outside and from inside.</p>",
+       "why": "<p>A delta potential allows a jump of the derivative but not of the function itself.</p>",
+       "lost": "Requiring a continuous derivative, which would remove the potential from the problem.",
+       "check": "Units: $u'$ and $u/a$ agree.",
+       "fa": []
+      },
+      {
+       "id": "iii",
+       "pts": 5,
+       "q": "Solve the case $l=0$. Show that $\\gamma=\\frac{2\\kappa a}{1-e^{-2\\kappa a}}$, and that there is exactly one bound state if $\\gamma\\gt1$ and none if $\\gamma\\le1$.",
+       "plan": "Sinh inside, exponential outside, insert the jump, then study the function of κa.",
+       "hints": [
+        "Which combination of exponentials vanishes at the origin?",
+        "Divide the jump condition by $u(a)$.",
+        "$f(x)=\\frac{2x}{1-e^{-2x}}$ starts at 1 and grows."
+       ],
+       "solution": "<p>Inside: $u=A\\sinh\\kappa r$ because $u(0)=0$. Outside: $u=Be^{-\\kappa r}$. Continuity fixes $B$. Divide the jump condition by $u(a)$: $$-\\kappa-\\kappa\\coth\\kappa a=-\\frac\\gamma a\\ \\Rightarrow\\ \\gamma=\\kappa a(1+\\coth\\kappa a).$$ With $1+\\coth x=\\frac{2\\sinh x+2\\cosh x}{2\\sinh x}=\\frac{2e^x}{e^x-e^{-x}}=\\frac2{1-e^{-2x}}$ this is the claimed formula, $x=\\kappa a$.</p><p>Let $f(x)=\\frac{2x}{1-e^{-2x}}$. For $x\\to0$, $1-e^{-2x}\\approx2x$, so $f\\to1$. Its derivative has the sign of $1-e^{-2x}-2xe^{-2x}=e^{-2x}(e^{2x}-1-2x)\\gt0$. So $f$ grows strictly from $1$ to infinity: one solution $x\\gt0$ for every $\\gamma\\gt1$, none for $\\gamma\\le1$.</p>",
+       "why": "<p>In one dimension an attractive delta always binds. Here the wall u(0)=0 costs kinetic energy, so a minimum strength is needed, as for the deuteron.</p>",
+       "lost": "Allowing $\\cosh\\kappa r$ inside, which breaks $u(0)=0$.",
+       "check": "Large $\\gamma$: $\\kappa\\approx\\frac\\gamma{2a}$, the bound state of a one-dimensional delta.",
+       "fa": [
+        "gc"
+       ]
+      },
+      {
+       "id": "iv",
+       "pts": 5,
+       "q": "Show that a bound state with angular momentum $l$ appears at $\\gamma_l=2l+1$. Hint: consider the threshold $\\kappa\\to0$. How many linearly independent bound states exist for $\\gamma=6$? You may use that for each $l$ there is exactly one bound level if $\\gamma\\gt\\gamma_l$.",
+       "plan": "At threshold the radial equation has power-law solutions, so the jump condition is simple.",
+       "hints": [
+        "Try $u=r^s$ with $\\kappa=0$.",
+        "Inside $r^{l+1}$, outside $r^{-l}$."
+       ],
+       "solution": "<p>A bound state appears when its energy comes out of $0$, so set $\\kappa=0$. Away from the shell $u''=\\frac{l(l+1)}{r^2}u$. The ansatz $u=r^s$ gives $s(s-1)=l(l+1)$, so $s=l+1$ or $s=-l$.</p><p>Inside, $u(0)=0$ selects $r^{l+1}$. Outside, the solution that does not grow is $r^{-l}$. The logarithmic derivatives at $a$ are $\\frac{u'}u=\\frac{l+1}a$ inside and $-\\frac la$ outside. The jump condition divided by $u(a)$: $$-\\frac la-\\frac{l+1}a=-\\frac\\gamma a\\ \\Rightarrow\\ \\gamma_l=2l+1.$$</p><p>For $\\gamma=6$: $\\gamma_0=1$, $\\gamma_1=3$, $\\gamma_2=5$ are below 6, and $\\gamma_3=7$ is above. So $l=0,1,2$ are bound, with $2l+1$ states each: $1+3+5=9$.</p>",
+       "why": "<p>Larger angular momentum pushes the particle away from the shell on both sides, so a stronger shell is needed.</p>",
+       "lost": "Counting levels (3) instead of states (9).",
+       "check": "$l=0$ reproduces $\\gamma\\gt1$ from (iii).",
+       "fa": [
+        "g1",
+        "n"
+       ]
+      },
+      {
+       "id": "v",
+       "pts": 3,
+       "q": "Let $l=0$ and $\\gamma=\\frac83\\ln2$. Show that $\\kappa a=\\ln2$, and calculate the probability to find the particle outside the shell.",
+       "plan": "Insert the value, then compare two elementary integrals.",
+       "hints": [
+        "$e^{-2\\ln2}=\\frac14$.",
+        "$\\sinh^2y=\\frac12(\\cosh2y-1)$."
+       ],
+       "solution": "<p>$f(\\ln2)=\\frac{2\\ln2}{1-\\frac14}=\\frac83\\ln2$, so $x=\\kappa a=\\ln2$. Then $\\sinh x=\\frac12(2-\\frac12)=\\frac34$ and $\\sinh2x=\\frac12(4-\\frac14)=\\frac{15}8$.</p><p>Since $|\\psi|^2r^2\\propto u^2$, take $A=1$. Inside: $$\\int_0^a\\sinh^2\\kappa r\\,dr=\\frac1\\kappa\\left(\\frac{\\sinh2x}4-\\frac x2\\right)=\\frac1\\kappa\\left(\\frac{15}{32}-\\frac{\\ln2}2\\right).$$ Outside, $u=\\sinh x\\,e^{-\\kappa(r-a)}$: $\\int_a^\\infty u^2dr=\\frac{\\sinh^2x}{2\\kappa}=\\frac1\\kappa\\cdot\\frac9{32}$.</p><p>$$P_{\\rm out}=\\frac{9/32}{24/32-\\frac12\\ln2}=\\frac9{24-16\\ln2}\\approx0.70.$$</p>",
+       "why": "<p>The particle is classically forbidden everywhere except on the shell. Outside there is more room, and no wall at the origin.</p>",
+       "lost": "Integrating $u^2r^2$; the factor $r^2$ is already contained in $u=r\\,\\psi$.",
+       "check": "The result lies between 0 and 1 and above $\\frac12$.",
+       "fa": [
+        "po"
+       ]
+      }
+     ],
+     "read": [
+      "qm-hl-L1",
+      "qm-tunnel-L4"
+     ],
+     "script": "§8.1-8.2, pp. 82-88 and §3.2, pp. 28-31",
+     "twins": [
+      "qm-sheet-s4q4",
+      "qm-sheet-s4q1",
+      "qm-am-b3"
+     ]
+    }
+   }
+  },
+  {
+   "room": "formalism-and-uncertainty",
+   "enc": {
+    "type": "boss",
+    "xp": 120,
+    "id": "qm-fc-b2",
+    "title": "An atom released from its trap",
+    "source": {
+     "file": "materials/quantum-mechanics/old-exams/",
+     "where": "Expected paper 2, Question 2 (our forecast, not an original exam problem; constructed)"
+    },
+    "constructed": true,
+    "points": 20,
+    "minutes": 45,
+    "instructions": "Solve on paper under the timer, then hand in. No calculator: type closed forms.",
+    "statement": [
+     "An atom of mass $m$ is in the ground state $|0\\rangle$ of a harmonic trap $\\frac12m\\omega^2x^2$. At $t=0$ the trap is switched off and the atom falls: $H=\\frac{p^2}{2m}+mgx$ for $t\\gt0$. Use $x=\\sqrt{\\frac\\hbar{2m\\omega}}(a+a^\\dagger)$ and $p=-i\\sqrt{\\frac{\\hbar m\\omega}2}(a-a^\\dagger)$.",
+     "(i) Solve the Heisenberg equations of motion for $x_H(t)$ and $p_H(t)$, $t\\gt0$. [4 points]",
+     "(ii) Calculate $\\langle x_H(t)\\rangle$ and show that $(\\Delta x(t))^2=\\frac\\hbar{2m\\omega}(1+\\omega^2t^2)$. [5 points]",
+     "(iii) Calculate $[x_H(0),x_H(t)]$. Write down the uncertainty relation for position at time $0$ and position at time $t$, and check it for this state. [4 points]",
+     "(iv) Now let $g=0$. At time $t$ the trap is switched on again and the energy is measured. Show that the probability to find the ground state is $P=\\left(1+\\frac{\\omega^2t^2}4\\right)^{-1/2}$. Hint: $|\\tilde\\psi_0(p)|^2=\\frac1{\\sqrt{2\\pi}\\sigma}e^{-p^2/2\\sigma^2}$, $\\sigma^2=\\frac{\\hbar m\\omega}2$; $\\int e^{-zp^2}dp=\\sqrt{\\pi/z}$ for ${\\rm Re}\\,z\\gt0$. [5 points]",
+     "(v) Show that $\\langle x\\rangle$ obeys the classical equation of motion, and explain why two atoms of different mass fall with the same $\\langle x\\rangle(t)$ but spread differently. [2 points]"
+    ],
+    "finalAnswers": [
+     {
+      "id": "w",
+      "prompt": "(ii) $(\\Delta x(t)/\\Delta x(0))^2$ at $\\omega t=3$",
+      "answer": "10",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "b",
+      "prompt": "(iii) lower bound for $\\Delta x(0)\\Delta x(t)$ in units of $\\hbar t/m$",
+      "answer": "1/2",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "t2",
+      "prompt": "(iv) $\\omega t$ at which $P=\\frac12$",
+      "answer": "2*sqrt(3)",
+      "vars": {},
+      "tol": 0.01
+     }
+    ],
+    "keyPoints": [
+     "(i) $x_H=x+\\frac{pt}m-\\frac{gt^2}2$, $p_H=p-mgt$",
+     "(ii) $(\\Delta x)^2=\\frac\\hbar{2m\\omega}(1+\\omega^2t^2)$",
+     "(iii) $[x_H(0),x_H(t)]=\\frac{i\\hbar t}m$",
+     "(iv) $P=(1+\\omega^2t^2/4)^{-1/2}$",
+     "(v) Ehrenfest, the mass cancels only in the mean"
+    ],
+    "sol": {
+     "topic": "heisenberg-picture",
+     "intro": "<p>An atom of mass $m$ is in the ground state $|0\\rangle$ of a harmonic trap $\\frac12m\\omega^2x^2$. At $t=0$ the trap is switched off and the atom falls: $H=\\frac{p^2}{2m}+mgx$ for $t\\gt0$. Use $x=\\sqrt{\\frac\\hbar{2m\\omega}}(a+a^\\dagger)$ and $p=-i\\sqrt{\\frac{\\hbar m\\omega}2}(a-a^\\dagger)$.</p>",
+     "idea": "In the Heisenberg picture the operators follow the classical motion, and the state stays $|0\\rangle$. So every expectation value at time $t$ is a ground-state expectation value of the oscillator.",
+     "parts": [
+      {
+       "id": "i",
+       "pts": 4,
+       "q": "Solve the Heisenberg equations of motion for $x_H(t)$ and $p_H(t)$, $t\\gt0$.",
+       "plan": "Two commutators, then integrate twice.",
+       "hints": [
+        "$\\dot A_H=\\frac i\\hbar[H,A_H]$.",
+        "$[p^2,x]=-2i\\hbar p$ and $[x,p]=i\\hbar$."
+       ],
+       "solution": "<p>For operators without explicit time dependence $\\dot A_H=\\frac i\\hbar[H,A_H]$. $H$ is constant in time, so it can be written with $x_H,p_H$, which satisfy $[x_H,p_H]=i\\hbar$ at equal times.</p><p>$[H,x_H]=\\frac1{2m}[p_H^2,x_H]=\\frac1{2m}(-2i\\hbar p_H)=-\\frac{i\\hbar}mp_H$, so $\\dot x_H=\\frac{p_H}m$. $[H,p_H]=mg[x_H,p_H]=i\\hbar mg$, so $\\dot p_H=-mg$.</p><p>Integrate with $x_H(0)=x$, $p_H(0)=p$: $$p_H(t)=p-mgt,\\qquad x_H(t)=x+\\frac{pt}m-\\frac{gt^2}2.$$</p>",
+       "why": "<p>For H at most quadratic in x and p the Heisenberg equations are the classical ones, now for operators.</p>",
+       "lost": "Sign of the commutator, which makes the atom fall upwards.",
+       "check": "$[x_H(t),p_H(t)]=[x+\\frac{pt}m,p]=i\\hbar$ still holds.",
+       "fa": []
+      },
+      {
+       "id": "ii",
+       "pts": 5,
+       "q": "Calculate $\\langle x_H(t)\\rangle$ and show that $(\\Delta x(t))^2=\\frac\\hbar{2m\\omega}(1+\\omega^2t^2)$.",
+       "plan": "Ground-state moments with ladder operators, then square the operator solution.",
+       "hints": [
+        "Which products of two ladder operators survive between $\\langle0|$ and $|0\\rangle$?",
+        "You need $\\langle x^2\\rangle$, $\\langle p^2\\rangle$ and $\\langle xp+px\\rangle$."
+       ],
+       "solution": "<p>$a|0\\rangle=0$ and $\\langle0|a^\\dagger=0$. So $\\langle x\\rangle=\\langle p\\rangle=0$. Of the quadratic terms only $\\langle0|aa^\\dagger|0\\rangle=1$ survives: $\\langle x^2\\rangle=\\frac\\hbar{2m\\omega}$, and $\\langle p^2\\rangle=-\\frac{\\hbar m\\omega}2\\langle(a-a^\\dagger)^2\\rangle=\\frac{\\hbar m\\omega}2$.</p><p>$xp+px=-\\frac{i\\hbar}2[(a+a^\\dagger)(a-a^\\dagger)+(a-a^\\dagger)(a+a^\\dagger)]=-i\\hbar(a^2-a^{\\dagger2})$, with expectation value $0$.</p><p>So $\\langle x_H(t)\\rangle=-\\frac{gt^2}2$. The number $-\\frac{gt^2}2$ drops out of the variance: $$\\begin{aligned}(\\Delta x(t))^2&=\\left\\langle\\left(x+\\tfrac{pt}m\\right)^2\\right\\rangle\\\\&=\\langle x^2\\rangle+\\frac tm\\langle xp+px\\rangle+\\frac{t^2}{m^2}\\langle p^2\\rangle\\\\&=\\frac\\hbar{2m\\omega}\\left(1+\\omega^2t^2\\right).\\end{aligned}$$</p>",
+       "why": "<p>The cloud spreads because the trapped atom already had a momentum spread. Gravity moves the centre and leaves the width alone.</p>",
+       "lost": "Dropping the mixed term without checking that it vanishes.",
+       "check": "$t=0$ gives the ground-state width, large $t$ gives $\\Delta p\\,t/m$.",
+       "fa": [
+        "w"
+       ]
+      },
+      {
+       "id": "iii",
+       "pts": 4,
+       "q": "Calculate $[x_H(0),x_H(t)]$. Write down the uncertainty relation for position at time $0$ and position at time $t$, and check it for this state.",
+       "plan": "One commutator, then the general uncertainty relation.",
+       "hints": [
+        "Only $p$ in $x_H(t)$ fails to commute with $x$.",
+        "$\\Delta A\\,\\Delta B\\ge\\frac12|\\langle[A,B]\\rangle|$."
+       ],
+       "solution": "<p>$[x,x+\\frac{pt}m-\\frac{gt^2}2]=\\frac tm[x,p]=\\frac{i\\hbar t}m$. Positions at different times do not commute.</p><p>The general relation $\\Delta A\\,\\Delta B\\ge\\frac12|\\langle[A,B]\\rangle|$ gives $$\\Delta x(0)\\,\\Delta x(t)\\ge\\frac{\\hbar t}{2m}.$$</p><p>From (ii) the left side is $\\frac\\hbar{2m\\omega}\\sqrt{1+\\omega^2t^2}\\ge\\frac\\hbar{2m\\omega}\\,\\omega t=\\frac{\\hbar t}{2m}$, because $1+\\omega^2t^2\\ge\\omega^2t^2$. The relation holds and is approached for $\\omega t\\gg1$.</p>",
+       "why": "<p>A sharp position now means a large momentum spread, and so an uncertain position later.</p>",
+       "lost": "Assuming $[x_H(0),x_H(t)]=0$ because both are positions.",
+       "check": "$t\\to0$: the bound vanishes, as it must for commuting operators.",
+       "fa": [
+        "b"
+       ]
+      },
+      {
+       "id": "iv",
+       "pts": 5,
+       "q": "Now let $g=0$. At time $t$ the trap is switched on again and the energy is measured. Show that the probability to find the ground state is $P=\\left(1+\\frac{\\omega^2t^2}4\\right)^{-1/2}$. Hint: $|\\tilde\\psi_0(p)|^2=\\frac1{\\sqrt{2\\pi}\\sigma}e^{-p^2/2\\sigma^2}$, $\\sigma^2=\\frac{\\hbar m\\omega}2$; $\\int e^{-zp^2}dp=\\sqrt{\\pi/z}$ for ${\\rm Re}\\,z\\gt0$.",
+       "plan": "Work in momentum space, where free evolution is only a phase.",
+       "hints": [
+        "$P=|\\langle0|e^{-ip^2t/2m\\hbar}|0\\rangle|^2$.",
+        "Insert momentum eigenstates: you need only the probability density, not the phase of the wave function."
+       ],
+       "solution": "<p>The state at time $t$ is $e^{-iHt/\\hbar}|0\\rangle$ with $H=\\frac{p^2}{2m}$. The amplitude for the ground state, in momentum space, is $$A=\\int dp\\,|\\tilde\\psi_0(p)|^2e^{-ip^2t/2m\\hbar}=\\frac1{\\sqrt{2\\pi}\\sigma}\\int dp\\,e^{-zp^2}$$ with $z=\\frac1{2\\sigma^2}+\\frac{it}{2m\\hbar}$.</p><p>The Gaussian integral gives $A=\\frac1{\\sqrt{2\\sigma^2z}}$. Here $2\\sigma^2z=1+\\frac{i\\sigma^2t}{m\\hbar}=1+\\frac{i\\omega t}2$, using $\\sigma^2=\\frac{\\hbar m\\omega}2$.</p><p>$P=|A|^2=\\frac1{|1+\\frac{i\\omega t}2|}=\\left(1+\\frac{\\omega^2t^2}4\\right)^{-1/2}$.</p>",
+       "why": "<p>Free evolution leaves the momentum distribution unchanged but dephases its components. The return probability measures that dephasing.</p>",
+       "lost": "Taking |A|² as 1/|z|² instead of 1/|z|: the square root and the square cancel.",
+       "check": "$P(0)=1$, and $P\\to\\frac2{\\omega t}$ for large $t$.",
+       "fa": [
+        "t2"
+       ]
+      },
+      {
+       "id": "v",
+       "pts": 2,
+       "q": "Show that $\\langle x\\rangle$ obeys the classical equation of motion, and explain why two atoms of different mass fall with the same $\\langle x\\rangle(t)$ but spread differently.",
+       "plan": "Ehrenfest for the mean, part (ii) for the width.",
+       "hints": [
+        "Differentiate the result of (ii) twice.",
+        "Where does the mass appear in the two results?"
+       ],
+       "solution": "<p>From (i), $\\frac{d^2}{dt^2}\\langle x_H\\rangle=\\frac1m\\frac d{dt}\\langle p_H\\rangle=-g$. This is Newton's law, as Ehrenfest's theorem says: $m\\frac{d^2}{dt^2}\\langle x\\rangle=-\\langle V'(x)\\rangle=-mg$. The mass cancels, so the centre falls in the same way for every atom.</p><p>The width $\\frac\\hbar{2m\\omega}(1+\\omega^2t^2)$ contains $\\frac\\hbar m$. This is a quantum effect without a classical counterpart: at equal $\\omega$ the lighter atom has the larger spread.</p>",
+       "why": "<p>The mean follows classical mechanics exactly for potentials up to second order. Quantum mechanics appears in the width.</p>",
+       "lost": "Writing $V'(\\langle x\\rangle)$ in general; it equals $\\langle V'(x)\\rangle$ only for potentials up to quadratic order.",
+       "check": "$\\hbar\\to0$ removes the spread and keeps the fall.",
+       "fa": []
+      }
+     ],
+     "read": [
+      "qm-fu-L4",
+      "qm-ho-L2"
+     ],
+     "script": "§11.3.2, pp. 126-128 and §5.3, pp. 56-58",
+     "twins": [
+      "qm-fu-b2",
+      "qm-ho-b2",
+      "qm-ho-b3"
+     ]
+    }
+   }
+  },
+  {
+   "room": "entanglement-lab",
+   "enc": {
+    "type": "boss",
+    "xp": 120,
+    "id": "qm-fc-b3",
+    "title": "An entangling gate and the CHSH inequality",
+    "source": {
+     "file": "materials/quantum-mechanics/old-exams/",
+     "where": "Expected paper 2, Question 3 (our forecast, not an original exam problem; constructed)"
+    },
+    "constructed": true,
+    "points": 20,
+    "minutes": 45,
+    "instructions": "Solve on paper under the timer, then hand in. No calculator: type closed forms.",
+    "statement": [
+     "Two qubits A and B interact through $H=\\hbar g\\,\\sigma_x\\otimes\\sigma_x$, $g\\gt0$. At $t=0$ the state is $|\\uparrow\\uparrow\\rangle$, with $\\sigma_z|\\uparrow\\rangle=|\\uparrow\\rangle$, $\\sigma_z|\\downarrow\\rangle=-|\\downarrow\\rangle$, $\\sigma_x|\\uparrow\\rangle=|\\downarrow\\rangle$, $\\sigma_y|\\uparrow\\rangle=i|\\downarrow\\rangle$, $\\sigma_y|\\downarrow\\rangle=-i|\\uparrow\\rangle$. Afterwards A and B are separated and measured.",
+     "(i) Find the eigenvalues of $H$ with their degeneracies. Show that $|\\psi(t)\\rangle=\\cos(gt)|\\uparrow\\uparrow\\rangle-i\\sin(gt)|\\downarrow\\downarrow\\rangle$. [5 points]",
+     "(ii) Calculate the reduced density matrix $\\rho_A(t)$ and its purity. When is the state a product state, and when is it maximally entangled? [4 points]",
+     "(iii) Alice measures $A(\\alpha)=\\cos\\alpha\\,\\sigma_z+\\sin\\alpha\\,\\sigma_x$, Bob measures $B(\\beta)=\\cos\\beta\\,\\sigma_z+\\sin\\beta\\,\\sigma_y$. Show that $\\langle A(\\alpha)\\otimes B(\\beta)\\rangle=\\cos\\alpha\\cos\\beta-\\sin(2gt)\\sin\\alpha\\sin\\beta$. [5 points]",
+     "(iv) Alice uses $\\alpha=0$ or $\\alpha'=\\frac\\pi2$, Bob uses $-\\beta$ or $+\\beta$. Calculate $S=\\langle AB\\rangle+\\langle AB'\\rangle+\\langle A'B\\rangle-\\langle A'B'\\rangle$ with $B=B(-\\beta)$, $B'=B(\\beta)$, and maximise over $\\beta$. Take $0\\le2gt\\le\\pi$. [3 points]",
+     "(v) Show that local hidden variables with results $\\pm1$ imply $|S|\\le2$. Then suppose noise destroys the phase, so that the state is $\\rho=\\cos^2(gt)|\\uparrow\\uparrow\\rangle\\langle\\uparrow\\uparrow|+\\sin^2(gt)|\\downarrow\\downarrow\\rangle\\langle\\downarrow\\downarrow|$. What are $\\rho_A$ and $S$ now? [3 points]"
+    ],
+    "finalAnswers": [
+     {
+      "id": "pu",
+      "prompt": "(ii) purity of $\\rho_A$ at $gt=\\frac\\pi{12}$",
+      "answer": "7/8",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "s12",
+      "prompt": "(iv) $S_{\\max}$ at $gt=\\frac\\pi{12}$",
+      "answer": "sqrt(5)",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "smax",
+      "prompt": "(iv) $S_{\\max}$ at $gt=\\frac\\pi4$",
+      "answer": "2*sqrt(2)",
+      "vars": {},
+      "tol": 0.01
+     }
+    ],
+    "keyPoints": [
+     "(i) energies $\\pm\\hbar g$ (twofold), $U=\\cos gt-i\\sin gt\\,\\sigma_x\\otimes\\sigma_x$",
+     "(ii) purity $1-\\frac12\\sin^22gt$",
+     "(iii) $\\cos\\alpha\\cos\\beta-\\sin2gt\\sin\\alpha\\sin\\beta$",
+     "(iv) $S_{\\max}=2\\sqrt{1+\\sin^22gt}$",
+     "(v) $|S|\\le2$ classically; the noisy state has the same $\\rho_A$ and $S=2\\cos\\beta$"
+    ],
+    "sol": {
+     "topic": "epr-entanglement",
+     "intro": "<p>Two qubits A and B interact through $H=\\hbar g\\,\\sigma_x\\otimes\\sigma_x$, $g\\gt0$. At $t=0$ the state is $|\\uparrow\\uparrow\\rangle$, with $\\sigma_z|\\uparrow\\rangle=|\\uparrow\\rangle$, $\\sigma_z|\\downarrow\\rangle=-|\\downarrow\\rangle$, $\\sigma_x|\\uparrow\\rangle=|\\downarrow\\rangle$, $\\sigma_y|\\uparrow\\rangle=i|\\downarrow\\rangle$, $\\sigma_y|\\downarrow\\rangle=-i|\\uparrow\\rangle$. Afterwards A and B are separated and measured.</p>",
+     "idea": "The square of $\\sigma_x\\otimes\\sigma_x$ is one, so the evolution is a rotation between $|\\uparrow\\uparrow\\rangle$ and $|\\downarrow\\downarrow\\rangle$. The resulting entanglement is visible in the reduced state and in the violation of Bell's inequality, for every time except isolated ones.",
+     "parts": [
+      {
+       "id": "i",
+       "pts": 5,
+       "q": "Find the eigenvalues of $H$ with their degeneracies. Show that $|\\psi(t)\\rangle=\\cos(gt)|\\uparrow\\uparrow\\rangle-i\\sin(gt)|\\downarrow\\downarrow\\rangle$.",
+       "plan": "Use that the coupling squares to one and sum the exponential series.",
+       "hints": [
+        "What is $(\\sigma_x\\otimes\\sigma_x)^2$?",
+        "$e^{-i\\theta M}=\\cos\\theta-i\\sin\\theta\\,M$ if $M^2=1$."
+       ],
+       "solution": "<p>Let $M=\\sigma_x\\otimes\\sigma_x$. $M^2=\\sigma_x^2\\otimes\\sigma_x^2=1$, so its eigenvalues are $\\pm1$. ${\\rm tr}\\,M=({\\rm tr}\\,\\sigma_x)^2=0$, so each occurs twice. $H$ has the energies $+\\hbar g$ and $-\\hbar g$, both twofold degenerate.</p><p>In the series of $U=e^{-igtM}$ the even powers of $M$ are $1$ and the odd powers are $M$. Sorting them: $$U=\\cos(gt)\\,1-i\\sin(gt)\\,M.$$ $M|\\uparrow\\uparrow\\rangle=\\sigma_x|\\uparrow\\rangle\\otimes\\sigma_x|\\uparrow\\rangle=|\\downarrow\\downarrow\\rangle$, which gives the stated state.</p>",
+       "why": "<p>The same formula rotates a single spin. Here the rotation acts on two qubits at once, and that creates entanglement.</p>",
+       "lost": "Treating H as a sum of two one-qubit terms, which could never entangle.",
+       "check": "Norm: $\\cos^2gt+\\sin^2gt=1$.",
+       "fa": []
+      },
+      {
+       "id": "ii",
+       "pts": 4,
+       "q": "Calculate the reduced density matrix $\\rho_A(t)$ and its purity. When is the state a product state, and when is it maximally entangled?",
+       "plan": "Trace out B, whose two states are orthogonal.",
+       "hints": [
+        "$\\rho_A=\\sum_b\\langle b|\\psi\\rangle\\langle\\psi|b\\rangle$ with $b=\\uparrow,\\downarrow$ of B.",
+        "Purity 1 means product, $\\frac12$ means maximally entangled."
+       ],
+       "solution": "<p>$\\langle\\uparrow_B|\\psi\\rangle=\\cos(gt)|\\uparrow\\rangle$ and $\\langle\\downarrow_B|\\psi\\rangle=-i\\sin(gt)|\\downarrow\\rangle$. Adding the two projectors: $$\\rho_A=\\cos^2(gt)|\\uparrow\\rangle\\langle\\uparrow|+\\sin^2(gt)|\\downarrow\\rangle\\langle\\downarrow|.$$</p><p>${\\rm tr}\\,\\rho_A^2=\\cos^4gt+\\sin^4gt=(\\cos^2+\\sin^2)^2-2\\cos^2\\sin^2=1-\\frac12\\sin^2(2gt)$.</p><p>Product state: purity $1$, $\\sin2gt=0$, so $gt=\\frac{n\\pi}2$. Maximally entangled: purity $\\frac12$, $|\\sin2gt|=1$, first at $gt=\\frac\\pi4$, where $\\rho_A=\\frac12\\,1$.</p>",
+       "why": "<p>The total state is pure. If one part alone is mixed, the missing information sits in the correlations.</p>",
+       "lost": "Calling the state maximally entangled at $gt=\\frac\\pi2$, where it is $|\\downarrow\\downarrow\\rangle$, a product.",
+       "check": "${\\rm tr}\\,\\rho_A=1$, purity between $\\frac12$ and $1$.",
+       "fa": [
+        "pu"
+       ]
+      },
+      {
+       "id": "iii",
+       "pts": 5,
+       "q": "Alice measures $A(\\alpha)=\\cos\\alpha\\,\\sigma_z+\\sin\\alpha\\,\\sigma_x$, Bob measures $B(\\beta)=\\cos\\beta\\,\\sigma_z+\\sin\\beta\\,\\sigma_y$. Show that $\\langle A(\\alpha)\\otimes B(\\beta)\\rangle=\\cos\\alpha\\cos\\beta-\\sin(2gt)\\sin\\alpha\\sin\\beta$.",
+       "plan": "Four expectation values of Pauli products in a two-term state.",
+       "hints": [
+        "Which products flip both spins or none?",
+        "$\\sigma_x\\otimes\\sigma_y|\\uparrow\\uparrow\\rangle=i|\\downarrow\\downarrow\\rangle$."
+       ],
+       "solution": "<p>Write $c=\\cos gt$, $s=\\sin gt$, $|\\psi\\rangle=c|\\uparrow\\uparrow\\rangle-is|\\downarrow\\downarrow\\rangle$. Four terms appear:</p><ul><li>$\\sigma_z\\otimes\\sigma_z$ gives $(+1)(+1)$ and $(-1)(-1)$: expectation value $c^2+s^2=1$.</li><li>$\\sigma_z\\otimes\\sigma_y$ and $\\sigma_x\\otimes\\sigma_z$ flip only one spin. The result is orthogonal to $|\\psi\\rangle$: $0$.</li><li>$\\sigma_x\\otimes\\sigma_y|\\uparrow\\uparrow\\rangle=i|\\downarrow\\downarrow\\rangle$ and $\\sigma_x\\otimes\\sigma_y|\\downarrow\\downarrow\\rangle=-i|\\uparrow\\uparrow\\rangle$.</li></ul><p>So $\\sigma_x\\otimes\\sigma_y|\\psi\\rangle=ic|\\downarrow\\downarrow\\rangle-is(-i)|\\uparrow\\uparrow\\rangle=ic|\\downarrow\\downarrow\\rangle-s|\\uparrow\\uparrow\\rangle$. With $\\langle\\psi|=c\\langle\\uparrow\\uparrow|+is\\langle\\downarrow\\downarrow|$: $-cs+(is)(ic)=-2cs=-\\sin2gt$.</p><p>Multiply with the prefactors $\\cos\\alpha\\cos\\beta$ and $\\sin\\alpha\\sin\\beta$ and add. This is the claim.</p>",
+       "why": "<p>The zz correlation is classical-looking and always perfect. The xy correlation needs the superposition and measures its coherence.</p>",
+       "lost": "Forgetting to conjugate $-i$ in the bra.",
+       "check": "$gt=0$: $\\cos\\alpha\\cos\\beta$, a product of two single expectation values.",
+       "fa": []
+      },
+      {
+       "id": "iv",
+       "pts": 3,
+       "q": "Alice uses $\\alpha=0$ or $\\alpha'=\\frac\\pi2$, Bob uses $-\\beta$ or $+\\beta$. Calculate $S=\\langle AB\\rangle+\\langle AB'\\rangle+\\langle A'B\\rangle-\\langle A'B'\\rangle$ with $B=B(-\\beta)$, $B'=B(\\beta)$, and maximise over $\\beta$. Take $0\\le2gt\\le\\pi$.",
+       "plan": "Insert four settings, then maximise a cosine plus sine.",
+       "hints": [
+        "Two correlations contain only cosines, two only sines.",
+        "$\\cos\\beta+q\\sin\\beta\\le\\sqrt{1+q^2}$."
+       ],
+       "solution": "<p>With $q=\\sin2gt$: $\\langle AB\\rangle=\\langle AB'\\rangle=\\cos\\beta$. $\\langle A'B\\rangle=-q\\sin(-\\beta)=q\\sin\\beta$ and $\\langle A'B'\\rangle=-q\\sin\\beta$. So $$S=2(\\cos\\beta+q\\sin\\beta).$$</p><p>$\\frac{dS}{d\\beta}=0$ gives $\\tan\\beta=q$. Then $\\cos\\beta=\\frac1{\\sqrt{1+q^2}}$, $\\sin\\beta=\\frac q{\\sqrt{1+q^2}}$ and $$S_{\\max}=2\\sqrt{1+\\sin^2(2gt)}.$$ At $gt=\\frac\\pi4$ it is $2\\sqrt2$, at $gt=\\frac\\pi{12}$ it is $\\sqrt5$. It is larger than $2$ whenever the state is entangled.</p>",
+       "why": "<p>Less entanglement needs measurement directions closer to z. Every entangled pure state of two qubits violates the inequality for suitable directions.</p>",
+       "lost": "Using the angles of the singlet, which are best only for maximal entanglement.",
+       "check": "$S\\le2\\sqrt2$, the quantum maximum.",
+       "fa": [
+        "s12",
+        "smax"
+       ]
+      },
+      {
+       "id": "v",
+       "pts": 3,
+       "q": "Show that local hidden variables with results $\\pm1$ imply $|S|\\le2$. Then suppose noise destroys the phase, so that the state is $\\rho=\\cos^2(gt)|\\uparrow\\uparrow\\rangle\\langle\\uparrow\\uparrow|+\\sin^2(gt)|\\downarrow\\downarrow\\rangle\\langle\\downarrow\\downarrow|$. What are $\\rho_A$ and $S$ now?",
+       "plan": "Factor the four products for one value of the hidden variable; then drop the coherence term.",
+       "hints": [
+        "$AB+AB'+A'B-A'B'=A(B+B')+A'(B-B')$.",
+        "Which of the four expectation values in (iii) needs both terms of the superposition?"
+       ],
+       "solution": "<p>In a local theory a hidden variable $\\lambda$ fixes $A,A',B,B'=\\pm1$, and Alice's value does not depend on Bob's setting. For each $\\lambda$: $A(B+B')+A'(B-B')$. Either $B=B'$ and the second bracket is $0$, or $B=-B'$ and the first is $0$. The other bracket is $\\pm2$, so the sum is $\\pm2$. The average over $\\lambda$ obeys $|S|\\le2$.</p><p>For the noisy state $\\rho_A$ is the same as in (ii). $\\langle\\sigma_z\\otimes\\sigma_z\\rangle=1$ stays, but $\\sigma_x\\otimes\\sigma_y$ flips both spins, and its expectation value in $|\\uparrow\\uparrow\\rangle$ and in $|\\downarrow\\downarrow\\rangle$ is $0$. So $S=2\\cos\\beta\\le2$: no violation.</p>",
+       "why": "<p>Alice alone cannot tell the entangled state from the classical mixture. Only correlations in two different directions show the difference.</p>",
+       "lost": "Saying that perfect zz correlation proves entanglement. A pair of coins prepared equal does the same.",
+       "check": "In (iii) this is the replacement $\\sin2gt\\to0$.",
+       "fa": []
+      }
+     ],
+     "read": [
+      "qm-ent-L2",
+      "qm-ent-L4"
+     ],
+     "script": "§10.1-10.2, pp. 108-111",
+     "twins": [
+      "qm-ent-b1",
+      "qm-ent-b3",
+      "qm-sheet-s13q3"
+     ]
+    }
+   }
+  },
+  {
+   "room": "perturbation-forge",
+   "enc": {
+    "type": "boss",
+    "xp": 120,
+    "id": "qm-fc-b4",
+    "title": "A spin-1 qubit in a strained crystal",
+    "source": {
+     "file": "materials/quantum-mechanics/old-exams/",
+     "where": "Expected paper 2, Question 4 (our forecast, not an original exam problem; constructed)"
+    },
+    "constructed": true,
+    "points": 20,
+    "minutes": 45,
+    "instructions": "Solve on paper under the timer, then hand in. No calculator: type closed forms.",
+    "statement": [
+     "A defect in diamond has spin 1 with basis $|m\\rangle$, $S_z|m\\rangle=\\hbar m|m\\rangle$, $m=1,0,-1$, and $S_\\pm|m\\rangle=\\hbar\\sqrt{2-m(m\\pm1)}\\,|m\\pm1\\rangle$. Its Hamiltonian is $H_0=\\frac D{\\hbar^2}S_z^2$, $D\\gt0$. Strain in the crystal adds $H'=\\frac\\varepsilon{\\hbar^2}(S_x^2-S_y^2)$ with $0\\lt\\varepsilon\\ll D$.",
+     "(i) Show that $S_x^2-S_y^2=\\frac12(S_+^2+S_-^2)$ and find its action on $|1\\rangle,|0\\rangle,|-1\\rangle$. [4 points]",
+     "(ii) Give the energies and degeneracies of $H_0$. Explain why ordinary perturbation theory fails for the upper level, and find the energies to first order in $\\varepsilon$ and the zeroth-order states. Why is the result exact here? [5 points]",
+     "(iii) Add a magnetic field along $z$, $H_z=\\frac b\\hbar S_z$. Find the energies of the two upper states exactly and discuss $b\\ll\\varepsilon$ and $b\\gg\\varepsilon$. What is the probability of $m=+1$ in the upper state for $b=\\sqrt3\\,\\varepsilon$? [4 points]",
+     "(iv) Instead let a weak field act along $x$: $H_x=\\frac c\\hbar S_x$ (with strain, without $H_z$). Show that $|-\\rangle$ is not shifted at all, and find the shift of $|0\\rangle$ to second order in $c$. [4 points]",
+     "(v) Let $b=c=0$. At $t=0$ the spin is prepared in $|1\\rangle$. Find $\\langle S_z\\rangle(t)$ and the first time at which the spin is certainly in $|-1\\rangle$. [3 points]"
+    ],
+    "finalAnswers": [
+     {
+      "id": "gap",
+      "prompt": "(ii) splitting of the upper level in units of $\\varepsilon$",
+      "answer": "2",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "pr",
+      "prompt": "(iii) probability of $m=+1$",
+      "answer": "(2+sqrt(3))/4",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "e2",
+      "prompt": "(iv) $E_0^{(2)}$ in units of $c^2/D$ for $\\varepsilon=D/10$ (with sign)",
+      "answer": "-10/11",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "t",
+      "prompt": "(v) time in units of $\\hbar/\\varepsilon$",
+      "answer": "pi/2",
+      "vars": {},
+      "tol": 0.01
+     }
+    ],
+    "keyPoints": [
+     "(i) $S_x^2-S_y^2$ swaps $|\\pm1\\rangle$, factor $\\hbar^2$",
+     "(ii) $D\\pm\\varepsilon$, $|\\pm\\rangle=(|1\\rangle\\pm|-1\\rangle)/\\sqrt2$, exact",
+     "(iii) $D\\pm\\sqrt{\\varepsilon^2+b^2}$",
+     "(iv) $|-\\rangle$ dark, $-\\frac{c^2}{D+\\varepsilon}$",
+     "(v) $\\langle S_z\\rangle=\\hbar\\cos\\frac{2\\varepsilon t}\\hbar$"
+    ],
+    "sol": {
+     "topic": "pt-degenerate",
+     "intro": "<p>A defect in diamond has spin 1 with basis $|m\\rangle$, $S_z|m\\rangle=\\hbar m|m\\rangle$, $m=1,0,-1$, and $S_\\pm|m\\rangle=\\hbar\\sqrt{2-m(m\\pm1)}\\,|m\\pm1\\rangle$. Its Hamiltonian is $H_0=\\frac D{\\hbar^2}S_z^2$, $D\\gt0$. Strain in the crystal adds $H'=\\frac\\varepsilon{\\hbar^2}(S_x^2-S_y^2)$ with $0\\lt\\varepsilon\\ll D$.</p>",
+     "idea": "The levels $m=\\pm1$ are degenerate, and strain couples exactly these two. Diagonalise the small matrix first. All later parts reuse the two states found there.",
+     "parts": [
+      {
+       "id": "i",
+       "pts": 4,
+       "q": "Show that $S_x^2-S_y^2=\\frac12(S_+^2+S_-^2)$ and find its action on $|1\\rangle,|0\\rangle,|-1\\rangle$.",
+       "plan": "Write Sx and Sy with ladder operators and square carefully.",
+       "hints": [
+        "$S_x=\\frac12(S_++S_-)$, $S_y=\\frac1{2i}(S_+-S_-)$.",
+        "Keep the order of the products, then see what cancels."
+       ],
+       "solution": "<p>$S_x^2=\\frac14(S_+^2+S_+S_-+S_-S_++S_-^2)$ and $S_y^2=-\\frac14(S_+^2-S_+S_--S_-S_++S_-^2)$. In the difference the mixed products cancel: $S_x^2-S_y^2=\\frac12(S_+^2+S_-^2)$.</p><p>$S_+|-1\\rangle=\\hbar\\sqrt2|0\\rangle$, $S_+|0\\rangle=\\hbar\\sqrt2|1\\rangle$, $S_+|1\\rangle=0$. So $S_+^2|-1\\rangle=2\\hbar^2|1\\rangle$, and in the same way $S_-^2|1\\rangle=2\\hbar^2|-1\\rangle$. All other double steps give $0$. Hence $$(S_x^2-S_y^2)|\\pm1\\rangle=\\hbar^2|\\mp1\\rangle,\\quad(S_x^2-S_y^2)|0\\rangle=0.$$</p>",
+       "why": "<p>The strain breaks rotation symmetry about z by two units: it changes m by ±2.</p>",
+       "lost": "Losing the factor $\\frac12$ or the two factors $\\sqrt2$.",
+       "check": "The matrix is hermitian with trace 0, as $\\langle S_x^2\\rangle$ and $\\langle S_y^2\\rangle$ have equal traces.",
+       "fa": []
+      },
+      {
+       "id": "ii",
+       "pts": 5,
+       "q": "Give the energies and degeneracies of $H_0$. Explain why ordinary perturbation theory fails for the upper level, and find the energies to first order in $\\varepsilon$ and the zeroth-order states. Why is the result exact here?",
+       "plan": "Find the degenerate block, write its matrix, diagonalise.",
+       "hints": [
+        "What would the second-order denominator be for the two upper states?",
+        "Matrix of $H'$ in the basis $|1\\rangle,|-1\\rangle$."
+       ],
+       "solution": "<p>$H_0|m\\rangle=Dm^2|m\\rangle$: energy $0$ for $|0\\rangle$ (once) and $D$ for $|\\pm1\\rangle$ (twice).</p><p>The coefficient of $|-1\\rangle$ in the corrected state $|1\\rangle$ would be $\\frac{\\langle-1|H'|1\\rangle}{D-D}$, a non-zero number divided by zero. So we first choose the combinations that diagonalise $H'$ in the degenerate space: $$\\begin{pmatrix}0&\\varepsilon\\\\\\varepsilon&0\\end{pmatrix},\\qquad\\det\\begin{pmatrix}-e&\\varepsilon\\\\\\varepsilon&-e\\end{pmatrix}=e^2-\\varepsilon^2=0.$$ The shifts are $e=\\pm\\varepsilon$ with eigenvectors $(1,\\pm1)/\\sqrt2$.</p><p>Result: $D\\pm\\varepsilon$ with $|\\pm\\rangle:=\\frac1{\\sqrt2}(|1\\rangle\\pm|-1\\rangle)$, and $|0\\rangle$ stays at $0$. It is exact because $H'|0\\rangle=0$ and $H'$ never leads out of the upper space, so $|\\pm\\rangle,|0\\rangle$ are eigenstates of the full $H_0+H'$.</p>",
+       "why": "<p>Any basis of a degenerate level is allowed before the perturbation. The perturbation selects the one that it does not mix.</p>",
+       "lost": "Concluding from $\\langle1|H'|1\\rangle=0$ that there is no first-order shift.",
+       "check": "The two shifts add up to the trace of the block, $0$.",
+       "fa": [
+        "gap"
+       ]
+      },
+      {
+       "id": "iii",
+       "pts": 4,
+       "q": "Add a magnetic field along $z$, $H_z=\\frac b\\hbar S_z$. Find the energies of the two upper states exactly and discuss $b\\ll\\varepsilon$ and $b\\gg\\varepsilon$. What is the probability of $m=+1$ in the upper state for $b=\\sqrt3\\,\\varepsilon$?",
+       "plan": "Diagonalise a 2×2 matrix with the field on the diagonal.",
+       "hints": [
+        "The block is $D\\,1+b\\,\\sigma_z+\\varepsilon\\,\\sigma_x$.",
+        "For the state, $\\langle\\sigma_z\\rangle=b/\\sqrt{b^2+\\varepsilon^2}$."
+       ],
+       "solution": "<p>In the basis $|1\\rangle,|-1\\rangle$ the block is $\\begin{pmatrix}D+b&\\varepsilon\\\\\\varepsilon&D-b\\end{pmatrix}=D\\,1+b\\sigma_z+\\varepsilon\\sigma_x$. Since $(b\\sigma_z+\\varepsilon\\sigma_x)^2=(b^2+\\varepsilon^2)1$, the energies are $$E_\\pm=D\\pm\\sqrt{\\varepsilon^2+b^2}.$$</p><p>$b\\ll\\varepsilon$: $E_\\pm\\approx D\\pm(\\varepsilon+\\frac{b^2}{2\\varepsilon})$, quadratic in the field, so the qubit is protected against weak field noise. $b\\gg\\varepsilon$: $E_\\pm\\approx D\\pm b$, the linear Zeeman effect with states $|\\pm1\\rangle$.</p><p>In the upper state $b\\sigma_z+\\varepsilon\\sigma_x$ has the value $\\sqrt{b^2+\\varepsilon^2}$, so its spin direction gives $\\langle\\sigma_z\\rangle=\\frac b{\\sqrt{b^2+\\varepsilon^2}}=\\frac{\\sqrt3}2$. The probability of $m=+1$ is $\\frac12(1+\\langle\\sigma_z\\rangle)=\\frac{2+\\sqrt3}4$.</p>",
+       "why": "<p>Two coupled levels repel each other. The ratio of field to coupling decides which basis describes the states.</p>",
+       "lost": "Adding the two shifts linearly, $\\varepsilon+b$.",
+       "check": "$b=0$ gives (ii), and probability $\\frac12$.",
+       "fa": [
+        "pr"
+       ]
+      },
+      {
+       "id": "iv",
+       "pts": 4,
+       "q": "Instead let a weak field act along $x$: $H_x=\\frac c\\hbar S_x$ (with strain, without $H_z$). Show that $|-\\rangle$ is not shifted at all, and find the shift of $|0\\rangle$ to second order in $c$.",
+       "plan": "Act with Sx on the strained states, then use the second-order formula with one intermediate state.",
+       "hints": [
+        "Compute $S_x|0\\rangle$ and $S_x|-\\rangle$.",
+        "$E^{(2)}=\\sum\\frac{|\\langle l|H_x|0\\rangle|^2}{E_0-E_l}$."
+       ],
+       "solution": "<p>$S_x=\\frac12(S_++S_-)$. $S_x|\\pm1\\rangle=\\frac{\\hbar}{\\sqrt2}|0\\rangle$, so $S_x|-\\rangle=\\frac1{\\sqrt2}(\\frac\\hbar{\\sqrt2}-\\frac\\hbar{\\sqrt2})|0\\rangle=0$. $|-\\rangle$ remains an exact eigenstate with energy $D-\\varepsilon$.</p><p>$S_x|0\\rangle=\\frac\\hbar{\\sqrt2}(|1\\rangle+|-1\\rangle)=\\hbar|+\\rangle$. So $H_x|0\\rangle=c|+\\rangle$. First order: $\\langle0|H_x|0\\rangle=0$. Second order: $|+\\rangle$ is the only intermediate state, with energy $D+\\varepsilon$: $$E_0^{(2)}=\\frac{c^2}{0-(D+\\varepsilon)}=-\\frac{c^2}{D+\\varepsilon}.$$</p><p>Check with the exact block $\\begin{pmatrix}0&c\\\\c&D+\\varepsilon\\end{pmatrix}$: its lower energy is $\\frac{D+\\varepsilon}2-\\sqrt{\\frac{(D+\\varepsilon)^2}4+c^2}\\approx-\\frac{c^2}{D+\\varepsilon}$.</p>",
+       "why": "<p>In the right basis the perturbation connects only two states. The state |−⟩ is dark: its two paths to |0⟩ cancel.</p>",
+       "lost": "Summing over $|1\\rangle$ and $|-1\\rangle$ with denominator $D$, which ignores the strain.",
+       "check": "The ground-state shift is negative.",
+       "fa": [
+        "e2"
+       ]
+      },
+      {
+       "id": "v",
+       "pts": 3,
+       "q": "Let $b=c=0$. At $t=0$ the spin is prepared in $|1\\rangle$. Find $\\langle S_z\\rangle(t)$ and the first time at which the spin is certainly in $|-1\\rangle$.",
+       "plan": "Expand in the strained states and follow the relative phase.",
+       "hints": [
+        "$|1\\rangle=\\frac1{\\sqrt2}(|+\\rangle+|-\\rangle)$.",
+        "The energies differ by $2\\varepsilon$."
+       ],
+       "solution": "<p>$|1\\rangle=\\frac1{\\sqrt2}(|+\\rangle+|-\\rangle)$. Up to the global phase $e^{-iDt/\\hbar}$: $$|\\psi(t)\\rangle=\\tfrac1{\\sqrt2}\\left(e^{-i\\varepsilon t/\\hbar}|+\\rangle+e^{i\\varepsilon t/\\hbar}|-\\rangle\\right).$$ Insert $|\\pm\\rangle$: $|\\psi\\rangle=\\cos\\frac{\\varepsilon t}\\hbar|1\\rangle-i\\sin\\frac{\\varepsilon t}\\hbar|-1\\rangle$.</p><p>$\\langle S_z\\rangle=\\hbar\\left(\\cos^2\\frac{\\varepsilon t}\\hbar-\\sin^2\\frac{\\varepsilon t}\\hbar\\right)=\\hbar\\cos\\frac{2\\varepsilon t}\\hbar$. The spin is in $|-1\\rangle$ with certainty when $\\cos\\frac{\\varepsilon t}\\hbar=0$, first at $t=\\frac{\\pi\\hbar}{2\\varepsilon}$.</p>",
+       "why": "<p>A state that is not an energy eigenstate oscillates with the energy gap divided by ħ. Measuring this time measures the strain.</p>",
+       "lost": "Using frequency $\\varepsilon/\\hbar$ for $\\langle S_z\\rangle$ instead of $2\\varepsilon/\\hbar$.",
+       "check": "$\\langle S_z\\rangle(0)=\\hbar$.",
+       "fa": [
+        "t"
+       ]
+      }
+     ],
+     "read": [
+      "qm-pf-L2",
+      "qm-am-L3"
+     ],
+     "script": "§11.2, pp. 118-122 and §7.4, pp. 71-75",
+     "twins": [
+      "qm-pf-b3",
+      "qm-am-b1",
+      "qm-sheet-s14q2"
+     ]
+    }
+   }
+  }
+ ],
+ "sol": {}
+}

@@ -144,7 +144,7 @@
     },
     {
      "kind": "exam",
-     "html": "FS19 Q4 / HS18 Q4 (21 pt): (i) set up the series, state the convention, explain $\\psi^{(1)}$ and $E^{(2)}$ (10 pt); (ii) work out the $p^4$ correction of the oscillator ground state to second order (7 pt); (iii) say how the $p^6$ term changes it (4 pt). HS25 Q3 gives the three formulas above and asks for the $a^2+a^{\\dagger2}$ perturbation; FS22 Q4(i) is the same derivation with the degenerate twist."
+     "html": "FS19 Q4 (21 pt; part (i) also in HS18 Q4): (i) set up the series, state the convention, explain $\\psi^{(1)}$ and $E^{(2)}$ (10 pt); (ii) work out the $p^4$ correction of the oscillator ground state to second order (7 pt); (iii) say how the $p^6$ term changes it (4 pt). HS25 Q3 gives the three formulas above and asks for the $a^2+a^{\\dagger2}$ perturbation; FS22 Q4(i) is the same derivation with the degenerate twist."
     }
    ],
    "check": [
@@ -310,7 +310,7 @@
     {
      "kind": "eq",
      "tex": "T=\\sqrt{p^2c^2+m^2c^4}-mc^2=\\frac{p^2}{2m}-\\frac{p^4}{8m^3c^2}+\\frac{p^6}{16m^5c^4}-\\dots\\qquad H=H_0-\\frac{p^4}{8m^3c^2},\\ \\ H'=-\\frac{p^4}{8m^3c^2}",
-     "label": "FS26 Q4(i); the p^6 term is HS18/FS19 Q4(iii)"
+     "label": "FS26 Q4(i); the p^6 term is FS19 Q4(iii)"
     },
     {
      "kind": "text",
@@ -1283,10 +1283,10 @@
    "type": "boss",
    "xp": 120,
    "id": "qm-pf-b1",
-   "title": "Relativistic corrections of the oscillator (FS19 Q4 = HS18 Q4)",
+   "title": "Relativistic corrections of the oscillator (FS19 Q4)",
    "source": {
-    "file": "materials/quantum-mechanics/old-exams/HS18 (EN).pdf",
-    "where": "Question 4 [Time-independent perturbation theory, 21 pt] (German original: FS 19 Aufgabe 4)"
+    "file": "materials/quantum-mechanics/old-exams/FS 19.pdf",
+    "where": "Question 4 [Time-independent perturbation theory, 21 pt] (FS19, English part)"
    },
    "minutes": 42,
    "instructions": "Solve on paper under the timer (2 min per point). Enter the final numbers as coefficients of the expansion in $\\epsilon=\\hbar\\omega/mc^2$.",
@@ -1294,7 +1294,7 @@
     "In this question we study time-independent non-degenerate perturbation theory.",
     "(i) Let $H_0$ be a Hamiltonian whose complete set of eigenfunctions is described by $H_0\\psi_n=E_n\\psi_n$, $n=0,1,2,\\dots$, where $E_n\\neq E_m$ for $n\\ne m$. We want to find the eigenfunctions of the perturbed Hamiltonian $H=H_0+\\lambda H'$. Make an ansatz for $\\psi$ and $E$ as a power series in $\\lambda$ and determine the equations order by order in $\\lambda$ (up to $\\lambda^2$). Explain how to find the perturbed eigenfunction $\\psi$ to first order in $\\lambda$ and the corresponding eigenvalue to second order in $\\lambda$. (You should work with the convention that the higher order corrections to the eigenfunction are orthogonal to the leading term.) [10 pt]",
     "(ii) Now consider the case where $H_0$ is the Hamiltonian of the harmonic oscillator $H=\\frac{p^2}{2m}+\\frac12m\\omega^2x^2=\\frac{\\hbar\\omega}{2}(aa^\\dagger+a^\\dagger a)$, where $x=\\sqrt{\\frac\\hbar{2m\\omega}}(a+a^\\dagger)$, $p=-\\sqrt{\\frac{\\hbar m\\omega}2}\\,i(a-a^\\dagger)$. Work out the perturbed eigenvalues (up to second order) for the perturbation described by the first relativistic correction term $H'=\\alpha p^4$, where $\\alpha=-(8m^3c^2)^{-1}$, for the case where the unperturbed energy is $E_0=\\frac12\\hbar\\omega$. [7 pt]",
-    "(iii) In order to calculate the full relativistic correction to order $mc^2(\\hbar\\omega/mc^2)^2$ we also need to include the second order relativistic correction term to the Hamiltonian, namely $H''=\\beta p^6$, where $\\beta=(16m^5c^4)^{-1}$. How does this correction affect the result you obtained in (ii)? [4 pt]"
+    "(iii) In order to calculate the full relativistic correction to order $(\\hbar\\omega/mc^2)^2$ we also need to include the second order relativistic correction term to the Hamiltonian, namely $H''=\\beta p^6$, where $\\beta=(16m^5c^4)^{-1}$. How does this correction affect the result you obtained in (ii)? [4 pt]"
    ],
    "finalAnswers": [
     {

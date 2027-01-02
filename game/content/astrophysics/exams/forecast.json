@@ -1,0 +1,1142 @@
+{
+ "about": "One expected paper built from the forecast (constructed, not a real exam).",
+ "papers": [
+  {
+   "id": "E1",
+   "label": "Expected paper 1 (our forecast, not a real exam)",
+   "minutes": 222,
+   "points": 111,
+   "style": "expected",
+   "mc": "astro-mc-e1",
+   "problems": [
+    "astro-fc-a1",
+    "astro-fc-a2",
+    "astro-fc-a3",
+    "astro-fc-a4",
+    "astro-fc-a5",
+    "astro-fc-a6",
+    "astro-fc-a7"
+   ]
+  }
+ ],
+ "items": [
+  {
+   "room": "exam-hall",
+   "enc": {
+    "type": "quiz",
+    "id": "astro-mc-e1",
+    "title": "Expected paper 1: multiple choice",
+    "xp": 60,
+    "passMark": 0.7,
+    "constructed": true,
+    "source": [
+     {
+      "file": "materials/astrophysics/scripts/Choudhuri_Textbook.pdf",
+      "where": "Expected paper 1, Multiple Choice, 45 points (our forecast, constructed, not an original exam)"
+     }
+    ],
+    "questions": [
+     {
+      "q": "Two stars have the same absolute magnitude. Star A is ten times further away than star B. Without extinction, $m_A-m_B$ is",
+      "options": [
+       "$1$",
+       "$2.5$",
+       "$5$",
+       "$10$"
+      ],
+      "correct": 2,
+      "explain": "Ten times the distance means 1/100 of the flux, and a factor 100 in flux is 5 magnitudes: $5\\log_{10}10=5$.",
+      "topic": "magnitudes"
+     },
+     {
+      "q": "A radio telescope observes at a wavelength four times longer than before. To keep the same angular resolution, its diameter must be",
+      "options": [
+       "the same",
+       "twice as large",
+       "four times larger",
+       "four times smaller"
+      ],
+      "correct": 2,
+      "explain": "$\\theta\\simeq1.22\\lambda/D$ stays the same only if $D$ grows in proportion to $\\lambda$.",
+      "topic": "angular-size"
+     },
+     {
+      "q": "Light of a distant star passes through a cloud of optical depth $\\tau=2$ that does not emit itself. Which fraction of the intensity remains?",
+      "options": [
+       "about $0.14$",
+       "about $0.33$",
+       "about $0.50$",
+       "about $0.86$"
+      ],
+      "correct": 0,
+      "explain": "With no emission $I=I_0e^{-\\tau}$, and $e^{-2}=0.135$. The value 0.86 is the absorbed fraction.",
+      "topic": "radiative-transfer"
+     },
+     {
+      "q": "In the Rayleigh-Jeans regime, $h\\nu\\ll k_BT$, the specific intensity of a blackbody at fixed frequency depends on temperature as",
+      "options": [
+       "$T$",
+       "$T^2$",
+       "$T^3$",
+       "$T^4$"
+      ],
+      "correct": 0,
+      "explain": "Expanding the exponential gives $B_\\nu\\simeq2k_BT\\nu^2/c^2$, linear in $T$. The $T^4$ law holds for the integral over all frequencies.",
+      "topic": "blackbody"
+     },
+     {
+      "q": "In a star in hydrostatic equilibrium the pressure decreases outwards because",
+      "options": [
+       "the temperature is constant",
+       "the pressure gradient must carry the weight of the gas against gravity",
+       "nuclear reactions push gas outwards",
+       "the star rotates"
+      ],
+      "correct": 1,
+      "explain": "$dP/dr=-GM_r\\rho/r^2$ is negative everywhere: each layer is carried by a higher pressure below it.",
+      "topic": "hydrostatic"
+     },
+     {
+      "q": "Two stars have the same surface temperature, but star A is 100 times more luminous than star B. The radius of A is larger by a factor",
+      "options": [
+       "$10$",
+       "$100$",
+       "$\\sqrt{10}$",
+       "$10^4$"
+      ],
+      "correct": 0,
+      "explain": "$L=4\\pi R^2\\sigma T_{eff}^4$. At equal temperature $R\\propto\\sqrt L$, so the factor is $\\sqrt{100}=10$. This is why red giants are called giants.",
+      "topic": "hr-diagram"
+     },
+     {
+      "q": "In the CNO cycle, carbon, nitrogen and oxygen",
+      "options": [
+       "are the fuel that is used up",
+       "are produced from helium",
+       "act as catalysts while hydrogen becomes helium",
+       "absorb the neutrinos"
+      ],
+      "correct": 2,
+      "explain": "The nuclei are returned at the end of each cycle. The net reaction is the same as in the pp chain: four protons become one helium nucleus.",
+      "topic": "nucleosynthesis"
+     },
+     {
+      "q": "A white dwarf is supported against gravity by",
+      "options": [
+       "gas pressure from nuclear fusion",
+       "degeneracy pressure of electrons",
+       "degeneracy pressure of neutrons",
+       "radiation pressure"
+      ],
+      "correct": 1,
+      "explain": "White dwarfs have no fusion. The Pauli principle forces the electrons into states of high momentum, which gives pressure even at low temperature. Neutron stars use neutrons instead.",
+      "topic": "degenerate-stars"
+     },
+     {
+      "q": "The 21 cm line is so useful for mapping the Galaxy mainly because",
+      "options": [
+       "it is emitted only by stars",
+       "it is absorbed strongly by dust",
+       "it comes from the hottest gas",
+       "radio waves pass through dust almost without absorption"
+      ],
+      "correct": 3,
+      "explain": "The wavelength is much larger than the dust grains, so neutral hydrogen is visible across the whole disk, and its Doppler shift shows the rotation.",
+      "topic": "ism"
+     },
+     {
+      "q": "Two clouds have the same density and composition. Cloud A is four times hotter than cloud B. The Jeans mass of A is larger by a factor",
+      "options": [
+       "$2$",
+       "$4$",
+       "$8$",
+       "$16$"
+      ],
+      "correct": 2,
+      "explain": "$M_J\\propto\\rho\\lambda_J^3$ and $\\lambda_J\\propto\\sqrt{T/\\rho}$, so $M_J\\propto T^{3/2}$ at equal density, and $4^{3/2}=8$.",
+      "topic": "jeans-bremsstrahlung"
+     },
+     {
+      "q": "A star orbits far outside almost all the mass of a galaxy. If there were no dark matter there, its circular velocity would depend on radius as",
+      "options": [
+       "$v\\propto r$",
+       "$v$ constant",
+       "$v\\propto r^{-1/2}$",
+       "$v\\propto r^{-2}$"
+      ],
+      "correct": 2,
+      "explain": "With constant enclosed mass $v^2=GM/r$, as for planets around the Sun. The observed curves stay flat instead, which shows that the enclosed mass keeps growing.",
+      "topic": "galaxy-structure"
+     },
+     {
+      "q": "Compared with spiral galaxies, elliptical galaxies contain",
+      "options": [
+       "more cold gas and more young stars",
+       "less cold gas and older stars",
+       "more cold gas and older stars",
+       "less cold gas and more young stars"
+      ],
+      "correct": 1,
+      "explain": "Without cold gas no new stars form, so the population is old and red. Random motions support the galaxy instead of rotation.",
+      "topic": "agn-morphology"
+     },
+     {
+      "q": "A spectral line is emitted at 500 nm and observed at 2000 nm. By which factor has the universe expanded since the emission?",
+      "options": [
+       "$2$",
+       "$3$",
+       "$4$",
+       "$5$"
+      ],
+      "correct": 2,
+      "explain": "$a_0/a=\\lambda_{obs}/\\lambda_{em}=4$. The redshift itself is $z=3$, since $1+z$ is the ratio.",
+      "topic": "redshift-distances"
+     },
+     {
+      "q": "In a flat universe that contains only matter, the age expressed through the Hubble constant is",
+      "options": [
+       "$1/H_0$",
+       "$2/(3H_0)$",
+       "$1/(2H_0)$",
+       "$3/(2H_0)$"
+      ],
+      "correct": 1,
+      "explain": "$a\\propto t^{2/3}$ gives $H=\\dot a/a=2/(3t)$, so $t_0=2/(3H_0)$. The value $1/(2H_0)$ belongs to radiation only.",
+      "topic": "friedmann"
+     },
+     {
+      "q": "Most of the helium in the universe was made",
+      "options": [
+       "in the cores of massive stars",
+       "in supernova explosions",
+       "when the first atoms formed",
+       "in the first few minutes after the Big Bang"
+      ],
+      "correct": 3,
+      "explain": "About a quarter of the ordinary mass became helium in Big Bang nucleosynthesis at about $10^9$ K. Stars added only a little, but made almost all the heavier elements.",
+      "topic": "bbn-recombination"
+     }
+    ]
+   }
+  },
+  {
+   "room": "photometry-radiation",
+   "enc": {
+    "type": "boss",
+    "xp": 60,
+    "id": "astro-fc-a1",
+    "title": "A planet next to its star",
+    "constructed": true,
+    "source": {
+     "file": "materials/astrophysics/scripts/Choudhuri_Textbook.pdf",
+     "where": "Expected paper 1, Question 1 (our forecast, constructed, not an original exam problem)"
+    },
+    "points": 6,
+    "minutes": 12,
+    "instructions": "Solve on paper under the timer, then enter the numbers.",
+    "statement": [
+     "A star has parallax $p=0.10$ arcsec and apparent magnitude $m_\\star=4.8$. A planet with the radius of Jupiter, $R_p=7.15\\times10^7$ m, circles it at $a=5.2$ AU ($1\\ {\\rm AU}=1.496\\times10^{11}$ m). Ignore extinction.",
+     "(a) [3 points] A space telescope with a mirror of diameter $D=2.4$ m observes at $\\lambda=1.0\\ \\mu$m. Find the distance of the star in pc and the largest angular separation of planet and star. By the Rayleigh criterion, can the telescope resolve the pair?",
+     "(b) [3 points] The planet sends back all the starlight that falls on it, equally in all directions. Show that the flux ratio is $F_p/F_\\star=(R_p/2a)^2$ and find the apparent magnitude of the planet."
+    ],
+    "finalAnswers": [
+     {
+      "id": "d",
+      "prompt": "(a) Distance in pc",
+      "answer": "1/p",
+      "vars": {
+       "p": 0.1
+      },
+      "tol": 0.03
+     },
+     {
+      "id": "th",
+      "prompt": "(a) Resolution limit $\\theta_{min}$ in arcsec",
+      "answer": "1.22*lam/D*180/pi*3600",
+      "vars": {
+       "lam": 1e-06,
+       "D": 2.4
+      },
+      "tol": 0.03
+     },
+     {
+      "id": "mp",
+      "prompt": "(b) Apparent magnitude of the planet",
+      "answer": "m-5*log10(R/(2*a*AUm))",
+      "vars": {
+       "m": 4.8,
+       "R": 71500000.0,
+       "a": 5.2,
+       "AUm": 149600000000.0
+      },
+      "tol": 0.01
+     }
+    ],
+    "keyPoints": [
+     "(a) Distance from $d=1/p$, angle from $a/d$ (AU and pc give arcsec), then compare with $1.22\\lambda/D$.",
+     "(b) Find the power the planet intercepts, treat the planet as a source of that luminosity, take the ratio, convert to magnitudes.",
+     "Check: The planet must be fainter, so its magnitude must be larger than 4.8."
+    ],
+    "sol": {
+     "topic": "angular-size",
+     "intro": "<p>A star has parallax $p=0.10$ arcsec and apparent magnitude $m_\\star=4.8$. A planet with the radius of Jupiter, $R_p=7.15\\times10^7$ m, circles it at $a=5.2$ AU ($1\\ {\\rm AU}=1.496\\times10^{11}$ m). Ignore extinction.</p>",
+     "idea": "Two separate obstacles: the angle between planet and star, and their brightness ratio. The first is a small-angle estimate, the second a ratio of areas turned into magnitudes.",
+     "parts": [
+      {
+       "id": "a",
+       "pts": 3,
+       "q": "A space telescope with a mirror of diameter $D=2.4$ m observes at $\\lambda=1.0\\ \\mu$m. Find the distance of the star in pc and the largest angular separation of planet and star. By the Rayleigh criterion, can the telescope resolve the pair?",
+       "plan": "Distance from $d=1/p$, angle from $a/d$ (AU and pc give arcsec), then compare with $1.22\\lambda/D$.",
+       "hints": [
+        "Which units make both formulas trivial?",
+        "An object of 1 AU at 1 pc has an angle of 1 arcsec; 1 rad is 206265 arcsec.",
+        "Compare $5.2/10$ arcsec with $1.22\\lambda/D$ converted to arcsec."
+       ],
+       "solution": "<p>The parallax is the angle of 1 AU seen from the star, so $d[{\\rm pc}]=1/p[{\\rm arcsec}]=10$ pc.</p><p>By the same definition, a length in AU divided by a distance in pc is an angle in arcsec: $\\theta=5.2/10=0.52$ arcsec.</p><p>The smallest angle the telescope resolves is</p>$$\\theta_{min}=1.22\\frac{\\lambda}{D}=1.22\\frac{10^{-6}}{2.4}=5.08\\times10^{-7}\\ {\\rm rad}.$$<p>With $1\\ {\\rm rad}=206265$ arcsec this is $0.105$ arcsec. Since $0.52\\gt0.105$, the pair is resolved as far as diffraction is concerned.</p>",
+       "why": "<p>Parallax and angular separation are the same geometry: a length seen from a distance.</p>",
+       "lost": "Comparing radians with arcseconds, or forgetting the factor 1.22.",
+       "check": "At 1 pc the angle would be 5.2 arcsec; ten times further gives a tenth.",
+       "fa": [
+        "d",
+        "th"
+       ]
+      },
+      {
+       "id": "b",
+       "pts": 3,
+       "q": "The planet sends back all the starlight that falls on it, equally in all directions. Show that the flux ratio is $F_p/F_\\star=(R_p/2a)^2$ and find the apparent magnitude of the planet.",
+       "plan": "Find the power the planet intercepts, treat the planet as a source of that luminosity, take the ratio, convert to magnitudes.",
+       "hints": [
+        "Which area of the planet blocks starlight?",
+        "The intercepted fraction is $\\pi R_p^2/(4\\pi a^2)$.",
+        "Planet and star are at the same distance, so $F_p/F_\\star=L_p/L_\\star$."
+       ],
+       "solution": "<p>At distance $a$ the starlight is spread over a sphere of area $4\\pi a^2$. The planet blocks the area of its disk, $\\pi R_p^2$. So it receives, and sends out again,</p>$$L_p=L_\\star\\frac{\\pi R_p^2}{4\\pi a^2}=L_\\star\\Big(\\frac{R_p}{2a}\\Big)^2.$$<p>Both bodies are at the same distance from us and both radiate in all directions, so the flux ratio equals $L_p/L_\\star$.</p><p>With $a=5.2\\times1.496\\times10^{11}=7.78\\times10^{11}$ m we get $R_p/2a=4.60\\times10^{-5}$ and $F_p/F_\\star=2.11\\times10^{-9}$.</p><p>The magnitude difference is $m_p-m_\\star=-2.5\\log_{10}(2.11\\times10^{-9})=21.7$, so $m_p=4.8+21.7=26.5$.</p>",
+       "why": "<p>The angle is no problem, the contrast is. This is why most planets are found through the star (velocity wobble or transit) and few by direct images.</p>",
+       "lost": "Using the surface $4\\pi R_p^2$ instead of the disk $\\pi R_p^2$, or the wrong sign of the logarithm.",
+       "check": "The planet must be fainter, so its magnitude must be larger than 4.8.",
+       "fa": [
+        "mp"
+       ]
+      }
+     ],
+     "read": [
+      "astro-light-L1",
+      "astro-light-L2",
+      "astro-nuc-L6"
+     ],
+     "script": "Choudhuri §1.3-1.4, pp. 6-11; §4.9, p. 123",
+     "twins": [
+      "astro-book-1-2",
+      "astro-book-1-3"
+     ]
+    }
+   }
+  },
+  {
+   "room": "early-universe",
+   "enc": {
+    "type": "boss",
+    "xp": 100,
+    "id": "astro-fc-a2",
+    "title": "Energy and photons of the microwave background",
+    "constructed": true,
+    "source": {
+     "file": "materials/astrophysics/scripts/Choudhuri_Textbook.pdf",
+     "where": "Expected paper 1, Question 2 (our forecast, constructed, not an original exam problem)"
+    },
+    "points": 10,
+    "minutes": 20,
+    "instructions": "Solve on paper under the timer, then enter the numbers.",
+    "statement": [
+     "The cosmic microwave background (CMB) is isotropic blackbody radiation with $T_0=2.725$ K today and specific intensity $B_\\nu(T)=\\dfrac{2h\\nu^3}{c^2}\\dfrac{1}{e^{h\\nu/k_BT}-1}$. You may use $\\int_0^\\infty\\frac{x^3dx}{e^x-1}=\\frac{\\pi^4}{15}$ and $\\int_0^\\infty\\frac{x^2dx}{e^x-1}=2.404$.",
+     "(a) [4 points] The energy density of isotropic radiation is $u=\\frac{4\\pi}{c}\\int_0^\\infty B_\\nu d\\nu$. Show that $u=a_BT^4$, give $a_B$ in terms of $k_B,h,c$, and compute $u$ today.",
+     "(b) [3 points] Derive the number density of CMB photons and compute it in ${\\rm cm^{-3}}$. How many photons are there per baryon if the mean baryon density is $0.25\\ {\\rm m^{-3}}$?",
+     "(c) [3 points] Explain why the CMB keeps a blackbody spectrum while the universe expands and why $T=T_0(1+z)$. Gas at $z=2.34$ is in equilibrium with the CMB there. What is its temperature, and by which factor was the energy density larger than today?"
+    ],
+    "finalAnswers": [
+     {
+      "id": "u",
+      "prompt": "(a) Energy density today in $10^{-14}$ J m$^{-3}$",
+      "answer": "8*pi**5*kB**4*T**4/(15*c**3*h**3)*1e14",
+      "vars": {
+       "T": 2.725
+      },
+      "tol": 0.03
+     },
+     {
+      "id": "n",
+      "prompt": "(b) Photon number density in cm$^{-3}$",
+      "answer": "8*pi*(kB*T/(h*c))**3*2.404/1e6",
+      "vars": {
+       "T": 2.725
+      },
+      "tol": 0.03
+     },
+     {
+      "id": "Tz",
+      "prompt": "(c) Temperature at $z=2.34$ in K",
+      "answer": "T*(1+z)",
+      "vars": {
+       "T": 2.725,
+       "z": 2.34
+      },
+      "tol": 0.02
+     },
+     {
+      "id": "fac",
+      "prompt": "(c) Energy density relative to today",
+      "answer": "(1+z)**4",
+      "vars": {
+       "z": 2.34
+      },
+      "tol": 0.03
+     }
+    ],
+    "keyPoints": [
+     "(a) Substitute $x=h\\nu/k_BT$, pull all $T$ out of the integral, insert $\\pi^4/15$.",
+     "(b) Divide the energy per frequency interval by $h\\nu$, then use the same substitution.",
+     "(c) Follow one photon: $\\nu\\propto1/a$. The occupation number depends only on $\\nu/T$, so $T\\propto1/a$.",
+     "Check: At $z=0$ the formula must give 2.725 K and the factor 1."
+    ],
+    "sol": {
+     "topic": "cmb",
+     "intro": "<p>The cosmic microwave background (CMB) is isotropic blackbody radiation with $T_0=2.725$ K today and specific intensity $B_\\nu(T)=\\dfrac{2h\\nu^3}{c^2}\\dfrac{1}{e^{h\\nu/k_BT}-1}$. You may use $\\int_0^\\infty\\frac{x^3dx}{e^x-1}=\\frac{\\pi^4}{15}$ and $\\int_0^\\infty\\frac{x^2dx}{e^x-1}=2.404$.</p>",
+     "idea": "Everything follows from the spectrum with one substitution, $x=h\\nu/k_BT$. Energy gives $T^4$, photon number gives $T^3$, and expansion only lowers $T$.",
+     "parts": [
+      {
+       "id": "a",
+       "pts": 4,
+       "q": "The energy density of isotropic radiation is $u=\\frac{4\\pi}{c}\\int_0^\\infty B_\\nu d\\nu$. Show that $u=a_BT^4$, give $a_B$ in terms of $k_B,h,c$, and compute $u$ today.",
+       "plan": "Substitute $x=h\\nu/k_BT$, pull all $T$ out of the integral, insert $\\pi^4/15$.",
+       "hints": [
+        "How can you make the integral a pure number?",
+        "Put $\\nu=xk_BT/h$, $d\\nu=(k_BT/h)dx$.",
+        "$\\nu^3d\\nu=(k_BT/h)^4x^3dx$."
+       ],
+       "solution": "<p>Insert $B_\\nu$: $u=\\frac{8\\pi h}{c^3}\\int_0^\\infty\\frac{\\nu^3d\\nu}{e^{h\\nu/k_BT}-1}$.</p><p>With $x=h\\nu/k_BT$ we have $\\nu^3d\\nu=(k_BT/h)^4x^3dx$, and the limits stay $0$ and $\\infty$:</p>$$u=\\frac{8\\pi h}{c^3}\\Big(\\frac{k_BT}{h}\\Big)^4\\frac{\\pi^4}{15}=\\frac{8\\pi^5k_B^4}{15c^3h^3}T^4 .$$<p>So $a_B=8\\pi^5k_B^4/(15c^3h^3)=7.57\\times10^{-16}\\ {\\rm J\\,m^{-3}K^{-4}}$. Today $T_0^4=55.1\\ {\\rm K^4}$, so $u=4.17\\times10^{-14}\\ {\\rm J\\,m^{-3}}$.</p>",
+       "why": "<p>The power 4 is three powers from counting modes ($\\nu^2d\\nu$) and one from the energy $h\\nu$ of each photon.</p>",
+       "lost": "Forgetting that $d\\nu$ also gives a factor $k_BT/h$, which would lead to $T^3$.",
+       "check": "Units: $k_B^4T^4/(hc)^3$ is ${\\rm J^4/(J\\,m)^3=J\\,m^{-3}}$.",
+       "fa": [
+        "u"
+       ]
+      },
+      {
+       "id": "b",
+       "pts": 3,
+       "q": "Derive the number density of CMB photons and compute it in ${\\rm cm^{-3}}$. How many photons are there per baryon if the mean baryon density is $0.25\\ {\\rm m^{-3}}$?",
+       "plan": "Divide the energy per frequency interval by $h\\nu$, then use the same substitution.",
+       "hints": [
+        "How much energy does one photon of frequency $\\nu$ carry?",
+        "$n=\\frac{4\\pi}{c}\\int\\frac{B_\\nu}{h\\nu}d\\nu$.",
+        "One power of $\\nu$ less: the result goes as $(k_BT/hc)^3$."
+       ],
+       "solution": "<p>Each photon carries $h\\nu$, so the number per volume is the energy density per frequency divided by $h\\nu$:</p>$$\\begin{aligned}n_\\gamma&=\\frac{8\\pi}{c^3}\\int_0^\\infty\\frac{\\nu^2d\\nu}{e^{h\\nu/k_BT}-1}\\\\&=8\\pi\\Big(\\frac{k_BT}{hc}\\Big)^3\\times2.404 .\\end{aligned}$$<p>Here $k_BT_0/(hc)=3.762\\times10^{-23}/1.986\\times10^{-25}=189.4\\ {\\rm m^{-1}}$. The cube is $6.79\\times10^6\\ {\\rm m^{-3}}$, so $n_\\gamma=4.11\\times10^8\\ {\\rm m^{-3}}=411\\ {\\rm cm^{-3}}$.</p><p>Per baryon: $4.11\\times10^8/0.25=1.6\\times10^9$ photons.</p>",
+       "why": "<p>This large number is why atoms form only at about 0.3 eV and not at 13.6 eV: even the rare energetic photons are enough to ionise hydrogen.</p>",
+       "lost": "Converting ${\\rm m^{-3}}$ to ${\\rm cm^{-3}}$ with $10^2$ instead of $10^6$.",
+       "check": "Mean energy per photon $u/n_\\gamma=1.0\\times10^{-22}$ J, which is $2.7k_BT_0$.",
+       "fa": [
+        "n"
+       ]
+      },
+      {
+       "id": "c",
+       "pts": 3,
+       "q": "Explain why the CMB keeps a blackbody spectrum while the universe expands and why $T=T_0(1+z)$. Gas at $z=2.34$ is in equilibrium with the CMB there. What is its temperature, and by which factor was the energy density larger than today?",
+       "plan": "Follow one photon: $\\nu\\propto1/a$. The occupation number depends only on $\\nu/T$, so $T\\propto1/a$.",
+       "hints": [
+        "What does expansion do to the frequency of each photon?",
+        "The number of photons per mode, $1/(e^{h\\nu/k_BT}-1)$, does not change without collisions.",
+        "$\\nu/T$ must stay the same for every photon."
+       ],
+       "solution": "<p>A wavelength stretches with the scale factor, so $\\nu=\\nu_0(1+z)$ at redshift $z$. No photons are created or absorbed, so the number of photons in each mode stays the same. For a blackbody this number is $1/(e^{h\\nu/k_BT}-1)$ and depends only on $\\nu/T$.</p><p>If $T$ changes in the same way as $\\nu$, the ratio $\\nu/T$ is constant for every photon at once. So the spectrum is a blackbody at all times, with $T=T_0(1+z)$.</p><p>At $z=2.34$: $T=2.725\\times3.34=9.10$ K. Since $u\\propto T^4$, the energy density was $3.34^4=124$ times larger.</p>",
+       "why": "<p>In $(1+z)^4$, three powers are the denser packing of photons and one is the higher energy of each photon. This is $\\rho_R\\propto a^{-4}$.</p>",
+       "lost": "Using $z$ instead of $1+z$.",
+       "check": "At $z=0$ the formula must give 2.725 K and the factor 1.",
+       "fa": [
+        "Tz",
+        "fac"
+       ]
+      }
+     ],
+     "read": [
+      "astro-light-L3",
+      "astro-early-L2"
+     ],
+     "script": "Choudhuri §2.2.1, pp. 23-26; §10.5, pp. 313-317",
+     "twins": [
+      "astro-light-b1",
+      "astro-book-2-1"
+     ]
+    }
+   }
+  },
+  {
+   "room": "stellar-forge",
+   "enc": {
+    "type": "boss",
+    "xp": 90,
+    "id": "astro-fc-a3",
+    "title": "Why the Sun can shine for so long",
+    "constructed": true,
+    "source": {
+     "file": "materials/astrophysics/scripts/Choudhuri_Textbook.pdf",
+     "where": "Expected paper 1, Question 3 (our forecast, constructed, not an original exam problem)"
+    },
+    "points": 9,
+    "minutes": 18,
+    "instructions": "Solve on paper under the timer, then enter the numbers.",
+    "statement": [
+     "The Sun radiates $L_\\odot=3.83\\times10^{26}$ W. Take its gravitational energy as $E_G\\simeq-GM_\\odot^2/R_\\odot$. Use $1\\ {\\rm yr}=3.16\\times10^7$ s.",
+     "(a) [4 points] Suppose the Sun had no nuclear energy and shrank slowly, always in virial equilibrium, $2E_T+E_G=0$. Show that half of the released gravitational energy is radiated. Estimate how long the Sun could have shone at its present luminosity.",
+     "(b) [3 points] Fusion of hydrogen into helium releases a fraction 0.007 of the rest mass. Assume that 10% of the mass of the Sun, taken as pure hydrogen, is burned. How long does this last?",
+     "(c) [2 points] Use $L\\propto M^3$ to find the main-sequence lifetime of a $5M_\\odot$ star. What does it tell you about a star cluster that still contains such stars on the main sequence?"
+    ],
+    "finalAnswers": [
+     {
+      "id": "kh",
+      "prompt": "(a) Contraction time in $10^7$ yr",
+      "answer": "G*Msun**2/(2*Rsun*L)/yr/1e7",
+      "vars": {
+       "L": 3.83e+26,
+       "yr": 31600000.0
+      },
+      "tol": 0.03
+     },
+     {
+      "id": "nuc",
+      "prompt": "(b) Nuclear time in $10^{10}$ yr",
+      "answer": "0.0007*Msun*c**2/L/yr/1e10",
+      "vars": {
+       "L": 3.83e+26,
+       "yr": 31600000.0
+      },
+      "tol": 0.05
+     },
+     {
+      "id": "five",
+      "prompt": "(c) Lifetime of the $5M_\\odot$ star in $10^8$ yr",
+      "answer": "0.0007*Msun*c**2/L/yr/25/1e8",
+      "vars": {
+       "L": 3.83e+26,
+       "yr": 31600000.0
+      },
+      "tol": 0.05
+     }
+    ],
+    "keyPoints": [
+     "(a) Express $E=E_T+E_G$ through $E_G$. The change of $-E$ is what leaves the star. Divide by $L_\\odot$.",
+     "(b) Energy store $0.1\\times0.007\\,M_\\odot c^2$, divided by $L_\\odot$.",
+     "(c) Lifetime is fuel over rate: $\\tau\\propto M/L\\propto M^{-2}$.",
+     "Check: A heavier star must live shorter than the Sun."
+    ],
+    "sol": {
+     "topic": "hydrostatic",
+     "intro": "<p>The Sun radiates $L_\\odot=3.83\\times10^{26}$ W. Take its gravitational energy as $E_G\\simeq-GM_\\odot^2/R_\\odot$. Use $1\\ {\\rm yr}=3.16\\times10^7$ s.</p>",
+     "idea": "A time scale is an energy store divided by the luminosity. Gravity as a store is a thousand times too small, nuclear fusion is enough.",
+     "parts": [
+      {
+       "id": "a",
+       "pts": 4,
+       "q": "Suppose the Sun had no nuclear energy and shrank slowly, always in virial equilibrium, $2E_T+E_G=0$. Show that half of the released gravitational energy is radiated. Estimate how long the Sun could have shone at its present luminosity.",
+       "plan": "Express $E=E_T+E_G$ through $E_G$. The change of $-E$ is what leaves the star. Divide by $L_\\odot$.",
+       "hints": [
+        "Where does the released energy go?",
+        "The virial theorem fixes $E_T=-E_G/2$ at every moment.",
+        "$E=E_G/2$, so the radiated energy is $|E_G|/2$."
+       ],
+       "solution": "<p>The virial theorem gives $E_T=-\\frac12E_G=\\frac12|E_G|$. The total energy is therefore</p>$$E=E_T+E_G=\\tfrac12E_G=-\\tfrac12|E_G|.$$<p>When the star shrinks, $|E_G|$ grows by $\\Delta|E_G|$, which is the gravitational energy released. Of this, $\\frac12\\Delta|E_G|$ heats the gas. The total energy falls by the other $\\frac12\\Delta|E_G|$, and this half is radiated.</p><p>The material started widely spread with $E\\approx0$, so up to now $\\frac12|E_G|$ was radiated:</p>$$t_{KH}=\\frac{GM_\\odot^2}{2R_\\odot L_\\odot}=\\frac{3.79\\times10^{41}\\ {\\rm J}}{2\\times3.83\\times10^{26}\\ {\\rm W}}=4.95\\times10^{14}\\ {\\rm s}.$$<p>This is $1.6\\times10^7$ yr.</p>",
+       "why": "<p>A star that loses energy becomes hotter: self-gravitating systems have negative heat capacity. The rocks of the Earth are billions of years old, so gravity cannot be the source today.</p>",
+       "lost": "Dividing the full $|E_G|$ by $L_\\odot$ and forgetting the half that heats the gas.",
+       "check": "J divided by J/s is s. The time must be far below the age of the Earth, $4.5\\times10^9$ yr.",
+       "fa": [
+        "kh"
+       ]
+      },
+      {
+       "id": "b",
+       "pts": 3,
+       "q": "Fusion of hydrogen into helium releases a fraction 0.007 of the rest mass. Assume that 10% of the mass of the Sun, taken as pure hydrogen, is burned. How long does this last?",
+       "plan": "Energy store $0.1\\times0.007\\,M_\\odot c^2$, divided by $L_\\odot$.",
+       "hints": [
+        "Which mass is turned into energy?",
+        "$E_{nuc}=0.007\\,\\Delta M c^2$.",
+        "$\\Delta M=0.1M_\\odot$."
+       ],
+       "solution": "<p>The mass that burns is $0.1M_\\odot$, and a fraction 0.007 of it becomes energy:</p>$$E_{nuc}=0.1\\times0.007\\,M_\\odot c^2=1.25\\times10^{44}\\ {\\rm J}.$$<p>Dividing by the luminosity gives $t_{nuc}=1.25\\times10^{44}/3.83\\times10^{26}=3.27\\times10^{17}$ s, which is $1.0\\times10^{10}$ yr. This is about 650 times longer than the time in (a) and longer than the age of the Sun.</p>",
+       "why": "<p>Only the centre is hot enough for fusion, and the radiative core does not mix, so only about a tenth of the hydrogen is used on the main sequence.</p>",
+       "lost": "Using the whole mass of the Sun, which gives $10^{11}$ yr.",
+       "check": "Result must exceed the age of the Earth.",
+       "fa": [
+        "nuc"
+       ]
+      },
+      {
+       "id": "c",
+       "pts": 2,
+       "q": "Use $L\\propto M^3$ to find the main-sequence lifetime of a $5M_\\odot$ star. What does it tell you about a star cluster that still contains such stars on the main sequence?",
+       "plan": "Lifetime is fuel over rate: $\\tau\\propto M/L\\propto M^{-2}$.",
+       "hints": [
+        "How do fuel and luminosity scale with mass?",
+        "$\\tau\\propto M/L$."
+       ],
+       "solution": "<p>The fuel is proportional to $M$ and the rate at which it burns is $L\\propto M^3$. So $\\tau\\propto M/L\\propto M^{-2}$, and</p>$$\\tau=\\frac{1.04\\times10^{10}\\ {\\rm yr}}{5^2}=4.1\\times10^8\\ {\\rm yr}.$$<p>All stars of a cluster formed at about the same time. If a $5M_\\odot$ star is still on the main sequence, the cluster is younger than about $4\\times10^8$ yr.</p>",
+       "why": "<p>This is how clusters are dated: the most massive star left on the main sequence, the turn-off point, marks the age.</p>",
+       "lost": "Using $\\tau\\propto M^{-3}$, which forgets that the heavier star has more fuel.",
+       "check": "A heavier star must live shorter than the Sun.",
+       "fa": [
+        "five"
+       ]
+      }
+     ],
+     "read": [
+      "astro-forge-L2",
+      "astro-forge-L3",
+      "astro-nuc-L1"
+     ],
+     "script": "Choudhuri §3.2.2, pp. 64-66; §3.4, pp. 74-77; §4.1, p. 92",
+     "twins": [
+      "astro-book-3-1",
+      "astro-book-3-2"
+     ]
+    }
+   }
+  },
+  {
+   "room": "galactic-dynamics",
+   "enc": {
+    "type": "boss",
+    "xp": 130,
+    "id": "astro-fc-a4",
+    "title": "The singular isothermal sphere",
+    "constructed": true,
+    "source": {
+     "file": "materials/astrophysics/scripts/Choudhuri_Textbook.pdf",
+     "where": "Expected paper 1, Question 4 (our forecast, constructed, not an original exam problem)"
+    },
+    "points": 13,
+    "minutes": 26,
+    "instructions": "Solve on paper under the timer, then enter the numbers.",
+    "statement": [
+     "A spherical collisionless system of stars of mass $m$ has the distribution function $f(E)=A\\,e^{-E/\\sigma^2}$ with constants $A,\\sigma$. Here $E=\\frac{v^2}{2}+\\Phi(r)$ is the energy per unit mass and $f\\,d^3x\\,d^3v$ is the number of stars in a phase-space element.",
+     "(a) [5 points] Show that the mass density is $\\rho=\\rho_1e^{-\\Phi/\\sigma^2}$ with a constant $\\rho_1$, and that $\\langle v^2\\rangle=3\\sigma^2$ at every radius. You may use $\\int_0^\\infty v^2e^{-v^2/2\\sigma^2}dv=\\sqrt{\\pi/2}\\,\\sigma^3$ and $\\int_0^\\infty v^4e^{-v^2/2\\sigma^2}dv=3\\sqrt{\\pi/2}\\,\\sigma^5$.",
+     "(b) [5 points] Insert $\\rho(r)=\\rho_0/r^2$ into the relation from (a) and into the Poisson equation $\\frac{1}{r^2}\\frac{d}{dr}\\left(r^2\\frac{d\\Phi}{dr}\\right)=4\\pi G\\rho$. Show that this is a solution and find $\\rho_0$.",
+     "(c) [3 points] Show that the circular velocity is constant, $v_c=\\sqrt2\\,\\sigma$. For $v_c=220$ km/s compute $\\sigma$ and the mass within $r=20$ kpc. Why can the model not describe a galaxy out to infinity?"
+    ],
+    "finalAnswers": [
+     {
+      "id": "s",
+      "prompt": "(c) $\\sigma$ in km/s",
+      "answer": "v/sqrt(2)",
+      "vars": {
+       "v": 220
+      },
+      "tol": 0.02
+     },
+     {
+      "id": "M",
+      "prompt": "(c) Mass within 20 kpc in $10^{11}M_\\odot$",
+      "answer": "(v*1e3)**2*r*1e3*pc/G/Msun/1e11",
+      "vars": {
+       "v": 220,
+       "r": 20
+      },
+      "tol": 0.03
+     }
+    ],
+    "keyPoints": [
+     "(a) Integrate $mf$ over $4\\pi v^2dv$. The factor with $\\Phi$ comes out. Then take the ratio of the two given integrals.",
+     "(b) Solve (a) for $\\Phi$, insert the power law, differentiate, compare both sides.",
+     "(c) Use $v_c^2/r=d\\Phi/dr$ with the result of (b), then $M_r=v_c^2r/G$.",
+     "Check: Integrating $4\\pi r^2\\rho$ gives $M_r=2\\sigma^2r/G$, the same as $v_c^2r/G$."
+    ],
+    "sol": {
+     "topic": "stellar-dynamics",
+     "intro": "<p>A spherical collisionless system of stars of mass $m$ has the distribution function $f(E)=A\\,e^{-E/\\sigma^2}$ with constants $A,\\sigma$. Here $E=\\frac{v^2}{2}+\\Phi(r)$ is the energy per unit mass and $f\\,d^3x\\,d^3v$ is the number of stars in a phase-space element.</p>",
+     "idea": "Same route as for a Plummer sphere: integrate $f$ over velocities to get $\\rho(\\Phi)$, then make $\\rho$ and $\\Phi$ consistent with the Poisson equation.",
+     "parts": [
+      {
+       "id": "a",
+       "pts": 5,
+       "q": "Show that the mass density is $\\rho=\\rho_1e^{-\\Phi/\\sigma^2}$ with a constant $\\rho_1$, and that $\\langle v^2\\rangle=3\\sigma^2$ at every radius. You may use $\\int_0^\\infty v^2e^{-v^2/2\\sigma^2}dv=\\sqrt{\\pi/2}\\,\\sigma^3$ and $\\int_0^\\infty v^4e^{-v^2/2\\sigma^2}dv=3\\sqrt{\\pi/2}\\,\\sigma^5$.",
+       "plan": "Integrate $mf$ over $4\\pi v^2dv$. The factor with $\\Phi$ comes out. Then take the ratio of the two given integrals.",
+       "hints": [
+        "What must you integrate over to get a density in space?",
+        "$\\rho=4\\pi m\\int f v^2dv$, because $f$ depends only on the speed.",
+        "$e^{-E/\\sigma^2}=e^{-\\Phi/\\sigma^2}e^{-v^2/2\\sigma^2}$."
+       ],
+       "solution": "<p>The mass density at a fixed place is $m$ times $f$ integrated over all velocities. Since $f$ depends only on the speed, $d^3v=4\\pi v^2dv$. The potential does not depend on $v$, so it leaves the integral:</p>$$\\begin{aligned}\\rho&=4\\pi mA\\,e^{-\\Phi/\\sigma^2}\\int_0^\\infty v^2e^{-v^2/2\\sigma^2}dv\\\\&=(2\\pi)^{3/2}mA\\sigma^3\\,e^{-\\Phi/\\sigma^2}.\\end{aligned}$$<p>The factor in front is the constant $\\rho_1$.</p><p>The mean of $v^2$ is its integral with weight $f$ divided by the integral of $f$. The factors $A$, $4\\pi$ and $e^{-\\Phi/\\sigma^2}$ cancel:</p>$$\\langle v^2\\rangle=\\frac{3\\sqrt{\\pi/2}\\,\\sigma^5}{\\sqrt{\\pi/2}\\,\\sigma^3}=3\\sigma^2 .$$<p>No $r$ is left, so it is the same everywhere.</p>",
+       "why": "<p>$f$ depends on position and velocity only through $E$, a constant of motion, so it solves the collisionless Boltzmann equation (Jeans theorem). A speed distribution that is the same everywhere is why the sphere is called isothermal.</p>",
+       "lost": "Forgetting $4\\pi v^2$, or stopping the integral at the escape speed: here $f$ has no cut-off.",
+       "check": "$\\sigma^2$ per direction times three directions gives $3\\sigma^2$.",
+       "fa": []
+      },
+      {
+       "id": "b",
+       "pts": 5,
+       "q": "Insert $\\rho(r)=\\rho_0/r^2$ into the relation from (a) and into the Poisson equation $\\frac{1}{r^2}\\frac{d}{dr}\\left(r^2\\frac{d\\Phi}{dr}\\right)=4\\pi G\\rho$. Show that this is a solution and find $\\rho_0$.",
+       "plan": "Solve (a) for $\\Phi$, insert the power law, differentiate, compare both sides.",
+       "hints": [
+        "Which function of $\\rho$ is $\\Phi$?",
+        "$\\Phi=-\\sigma^2\\ln(\\rho/\\rho_1)$.",
+        "$r^2\\,d\\Phi/dr=2\\sigma^2r$."
+       ],
+       "solution": "<p>Take the logarithm of the result of (a): $\\Phi=-\\sigma^2\\ln(\\rho/\\rho_1)$. With $\\rho=\\rho_0/r^2$ this is</p>$$\\Phi=2\\sigma^2\\ln r+{\\rm const}.$$<p>Now do the left side of the Poisson equation step by step. First $\\frac{d\\Phi}{dr}=\\frac{2\\sigma^2}{r}$. Then $r^2\\frac{d\\Phi}{dr}=2\\sigma^2r$, and its derivative is $2\\sigma^2$. So the left side is $2\\sigma^2/r^2$.</p><p>The right side is $4\\pi G\\rho_0/r^2$. Both sides have the same dependence on $r$, so the power law is a solution if</p>$$\\rho_0=\\frac{\\sigma^2}{2\\pi G},\\qquad\\rho(r)=\\frac{\\sigma^2}{2\\pi Gr^2}.$$",
+       "why": "<p>Stars make the potential, and the potential arranges the stars. Requiring both to agree is called self-consistency. The density diverges at $r=0$, hence singular.</p>",
+       "lost": "Losing the minus sign of the logarithm: $\\ln r^{-2}=-2\\ln r$ makes $\\Phi$ positive in front of $\\ln r$.",
+       "check": "$\\Phi$ must grow outwards, since gravity pulls inwards. Units of $\\sigma^2/G$ are kg/m.",
+       "fa": []
+      },
+      {
+       "id": "c",
+       "pts": 3,
+       "q": "Show that the circular velocity is constant, $v_c=\\sqrt2\\,\\sigma$. For $v_c=220$ km/s compute $\\sigma$ and the mass within $r=20$ kpc. Why can the model not describe a galaxy out to infinity?",
+       "plan": "Use $v_c^2/r=d\\Phi/dr$ with the result of (b), then $M_r=v_c^2r/G$.",
+       "hints": [
+        "You already have $d\\Phi/dr$.",
+        "$v_c^2=r\\,d\\Phi/dr$.",
+        "$M_r=v_c^2r/G$ grows with $r$ without end."
+       ],
+       "solution": "<p>For a circular orbit the centripetal acceleration equals the gravitational one: $v_c^2/r=d\\Phi/dr=2\\sigma^2/r$. Hence $v_c^2=2\\sigma^2$, independent of $r$.</p><p>For $v_c=220$ km/s: $\\sigma=220/\\sqrt2=156$ km/s.</p><p>From $v_c^2=GM_r/r$:</p>$$M_r=\\frac{v_c^2r}{G}=\\frac{(2.2\\times10^5)^2\\times6.17\\times10^{20}}{6.674\\times10^{-11}}=4.48\\times10^{41}\\ {\\rm kg}.$$<p>This is $2.25\\times10^{11}M_\\odot$. Because $M_r\\propto r$, the total mass would be infinite. A real halo must fall off faster than $r^{-2}$ at large radius.</p>",
+       "why": "<p>This is the simplest model of a dark halo: it gives the flat rotation curves observed with the 21 cm line.</p>",
+       "lost": "Mixing up the circular velocity $\\sqrt2\\,\\sigma$ with the mean speed $\\sqrt3\\,\\sigma$.",
+       "check": "Integrating $4\\pi r^2\\rho$ gives $M_r=2\\sigma^2r/G$, the same as $v_c^2r/G$.",
+       "fa": [
+        "s",
+        "M"
+       ]
+      }
+     ],
+     "read": [
+      "astro-dyn-L4",
+      "astro-dyn-L2"
+     ],
+     "script": "Choudhuri §7.4-7.5, pp. 204-210",
+     "twins": [
+      "astro-dyn-b1",
+      "astro-dyn-b2",
+      "astro-book-7-1"
+     ]
+    }
+   }
+  },
+  {
+   "room": "active-galaxies",
+   "enc": {
+    "type": "boss",
+    "xp": 80,
+    "id": "astro-fc-a5",
+    "title": "Weighing a cluster of galaxies",
+    "constructed": true,
+    "source": {
+     "file": "materials/astrophysics/scripts/Choudhuri_Textbook.pdf",
+     "where": "Expected paper 1, Question 5 (our forecast, constructed, not an original exam problem)"
+    },
+    "points": 8,
+    "minutes": 16,
+    "instructions": "Solve on paper under the timer, then enter the numbers.",
+    "statement": [
+     "In a relaxed, spherical cluster of galaxies the velocities along the line of sight have a dispersion $\\sigma_{los}=1000$ km/s about the mean. The characteristic separation of the galaxies is $\\langle R\\rangle=1.5$ Mpc.",
+     "(a) [3 points] Start from $K\\simeq\\frac12M\\langle v^2\\rangle$ and $V\\simeq-\\frac{GM^2}{2\\langle R\\rangle}$ and derive $M=6\\,\\sigma_{los}^2\\langle R\\rangle/G$. State the assumption about the directions of the velocities.",
+     "(b) [3 points] Compute the mass of the cluster in $M_\\odot$.",
+     "(c) [2 points] The galaxies have a total luminosity of $5\\times10^{12}L_\\odot$ and their stars have $M/L=3M_\\odot/L_\\odot$. X-rays show hot gas with 15% of the cluster mass. Find $M/L$ of the cluster and the fraction of its mass that is dark matter."
+    ],
+    "finalAnswers": [
+     {
+      "id": "M",
+      "prompt": "(b) Cluster mass in $10^{15}M_\\odot$",
+      "answer": "6*s**2*R*1e6*pc/G/Msun/1e15",
+      "vars": {
+       "s": 1000000.0,
+       "R": 1.5
+      },
+      "tol": 0.03
+     },
+     {
+      "id": "ml",
+      "prompt": "(c) $M/L$ in $M_\\odot/L_\\odot$",
+      "answer": "6*s**2*R*1e6*pc/G/Msun/L",
+      "vars": {
+       "s": 1000000.0,
+       "R": 1.5,
+       "L": 5000000000000.0
+      },
+      "tol": 0.05
+     },
+     {
+      "id": "fd",
+      "prompt": "(c) Dark matter fraction",
+      "answer": "1-0.15-3*L/(6*s**2*R*1e6*pc/G/Msun)",
+      "vars": {
+       "s": 1000000.0,
+       "R": 1.5,
+       "L": 5000000000000.0
+      },
+      "tol": 0.02
+     }
+    ],
+    "keyPoints": [
+     "(a) Insert $K$ and $V$ into $2K+V=0$, solve for $M$, replace $\\langle v^2\\rangle$ by $3\\sigma_{los}^2$.",
+     "(b) Convert to SI, insert, divide by $M_\\odot$.",
+     "(c) Divide mass by luminosity. Subtract the star and gas fractions from 1.",
+     "Check: The dark fraction must lie between 0 and 1, near the cosmic value of about 5/6."
+    ],
+    "sol": {
+     "topic": "virial",
+     "intro": "<p>In a relaxed, spherical cluster of galaxies the velocities along the line of sight have a dispersion $\\sigma_{los}=1000$ km/s about the mean. The characteristic separation of the galaxies is $\\langle R\\rangle=1.5$ Mpc.</p>",
+     "idea": "The virial theorem turns a speed and a size into a mass. We see one of three velocity components, so a factor 3 enters. Comparing with the visible mass reveals dark matter.",
+     "parts": [
+      {
+       "id": "a",
+       "pts": 3,
+       "q": "Start from $K\\simeq\\frac12M\\langle v^2\\rangle$ and $V\\simeq-\\frac{GM^2}{2\\langle R\\rangle}$ and derive $M=6\\,\\sigma_{los}^2\\langle R\\rangle/G$. State the assumption about the directions of the velocities.",
+       "plan": "Insert $K$ and $V$ into $2K+V=0$, solve for $M$, replace $\\langle v^2\\rangle$ by $3\\sigma_{los}^2$.",
+       "hints": [
+        "Which relation between $K$ and $V$ holds in a relaxed system?",
+        "$2K+V=0$.",
+        "With no preferred direction, $\\langle v_x^2\\rangle=\\langle v_y^2\\rangle=\\langle v_z^2\\rangle$."
+       ],
+       "solution": "<p>A relaxed cluster obeys $2K+V=0$. Inserting both expressions:</p>$$M\\langle v^2\\rangle-\\frac{GM^2}{2\\langle R\\rangle}=0\\;\\Rightarrow\\;M=\\frac{2\\langle R\\rangle\\langle v^2\\rangle}{G}.$$<p>The Doppler effect shows only the component along the line of sight. We assume that the velocities are isotropic, so all three components have the same mean square. Then $\\langle v^2\\rangle=3\\sigma_{los}^2$, and $M=6\\sigma_{los}^2\\langle R\\rangle/G$.</p>",
+       "why": "<p>The mass of a single galaxy never enters. Galaxies act as test particles of the potential of all the matter, visible or not.</p>",
+       "lost": "Forgetting the factor 3 for the two velocity components you cannot see.",
+       "check": "$\\sigma^2R/G$ has the unit kg.",
+       "fa": []
+      },
+      {
+       "id": "b",
+       "pts": 3,
+       "q": "Compute the mass of the cluster in $M_\\odot$.",
+       "plan": "Convert to SI, insert, divide by $M_\\odot$.",
+       "hints": [
+        "Which units must go in?",
+        "$1\\ {\\rm Mpc}=3.086\\times10^{22}$ m, $1000$ km/s $=10^6$ m/s."
+       ],
+       "solution": "<p>In SI units $\\sigma_{los}=1.0\\times10^6$ m/s and $\\langle R\\rangle=1.5\\times3.086\\times10^{22}=4.63\\times10^{22}$ m. Then</p>$$M=\\frac{6\\times(10^6)^2\\times4.63\\times10^{22}}{6.674\\times10^{-11}}=4.16\\times10^{45}\\ {\\rm kg}.$$<p>Dividing by $M_\\odot=1.988\\times10^{30}$ kg gives $M=2.1\\times10^{15}M_\\odot$.</p>",
+       "why": "<p>This is the typical mass of a rich cluster such as Coma, about a thousand times the mass of a large galaxy.</p>",
+       "lost": "Leaving km/s in the formula, which is wrong by $10^6$ after squaring.",
+       "check": "Rich clusters have about $10^{15}M_\\odot$.",
+       "fa": [
+        "M"
+       ]
+      },
+      {
+       "id": "c",
+       "pts": 2,
+       "q": "The galaxies have a total luminosity of $5\\times10^{12}L_\\odot$ and their stars have $M/L=3M_\\odot/L_\\odot$. X-rays show hot gas with 15% of the cluster mass. Find $M/L$ of the cluster and the fraction of its mass that is dark matter.",
+       "plan": "Divide mass by luminosity. Subtract the star and gas fractions from 1.",
+       "hints": [
+        "How much mass is in the stars?",
+        "Stars: $3\\times5\\times10^{12}M_\\odot$."
+       ],
+       "solution": "<p>The mass-to-light ratio is $2.09\\times10^{15}/5\\times10^{12}\\simeq420\\,M_\\odot/L_\\odot$, far more than the 3 of the stars.</p><p>The stars have $3\\times5\\times10^{12}=1.5\\times10^{13}M_\\odot$, which is $0.7\\%$ of the cluster. Stars and gas together make $15.7\\%$. The remaining fraction, about $0.84$, is dark matter.</p>",
+       "why": "<p>This is the argument of Zwicky. The hot gas holds most of the ordinary matter, but is still not enough.</p>",
+       "lost": "Counting only the stars and calling the hot gas dark matter.",
+       "check": "The dark fraction must lie between 0 and 1, near the cosmic value of about 5/6.",
+       "fa": [
+        "ml",
+        "fd"
+       ]
+      }
+     ],
+     "read": [
+      "astro-dyn-L5",
+      "astro-agn-L4"
+     ],
+     "script": "Choudhuri §7.2, pp. 199-201; §9.5, pp. 286-292",
+     "twins": [
+      "astro-exam-b5",
+      "astro-book-9-5"
+     ]
+    }
+   }
+  },
+  {
+   "room": "active-galaxies",
+   "enc": {
+    "type": "boss",
+    "xp": 80,
+    "id": "astro-fc-a6",
+    "title": "A quasar from its magnitude to its black hole",
+    "constructed": true,
+    "source": {
+     "file": "materials/astrophysics/scripts/Choudhuri_Textbook.pdf",
+     "where": "Expected paper 1, Question 6 (our forecast, constructed, not an original exam problem)"
+    },
+    "points": 8,
+    "minutes": 16,
+    "instructions": "Solve on paper under the timer, then enter the numbers.",
+    "statement": [
+     "A quasar has apparent magnitude $m=12.9$ and redshift $z=0.158$. Use $v\\simeq cz$, $H_0=70$ km/s/Mpc, the absolute magnitude of the Sun $4.8$ and $L_\\odot=3.83\\times10^{26}$ W. Treat the magnitudes as bolometric and ignore extinction.",
+     "(a) [3 points] Find the distance, the absolute magnitude and the luminosity of the quasar in units of $L_\\odot$.",
+     "(b) [3 points] The quasar does not exceed the Eddington luminosity $L_{Edd}=4\\pi GM_{BH}m_pc/\\sigma_T$, with $\\sigma_T=6.652\\times10^{-29}\\ {\\rm m^2}$. What does this say about the mass of the black hole?",
+     "(c) [2 points] How much mass must the black hole accrete per year if a fraction $\\eta=0.1$ of the rest energy is radiated? ($1\\ {\\rm yr}=3.16\\times10^7$ s)"
+    ],
+    "finalAnswers": [
+     {
+      "id": "L",
+      "prompt": "(a) Luminosity in $10^{12}L_\\odot$",
+      "answer": "10**(0.4*(4.8-12.9))*(c/1e3*0.158/70*1e5)**2/1e12",
+      "vars": {},
+      "tol": 0.05
+     },
+     {
+      "id": "M",
+      "prompt": "(b) Smallest black-hole mass in $10^7M_\\odot$",
+      "answer": "10**(0.4*(4.8-12.9))*(c/1e3*0.158/70*1e5)**2*3.83e26*sT/(4*pi*G*mp*c)/Msun/1e7",
+      "vars": {
+       "sT": 6.652e-29
+      },
+      "tol": 0.05
+     },
+     {
+      "id": "md",
+      "prompt": "(c) Accretion rate in $M_\\odot$ per year",
+      "answer": "10**(0.4*(4.8-12.9))*(c/1e3*0.158/70*1e5)**2*3.83e26/(0.1*c**2)*3.16e7/Msun",
+      "vars": {},
+      "tol": 0.05
+     }
+    ],
+    "keyPoints": [
+     "(a) Hubble law, distance modulus, then luminosity ratio from the magnitude difference to the Sun.",
+     "(b) Set $L\\le L_{Edd}$ and solve for $M_{BH}$. It is a lower limit.",
+     "(c) Solve $L=\\eta\\dot Mc^2$ for $\\dot M$ and convert.",
+     "Check: Bright quasars need about one solar mass per year."
+    ],
+    "sol": {
+     "topic": "eddington",
+     "intro": "<p>A quasar has apparent magnitude $m=12.9$ and redshift $z=0.158$. Use $v\\simeq cz$, $H_0=70$ km/s/Mpc, the absolute magnitude of the Sun $4.8$ and $L_\\odot=3.83\\times10^{26}$ W. Treat the magnitudes as bolometric and ignore extinction.</p>",
+     "idea": "Redshift gives distance, distance and magnitude give luminosity. The Eddington limit then gives a smallest mass and the efficiency an accretion rate.",
+     "parts": [
+      {
+       "id": "a",
+       "pts": 3,
+       "q": "Find the distance, the absolute magnitude and the luminosity of the quasar in units of $L_\\odot$.",
+       "plan": "Hubble law, distance modulus, then luminosity ratio from the magnitude difference to the Sun.",
+       "hints": [
+        "What does the redshift give you?",
+        "$M=m-5\\log_{10}(d/10\\ {\\rm pc})$.",
+        "$L/L_\\odot=10^{0.4(4.8-M)}$."
+       ],
+       "solution": "<p>Hubble law: $d=cz/H_0=2.998\\times10^5\\times0.158/70=677$ Mpc $=6.77\\times10^8$ pc.</p><p>Distance modulus: $M=12.9-5\\log_{10}(6.77\\times10^7)=12.9-39.15=-26.25$.</p><p>At the common distance of 10 pc the flux ratio equals the luminosity ratio, so</p>$$\\frac{L}{L_\\odot}=10^{0.4(4.8+26.25)}=10^{12.42}=2.6\\times10^{12}.$$<p>In SI units $L=1.0\\times10^{39}$ W.</p>",
+       "why": "<p>This is a hundred times the light of a whole large galaxy, from a region smaller than a light year.</p>",
+       "lost": "Inserting $d$ in Mpc into the distance modulus instead of pc.",
+       "check": "A quasar must have a more negative $M$ than a galaxy (about $-21$).",
+       "fa": [
+        "L"
+       ]
+      },
+      {
+       "id": "b",
+       "pts": 3,
+       "q": "The quasar does not exceed the Eddington luminosity $L_{Edd}=4\\pi GM_{BH}m_pc/\\sigma_T$, with $\\sigma_T=6.652\\times10^{-29}\\ {\\rm m^2}$. What does this say about the mass of the black hole?",
+       "plan": "Set $L\\le L_{Edd}$ and solve for $M_{BH}$. It is a lower limit.",
+       "hints": [
+        "Is the result an upper or a lower limit?",
+        "$L\\le L_{Edd}(M_{BH})$.",
+        "$M_{BH}\\ge L\\sigma_T/(4\\pi Gm_pc)$."
+       ],
+       "solution": "<p>If $L$ were larger than $L_{Edd}$, radiation pressure on the electrons would blow the infalling gas away. So $L\\le4\\pi GM_{BH}m_pc/\\sigma_T$, and</p>$$M_{BH}\\ge\\frac{L\\sigma_T}{4\\pi Gm_pc}.$$<p>The denominator is $4\\pi\\times6.674\\times10^{-11}\\times1.673\\times10^{-27}\\times2.998\\times10^8=4.21\\times10^{-28}$ in SI units. With $L=1.01\\times10^{39}$ W we get $M_{BH}\\ge1.6\\times10^{38}$ kg $=8.0\\times10^7M_\\odot$.</p>",
+       "why": "<p>Variability gives an upper limit on the size and so on the mass. The Eddington limit gives a lower one. Together they bracket the black hole.</p>",
+       "lost": "Calling the result an upper limit.",
+       "check": "The Eddington luminosity of $1M_\\odot$ is about $3.3\\times10^4L_\\odot$; $2.6\\times10^{12}/3.3\\times10^4=8\\times10^7$.",
+       "fa": [
+        "M"
+       ]
+      },
+      {
+       "id": "c",
+       "pts": 2,
+       "q": "How much mass must the black hole accrete per year if a fraction $\\eta=0.1$ of the rest energy is radiated? ($1\\ {\\rm yr}=3.16\\times10^7$ s)",
+       "plan": "Solve $L=\\eta\\dot Mc^2$ for $\\dot M$ and convert.",
+       "hints": [
+        "Which formula links luminosity and accretion?",
+        "$\\dot M=L/(\\eta c^2)$."
+       ],
+       "solution": "<p>From $L=\\eta\\dot Mc^2$:</p>$$\\dot M=\\frac{L}{\\eta c^2}=\\frac{1.01\\times10^{39}}{0.1\\times8.99\\times10^{16}}=1.12\\times10^{23}\\ {\\rm kg/s}.$$<p>One year has $3.16\\times10^7$ s, so this is $3.54\\times10^{30}$ kg per year, or $1.8M_\\odot$ per year.</p>",
+       "why": "<p>Fusion has an efficiency of only 0.007, so it would need about fourteen times more fuel. Accretion is the more economic engine.</p>",
+       "lost": "Dropping $\\eta$, or multiplying by it instead of dividing.",
+       "check": "Bright quasars need about one solar mass per year.",
+       "fa": [
+        "md"
+       ]
+      }
+     ],
+     "read": [
+      "astro-agn-L3",
+      "astro-deg-L4",
+      "astro-cosmo-L1"
+     ],
+     "script": "Choudhuri §9.4, pp. 276-285; §3.6.1, pp. 85-86",
+     "twins": [
+      "astro-exam-b2",
+      "astro-agn-b1"
+     ]
+    }
+   }
+  },
+  {
+   "room": "expanding-universe",
+   "enc": {
+    "type": "boss",
+    "xp": 120,
+    "id": "astro-fc-a7",
+    "title": "A universe with matter and radiation",
+    "constructed": true,
+    "source": {
+     "file": "materials/astrophysics/scripts/Choudhuri_Textbook.pdf",
+     "where": "Expected paper 1, Question 7 (our forecast, constructed, not an original exam problem)"
+    },
+    "points": 12,
+    "minutes": 24,
+    "instructions": "Solve on paper under the timer, then enter the numbers.",
+    "statement": [
+     "Consider a spatially flat universe with matter, $\\rho_M\\propto a^{-3}$, and radiation, $\\rho_R\\propto a^{-4}$. Set $a=1$ today and take $\\Omega_M=0.30$, $\\Omega_R=9.0\\times10^{-5}$ (relative to the critical density today), $H_0=70$ km/s/Mpc, $T_0=2.725$ K. A cosmological constant plays no role at the early times considered here. Start from $\\left(\\dfrac{\\dot a}{a}\\right)^2=\\dfrac{8\\pi G}{3}(\\rho_M+\\rho_R)$.",
+     "(a) [3 points] Show that $\\dot a^2=H_0^2\\left(\\dfrac{\\Omega_M}{a}+\\dfrac{\\Omega_R}{a^2}\\right)$. At which redshift $z_{eq}$ were the two densities equal, and what was the temperature of the radiation then?",
+     "(b) [3 points] Find $a(t)$ long before equality and long after it (but before today's dark energy). Take $a(0)=0$.",
+     "(c) [4 points] Solve exactly. Show that $H_0t=\\displaystyle\\int_0^a\\frac{a'da'}{\\sqrt{\\Omega_Ma'+\\Omega_R}}$ and use $u=\\Omega_Ma'+\\Omega_R$ to find the age at equality, $t_{eq}=\\dfrac{2(2-\\sqrt2)}{3H_0}\\dfrac{\\Omega_R^{3/2}}{\\Omega_M^2}$. Compute it in years ($1\\ {\\rm yr}=3.16\\times10^7$ s).",
+     "(d) [2 points] Atoms formed when the radiation had cooled to about 3000 K. Was the universe dominated by radiation or by matter then? Give the ratio $\\rho_M/\\rho_R$."
+    ],
+    "finalAnswers": [
+     {
+      "id": "z",
+      "prompt": "(a) $1+z_{eq}$",
+      "answer": "OM/OR",
+      "vars": {
+       "OM": 0.3,
+       "OR": 9e-05
+      },
+      "tol": 0.02
+     },
+     {
+      "id": "T",
+      "prompt": "(a) $T_{eq}$ in $10^3$ K",
+      "answer": "2.725*OM/OR/1e3",
+      "vars": {
+       "OM": 0.3,
+       "OR": 9e-05
+      },
+      "tol": 0.02
+     },
+     {
+      "id": "t",
+      "prompt": "(c) $t_{eq}$ in $10^4$ yr",
+      "answer": "2*(2-sqrt(2))/3*OR**1.5/OM**2*1/(H0*1e3/(1e6*pc))/yr/1e4",
+      "vars": {
+       "OM": 0.3,
+       "OR": 9e-05,
+       "H0": 70,
+       "yr": 31600000.0
+      },
+      "tol": 0.03
+     },
+     {
+      "id": "r",
+      "prompt": "(d) $\\rho_M/\\rho_R$ at 3000 K",
+      "answer": "2.725*OM/OR/3000",
+      "vars": {
+       "OM": 0.3,
+       "OR": 9e-05
+      },
+      "tol": 0.03
+     }
+    ],
+    "keyPoints": [
+     "(a) Write the densities through the critical density $3H_0^2/8\\pi G$. Set the two terms equal. Use $T=T_0/a$.",
+     "(b) Keep only the larger term, separate the variables, integrate from 0.",
+     "(c) Take the root, separate, substitute $u$, integrate two powers of $u$, insert the limits $\\Omega_R$ and $2\\Omega_R$.",
+     "(d) Get $a$ from $T=T_0/a$, then use $\\rho_M/\\rho_R=a/a_{eq}$.",
+     "Check: $3000\\ {\\rm K}\\lt T_{eq}$, so the time is later and matter must win."
+    ],
+    "sol": {
+     "topic": "friedmann",
+     "intro": "<p>Consider a spatially flat universe with matter, $\\rho_M\\propto a^{-3}$, and radiation, $\\rho_R\\propto a^{-4}$. Set $a=1$ today and take $\\Omega_M=0.30$, $\\Omega_R=9.0\\times10^{-5}$ (relative to the critical density today), $H_0=70$ km/s/Mpc, $T_0=2.725$ K. A cosmological constant plays no role at the early times considered here. Start from $\\left(\\dfrac{\\dot a}{a}\\right)^2=\\dfrac{8\\pi G}{3}(\\rho_M+\\rho_R)$.</p>",
+     "idea": "Each component alone gives a power law you know. With both, the equation still separates, and one substitution solves the integral exactly.",
+     "parts": [
+      {
+       "id": "a",
+       "pts": 3,
+       "q": "Show that $\\dot a^2=H_0^2\\left(\\dfrac{\\Omega_M}{a}+\\dfrac{\\Omega_R}{a^2}\\right)$. At which redshift $z_{eq}$ were the two densities equal, and what was the temperature of the radiation then?",
+       "plan": "Write the densities through the critical density $3H_0^2/8\\pi G$. Set the two terms equal. Use $T=T_0/a$.",
+       "hints": [
+        "How are $\\Omega_M$ and $H_0$ linked?",
+        "$\\rho_M=\\Omega_M\\rho_c a^{-3}$ with $\\rho_c=3H_0^2/(8\\pi G)$.",
+        "Equality: $a_{eq}=\\Omega_R/\\Omega_M$."
+       ],
+       "solution": "<p>With $\\rho_c=3H_0^2/(8\\pi G)$ we have $\\rho_M=\\Omega_M\\rho_ca^{-3}$ and $\\rho_R=\\Omega_R\\rho_ca^{-4}$. The prefactor becomes $\\frac{8\\pi G}{3}\\rho_c=H_0^2$. Multiplying the Friedmann equation by $a^2$ gives the stated form.</p><p>Equal densities mean $\\Omega_Ma^{-3}=\\Omega_Ra^{-4}$, so</p>$$a_{eq}=\\frac{\\Omega_R}{\\Omega_M}=3.0\\times10^{-4},\\qquad1+z_{eq}=\\frac1{a_{eq}}=3333.$$<p>The temperature goes as $1/a$: $T_{eq}=2.725\\times3333=9.1\\times10^3$ K.</p>",
+       "why": "<p>Radiation loses one more power of $a$ because each photon is also redshifted. Going back in time, it must win at some point.</p>",
+       "lost": "Setting $\\Omega_Ma^{-3}$ equal to $\\Omega_Ra^{-3}$, or taking $a_{eq}$ upside down.",
+       "check": "$a_{eq}$ must be far below 1.",
+       "fa": [
+        "z",
+        "T"
+       ]
+      },
+      {
+       "id": "b",
+       "pts": 3,
+       "q": "Find $a(t)$ long before equality and long after it (but before today's dark energy). Take $a(0)=0$.",
+       "plan": "Keep only the larger term, separate the variables, integrate from 0.",
+       "hints": [
+        "Which term dominates for small $a$?",
+        "Early: $a\\,da=H_0\\sqrt{\\Omega_R}\\,dt$.",
+        "Late: $a^{1/2}da=H_0\\sqrt{\\Omega_M}\\,dt$."
+       ],
+       "solution": "<p>Early, $a\\ll a_{eq}$: the term $\\Omega_R/a^2$ is larger. Then $\\dot a=H_0\\sqrt{\\Omega_R}/a$, so $a\\,da=H_0\\sqrt{\\Omega_R}\\,dt$. Integrating from zero, $\\frac12a^2=H_0\\sqrt{\\Omega_R}\\,t$:</p>$$a=(2H_0\\sqrt{\\Omega_R}\\,t)^{1/2}\\propto t^{1/2}.$$<p>Late, $a\\gg a_{eq}$: $\\dot a=H_0\\sqrt{\\Omega_M}\\,a^{-1/2}$, so $a^{1/2}da=H_0\\sqrt{\\Omega_M}\\,dt$. Integrating, and neglecting the short early phase, $\\frac23a^{3/2}=H_0\\sqrt{\\Omega_M}\\,t$:</p>$$a=(\\tfrac32H_0\\sqrt{\\Omega_M}\\,t)^{2/3}\\propto t^{2/3}.$$",
+       "why": "<p>Both are the rule $a\\propto t^{2/(3(1+w))}$ with $w=1/3$ and $w=0$.</p>",
+       "lost": "Taking the root of the density but forgetting the factor $a$ on the left side.",
+       "check": "Both expansions slow down: the exponents are below 1.",
+       "fa": []
+      },
+      {
+       "id": "c",
+       "pts": 4,
+       "q": "Solve exactly. Show that $H_0t=\\displaystyle\\int_0^a\\frac{a'da'}{\\sqrt{\\Omega_Ma'+\\Omega_R}}$ and use $u=\\Omega_Ma'+\\Omega_R$ to find the age at equality, $t_{eq}=\\dfrac{2(2-\\sqrt2)}{3H_0}\\dfrac{\\Omega_R^{3/2}}{\\Omega_M^2}$. Compute it in years ($1\\ {\\rm yr}=3.16\\times10^7$ s).",
+       "plan": "Take the root, separate, substitute $u$, integrate two powers of $u$, insert the limits $\\Omega_R$ and $2\\Omega_R$.",
+       "hints": [
+        "Can you still separate $a$ and $t$?",
+        "$a'=(u-\\Omega_R)/\\Omega_M$ and $da'=du/\\Omega_M$.",
+        "At equality $\\Omega_Ma_{eq}=\\Omega_R$, so the upper limit is $u=2\\Omega_R$."
+       ],
+       "solution": "<p>The root of the equation in (a) is $\\dot a=\\frac{H_0}{a}\\sqrt{\\Omega_Ma+\\Omega_R}$. Separating gives the stated integral.</p><p>With $u=\\Omega_Ma'+\\Omega_R$ we have $a'=(u-\\Omega_R)/\\Omega_M$ and $da'=du/\\Omega_M$. The limits are $u=\\Omega_R$ and, at equality, $u=2\\Omega_R$:</p>$$\\begin{aligned}H_0t_{eq}&=\\frac1{\\Omega_M^2}\\int_{\\Omega_R}^{2\\Omega_R}(u^{1/2}-\\Omega_Ru^{-1/2})du\\\\&=\\frac1{\\Omega_M^2}\\Big[\\tfrac23u^{3/2}-2\\Omega_Ru^{1/2}\\Big]_{\\Omega_R}^{2\\Omega_R}.\\end{aligned}$$<p>Upper limit: $\\Omega_R^{3/2}(\\frac{4\\sqrt2}3-2\\sqrt2)=-\\frac{2\\sqrt2}3\\Omega_R^{3/2}$. Lower limit: $\\Omega_R^{3/2}(\\frac23-2)=-\\frac43\\Omega_R^{3/2}$. The difference is $\\frac{4-2\\sqrt2}3\\Omega_R^{3/2}$, which gives the stated formula.</p><p>Numbers: $\\Omega_R^{3/2}/\\Omega_M^2=8.54\\times10^{-7}/0.09=9.49\\times10^{-6}$, times $\\frac{2(2-\\sqrt2)}3=0.3905$ is $3.70\\times10^{-6}$. With $1/H_0=4.41\\times10^{17}$ s $=1.39\\times10^{10}$ yr we get $t_{eq}=5.2\\times10^4$ yr.</p>",
+       "why": "<p>Structure can grow freely only after equality, so this time sets a scale that is visible in the distribution of galaxies.</p>",
+       "lost": "Keeping the old limits after the substitution, or dropping the lower limit, which is not zero.",
+       "check": "The radiation law of (b) alone gives $a_{eq}^2/(2H_0\\sqrt{\\Omega_R})=6.6\\times10^4$ yr: same order, and larger because matter was left out.",
+       "fa": [
+        "t"
+       ]
+      },
+      {
+       "id": "d",
+       "pts": 2,
+       "q": "Atoms formed when the radiation had cooled to about 3000 K. Was the universe dominated by radiation or by matter then? Give the ratio $\\rho_M/\\rho_R$.",
+       "plan": "Get $a$ from $T=T_0/a$, then use $\\rho_M/\\rho_R=a/a_{eq}$.",
+       "hints": [
+        "Is 3000 K before or after $T_{eq}$?",
+        "$\\rho_M/\\rho_R\\propto a\\propto1/T$."
+       ],
+       "solution": "<p>The ratio of the densities is $\\rho_M/\\rho_R=\\Omega_Ma/\\Omega_R=a/a_{eq}$. It is 1 at equality and grows with $a$. Since $a\\propto1/T$,</p>$$\\frac{\\rho_M}{\\rho_R}=\\frac{T_{eq}}{T}=\\frac{9083}{3000}=3.0 .$$<p>So atoms formed after equality, when matter was dominant by a factor of three, but radiation was not yet negligible.</p>",
+       "why": "<p>The order of events is nucleosynthesis, equality, recombination. The CMB comes from the early matter era.</p>",
+       "lost": "Thinking that lower temperature means earlier time.",
+       "check": "$3000\\ {\\rm K}\\lt T_{eq}$, so the time is later and matter must win.",
+       "fa": [
+        "r"
+       ]
+      }
+     ],
+     "read": [
+      "astro-cosmo-L4",
+      "astro-early-L1"
+     ],
+     "script": "Choudhuri §10.5-10.7, pp. 313-324",
+     "twins": [
+      "astro-cosmo-b1",
+      "astro-cosmo-b2",
+      "astro-book-10-4"
+     ]
+    }
+   }
+  }
+ ],
+ "sol": {}
+}

@@ -1,0 +1,1673 @@
+{
+ "about": "FS24 and HS23 (Prof. Renner): all eight problems with full worked solutions, and constructed variants of FS24 Q3 and Q4.",
+ "papers": [
+  {
+   "id": "FS24",
+   "label": "FS24 (14 August 2024)",
+   "minutes": 180,
+   "points": 100,
+   "style": "renner",
+   "problems": [
+    "qm-ex-fs24q1",
+    "qm-ex-fs24q2",
+    "qm-sa-b2",
+    "qm-ex-fs24q4"
+   ],
+   "note": "Exam by Prof. Renato Renner (lecture HS 2023), German original with official solution."
+  },
+  {
+   "id": "HS23",
+   "label": "HS23 (7 February 2024)",
+   "minutes": 180,
+   "points": 119,
+   "style": "renner",
+   "problems": [
+    "qm-ex-hs23q1",
+    "qm-ex-hs23q2",
+    "qm-ex-hs23q3",
+    "qm-ho-b2"
+   ],
+   "note": "Exam by Prof. Renato Renner (lecture HS 2023), German original with official solution."
+  }
+ ],
+ "items": [
+  {
+   "room": "formalism-and-uncertainty",
+   "enc": {
+    "type": "boss",
+    "xp": 120,
+    "id": "qm-ex-fs24q1",
+    "title": "Foundations: projectors, groups, two measurements (FS24 Q1)",
+    "source": {
+     "file": "materials/quantum-mechanics/old-exams/FS24.pdf",
+     "where": "Aufgabe 1 [Grundlagen der Quantenmechanik, 20 Punkte] (German original; statement translated); solution: solutions/Quantenmechanik I FS24 (Solution).pdf"
+    },
+    "paper": "FS24",
+    "q": 1,
+    "points": 20,
+    "minutes": 36,
+    "instructions": "Solve on paper under the timer, then hand in.",
+    "statement": [
+     "(a) Let $\\mathcal H\\cong\\mathbb C^3$ be a Hilbert space with orthonormal basis $\\{|a\\rangle,|b\\rangle,|c\\rangle\\}$. We consider a system in an arbitrary state $|\\phi\\rangle\\in\\mathcal H$ and measure the operator $\\hat F:=2|a\\rangle\\langle a|+2|b\\rangle\\langle b|+3|c\\rangle\\langle c|$. (i) Find an operator $\\hat G$ such that $\\Pr[F=2]=\\langle\\phi|\\hat G|\\phi\\rangle$. (ii) Find a polynomial $p:\\mathbb R\\to\\mathbb R$ such that $\\hat G=p(\\hat F)$. [8 points]",
+     "(b) In the lecture we characterised a system by the set of reversible actions on this system. Which of the following sets are valid characterisations of a system? (Do not forget to give a reason.) First set: the group of Pauli matrices $\\{\\pm\\sigma_x,\\pm\\sigma_y,\\pm\\sigma_z,\\pm\\mathrm{id},\\pm i\\sigma_x,\\pm i\\sigma_y,\\pm i\\sigma_z,\\pm i\\,\\mathrm{id}\\}$, where performing actions one after the other corresponds to multiplication. Second set: the rotation group $SO(3)$, where performing actions one after the other corresponds to multiplication in the group. [4 points]",
+     "(c) Consider a quantum mechanical particle in a one-dimensional box. The (time-independent) Hamiltonian $\\hat H$ that determines the time evolution of the particle is known. At first, however, nothing is known about the position of the particle inside the box. (i) Suppose you have the task to measure the position of the particle at 08:00, but you only arrive in the laboratory at 09:00. Which measurement operator can you use in order to catch up on your task now (at 09:00), that is, to measure where the particle was at 08:00?",
+     "(ii) Now let $|\\psi\\rangle$ be the state of the particle at $t=$ 08:00 and let $t+\\Delta t=$ 09:00. Explain the operational interpretation of the following two quantities. (1) $\\langle\\psi|\\hat\\Pi_{\\hat X(t)=x_1}\\hat\\Pi_{\\hat X(t+\\Delta t)=x_2}\\hat\\Pi_{\\hat X(t)=x_1}|\\psi\\rangle$, (2) $\\langle\\psi|\\hat\\Pi_{\\hat X(t+\\Delta t)=x_2}\\hat\\Pi_{\\hat X(t)=x_1}\\hat\\Pi_{\\hat X(t+\\Delta t)=x_2}|\\psi\\rangle$. Here $\\hat X(T)$ denotes the position operator in the Heisenberg picture at time $T$. For any operator $\\hat A$, $\\hat\\Pi_{\\hat A=a}$ is the projector onto the eigenspace with eigenvalue $a$. Hint: how do the two quantities (1) and (2) differ?",
+     "(iii) Under which conditions do the quantities (1) and (2) take the same value? [(c): 8 points]"
+    ],
+    "finalAnswers": [
+     {
+      "id": "p23",
+      "prompt": "(a)(i) Check of your $\\hat G$: $\\Pr[F=2]$ in the state $\\frac1{\\sqrt3}(|a\\rangle+|b\\rangle+|c\\rangle)$.",
+      "answer": "2/3",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "p0",
+      "prompt": "(a)(ii) The value $p(0)$ of the polynomial of lowest degree.",
+      "answer": "3",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "nval",
+      "prompt": "(b) How many of the two sets are valid?",
+      "answer": "1",
+      "vars": {},
+      "tol": 0.01
+     }
+    ],
+    "keyPoints": [
+     "(a)(i) $\\hat G=|a\\rangle\\langle a|+|b\\rangle\\langle b|$: the projector onto the whole eigenspace of the eigenvalue 2",
+     "(a)(ii) $p(\\hat F)$ acts on eigenvalues, so only $p(2)=1$ and $p(3)=0$ matter: $p(x)=3-x$",
+     "(b) Needed: identity, closure, inverses, continuous parametrisation. The Pauli group is discrete, so it is not valid. $SO(3)$ is a Lie group, so it is valid",
+     "(c)(i) $e^{-i\\hat H\\Delta t/\\hbar}\\,\\hat X\\,e^{i\\hat H\\Delta t/\\hbar}$ with $\\Delta t=1$ h (undo the evolution, then measure $\\hat X$)",
+     "(c)(ii) (1) joint probability: first the 08:00 position is measured with result $x_1$, then the 09:00 position with result $x_2$. (2) the same two results, but the 09:00 position is measured first and the 08:00 position afterwards, with the operator of (i)",
+     "(c)(iii) Equal if the two projectors commute, for example if $[\\hat X(t),\\hat X(t+\\Delta t)]=0$, for which $[\\hat H,\\hat X]=0$ is sufficient"
+    ],
+    "sol": {
+     "topic": "postulates",
+     "intro": "",
+     "idea": "The whole problem is about projectors. A probability is $\\langle\\phi|\\hat\\Pi|\\phi\\rangle$ with the projector onto the eigenspace, a function of an operator acts on its eigenvalues, and two measurements in a row give a product of projectors whose order is the order of the measurements. Time evolution enters only by moving $U=e^{-i\\hat H\\Delta t/\\hbar}$ from the state onto the operator.",
+     "parts": [
+      {
+       "id": "a-i",
+       "pts": 3,
+       "q": "Let $\\mathcal H\\cong\\mathbb C^3$ have the orthonormal basis $\\{|a\\rangle,|b\\rangle,|c\\rangle\\}$. The system is in an arbitrary state $|\\phi\\rangle$ and we measure $\\hat F=2|a\\rangle\\langle a|+2|b\\rangle\\langle b|+3|c\\rangle\\langle c|$. Find an operator $\\hat G$ with $\\Pr[F=2]=\\langle\\phi|\\hat G|\\phi\\rangle$.",
+       "plan": "Read off the eigenvalues of $\\hat F$, collect all eigenvectors with eigenvalue 2, and add their projectors.",
+       "hints": [
+        "Which basis vectors are eigenvectors of $\\hat F$ with eigenvalue 2? There is more than one.",
+        "Measurement postulate: the probability of an outcome is the sum of $|\\langle e_i|\\phi\\rangle|^2$ over an orthonormal basis $|e_i\\rangle$ of the eigenspace.",
+        "Rewrite $|\\langle a|\\phi\\rangle|^2=\\langle\\phi|a\\rangle\\langle a|\\phi\\rangle$ and pull $\\langle\\phi|$ and $|\\phi\\rangle$ out of the sum."
+       ],
+       "solution": "<p><b>Eigenvalues.</b> Apply $\\hat F$ to each basis vector and use $\\langle a|a\\rangle=1$, $\\langle b|a\\rangle=\\langle c|a\\rangle=0$ and so on. This gives $\\hat F|a\\rangle=2|a\\rangle$, $\\hat F|b\\rangle=2|b\\rangle$, $\\hat F|c\\rangle=3|c\\rangle$. So $\\hat F$ has only two different eigenvalues. The eigenvalue 2 is two-fold degenerate, its eigenspace is spanned by $|a\\rangle$ and $|b\\rangle$. The eigenvalue 3 belongs to $|c\\rangle$.</p><p><b>Measurement postulate</b> (script, postulate (v'), eq. (4.35)). The probability of the result 2 is the sum over all orthonormal eigenvectors that have this eigenvalue: $$\\Pr[F=2]=|\\langle a|\\phi\\rangle|^2+|\\langle b|\\phi\\rangle|^2 .$$</p><p><b>Write it as an expectation value.</b> For a complex number $z$ we have $|z|^2=z^*z$, and $\\langle a|\\phi\\rangle^*=\\langle\\phi|a\\rangle$. So $$\\begin{aligned}\\Pr[F=2]&=\\langle\\phi|a\\rangle\\langle a|\\phi\\rangle+\\langle\\phi|b\\rangle\\langle b|\\phi\\rangle\\\\&=\\langle\\phi|\\big(|a\\rangle\\langle a|+|b\\rangle\\langle b|\\big)|\\phi\\rangle .\\end{aligned}$$ The bracket does not depend on $|\\phi\\rangle$. Comparing with $\\langle\\phi|\\hat G|\\phi\\rangle$ gives $$\\hat G=|a\\rangle\\langle a|+|b\\rangle\\langle b| .$$ Because the equation has to hold for every $|\\phi\\rangle$, this $\\hat G$ is the only Hermitian operator that does it.</p>",
+       "why": "<p>$\\hat G$ is the projector onto the eigenspace of the measured value. Every probability in quantum mechanics has this form: $\\Pr=\\langle\\phi|\\hat\\Pi|\\phi\\rangle$ with a projector $\\hat\\Pi=\\hat\\Pi^\\dagger=\\hat\\Pi^2$. With a degenerate eigenvalue the projector has rank larger than one, and it does not depend on which orthonormal basis of the eigenspace you choose. Part (c) of this problem and every \"probability to measure $S_{1,z}=\\frac\\hbar2$\" question use the same move.</p>",
+       "lost": "Writing only one of the two projectors, or adding the amplitudes first and squaring afterwards, $|\\langle a|\\phi\\rangle+\\langle b|\\phi\\rangle|^2$. For orthogonal outcomes you add probabilities, not amplitudes.",
+       "check": "$\\hat G^2=\\hat G$, and $\\hat G+|c\\rangle\\langle c|=\\mathbb 1$, so $\\Pr[F=2]+\\Pr[F=3]=1$. For equal weights on all three vectors the result must be $\\frac23$.",
+       "fa": [
+        "p23"
+       ]
+      },
+      {
+       "id": "a-ii",
+       "pts": 5,
+       "q": "Same setting: $\\hat F=2|a\\rangle\\langle a|+2|b\\rangle\\langle b|+3|c\\rangle\\langle c|$ and $\\hat G=|a\\rangle\\langle a|+|b\\rangle\\langle b|$. Find a polynomial $p:\\mathbb R\\to\\mathbb R$ with $\\hat G=p(\\hat F)$.",
+       "plan": "A polynomial of a diagonal operator acts on the eigenvalues. So I only need $p(2)=1$ and $p(3)=0$, and the simplest function through two points is a straight line.",
+       "hints": [
+        "What does $\\hat F^2$ do to $|a\\rangle$? And $\\hat F^n$? So what does $p(\\hat F)$ do to an eigenvector?",
+        "Compare $p(\\hat F)$ and $\\hat G$ on each of the three basis vectors. This gives conditions on $p$ at the eigenvalues only.",
+        "You need $p(2)=1$ and $p(3)=0$. Start from a factor that vanishes at 3."
+       ],
+       "solution": "<p><b>Step 1: what $p(\\hat F)$ means.</b> Let $p(x)=\\sum_nc_nx^n$ with real coefficients $c_n$. Then $p(\\hat F)=\\sum_nc_n\\hat F^n$, where $\\hat F^0=\\mathbb 1$. On an eigenvector with $\\hat F|e\\rangle=f|e\\rangle$ every factor $\\hat F$ just produces the number $f$, so $\\hat F^n|e\\rangle=f^n|e\\rangle$ and $$p(\\hat F)|e\\rangle=\\sum_nc_nf^n|e\\rangle=p(f)|e\\rangle .$$</p><p><b>Step 2: apply this to the three basis vectors.</b> They are eigenvectors with $f=2,2,3$. Therefore $$p(\\hat F)=p(2)|a\\rangle\\langle a|+p(2)|b\\rangle\\langle b|+p(3)|c\\rangle\\langle c| .$$</p><p><b>Step 3: compare with $\\hat G=1\\cdot|a\\rangle\\langle a|+1\\cdot|b\\rangle\\langle b|+0\\cdot|c\\rangle\\langle c|$.</b> Two operators that are diagonal in the same basis are equal if all their diagonal entries agree. This gives exactly two conditions: $p(2)=1$ and $p(3)=0$.</p><p><b>Step 4: choose the simplest polynomial.</b> Two conditions fix a polynomial of degree one. Because of the zero at $3$ we write $p(x)=\\gamma(x-3)$ with a constant $\\gamma$. Then $p(2)=-\\gamma=1$ gives $\\gamma=-1$ and $$p(x)=3-x,\\qquad \\hat G=3\\cdot\\mathbb 1-\\hat F .$$</p><p><b>Direct check.</b> $3\\cdot\\mathbb 1-\\hat F$ has the diagonal entries $3-2=1$, $3-2=1$, $3-3=0$. This is $\\hat G$.</p><p>Other correct answers exist: $p(x)=3-x+(x-2)(x-3)q(x)$ with any polynomial $q$, because the extra term vanishes at both eigenvalues.</p>",
+       "why": "<p>This is the functional calculus of the script, eq. (4.42): $f(A)=\\sum_af(a)P_a$. A function of an operator keeps the eigenvectors and changes only the eigenvalues. So a projector onto an eigenspace is itself a function of the operator: it is 1 on the wanted eigenvalue and 0 on all others. Physically it means that the question \"is $F=2$?\" can be answered by measuring $F$ and then computing $p(F)$ from the result. For more eigenvalues $f_j$ you use the same idea with one factor per unwanted eigenvalue: $\\hat\\Pi_{f_i}=\\prod_{j\\ne i}\\frac{\\hat F-f_j}{f_i-f_j}$.</p>",
+       "lost": "Setting up three conditions because there are three basis vectors. The eigenvalue 2 occurs twice but gives only one condition. Also, a constant in the polynomial becomes a multiple of the identity: $p(\\hat F)=3\\cdot\\mathbb 1-\\hat F$, not \"$3-\\hat F$\" as a number minus a matrix.",
+       "check": "Insert the eigenvalues: $p(2)=1$, $p(3)=0$. A projector may only have the eigenvalues 0 and 1.",
+       "fa": [
+        "p0"
+       ]
+      },
+      {
+       "id": "b",
+       "pts": 4,
+       "q": "In the lecture (Prof. Renner) a system was characterised by the set of reversible actions on it. Which of these sets are valid characterisations of a system? Give a reason. First set: the group of Pauli matrices $\\{\\pm\\sigma_x,\\pm\\sigma_y,\\pm\\sigma_z,\\pm\\mathrm{id},\\pm i\\sigma_x,\\pm i\\sigma_y,\\pm i\\sigma_z,\\pm i\\,\\mathrm{id}\\}$ with matrix multiplication. Second set: the rotation group $SO(3)$ with group multiplication.",
+       "plan": "List what a set of reversible actions must satisfy (doing nothing, doing two actions in a row, undoing, continuity), then test both sets against the list.",
+       "hints": [
+        "Which actions must always be possible? Think of doing nothing, of doing one action after another, and of undoing an action.",
+        "The first three requirements are the group axioms. Both sets are groups. Which further property does time evolution have that a finite set cannot have?",
+        "The fourth requirement: actions depend continuously on parameters (a Lie group). Count the elements of the first set."
+       ],
+       "solution": "<p><b>What we demand of the reversible actions.</b> This list was postulated in that lecture:</p><ul><li>There is an identity action: doing nothing is allowed.</li><li>Two actions can be performed one after the other, and the result is again a reversible action (closure).</li><li>Every action can be undone: each element has an inverse in the set.</li><li>The actions can be parametrised continuously: from the identity you can reach an action through small steps, for example by letting time run.</li></ul><p>The first three points say that the set is a group. The fourth point says that it is a continuous group, a Lie group (script §7.2).</p><p><b>First set.</b> It contains $\\mathrm{id}$. Products stay inside, because $\\sigma_x\\sigma_y=i\\sigma_z$ (and cyclic), $\\sigma_y\\sigma_x=-i\\sigma_z$, $\\sigma_x^2=\\mathrm{id}$, and the set contains all factors $\\pm1,\\pm i$. Each element has an inverse: $(\\pm\\sigma_j)^{-1}=\\pm\\sigma_j$ and $(\\pm i\\sigma_j)^{-1}=\\mp i\\sigma_j$, because $(i\\sigma_j)(-i\\sigma_j)=\\sigma_j^2=\\mathrm{id}$. So it is a group. But it has only 16 elements. Between two different elements there is nothing. It is a discrete group, the fourth requirement fails. <b>Not valid.</b></p><p><b>Second set.</b> $SO(3)$ consists of the real $3\\times3$ matrices $R$ with $R^TR=\\mathbb 1$ and $\\det R=1$. The identity matrix belongs to it. For two rotations, $(R_1R_2)^TR_1R_2=R_2^TR_1^TR_1R_2=\\mathbb 1$ and $\\det(R_1R_2)=1$, so products belong to it. The inverse is $R^{-1}=R^T$, which is again a rotation. Each rotation is given by an axis and an angle, and the angle can be turned continuously from 0. So $SO(3)$ is a Lie group and satisfies all four requirements. <b>Valid.</b></p>",
+       "why": "<p>Reversible actions are generated by Hermitian operators: $U(s)=e^{-is\\hat K/\\hbar}$ with a real parameter $s$. Such a family is continuous by construction, time evolution ($\\hat K=\\hat H$, $s=t$) is the most important case. A finite set of operations can be a subgroup of the allowed operations, but it cannot be all of them, because a system must be able to evolve for half as long. In your own script the same structure appears as a symmetry group with its Lie algebra: §7.1 and §7.2. The word \"characterisation of a system by its actions\" is special to the Renner lecture. For your exam, take the group axioms and the difference between a discrete and a continuous group from this part.</p>",
+       "lost": "Answering only \"both are groups, so both are valid\". The point of the question is the continuity. The opposite slip is to claim that the Pauli set is not closed: with the factors $\\pm i$ it is closed.",
+       "check": "Ask for each set: can I do \"half\" of an action? Half of a rotation by $\\theta$ is a rotation by $\\theta/2$. Half of $\\sigma_x$ would be $e^{-i\\pi\\sigma_x/4}$ up to a phase, and this is not in the first set.",
+       "fa": [
+        "nval"
+       ]
+      },
+      {
+       "id": "c-i",
+       "pts": 3,
+       "q": "A particle in a one-dimensional box evolves with a known time-independent Hamiltonian $\\hat H$. You should have measured its position at 08:00 but you arrive only at 09:00. Which operator can you measure now, at 09:00, to find out where the particle was at 08:00?",
+       "plan": "Write the 08:00 statistics in terms of the 09:00 state. The evolution operator for one hour moves from the state onto the operator.",
+       "hints": [
+        "The state at 09:00 is $|\\psi(9)\\rangle=U|\\psi(8)\\rangle$. How do you get back to the state at 08:00?",
+        "You want an operator $\\hat B$ with $\\langle\\psi(9)|\\hat B|\\psi(9)\\rangle=\\langle\\psi(8)|\\hat X|\\psi(8)\\rangle$ for every state.",
+        "Insert $|\\psi(8)\\rangle=U^\\dagger|\\psi(9)\\rangle$ on the right-hand side."
+       ],
+       "solution": "<p><b>Setup.</b> Let $\\Delta t$ be one hour and $U=e^{-i\\hat H\\Delta t/\\hbar}$ the evolution operator for this hour. It is unitary, $U^\\dagger U=UU^\\dagger=\\mathbb 1$, and $U^\\dagger=e^{+i\\hat H\\Delta t/\\hbar}$. The states are connected by $|\\psi(9)\\rangle=U|\\psi(8)\\rangle$. Multiply by $U^\\dagger$ from the left: $|\\psi(8)\\rangle=U^\\dagger|\\psi(9)\\rangle$.</p><p><b>What we want.</b> A measurement at 09:00 should give the same statistics as the measurement of $\\hat X$ at 08:00. For the mean value this means $$\\begin{aligned}\\langle\\psi(8)|\\hat X|\\psi(8)\\rangle&=\\langle U^\\dagger\\psi(9)|\\hat X\\,U^\\dagger\\psi(9)\\rangle\\\\&=\\langle\\psi(9)|\\,U\\hat XU^\\dagger\\,|\\psi(9)\\rangle .\\end{aligned}$$ In the second line we used $\\langle U^\\dagger\\chi|=\\langle\\chi|U$.</p><p><b>Not only the mean value.</b> The same step works for every projector: the probability to find $x$ at 08:00 is $\\langle\\psi(8)|\\hat\\Pi_x|\\psi(8)\\rangle=\\langle\\psi(9)|U\\hat\\Pi_xU^\\dagger|\\psi(9)\\rangle$, and $U\\hat\\Pi_xU^\\dagger$ is the projector onto the eigenspace of $U\\hat XU^\\dagger$ with the same eigenvalue $x$: if $\\hat X|x\\rangle=x|x\\rangle$, then $(U\\hat XU^\\dagger)(U|x\\rangle)=U\\hat X|x\\rangle=x\\,U|x\\rangle$.</p><p><b>Answer.</b> Measure at 09:00 $$\\hat B=e^{-\\frac i\\hbar\\hat H\\Delta t}\\;\\hat X\\;e^{+\\frac i\\hbar\\hat H\\Delta t},\\qquad\\Delta t=1\\,\\mathrm h .$$</p>",
+       "why": "<p>Reading it from the right: $e^{+i\\hat H\\Delta t/\\hbar}$ undoes the hour that has passed, $\\hat X$ measures the position, $e^{-i\\hat H\\Delta t/\\hbar}$ lets the hour run again. The opposite order $e^{+i\\hat H\\Delta t/\\hbar}\\hat Xe^{-i\\hat H\\Delta t/\\hbar}$ is the Heisenberg operator $\\hat X(t+\\Delta t)$: measured on the 08:00 state it predicts the 09:00 position. Forward and backward differ only by the sign of $\\Delta t$. Quantum mechanics is reversible as long as nobody measures, so the past position is as measurable as the present one.</p>",
+       "lost": "The sign in the exponent. Many people write the Heisenberg operator $e^{+i\\hat H\\Delta t/\\hbar}\\hat Xe^{-i\\hat H\\Delta t/\\hbar}$, which looks into the future. Derive the order from $|\\psi(8)\\rangle=U^\\dagger|\\psi(9)\\rangle$ instead of guessing.",
+       "check": "Free particle, $\\hat H=\\hat P^2/2m$: the formula gives $\\hat B=\\hat X-\\hat P\\Delta t/m$. The position one hour ago is the present position minus velocity times time, as in classical mechanics.",
+       "fa": []
+      },
+      {
+       "id": "c-ii",
+       "pts": 3,
+       "q": "Let $|\\psi\\rangle$ be the state at $t=$ 08:00 and $t+\\Delta t=$ 09:00. $\\hat X(T)$ is the position operator in the Heisenberg picture at time $T$ and $\\hat\\Pi_{\\hat A=a}$ the projector onto the eigenspace of $\\hat A$ with eigenvalue $a$. Explain the operational meaning of (1) $\\langle\\psi|\\hat\\Pi_{\\hat X(t)=x_1}\\hat\\Pi_{\\hat X(t+\\Delta t)=x_2}\\hat\\Pi_{\\hat X(t)=x_1}|\\psi\\rangle$ and (2) $\\langle\\psi|\\hat\\Pi_{\\hat X(t+\\Delta t)=x_2}\\hat\\Pi_{\\hat X(t)=x_1}\\hat\\Pi_{\\hat X(t+\\Delta t)=x_2}|\\psi\\rangle$.",
+       "plan": "Two measurements in a row: multiply the probability of the first result by the conditional probability of the second after the collapse. Then read off which projector stands next to the state.",
+       "hints": [
+        "Abbreviate the projectors as $P_1$ and $P_2$. Which one acts first on $|\\psi\\rangle$ in (1), which one in (2)?",
+        "After the result belonging to $P_1$ the state is $P_1|\\psi\\rangle/\\|P_1|\\psi\\rangle\\|$. Compute the probability of $P_2$ in this state.",
+        "The time in the index says which position is asked for. The position in the product says in which order the questions are asked."
+       ],
+       "solution": "<p><b>Abbreviations.</b> $P_1=\\hat\\Pi_{\\hat X(t)=x_1}$ and $P_2=\\hat\\Pi_{\\hat X(t+\\Delta t)=x_2}$. Both are projectors, $P_i^\\dagger=P_i=P_i^2$. In the Heisenberg picture the state $|\\psi\\rangle$ does not move in time, only a measurement changes it.</p><p><b>Two measurements in a row, first $P_1$, then $P_2$.</b> The first result occurs with probability $p_1=\\langle\\psi|P_1|\\psi\\rangle$. Afterwards the normalised state is $P_1|\\psi\\rangle/\\sqrt{p_1}$. The probability of the second result in this new state is $$p_{2|1}=\\frac{\\langle\\psi|P_1\\,P_2\\,P_1|\\psi\\rangle}{p_1}.$$ The probability that both results occur is the product $$p_1\\,p_{2|1}=\\langle\\psi|P_1P_2P_1|\\psi\\rangle .$$ So the projector that stands next to $|\\psi\\rangle$ belongs to the measurement that is performed first.</p><p><b>Quantity (1).</b> It is the probability that a measurement of the position at 08:00 gives $x_1$ and a subsequent measurement of the position at 09:00 gives $x_2$, if the state at 08:00 is $|\\psi\\rangle$. In the Schrödinger picture, with $U=e^{-i\\hat H\\Delta t/\\hbar}$, $P_1=\\hat\\Pi_{x_1}$ and $P_2=U^\\dagger\\hat\\Pi_{x_2}U$, it reads $\\|\\hat\\Pi_{x_2}U\\hat\\Pi_{x_1}|\\psi\\rangle\\|^2$: measure, wait one hour, measure.</p><p><b>Quantity (2).</b> Now the order is reversed. First the 09:00 position is measured with the result $x_2$, and after that the 08:00 position is measured with the result $x_1$. This is possible: it is the delayed measurement of part (i). In the Schrödinger picture (2) reads $\\|\\hat\\Pi_{x_1}U^\\dagger\\hat\\Pi_{x_2}U|\\psi\\rangle\\|^2$: wait one hour, measure the position, undo the hour with $U^\\dagger$, measure the position again. Quantity (2) is the joint probability of these two results.</p><p><b>The difference.</b> Both are joint probabilities of the same pair of results. They differ in which measurement is made first, and so in which collapse disturbs the other measurement.</p>",
+       "why": "<p>The time label of a Heisenberg operator tells you which quantity is measured. It does not tell you when the measurement is done. The order of the measurements is the order of the projectors, counted from the state outwards. Sequences like $P_1P_2P_1$ appear in every problem with two measurements: Stern-Gerlach chains, the repeated $S$ measurement in script §5.1, the Zeno effect (sheet 13 Q2).</p>",
+       "lost": "Saying that (2) describes \"first 08:00, then 09:00\" because of the clock times. Another lost point: calling (1) the conditional probability. It is the joint probability, the conditional one is (1) divided by $\\langle P_1\\rangle$.",
+       "check": "Sum (1) over all $x_2$: $\\sum_{x_2}P_2=\\mathbb 1$ leaves $\\langle\\psi|P_1P_1|\\psi\\rangle=\\langle\\psi|P_1|\\psi\\rangle$, the probability of $x_1$ alone. The later measurement must not change the statistics of the earlier one.",
+       "fa": []
+      },
+      {
+       "id": "c-iii",
+       "pts": 2,
+       "q": "Under which conditions are the quantities $\\langle\\psi|P_1P_2P_1|\\psi\\rangle$ and $\\langle\\psi|P_2P_1P_2|\\psi\\rangle$ equal, where $P_1=\\hat\\Pi_{\\hat X(t)=x_1}$ and $P_2=\\hat\\Pi_{\\hat X(t+\\Delta t)=x_2}$?",
+       "plan": "The order is irrelevant when the projectors commute. Then I translate this into a condition on $\\hat X(t)$, $\\hat X(t+\\Delta t)$ and $\\hat H$.",
+       "hints": [
+        "When does it not matter which of two measurements comes first?",
+        "Assume $[P_1,P_2]=0$ and simplify both products with $P_i^2=P_i$.",
+        "Two Hermitian operators commute if and only if all their spectral projectors commute. What makes $\\hat X(t)$ constant in time?"
+       ],
+       "solution": "<p><b>Sufficient condition.</b> Let $[P_1,P_2]=0$. Then the factors may be reordered, and with $P_i^2=P_i$ $$P_1P_2P_1=P_1^2P_2=P_1P_2,\\qquad P_2P_1P_2=P_1P_2^2=P_1P_2 .$$ So (1) and (2) are equal, for every state $|\\psi\\rangle$.</p><p><b>In terms of the position operators.</b> Two Hermitian operators commute exactly if all projectors onto their eigenspaces commute. So the two quantities agree for all $x_1,x_2$ and all $|\\psi\\rangle$ if $$[\\hat X(t),\\hat X(t+\\Delta t)]=0 .$$</p><p><b>In terms of the Hamiltonian.</b> If $[\\hat H,\\hat X]=0$, then $\\hat X(t+\\Delta t)=e^{i\\hat H\\Delta t/\\hbar}\\hat Xe^{-i\\hat H\\Delta t/\\hbar}=\\hat X$. The Heisenberg operator is constant, and an operator commutes with itself. So $[\\hat H,\\hat X]=0$ is sufficient. The official solution accepts any one of these three conditions.</p><p><b>It is also necessary</b> if the equality should hold for all states. Suppose $P_1P_2P_1=P_2P_1P_2=:A$. Since $P_i^2=P_i$ we have $P_1A=AP_1=A$ and $P_2A=AP_2=A$. Let $C=P_1P_2-P_2P_1$. Then $$\\begin{aligned}C^\\dagger C&=(P_2P_1-P_1P_2)(P_1P_2-P_2P_1)\\\\&=P_2P_1P_2-P_2P_1P_2P_1\\\\&\\quad-P_1P_2P_1P_2+P_1P_2P_1\\\\&=A-AP_1-AP_2+A=0 .\\end{aligned}$$ So $\\|C|\\chi\\rangle\\|^2=\\langle\\chi|C^\\dagger C|\\chi\\rangle=0$ for every $|\\chi\\rangle$, which means $C=0$.</p>",
+       "why": "<p>Commuting observables have a common eigenbasis, so measuring one does not disturb the other. For a real particle $\\hat H=\\frac{\\hat P^2}{2m}+V(\\hat X)$ and $[\\hat H,\\hat X]=-\\frac{i\\hbar}m\\hat P\\ne0$. A position measurement at 08:00 makes the momentum uncertain and so changes the position at 09:00. This is why the two orders differ in general. For a free particle $[\\hat X(t),\\hat X(t+\\Delta t)]=\\frac{i\\hbar\\Delta t}m$, which never vanishes for $\\Delta t\\ne0$.</p>",
+       "lost": "Writing \"if $\\hat X$ is Hermitian\" or \"if $|\\psi\\rangle$ is an energy eigenstate\". Neither makes the projectors commute.",
+       "check": "Test with the simplest case: $\\Delta t=0$. Then $\\hat X(t)=\\hat X(t+\\Delta t)$, the projectors commute, and both quantities give $\\langle P_1\\rangle$ for $x_1=x_2$ and 0 for $x_1\\ne x_2$.",
+       "fa": []
+      }
+     ],
+     "read": [
+      "qm-fu-L2",
+      "qm-fu-L4"
+     ],
+     "script": "§4.5-4.6, pp. 46-50; §5.1, pp. 52-54; §7.1-7.2, pp. 66-68; §11.3.2, pp. 127-128",
+     "twins": [
+      "qm-ex-hs23q1",
+      "qm-fu-b3",
+      "qm-ex-hs22a",
+      "qm-sheet-s13q2"
+     ],
+     "ptsEstimated": true,
+     "note": "Exam by Prof. Renner. The points per sub-part of (a) and (c) are not printed, only 8 + 4 + 8. Part (b) uses his axioms for \"systems\", which are not in the QM25 script."
+    }
+   }
+  },
+  {
+   "room": "wave-mechanics-basics",
+   "enc": {
+    "type": "boss",
+    "xp": 120,
+    "id": "qm-ex-fs24q2",
+    "title": "Symmetric finite well (FS24 Q2)",
+    "source": {
+     "file": "materials/quantum-mechanics/old-exams/FS24.pdf",
+     "where": "Aufgabe 2 [Punktteilchen im symmetrischen Potenzialtopf, 25 Punkte] (German original; statement translated); solution: solutions/Quantenmechanik I FS24 (Solution).pdf"
+    },
+    "paper": "FS24",
+    "q": 2,
+    "points": 25,
+    "minutes": 45,
+    "instructions": "Solve on paper under the timer, then hand in.",
+    "statement": [
+     "Consider a point particle of mass $m$ in the one-dimensional symmetric potential well $V(x)=-V_0$ for $-a\\lt x\\lt a$ and $V(x)=0$ otherwise, where $0\\lt V_0\\lt\\infty$. We are interested in the time-independent solutions of the Schrödinger equation that correspond to bound states, that is, which have negative energy $E\\lt0$.",
+     "In general such a solution $\\psi(x)\\in L^2(\\mathbb R)$ can be written as $\\psi(x)=Ae^{\\frac\\eta ax}$ for $x\\lt-a$, $\\psi(x)=B\\sin(\\frac\\xi ax)+C\\cos(\\frac\\xi ax)$ for $-a\\le x\\le a$, $\\psi(x)=De^{-\\frac\\eta ax}$ for $a\\lt x$, (3) with $A,B,C,D\\in\\mathbb C$ and $\\xi,\\eta\\in\\mathbb R_{\\gt0}$.",
+     "(a) Express $\\eta$ and $\\xi$ through $E$, $V_0$ and $a$. [3 points]",
+     "(b) Show that $\\xi^2+\\eta^2=\\frac{2mV_0a^2}{\\hbar^2}$. (4) [2 points]",
+     "For $\\psi(x)$ to be a bound solution, the two parameters $\\xi$ and $\\eta$ have to satisfy both equation (4) and the transcendental equation $\\eta=-\\xi\\,\\frac{B\\cos\\xi-C\\sin\\xi}{B\\sin\\xi+C\\cos\\xi}$. (5) This follows from continuity conditions on $\\psi(x)$ and may be used in the following.",
+     "(c) Show from the Schrödinger equation that $\\psi(x)$ is necessarily either an even or an odd function of $x$. Hint: use $V(-x)=V(x)$ and the known fact that every bound state of this system is non-degenerate. [8 points]",
+     "(d) Show graphically that at least one bound state always exists. Hint: use (c) to establish a relation between $B$ and $C$ in equation (3). [8 points]",
+     "(e) Find the condition on $V_0$ under which exactly one bound state exists. Which parity (even or odd) does this bound state have? [4 points]"
+    ],
+    "finalAnswers": [
+     {
+      "id": "ratio",
+      "prompt": "(a) The ratio $\\eta/\\xi$ for $E=-V_0/4$.",
+      "answer": "1/sqrt(3)",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "ximax",
+      "prompt": "(d) Upper end of the interval $0\\lt\\xi\\lt\\xi_{max}$ that always contains the even solution.",
+      "answer": "pi/2",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "V0max",
+      "prompt": "(e) The limiting value of $V_0$ in units of $\\frac{\\hbar^2}{ma^2}$.",
+      "answer": "pi*pi/8",
+      "vars": {},
+      "tol": 0.01
+     }
+    ],
+    "keyPoints": [
+     "(a) $\\xi=\\frac a\\hbar\\sqrt{2m(E+V_0)}$, $\\eta=\\frac a\\hbar\\sqrt{-2mE}$",
+     "(b) Add the squares: $E$ cancels",
+     "(c) $\\psi(-x)$ solves the same equation with the same $E$; non-degenerate, so $\\psi(-x)=\\alpha\\psi(x)$; twice gives $\\alpha^2=1$",
+     "(d) Even: $B=0$, $\\eta=\\xi\\tan\\xi$. Odd: $C=0$, $\\eta=-\\xi\\cot\\xi$. The quarter circle of radius $\\sqrt{2mV_0}\\,a/\\hbar$ always meets the branch $\\xi\\tan\\xi$ in $(0,\\frac\\pi2)$",
+     "(e) No odd solution: radius below $\\frac\\pi2$, $V_0\\lt\\frac{\\pi^2\\hbar^2}{8ma^2}$. The single state is even"
+    ],
+    "sol": {
+     "topic": "box-well-parity",
+     "intro": "<p>A particle of mass $m$ in the well $V(x)=-V_0$ for $|x|\\lt a$, $V=0$ otherwise. Bound states, $E\\lt0$:</p><p>$\\psi=Ae^{\\eta x/a}$ for $x\\lt-a$, $\\psi=B\\sin\\frac{\\xi x}a+C\\cos\\frac{\\xi x}a$ for $|x|\\le a$, $\\psi=De^{-\\eta x/a}$ for $x\\gt a$, with $\\xi,\\eta\\gt0$.</p>",
+     "idea": "Parity turns one complicated matching condition into two simple curves. Together with the circle $\\xi^2+\\eta^2=R^2$ you can count bound states without solving anything: the first even branch is always hit, the first odd one only if $R\\gt\\frac\\pi2$.",
+     "parts": [
+      {
+       "id": "a",
+       "pts": 3,
+       "q": "Express $\\eta$ and $\\xi$ in the ansatz (3) through $E$, $V_0$ and $a$.",
+       "plan": "Insert the exponential and the sine/cosine into the Schrödinger equation of their region and compare coefficients.",
+       "hints": [
+        "In each region the potential is constant. What is $\\psi^{\\prime\\prime}$ for the given ansatz?",
+        "Outside $\\psi^{\\prime\\prime}=\\frac{\\eta^2}{a^2}\\psi$, inside $\\psi^{\\prime\\prime}=-\\frac{\\xi^2}{a^2}\\psi$. Insert into $-\\frac{\\hbar^2}{2m}\\psi^{\\prime\\prime}+V\\psi=E\\psi$."
+       ],
+       "solution": "<p>The time-independent Schrödinger equation is $-\\frac{\\hbar^2}{2m}\\psi''(x)+V(x)\\psi(x)=E\\psi(x)$.</p><p><b>Outside</b>, $|x|\\gt a$, $V=0$. Differentiating $e^{\\pm\\eta x/a}$ twice gives the factor $\\frac{\\eta^2}{a^2}$. So $-\\frac{\\hbar^2}{2m}\\frac{\\eta^2}{a^2}=E$, and $$\\eta=\\frac a\\hbar\\sqrt{-2mE}.$$ The root is real because $E\\lt0$. We take the positive root so that $\\psi\\to0$ for $|x|\\to\\infty$.</p><p><b>Inside</b>, $V=-V_0$. Sine and cosine of $\\xi x/a$ both give the factor $-\\frac{\\xi^2}{a^2}$. So $\\frac{\\hbar^2}{2m}\\frac{\\xi^2}{a^2}-V_0=E$, and $$\\xi=\\frac a\\hbar\\sqrt{2m(E+V_0)}.$$ This is real and positive because $E\\gt-V_0$: a state cannot have an energy below the minimum of the potential.</p>",
+       "why": "<p>$\\xi/a=k$ is the wave number inside, $\\eta/a=\\kappa$ is the decay rate outside. Script (3.14) and (3.18). Both are made dimensionless with the length $a$.</p>",
+       "lost": "The sign of $E$ under the root. For a bound state $-2mE$ is positive.",
+       "check": "$\\sqrt{2mE}/\\hbar$ is an inverse length, so $\\xi$ and $\\eta$ are pure numbers.",
+       "fa": [
+        "ratio"
+       ]
+      },
+      {
+       "id": "b",
+       "pts": 2,
+       "q": "Show that $\\xi^2+\\eta^2=\\frac{2mV_0a^2}{\\hbar^2}$.",
+       "plan": "Square both results of (a) and add them.",
+       "hints": [
+        "Which quantity must cancel in the sum?",
+        "$\\xi^2=\\frac{2ma^2}{\\hbar^2}(E+V_0)$ and $\\eta^2=\\frac{2ma^2}{\\hbar^2}(-E)$."
+       ],
+       "solution": "<p>From (a), $\\xi^2=\\frac{2ma^2}{\\hbar^2}(E+V_0)$ and $\\eta^2=-\\frac{2ma^2}{\\hbar^2}E$. Add them: $$\\xi^2+\\eta^2=\\frac{2ma^2}{\\hbar^2}(E+V_0-E)=\\frac{2mV_0a^2}{\\hbar^2}.$$ The unknown energy cancels. The right-hand side contains only the given data of the well. In the $\\xi\\eta$ plane this is a circle around the origin with radius $R=\\frac a\\hbar\\sqrt{2mV_0}$.</p>",
+       "why": "<p>The energy is the position on a fixed circle: $\\xi$ small means $E$ close to the bottom $-V_0$, $\\eta$ small means $E$ close to 0. The second equation (5) picks the allowed points.</p>",
+       "lost": "Forgetting the factor $a^2$ on the right-hand side.",
+       "check": "A deeper or wider well gives a larger circle, so more room for bound states.",
+       "fa": []
+      },
+      {
+       "id": "c",
+       "pts": 8,
+       "q": "Show from the Schrödinger equation that $\\psi(x)$ is either even or odd. Use $V(-x)=V(x)$ and that every bound state is non-degenerate.",
+       "plan": "Show that $\\psi(-x)$ solves the same equation with the same energy. Non-degeneracy makes it a multiple of $\\psi(x)$, and reflecting twice fixes the factor.",
+       "hints": [
+        "If $\\psi(x)$ is a solution, which equation does $\\phi(x):=\\psi(-x)$ satisfy?",
+        "Chain rule: $\\phi^{\\prime\\prime}(x)=\\psi^{\\prime\\prime}(-x)$. Write the Schrödinger equation at the point $-x$.",
+        "Non-degenerate means $\\psi(-x)=\\alpha\\psi(x)$ with one constant $\\alpha$. Replace $x$ by $-x$ once more."
+       ],
+       "solution": "<p><b>Step 1: the reflected function.</b> Define $\\phi(x)=\\psi(-x)$. By the chain rule $\\phi'(x)=-\\psi'(-x)$ and $\\phi''(x)=(-1)^2\\psi''(-x)=\\psi''(-x)$.</p><p><b>Step 2: it solves the same equation.</b> The Schrödinger equation holds at every point, so also at the point $-x$: $$-\\frac{\\hbar^2}{2m}\\psi''(-x)+V(-x)\\psi(-x)=E\\psi(-x).$$ Use $\\psi''(-x)=\\phi''(x)$, $\\psi(-x)=\\phi(x)$ and $V(-x)=V(x)$: $$-\\frac{\\hbar^2}{2m}\\phi''(x)+V(x)\\phi(x)=E\\phi(x).$$ So $\\phi$ is an eigenfunction with the same energy $E$. It is also normalisable, because $\\int|\\psi(-x)|^2dx=\\int|\\psi(x)|^2dx$. So it is a bound state.</p><p><b>Step 3: non-degeneracy.</b> The eigenspace for $E$ is one-dimensional. Therefore $\\phi$ is a multiple of $\\psi$: there is a constant $\\alpha\\in\\mathbb C$ with $$\\psi(-x)=\\alpha\\,\\psi(x)\\quad\\text{for all }x .$$</p><p><b>Step 4: the constant.</b> Use this relation at the point $-x$: $\\psi(x)=\\alpha\\,\\psi(-x)=\\alpha^2\\psi(x)$. Since $\\psi$ is not identically zero, there is a point with $\\psi(x)\\ne0$, and we can divide. So $\\alpha^2=1$ and $\\alpha=\\pm1$.</p><p>For $\\alpha=+1$ we have $\\psi(-x)=\\psi(x)$, an even function. For $\\alpha=-1$ we have $\\psi(-x)=-\\psi(x)$, an odd function.</p>",
+       "why": "<p>In operator language: the reflection $\\hat\\Pi$ commutes with $\\hat H$, so it maps each eigenspace of $\\hat H$ into itself. A one-dimensional eigenspace must then consist of eigenvectors of $\\hat\\Pi$, and $\\hat\\Pi^2=\\mathbb 1$ allows only $\\pm1$ (script §7.1, eq. (7.6)). With degeneracy you can still choose even and odd solutions, but not every solution is one of them.</p>",
+       "lost": "Writing $\\psi(-x)=\\pm\\psi(x)$ at once. The steps with $\\alpha$ and $\\alpha^2=1$ carry most of the 8 points. Say where you use non-degeneracy.",
+       "check": "The box: $\\cos\\frac{\\pi x}{2a}$ is even, $\\sin\\frac{\\pi x}a$ is odd. The parity alternates with the level.",
+       "fa": []
+      },
+      {
+       "id": "d",
+       "pts": 8,
+       "q": "Show graphically that at least one bound state always exists. You may use $\\eta=-\\xi\\,\\frac{B\\cos\\xi-C\\sin\\xi}{B\\sin\\xi+C\\cos\\xi}$ and $\\xi^2+\\eta^2=\\frac{2mV_0a^2}{\\hbar^2}$.",
+       "plan": "Parity sets $B=0$ or $C=0$, so (5) becomes two simple curves. Draw them with the quarter circle and look at the first branch.",
+       "hints": [
+        "Which of the two functions sine and cosine survives in an even solution?",
+        "Insert $B=0$ into (5), then $C=0$. You get two families of curves $\\eta(\\xi)$ in the first quadrant.",
+        "The curve $\\eta=\\xi\\tan\\xi$ starts at the origin and goes to infinity at $\\xi=\\frac\\pi2$. Where does the circle start?"
+       ],
+       "solution": "<p><b>Step 1: use parity.</b> Inside the well $\\psi=B\\sin(\\frac\\xi ax)+C\\cos(\\frac\\xi ax)$. The sine is odd, the cosine is even. By (c) only one of them may occur.</p><p>Even solution: $B=0$, $C\\ne0$. Then (5) gives $\\eta=-\\xi\\frac{-C\\sin\\xi}{C\\cos\\xi}$, so $$\\eta=\\xi\\tan\\xi .$$ Odd solution: $C=0$, $B\\ne0$. Then (5) gives $\\eta=-\\xi\\frac{B\\cos\\xi}{B\\sin\\xi}$, so $$\\eta=-\\xi\\cot\\xi .$$</p><p><b>Step 2: the picture.</b> Draw $\\xi$ to the right and $\\eta$ upwards, only the first quadrant because $\\xi,\\eta\\gt0$.</p><ul><li>Equation (4) is a quarter circle of radius $R=\\frac a\\hbar\\sqrt{2mV_0}$ from $(0,R)$ to $(R,0)$.</li><li>$\\xi\\tan\\xi$ starts at the origin, rises, and has a vertical asymptote at $\\xi=\\frac\\pi2$. Further branches start at $\\xi=\\pi,2\\pi,\\dots$</li> <li>$-\\xi\\cot\\xi$ is negative for $0\\lt\\xi\\lt\\frac\\pi2$. Its first visible branch starts at $(\\frac\\pi2,0)$ and goes to infinity at $\\xi=\\pi$.</li></ul><p>Each intersection of the circle with a curve is a bound state.</p><p><b>Step 3: there is always an intersection.</b> The first even branch starts at the origin, which is inside the circle. It runs continuously to $\\eta\\to\\infty$ as $\\xi\\to\\frac\\pi2$, which is outside the circle. So it must cross the circle, for every $R\\gt0$.</p><p><b>The same argument in formulas.</b> Let $f(\\xi)=\\xi\\tan\\xi-\\sqrt{R^2-\\xi^2}$. At the left end $f(0)=-R\\lt0$. If $R\\lt\\frac\\pi2$, then $f(R)=R\\tan R\\gt0$. If $R\\ge\\frac\\pi2$, then $f\\to+\\infty$ for $\\xi\\to\\frac\\pi2$. By the intermediate value theorem $f$ has a zero with $0\\lt\\xi\\lt\\frac\\pi2$. There $\\eta=\\xi\\tan\\xi\\gt0$, so it is a bound state. On this interval $f$ is strictly increasing, so the zero is unique.</p>",
+       "why": "<p>Equation (5) is the continuity of $\\psi'/\\psi$ at $x=a$: outside $\\psi'/\\psi=-\\frac\\eta a$, inside $\\frac\\xi a\\frac{B\\cos\\xi-C\\sin\\xi}{B\\sin\\xi+C\\cos\\xi}$. In one dimension an attractive symmetric well always binds, however weak it is. The half well with a hard wall keeps only the odd states, so there a minimum depth is needed (deuteron, sheet 4 Q4).</p>",
+       "lost": "Drawing $-\\xi\\cot\\xi$ from the origin. It starts at $\\xi=\\frac\\pi2$. Also state why the circle and the first branch must cross, a sketch alone is not the argument.",
+       "check": "Weak well: for small $\\xi$, $\\eta\\approx\\xi^2$, and the circle gives $\\xi\\approx R$, $\\eta\\approx R^2$. A very shallow state exists for arbitrarily small $R$.",
+       "fa": [
+        "ximax"
+       ]
+      },
+      {
+       "id": "e",
+       "pts": 4,
+       "q": "Find the condition on $V_0$ for exactly one bound state. Which parity does it have?",
+       "plan": "The next curve that the growing circle meets is the first odd branch. It starts at $\\xi=\\frac\\pi2$ on the axis.",
+       "hints": [
+        "Let the radius grow from 0. Which branch is hit second?",
+        "The first odd branch starts at $(\\frac\\pi2,0)$. Compare with the radius $R=\\frac a\\hbar\\sqrt{2mV_0}$."
+       ],
+       "solution": "<p>The first even branch always gives one bound state. The next branches are the odd one starting at $(\\frac\\pi2,0)$ and the even one starting at $(\\pi,0)$. On the odd branch $\\xi\\gt\\frac\\pi2$, so its points have a distance larger than $\\frac\\pi2$ from the origin. A circle with $R\\lt\\frac\\pi2$ does not reach it, and it does not reach the later branches either. For $R\\gt\\frac\\pi2$ the odd branch starts inside the circle and goes to infinity, so there is a second state.</p><p>The condition is therefore $$\\frac a\\hbar\\sqrt{2mV_0}\\lt\\frac\\pi2\\quad\\Longleftrightarrow\\quad0\\lt V_0\\lt\\frac{\\pi^2\\hbar^2}{8ma^2}.$$ Squaring is allowed because both sides are positive.</p><p>The single state lies on the branch $\\eta=\\xi\\tan\\xi$. It is <b>even</b>.</p><p>At exactly $R=\\frac\\pi2$ the odd curve touches the circle at $\\eta=0$, that is $E=0$. This solution does not decay outside, so it is not a bound state. The boundary value still has one bound state.</p>",
+       "why": "<p>The ground state in one dimension has no node, and for a symmetric potential a function without a node cannot be odd. So the ground state is even for every symmetric potential. Script (3.31) is the same condition.</p>",
+       "lost": "Taking $R\\lt\\pi$ from script (3.25). That is the condition for one even state, the odd ones must be excluded too.",
+       "check": "$\\frac{\\pi^2\\hbar^2}{8ma^2}$ is the ground state energy of an infinite box of width $2a$. The units are right.",
+       "fa": [
+        "V0max"
+       ]
+      }
+     ],
+     "read": [
+      "qm-tunnel-L4"
+     ],
+     "script": "§3.2, pp. 28-30; §7.1, p. 67",
+     "twins": [
+      "qm-sheet-s4q4",
+      "qm-sheet-s4q3",
+      "qm-ex-hs23q2",
+      "qm-wm-b1"
+     ]
+    }
+   }
+  },
+  {
+   "room": "perturbation-forge",
+   "enc": {
+    "type": "boss",
+    "xp": 120,
+    "id": "qm-ex-fs24q4",
+    "title": "Harmonic oscillator with a cubic perturbation (FS24 Q4)",
+    "source": {
+     "file": "materials/quantum-mechanics/old-exams/FS24.pdf",
+     "where": "Aufgabe 4 [Harmonischer Oszillator, 30 Punkte] (German original; statement translated); solution: solutions/Quantenmechanik I FS24 (Solution).pdf"
+    },
+    "paper": "FS24",
+    "q": 4,
+    "points": 30,
+    "minutes": 54,
+    "instructions": "Solve on paper under the timer, then hand in.",
+    "statement": [
+     "First let $\\hat H$ be the Hamiltonian of a two-dimensional harmonic oscillator, $\\hat H=\\frac{\\hat P_x^2+\\hat P_y^2}{2m}+\\frac m2\\omega^2(\\hat X^2+\\hat Y^2)$. (The exam writes $\\hat a^*$ for $\\hat a^\\dagger$.)",
+     "(a) Express $\\hat H$ through raising and lowering operators $(\\hat a_x^\\dagger,\\hat a_x,\\hat a_y^\\dagger,\\hat a_y)$. (No calculation is required; the solution can be written down directly.) [2 points]",
+     "(b) Give the six lowest energy eigenstates in the Fock basis $|n\\rangle_x|m\\rangle_y$. Is there a degeneracy? [3 points]",
+     "In the following we restrict ourselves to a perturbed harmonic oscillator in one dimension. To zeroth order it is described by $\\hat H_0=\\frac{\\hat P^2}{2m}+\\frac12m\\omega^2\\hat X^2$, and it is perturbed by the cubic potential $\\hat H_1=\\lambda\\sqrt{\\frac{m^3\\omega^5}\\hbar}\\,\\hat X^3$, where $\\lambda$ is a real dimensionless parameter with modulus much smaller than 1.",
+     "(c) Show that the first-order energy correction $E_n^{(1)}$ vanishes. [4 points]",
+     "(d) Express the perturbation $\\hat H_1$ through raising and lowering operators $(\\hat a^\\dagger,\\hat a)$. Show that $\\hat H_1=\\lambda\\frac{\\hbar\\omega}{\\sqrt8}\\big(\\hat a^{\\dagger3}+\\hat a^3+3\\hat N\\hat a^\\dagger+3(\\hat N+1)\\hat a\\big)$, where $\\hat N=\\hat a^\\dagger\\hat a$ is the occupation number operator. [10 points]",
+     "(e) Calculate the matrix elements $\\langle m|\\hat H_1|n\\rangle$, where $|m\\rangle,|n\\rangle$ are eigenstates of $\\hat H_0$. [6 points] (f) Give the eigenstate $|\\tilde n\\rangle$ of the perturbed system to first order. [5 points]"
+    ],
+    "finalAnswers": [
+     {
+      "id": "deg",
+      "prompt": "(b) Degeneracy of the level $E=3\\hbar\\omega$.",
+      "answer": "3",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "m30",
+      "prompt": "(e) $\\langle3|\\hat H_1|0\\rangle$ in units of $\\lambda\\frac{\\hbar\\omega}{\\sqrt8}$.",
+      "answer": "sqrt(6)",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "m21",
+      "prompt": "(e) $\\langle2|\\hat H_1|1\\rangle$ in units of $\\lambda\\frac{\\hbar\\omega}{\\sqrt8}$.",
+      "answer": "6*sqrt(2)",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "c3",
+      "prompt": "(f) Coefficient of $|3\\rangle$ in the perturbed ground state in units of $\\frac\\lambda{\\sqrt8}$ (with sign).",
+      "answer": "-sqrt(2/3)",
+      "vars": {},
+      "tol": 0.01
+     }
+    ],
+    "keyPoints": [
+     "(a) $\\hat H=\\hbar\\omega(\\hat a_x^\\dagger\\hat a_x+\\hat a_y^\\dagger\\hat a_y+1)$",
+     "(b) $|00\\rangle$; $|10\\rangle,|01\\rangle$; $|20\\rangle,|11\\rangle,|02\\rangle$ with $E=\\hbar\\omega,2\\hbar\\omega,3\\hbar\\omega$, degeneracies 1, 2, 3",
+     "(c) $\\hat X^3$ is odd under $x\\to-x$ while $|\\psi_n|^2$ is even; or: an odd number of ladder operators never returns to $|n\\rangle$",
+     "(d) $\\hat X=\\sqrt{\\hbar/2m\\omega}(\\hat a+\\hat a^\\dagger)$, keep the order of the factors, move $\\hat N$ to the left with $\\hat a\\hat N=(\\hat N+1)\\hat a$, $\\hat a^\\dagger\\hat N=(\\hat N-1)\\hat a^\\dagger$",
+     "(e) Non-zero only for $m=n\\pm3$: $\\sqrt{(n+1)(n+2)(n+3)}$, $\\sqrt{n(n-1)(n-2)}$ and $m=n\\pm1$: $3(n+1)^{3/2}$, $3n^{3/2}$, times $\\lambda\\hbar\\omega/\\sqrt8$",
+     "(f) Divide by $E_n-E_m=-3\\hbar\\omega,3\\hbar\\omega,-\\hbar\\omega,\\hbar\\omega$ and sum"
+    ],
+    "sol": {
+     "topic": "pt-nondegenerate",
+     "intro": "",
+     "idea": "Write the perturbation with ladder operators and sort by the step in $n$. Then every matrix element, the vanishing energy shift and the first-order state can be read off.",
+     "parts": [
+      {
+       "id": "a",
+       "pts": 2,
+       "q": "Express $\\hat H=\\frac{\\hat P_x^2+\\hat P_y^2}{2m}+\\frac m2\\omega^2(\\hat X^2+\\hat Y^2)$ through $\\hat a_x^\\dagger,\\hat a_x,\\hat a_y^\\dagger,\\hat a_y$.",
+       "plan": "Two independent one-dimensional oscillators: write the known result twice and add.",
+       "hints": [
+        "Does $\\hat H$ contain any term that mixes $x$ and $y$?",
+        "Each direction gives $\\hbar\\omega(\\hat a^\\dagger\\hat a+\\frac12)$."
+       ],
+       "solution": "<p>The Hamiltonian is a sum $\\hat H=\\hat H_x+\\hat H_y$ of two one-dimensional oscillators with the same $\\omega$. For one direction define $\\hat a_x=\\sqrt{\\frac{m\\omega}{2\\hbar}}\\hat X+\\frac i{\\sqrt{2m\\hbar\\omega}}\\hat P_x$. Then $\\hat H_x=\\hbar\\omega(\\hat a_x^\\dagger\\hat a_x+\\frac12)$ (script (6.18)), and the same for $y$. The sum is $$\\hat H=\\hbar\\omega\\big(\\hat a_x^\\dagger\\hat a_x+\\hat a_y^\\dagger\\hat a_y+1\\big).$$ The commutators are $[\\hat a_x,\\hat a_x^\\dagger]=[\\hat a_y,\\hat a_y^\\dagger]=1$. All commutators between $x$ and $y$ operators vanish.</p>",
+       "why": "<p>The zero-point energy is $\\frac12\\hbar\\omega$ per direction. In three dimensions it would be $\\frac32\\hbar\\omega$.</p>",
+       "lost": "Writing $+\\frac12$ instead of $+1$.",
+       "check": "The ground state energy must be $2\\cdot\\frac12\\hbar\\omega=\\hbar\\omega$.",
+       "fa": []
+      },
+      {
+       "id": "b",
+       "pts": 3,
+       "q": "Give the six lowest energy eigenstates of the 2D oscillator in the Fock basis $|n\\rangle_x|m\\rangle_y$. Is there a degeneracy?",
+       "plan": "The energy depends only on $n+m$. Count the pairs for $n+m=0,1,2$.",
+       "hints": [
+        "What is the energy of $|n\\rangle_x|m\\rangle_y$?",
+        "How many pairs $(n,m)$ of non-negative integers have the sum $N$?"
+       ],
+       "solution": "<p>$\\hat a_x^\\dagger\\hat a_x$ and $\\hat a_y^\\dagger\\hat a_y$ have the eigenvalues $n$ and $m$, so $$\\hat H|n\\rangle_x|m\\rangle_y=\\hbar\\omega(n+m+1)|n\\rangle_x|m\\rangle_y .$$</p><table><tr><th>Energy</th><th>States</th><th>Degeneracy</th></tr><tr><td>$\\hbar\\omega$</td><td>$|0\\rangle_x|0\\rangle_y$</td><td>1</td></tr><tr><td>$2\\hbar\\omega$</td><td>$|1\\rangle_x|0\\rangle_y$, $|0\\rangle_x|1\\rangle_y$</td><td>2</td></tr> <tr><td>$3\\hbar\\omega$</td><td>$|2\\rangle_x|0\\rangle_y$, $|1\\rangle_x|1\\rangle_y$, $|0\\rangle_x|2\\rangle_y$</td><td>3</td></tr></table><p>These are $1+2+3=6$ states. Yes, there is a degeneracy: the second level is two-fold and the third level is three-fold degenerate. In general the level $N=n+m$ has the $N+1$ states $n=0,1,\\dots,N$, $m=N-n$.</p>",
+       "why": "<p>The degeneracy comes from the symmetry between the directions. It matters for perturbation theory: for levels 2 and 3 you need the degenerate version (HS23 Q4 (f)).</p>",
+       "lost": "Forgetting $|1\\rangle_x|1\\rangle_y$. The official table prints $|1\\rangle_x|0\\rangle_y$ twice, one of them should be $|0\\rangle_x|1\\rangle_y$.",
+       "check": "The next level has four states, so \"six lowest\" fits exactly to three complete levels.",
+       "fa": [
+        "deg"
+       ]
+      },
+      {
+       "id": "c",
+       "pts": 4,
+       "q": "$\\hat H_0=\\frac{\\hat P^2}{2m}+\\frac12m\\omega^2\\hat X^2$ is perturbed by $\\hat H_1=\\lambda\\sqrt{\\frac{m^3\\omega^5}\\hbar}\\hat X^3$. Show that the first-order energy correction $E_n^{(1)}$ vanishes.",
+       "plan": "The levels are non-degenerate, so $E_n^{(1)}=\\langle n|\\hat H_1|n\\rangle$. The integrand is odd.",
+       "hints": [
+        "Which formula gives $E^{(1)}_n$ for a non-degenerate level?",
+        "What is the parity of $|\\psi_n(x)|^2$, and what is the parity of $x^3$?"
+       ],
+       "solution": "<p>The one-dimensional oscillator has non-degenerate levels, so $E_n^{(1)}=\\langle n|\\hat H_1|n\\rangle$ (script p. 116). In position space $$E_n^{(1)}=\\lambda\\sqrt{\\frac{m^3\\omega^5}\\hbar}\\int_{-\\infty}^\\infty x^3|\\psi_n(x)|^2dx .$$ The eigenfunctions have definite parity, $\\psi_n(-x)=(-1)^n\\psi_n(x)$, because $H_n$ contains only even or only odd powers. So $|\\psi_n(-x)|^2=|\\psi_n(x)|^2$ is even, $x^3$ is odd, and the integrand is odd. The integral over a symmetric interval is zero: the contributions of $x$ and $-x$ cancel. It converges because $\\psi_n$ contains a Gaussian. So $E^{(1)}_n=0$ for all $n$.</p><p><b>Second argument.</b> $\\hat X^3\\propto(\\hat a+\\hat a^\\dagger)^3$ is a sum of products of three ladder operators. Each of them changes $n$ by $\\pm1$. Three steps of $\\pm1$ can give $\\pm1$ or $\\pm3$, but never 0. So $\\hat X^3|n\\rangle$ has no component along $|n\\rangle$.</p>",
+       "why": "<p>This is a selection rule from parity. Any odd perturbation of an even Hamiltonian has no first-order energy shift in a non-degenerate level. The first effect on the energy is of order $\\lambda^2$, while the state changes already in order $\\lambda$.</p>",
+       "lost": "Saying only \"$\\hat X^3$ is odd\". You must also say that $|\\psi_n|^2$ is even.",
+       "check": "$n=0$: $\\int x^3e^{-m\\omega x^2/\\hbar}dx=0$.",
+       "fa": []
+      },
+      {
+       "id": "d",
+       "pts": 10,
+       "q": "Show that $\\hat H_1=\\lambda\\sqrt{\\frac{m^3\\omega^5}\\hbar}\\hat X^3=\\lambda\\frac{\\hbar\\omega}{\\sqrt8}\\big(\\hat a^{\\dagger3}+\\hat a^3+3\\hat N\\hat a^\\dagger+3(\\hat N+1)\\hat a\\big)$ with $\\hat N=\\hat a^\\dagger\\hat a$.",
+       "plan": "Insert $\\hat X\\propto\\hat a+\\hat a^\\dagger$, expand the cube into eight ordered products, and bring each product into the form \"function of $\\hat N$ times one ladder operator\".",
+       "hints": [
+        "$\\hat a$ and $\\hat a^\\dagger$ do not commute. How many different products does $(\\hat a+\\hat a^\\dagger)^3$ contain?",
+        "Sort the eight products by the number of daggers: 3, 2, 1, 0.",
+        "Use $\\hat a\\hat a^\\dagger=\\hat N+1$, $\\hat a^\\dagger\\hat N=(\\hat N-1)\\hat a^\\dagger$ and $\\hat a\\hat N=(\\hat N+1)\\hat a$."
+       ],
+       "solution": "<p><b>Prefactor.</b> $\\hat X=\\sqrt{\\frac\\hbar{2m\\omega}}(\\hat a+\\hat a^\\dagger)$, so $\\hat X^3=\\sqrt{\\frac{\\hbar^3}{8m^3\\omega^3}}(\\hat a+\\hat a^\\dagger)^3$. Together with the prefactor of $\\hat H_1$: $$\\sqrt{\\frac{m^3\\omega^5}\\hbar\\cdot\\frac{\\hbar^3}{8m^3\\omega^3}}=\\sqrt{\\frac{\\hbar^2\\omega^2}8}=\\frac{\\hbar\\omega}{\\sqrt8}.$$</p><p><b>Expand, keeping the order.</b> $$\\begin{aligned}(\\hat a+\\hat a^\\dagger)^3=\\;&\\hat a^{\\dagger3}+\\hat a^3\\\\&+\\hat a^\\dagger\\hat a^\\dagger\\hat a+\\hat a^\\dagger\\hat a\\hat a^\\dagger+\\hat a\\hat a^\\dagger\\hat a^\\dagger\\\\&+\\hat a\\hat a\\hat a^\\dagger+\\hat a\\hat a^\\dagger\\hat a+\\hat a^\\dagger\\hat a\\hat a .\\end{aligned}$$</p><p><b>Tools.</b> $[\\hat a,\\hat a^\\dagger]=1$ gives $\\hat a\\hat a^\\dagger=\\hat N+1$. From $[\\hat N,\\hat a^\\dagger]=\\hat a^\\dagger$ follows $\\hat a^\\dagger\\hat N=(\\hat N-1)\\hat a^\\dagger$. From $[\\hat N,\\hat a]=-\\hat a$ follows $\\hat a\\hat N=(\\hat N+1)\\hat a$.</p><p><b>Terms with two daggers.</b> $$\\begin{aligned}\\hat a^\\dagger(\\hat a^\\dagger\\hat a)&=\\hat a^\\dagger\\hat N=(\\hat N-1)\\hat a^\\dagger,\\\\(\\hat a^\\dagger\\hat a)\\hat a^\\dagger&=\\hat N\\hat a^\\dagger,\\\\(\\hat a\\hat a^\\dagger)\\hat a^\\dagger&=(\\hat N+1)\\hat a^\\dagger .\\end{aligned}$$ The sum is $3\\hat N\\hat a^\\dagger$.</p><p><b>Terms with one dagger.</b> $$\\begin{aligned}\\hat a(\\hat a\\hat a^\\dagger)&=\\hat a(\\hat N+1)=(\\hat N+2)\\hat a,\\\\(\\hat a\\hat a^\\dagger)\\hat a&=(\\hat N+1)\\hat a,\\\\(\\hat a^\\dagger\\hat a)\\hat a&=\\hat N\\hat a .\\end{aligned}$$ In the first line $\\hat a\\hat N=(\\hat N+1)\\hat a$ and then one more $\\hat a$ was added. The sum is $(3\\hat N+3)\\hat a=3(\\hat N+1)\\hat a$.</p><p><b>Result.</b> $$\\hat H_1=\\frac{\\lambda\\hbar\\omega}{\\sqrt8}\\big(\\hat a^{\\dagger3}+\\hat a^3+3\\hat N\\hat a^\\dagger+3(\\hat N+1)\\hat a\\big).$$</p>",
+       "why": "<p>With $\\hat N$ on the left, each term has a fixed step: $+3,-3,+1,-1$. So you can read off selection rules at once. The same sorting works for $\\hat X^2$, $\\hat X^4$ (sheet 14 Q1) and $\\hat P^4$ (FS19 Q4).</p>",
+       "lost": "Using the binomial formula $a^3+3a^2a^\\dagger+\\dots$, which is only valid for commuting quantities. Second slip: a sign error when moving $\\hat N$ through $\\hat a$.",
+       "check": "Apply both sides to $|0\\rangle$. Directly: $(\\hat a+\\hat a^\\dagger)|0\\rangle=|1\\rangle$, then $|0\\rangle+\\sqrt2|2\\rangle$, then $3|1\\rangle+\\sqrt6|3\\rangle$. Formula: $\\hat a^{\\dagger3}|0\\rangle=\\sqrt6|3\\rangle$, $3\\hat N\\hat a^\\dagger|0\\rangle=3|1\\rangle$.",
+       "fa": []
+      },
+      {
+       "id": "e",
+       "pts": 6,
+       "q": "Calculate $\\langle m|\\hat H_1|n\\rangle$ for eigenstates $|m\\rangle,|n\\rangle$ of $\\hat H_0$, with $\\hat H_1=\\lambda\\frac{\\hbar\\omega}{\\sqrt8}\\big(\\hat a^{\\dagger3}+\\hat a^3+3\\hat N\\hat a^\\dagger+3(\\hat N+1)\\hat a\\big)$.",
+       "plan": "Let each of the four terms act on $|n\\rangle$, then multiply with $\\langle m|$ and use orthonormality.",
+       "hints": [
+        "To which state does each of the four terms lead?",
+        "$\\hat a|n\\rangle=\\sqrt n|n-1\\rangle$, $\\hat a^\\dagger|n\\rangle=\\sqrt{n+1}|n+1\\rangle$. $\\hat N$ acts last and reads the new occupation number."
+       ],
+       "solution": "<p>Act on $|n\\rangle$, from right to left: $$\\begin{aligned}\\hat a^{\\dagger3}|n\\rangle&=\\sqrt{(n+1)(n+2)(n+3)}\\,|n+3\\rangle,\\\\\\hat a^3|n\\rangle&=\\sqrt{n(n-1)(n-2)}\\,|n-3\\rangle .\\end{aligned}$$ For the third term first $\\hat a^\\dagger|n\\rangle=\\sqrt{n+1}|n+1\\rangle$, then $\\hat N$ gives the factor $n+1$: $$3\\hat N\\hat a^\\dagger|n\\rangle=3(n+1)^{3/2}|n+1\\rangle .$$ For the fourth term $\\hat a|n\\rangle=\\sqrt n|n-1\\rangle$, and $\\hat N+1$ gives $(n-1)+1=n$: $$3(\\hat N+1)\\hat a|n\\rangle=3n^{3/2}|n-1\\rangle .$$ Multiply with $\\langle m|$ and use $\\langle m|k\\rangle=\\delta_{mk}$: $$\\begin{aligned}\\langle m|\\hat H_1|n\\rangle=\\frac{\\lambda\\hbar\\omega}{\\sqrt8}\\Big[&\\sqrt{n(n-1)(n-2)}\\,\\delta_{m,n-3}\\\\&+\\sqrt{(n+1)(n+2)(n+3)}\\,\\delta_{m,n+3}\\\\&+3(n+1)^{3/2}\\,\\delta_{m,n+1}\\\\&+3n^{3/2}\\,\\delta_{m,n-1}\\Big].\\end{aligned}$$ For $n\\lt3$ the first root vanishes by itself, so no separate case is needed.</p>",
+       "why": "<p>There is no $\\delta_{m,n}$ term. This is part (c) again. In the matrix picture $\\hat H_1$ has entries only on the first and third side diagonals.</p>",
+       "lost": "Letting $\\hat N$ act on the old state: $\\hat N\\hat a^\\dagger|n\\rangle$ gives the factor $n+1$, not $n$.",
+       "check": "The matrix must be symmetric (real and Hermitian): $\\langle n+1|\\hat H_1|n\\rangle$ has $3(n+1)^{3/2}$. The element $\\langle n|\\hat H_1|n+1\\rangle$ comes from the last term with $n\\to n+1$ and is the same.",
+       "fa": [
+        "m30",
+        "m21"
+       ]
+      },
+      {
+       "id": "f",
+       "pts": 5,
+       "q": "Give the eigenstate $|\\tilde n\\rangle$ of $\\hat H_0+\\hat H_1$ to first order in $\\lambda$.",
+       "plan": "First-order formula: sum over all other states, matrix element divided by $E_n-E_m$. Only four terms survive.",
+       "hints": [
+        "Write down $|\\tilde n\\rangle=|n\\rangle+\\sum_{m\\ne n}\\dots$ Which energy comes first in the denominator?",
+        "$E_n-E_m=\\hbar\\omega(n-m)$. Evaluate it for $m=n\\pm1,n\\pm3$."
+       ],
+       "solution": "<p>First-order perturbation theory (script p. 116), with the factor $\\lambda$ already contained in $\\hat H_1$: $$|\\tilde n\\rangle=|n\\rangle+\\sum_{m\\ne n}\\frac{\\langle m|\\hat H_1|n\\rangle}{E_n-E_m}|m\\rangle,\\quad E_n-E_m=\\hbar\\omega(n-m).$$ The sum runs over $m$, $n$ is fixed. By (e) only four values of $m$ contribute, with the denominators</p><ul><li>$m=n-3$: $+3\\hbar\\omega$</li><li>$m=n+3$: $-3\\hbar\\omega$</li><li>$m=n+1$: $-\\hbar\\omega$</li><li>$m=n-1$: $+\\hbar\\omega$</li></ul><p>Insert the matrix elements. The factor $\\hbar\\omega$ cancels: $$\\begin{aligned}|\\tilde n\\rangle=|n\\rangle+\\frac\\lambda{\\sqrt8}\\Big[&\\tfrac13\\sqrt{n(n-1)(n-2)}\\,|n-3\\rangle\\\\&-\\tfrac13\\sqrt{(n+1)(n+2)(n+3)}\\,|n+3\\rangle\\\\&-3(n+1)^{3/2}\\,|n+1\\rangle\\\\&+3n^{3/2}\\,|n-1\\rangle\\Big].\\end{aligned}$$ The state is normalised up to terms of order $\\lambda^2$, because the correction is orthogonal to $|n\\rangle$.</p><p><b>Example.</b> $|\\tilde0\\rangle=|0\\rangle-\\frac\\lambda{\\sqrt8}\\big(3|1\\rangle+\\frac{\\sqrt6}3|3\\rangle\\big)$.</p>",
+       "why": "<p>The admixture of odd states to the even ground state shifts the particle to one side: $\\langle\\hat X\\rangle=-\\frac32\\lambda\\sqrt{\\frac\\hbar{m\\omega}}$. For $\\lambda\\gt0$ the term $x^3$ lowers the potential at negative $x$, so the sign is right.</p>",
+       "lost": "The sign of the denominator: $E_n-E_m$, not $E_m-E_n$. States above $|n\\rangle$ get a minus sign.",
+       "check": "$n=0$: the terms with $|n-1\\rangle$ and $|n-3\\rangle$ must vanish. They do, because of the factors $n$.",
+       "fa": [
+        "c3"
+       ]
+      }
+     ],
+     "read": [
+      "qm-ho-L2",
+      "qm-pf-L1",
+      "qm-ho-L4"
+     ],
+     "script": "§6.1.2, pp. 61-63; §11.1, pp. 114-118",
+     "twins": [
+      "qm-va-fs24q4",
+      "qm-ho-b1",
+      "qm-sheet-s14q1",
+      "qm-pf-b1"
+     ],
+     "note": "The exam prints the prefactor with $w^5$; it is $\\omega^5$."
+    }
+   }
+  },
+  {
+   "room": "formalism-and-uncertainty",
+   "enc": {
+    "type": "boss",
+    "xp": 120,
+    "id": "qm-ex-hs23q1",
+    "title": "Postulates and the Heisenberg picture (HS23 Q1)",
+    "source": {
+     "file": "materials/quantum-mechanics/old-exams/HS23.pdf",
+     "where": "Aufgabe 1 [Grundlagen der Quantenmechanik, 24 Punkte] (German original; statement translated); solution: solutions/Quantenmechanik I HS23 (Solution).pdf"
+    },
+    "paper": "HS23",
+    "q": 1,
+    "points": 24,
+    "minutes": 36,
+    "instructions": "Solve on paper under the timer, then hand in.",
+    "statement": [
+     "(a) Which of the following statements about the postulates of quantum mechanics are true (T) or false (F)? No reasons are required. [4 points] Statement 1: A quantum mechanical system is defined by a $C^*$-algebra $\\mathcal A$. Statement 2: There exist $F\\in\\mathrm{Herm}(\\mathcal A)$ and a state $\\rho$ with $\\rho(F^2)\\lt[\\rho(F)]^2$. Statement 3: For a given $C^*$-algebra $\\mathcal A$ and a state $\\rho$ there are a Hilbert space $\\mathcal H$, a representation $\\pi$ of $\\mathcal A$ on $\\mathcal H$ and a vector $\\xi\\in\\mathcal H$ such that $\\rho(F)=\\langle\\xi,\\pi(F)\\xi\\rangle$ for all $F\\in\\mathrm{Herm}(\\mathcal A)$. Statement 4: The Lie algebra of a particle in one dimension is generated by two elements $Q$ and $P$ that satisfy $\\{Q,P\\}=1$, $\\{Q,Q\\}=0$ and $\\{P,P\\}=0$.",
+     "(b) In the lecture it was shown that a Hermitian operator completely characterises mathematically both an observable and a reversible action. Explain in at most three sentences why both measurements and reversible actions can be described by the same mathematical object. [5 points]",
+     "(c) Consider a free particle of mass $m$ in one dimension with the Hilbert space $\\mathcal H=L^2(\\mathbb R)$ and a Hamiltonian $\\hat H\\in\\mathrm{Herm}(\\mathcal H)$ that is time-independent in the Schrödinger picture. For a given Hermitian operator $\\hat O(t)$ at time $t$ in the Schrödinger picture, $\\hat O_H(t)$ denotes the corresponding operator in the Heisenberg picture. [15 points] (i) Show that $\\hat H_H(t)=\\hat H$ for all $t\\in\\mathbb R$.",
+     "(ii) If $\\hat O(t)$ is time-independent, the Heisenberg equation of motion is $\\frac d{dt}\\hat O_H(t)=\\frac1{i\\hbar}[\\hat O_H(t),\\hat H]$. Now derive the equation of motion of $\\hat O_H(t)$ for the case that $\\hat O(t)$ depends on time.",
+     "(iii) Determine $\\hat O_H(t)$ for $\\hat O(t)=\\hat X-t\\frac{\\hat P}m$ and $\\hat H=\\frac{\\hat P^2}{2m}$, where $\\hat X$ and $\\hat P$ are the position and the momentum operator of the particle."
+    ],
+    "finalAnswers": [
+     {
+      "id": "tf",
+      "prompt": "(a) Your four answers as one number, 1 = true and 2 = false, in the order of the statements (for example TTFF would be 1122).",
+      "answer": "1211",
+      "vars": {},
+      "tol": 1e-05
+     },
+     {
+      "id": "meanO",
+      "prompt": "(c)(iii) At $t=0$ the state has $\\langle\\hat X\\rangle=2\\ell$ and $\\langle\\hat P\\rangle=5\\frac{m\\ell}\\tau$. Give $\\langle\\hat O_H(t)\\rangle/\\ell$ at $t=7\\tau$.",
+      "answer": "2",
+      "vars": {},
+      "tol": 0.01
+     }
+    ],
+    "keyPoints": [
+     "(a) T, F, T, T",
+     "(b) $\\hat O=\\sum_oo\\,\\hat\\Pi_o$ generates $e^{-is\\hat O}$; a measurement is itself a reversible interaction $e^{-ig\\hat O\\otimes\\hat P/\\hbar}$ that moves a pointer by an amount proportional to $o$",
+     "(c)(i) $\\hat H$ commutes with $\\hat U(t)=e^{-i\\hat Ht/\\hbar}$",
+     "(c)(ii) $\\frac d{dt}\\hat O_H=\\frac1{i\\hbar}[\\hat O_H,\\hat H]+\\hat U^\\dagger\\frac{d\\hat O}{dt}\\hat U$",
+     "(c)(iii) The two terms $\\frac{\\hat P}m$ and $-\\frac{\\hat P}m$ cancel, so $\\hat O_H(t)=\\hat O_H(0)=\\hat X$"
+    ],
+    "sol": {
+     "topic": "heisenberg-picture",
+     "intro": "",
+     "idea": "The calculation part is one product rule: in $\\hat U^\\dagger\\hat O(t)\\hat U$ all three factors depend on time. The outer two give the commutator with $\\hat H$, the middle one gives the explicit derivative.",
+     "parts": [
+      {
+       "id": "a",
+       "pts": 4,
+       "q": "True or false? (1) A quantum mechanical system is defined by a $C^*$-algebra $\\mathcal A$. (2) There exist $F\\in\\mathrm{Herm}(\\mathcal A)$ and a state $\\rho$ with $\\rho(F^2)\\lt[\\rho(F)]^2$. (3) For given $\\mathcal A$ and $\\rho$ there are a Hilbert space $\\mathcal H$, a representation $\\pi$ and a vector $\\xi$ with $\\rho(F)=\\langle\\xi,\\pi(F)\\xi\\rangle$ for all $F\\in\\mathrm{Herm}(\\mathcal A)$. (4) The Lie algebra of a particle in one dimension is generated by $Q,P$ with $\\{Q,P\\}=1$, $\\{Q,Q\\}=\\{P,P\\}=0$.",
+       "plan": "Translate the symbols: $\\mathcal A$ is the set of observables, $\\rho(F)$ is the expectation value of $F$. Then check each statement.",
+       "hints": [
+        "Read $\\rho(F)$ as $\\langle F\\rangle$. What do you know about $\\langle F^2\\rangle-\\langle F\\rangle^2$?",
+        "Statement 3: can every expectation value be written as $\\langle\\xi|F|\\xi\\rangle$ in a large enough Hilbert space? Think of a mixed state."
+       ],
+       "solution": "<p>A $C^*$-algebra is here the set of operators of a system, with sums, products and the adjoint. A state $\\rho$ assigns to each observable its expectation value. It is linear, $\\rho(\\mathbb 1)=1$, and $\\rho(A^\\dagger A)\\ge0$.</p><p><b>(1) True.</b> In that lecture this is the postulate: the system is given by its algebra of observables.</p><p><b>(2) False.</b> Let $c=\\rho(F)$, a real number, and $D=F-c\\mathbb 1$, which is Hermitian. Positivity gives $0\\le\\rho(D^2)=\\rho(F^2)-2c\\,\\rho(F)+c^2=\\rho(F^2)-\\rho(F)^2$. So $\\rho(F^2)\\ge\\rho(F)^2$ always. This is the statement that a variance is not negative.</p><p><b>(3) True.</b> This is the Gelfand-Naimark-Segal construction. It builds the Hilbert space from $\\mathcal A$ with the scalar product $\\langle A,B\\rangle=\\rho(A^\\dagger B)$. The vector $\\xi$ is the one that belongs to $\\mathbb 1$, so $\\langle\\xi,\\pi(F)\\xi\\rangle=\\rho(\\mathbb 1\\,F\\,\\mathbb 1)=\\rho(F)$. Mixed states are included: they become vectors in a larger space.</p><p><b>(4) True.</b> $\\{\\cdot,\\cdot\\}$ is the Lie bracket (the Poisson bracket in classical mechanics). In quantum mechanics it becomes $\\{A,B\\}\\to\\frac1{i\\hbar}[A,B]$, and the relation becomes $[\\hat Q,\\hat P]=i\\hbar$.</p><p>Answer: T, F, T, T.</p>",
+       "why": "<p>Statements 1 and 3 belong to the algebraic language of the Renner lecture and are not in the QM25 script. Statement 2 (variance, script (5.18)) and statement 4 (script (11.86)) are also part of your course.</p>",
+       "lost": "Reading $\\{Q,P\\}$ as an anticommutator. Then statement 4 would look false.",
+       "check": "Statement 2 for an eigenstate: $\\langle F^2\\rangle=\\langle F\\rangle^2$. Equality is possible, \"smaller\" is not.",
+       "fa": [
+        "tf"
+       ]
+      },
+      {
+       "id": "b",
+       "pts": 5,
+       "q": "A Hermitian operator characterises both an observable and a reversible action. Explain in at most three sentences why measurements and reversible actions can be described by the same mathematical object.",
+       "plan": "Say what the operator does in each role, then connect them: a measurement is a reversible interaction with a pointer.",
+       "hints": [
+        "What does a pointer do during a measurement of $\\hat O$?",
+        "Consider the action generated by $\\hat O\\otimes\\hat P$, where $\\hat P$ is the momentum operator of the pointer."
+       ],
+       "solution": "<p><b>A possible answer in three sentences.</b> A Hermitian operator $\\hat O=\\sum_oo\\,\\hat\\Pi_o$ generates the reversible actions $e^{-is\\hat O}$ with real $s$, and its eigenvalues and projectors describe the measurement of an observable. A measurement is itself an interaction between the system and an apparatus, and this interaction is a reversible action on both together, generated by $\\hat O\\otimes\\hat P$ with the momentum operator $\\hat P$ of the pointer. It shifts the pointer by an amount proportional to the value of $\\hat O$, so the same operator that generates an action on the system also fixes which quantity the pointer shows.</p><p><b>Why the pointer moves.</b> Let the interaction be $\\hat W=e^{-\\frac i\\hbar g\\,\\hat O\\otimes\\hat P}$ with a real strength $g$. Start with an eigenstate $|o\\rangle$ of the system and a pointer wave function $\\chi(y)$. On $|o\\rangle$ the operator $\\hat O$ is the number $o$, and $e^{-igo\\hat P/\\hbar}$ is the translation by $go$: $$\\hat W\\,|o\\rangle\\,\\chi(y)=|o\\rangle\\,\\chi(y-go).$$ For a superposition linearity gives $$\\hat W\\sum_oc_o|o\\rangle\\chi(y)=\\sum_oc_o|o\\rangle\\,\\chi(y-go).$$ The pointer position is now correlated with $o$. Reading it gives $o$ with the probability $|c_o|^2$.</p>",
+       "why": "<p>In your script the two roles appear as postulate (iii') and as unitary symmetry with a generator: $\\hat H$ is the energy and generates time evolution, $\\hat P$ is the momentum and generates translations, $\\hat L_z$ generates rotations.</p>",
+       "lost": "Only stating that both are Hermitian. The question asks for the reason, which is the interaction with the apparatus.",
+       "check": "Examples: $\\hat H$, $\\hat P$ and $\\hat J_z$ each play both roles.",
+       "fa": []
+      },
+      {
+       "id": "c-i",
+       "pts": 4,
+       "q": "$\\hat H$ is time-independent in the Schrödinger picture. Show that $\\hat H_H(t)=\\hat H$ for all $t$.",
+       "plan": "Write the definition of the Heisenberg operator and use that $\\hat H$ commutes with every function of $\\hat H$.",
+       "hints": [
+        "What is the evolution operator for a time-independent $\\hat H$?",
+        "Does $\\hat H$ commute with $e^{-i\\hat Ht/\\hbar}$? Look at the power series."
+       ],
+       "solution": "<p>For a time-independent Hamiltonian the evolution operator is $\\hat U(t)=e^{-i\\hat Ht/\\hbar}$. The Heisenberg operator of $\\hat O$ is defined as $\\hat O_H(t)=\\hat U^\\dagger(t)\\,\\hat O\\,\\hat U(t)$.</p><p>The exponential is a power series in $\\hat H$: $\\hat U(t)=\\sum_n\\frac1{n!}\\big(\\frac{-it}\\hbar\\big)^n\\hat H^n$. Each power $\\hat H^n$ commutes with $\\hat H$, so $\\hat H\\hat U(t)=\\hat U(t)\\hat H$. Therefore $$\\hat H_H(t)=\\hat U^\\dagger\\hat H\\hat U=\\hat U^\\dagger\\hat U\\hat H=\\hat H .$$ In the last step we used that $\\hat U$ is unitary, $\\hat U^\\dagger\\hat U=\\mathbb 1$.</p>",
+       "why": "<p>This is energy conservation: the energy operator does not move. The same argument shows that every operator that commutes with $\\hat H$ and does not depend on time explicitly is constant in the Heisenberg picture.</p>",
+       "lost": "Using $\\hat U=e^{-i\\hat Ht/\\hbar}$ without saying that $\\hat H$ must be time-independent.",
+       "check": "At $t=0$, $\\hat U=\\mathbb 1$ and both pictures agree.",
+       "fa": []
+      },
+      {
+       "id": "c-ii",
+       "pts": 6,
+       "q": "For a time-independent $\\hat O$ the Heisenberg equation is $\\frac d{dt}\\hat O_H=\\frac1{i\\hbar}[\\hat O_H,\\hat H]$. Derive the equation of motion for a time-dependent Schrödinger operator $\\hat O(t)$.",
+       "plan": "Differentiate $\\hat U^\\dagger\\hat O(t)\\hat U$ with the product rule. Three factors depend on time, so there are three terms.",
+       "hints": [
+        "Which of the three factors in $\\hat U^\\dagger\\hat O(t)\\hat U$ depend on time?",
+        "$\\frac{d\\hat U}{dt}=\\frac1{i\\hbar}\\hat H\\hat U$. Take the adjoint for $\\hat U^\\dagger$.",
+        "Two terms combine to $\\frac1{i\\hbar}\\hat U^\\dagger[\\hat O,\\hat H]\\hat U$."
+       ],
+       "solution": "<p><b>Derivatives of $\\hat U$.</b> From $\\hat U=e^{-i\\hat Ht/\\hbar}$ we get $\\frac{d\\hat U}{dt}=-\\frac i\\hbar\\hat H\\hat U=\\frac1{i\\hbar}\\hat H\\hat U$. The adjoint is $\\frac{d\\hat U^\\dagger}{dt}=-\\frac1{i\\hbar}\\hat U^\\dagger\\hat H$, because $(\\hat H\\hat U)^\\dagger=\\hat U^\\dagger\\hat H$ and $i\\to-i$.</p><p><b>Product rule</b>, keeping the order of the operators: $$\\begin{aligned}\\frac d{dt}\\hat O_H&=\\frac{d\\hat U^\\dagger}{dt}\\hat O\\hat U+\\hat U^\\dagger\\frac{d\\hat O}{dt}\\hat U+\\hat U^\\dagger\\hat O\\frac{d\\hat U}{dt}\\\\&=-\\frac1{i\\hbar}\\hat U^\\dagger\\hat H\\hat O\\hat U+\\hat U^\\dagger\\frac{d\\hat O}{dt}\\hat U\\\\&\\quad+\\frac1{i\\hbar}\\hat U^\\dagger\\hat O\\hat H\\hat U .\\end{aligned}$$ The first and the last term together are $\\frac1{i\\hbar}\\hat U^\\dagger(\\hat O\\hat H-\\hat H\\hat O)\\hat U$: $$\\frac d{dt}\\hat O_H=\\hat U^\\dagger\\Big(\\frac1{i\\hbar}[\\hat O(t),\\hat H]+\\frac{d\\hat O}{dt}(t)\\Big)\\hat U .$$</p><p><b>With Heisenberg operators.</b> Insert $\\hat U\\hat U^\\dagger=\\mathbb 1$ between the factors: $\\hat U^\\dagger\\hat O\\hat H\\hat U=(\\hat U^\\dagger\\hat O\\hat U)(\\hat U^\\dagger\\hat H\\hat U)=\\hat O_H\\hat H$ by (i). So $$\\frac d{dt}\\hat O_H(t)=\\frac1{i\\hbar}[\\hat O_H(t),\\hat H]+\\Big(\\frac{d\\hat O}{dt}\\Big)_H .$$</p>",
+       "why": "<p>The commutator describes the motion of the system. The extra term describes the change that is written into the definition of the operator. The classical formula is $\\frac{dA}{dt}=\\{A,H\\}+\\partial_tA$ (script (11.82) and (11.85)).</p>",
+       "lost": "Writing $\\frac{d\\hat O}{dt}$ without $\\hat U^\\dagger\\dots\\hat U$. It is the Heisenberg version of the derivative.",
+       "check": "If $\\hat O$ is time-independent the last term vanishes and the given equation comes back.",
+       "fa": []
+      },
+      {
+       "id": "c-iii",
+       "pts": 5,
+       "q": "Determine $\\hat O_H(t)$ for $\\hat O(t)=\\hat X-t\\frac{\\hat P}m$ and $\\hat H=\\frac{\\hat P^2}{2m}$.",
+       "plan": "Insert into the equation of (ii). If the right-hand side is zero, the operator keeps its value at $t=0$.",
+       "hints": [
+        "Compute $\\frac1{i\\hbar}[\\hat O(t),\\hat H]$ and $\\frac{d\\hat O}{dt}$ separately.",
+        "$[\\hat X,\\hat P^2]=\\hat P[\\hat X,\\hat P]+[\\hat X,\\hat P]\\hat P=2i\\hbar\\hat P$."
+       ],
+       "solution": "<p><b>Commutator.</b> $\\hat P$ commutes with $\\hat P^2$, so only $\\hat X$ contributes. With $[A,BC]=B[A,C]+[A,B]C$ we get $[\\hat X,\\hat P^2]=2i\\hbar\\hat P$. Hence $$\\frac1{i\\hbar}[\\hat O(t),\\hat H]=\\frac1{2mi\\hbar}[\\hat X,\\hat P^2]=\\frac{\\hat P}m .$$</p><p><b>Explicit time dependence.</b> $\\frac d{dt}\\big(\\hat X-t\\frac{\\hat P}m\\big)=-\\frac{\\hat P}m$.</p><p><b>Sum.</b> By (ii) $$\\frac d{dt}\\hat O_H=\\hat U^\\dagger\\Big(\\frac{\\hat P}m-\\frac{\\hat P}m\\Big)\\hat U=0 .$$ So $\\hat O_H$ does not depend on time and equals its value at $t=0$, where $\\hat U(0)=\\mathbb 1$: $$\\hat O_H(t)=\\hat O_H(0)=\\hat O(0)=\\hat X .$$</p><p><b>Second way.</b> The free particle has $\\hat X_H(t)=\\hat X+\\frac{\\hat P}mt$ and $\\hat P_H(t)=\\hat P$. So $\\hat O_H(t)=\\hat X_H-\\frac tm\\hat P_H=\\hat X$.</p>",
+       "why": "<p>The operator says: take the present position and subtract velocity times time. This is the starting position, and it is a conserved quantity, although it does not commute with $\\hat H$. The explicit time dependence compensates the commutator. It is also the answer to FS24 Q1 (c)(i) for a free particle.</p>",
+       "lost": "Dropping the explicit derivative and concluding $\\hat O_H=\\hat X+\\dots$ grows in time.",
+       "check": "The mean value is $\\langle\\hat X\\rangle_0$ for all times, independent of $\\langle\\hat P\\rangle$.",
+       "fa": [
+        "meanO"
+       ]
+      }
+     ],
+     "read": [
+      "qm-fu-L4",
+      "qm-fu-L2"
+     ],
+     "script": "§4.5, pp. 46-48; §5.2, p. 55; §11.3.2, pp. 127-128",
+     "twins": [
+      "qm-ex-fs22q3",
+      "qm-fu-b2",
+      "qm-ho-b2",
+      "qm-ex-fs24q1",
+      "qm-ex-hs21q1"
+     ],
+     "ptsEstimated": true,
+     "note": "The points inside (c) are not printed (only 15 in total). Statements 1 and 3 of (a) and the axioms behind (b) belong to Prof. Renner's lecture and are not in the QM25 script."
+    }
+   }
+  },
+  {
+   "room": "wave-mechanics-basics",
+   "enc": {
+    "type": "boss",
+    "xp": 120,
+    "id": "qm-ex-hs23q2",
+    "title": "Box with a delta potential in the middle (HS23 Q2)",
+    "source": {
+     "file": "materials/quantum-mechanics/old-exams/HS23.pdf",
+     "where": "Aufgabe 2 [Wellenmechanik in 1D, 37 Punkte] (German original; statement translated); solution: solutions/Quantenmechanik I HS23 (Solution).pdf"
+    },
+    "paper": "HS23",
+    "q": 2,
+    "points": 37,
+    "minutes": 56,
+    "instructions": "Solve on paper under the timer, then hand in.",
+    "statement": [
+     "We consider a particle of mass $m$ in one dimension that is confined to the interval $[-a,a]$. The relevant Hilbert space is $L^2([-a,a])$ and the boundary conditions $\\psi(-a)=\\psi(a)=0$ hold. In addition the particle feels a potential $V(x)$ that depends on the position $x$.",
+     "(a) What are the Hamiltonian $\\hat H$ and the time-independent Schrödinger equation? [2 points]",
+     "(b) Let $|0\\rangle$ be the ground state and $|1\\rangle$ the first excited state, with energies $E_0$ and $E_1$. At $t=0$ the system is prepared in the state $|\\phi\\rangle=\\frac1{\\sqrt2}(|0\\rangle+|1\\rangle)$. For $t\\gt0$ the particle evolves according to the time-dependent Schrödinger equation. (i) What is the probability to find the particle in the state $|\\phi\\rangle$ at a given time $t$? Express the result through $E_0$ and $E_1$. (ii) At which time is the particle in the state $|\\phi\\rangle$ again for the first time? [5 points]",
+     "We now choose the potential $V(x)=V_0\\,\\delta(x)$, where $V_0$ is a constant. (c) Consider the reflection operator $\\hat P:L^2([-a,a])\\to L^2([-a,a])$ defined by $(\\hat P\\psi)(x)=\\psi(-x)$. Show that $\\hat P$ is Hermitian and that $[\\hat H,\\hat P]=0$. Why is this property important for the analysis of the system? [8 points]",
+     "(d) Let $\\psi$ be a solution of the time-independent Schrödinger equation. Show that $\\lim_{x\\to0^+}\\psi'(x)=\\lim_{x\\to0^-}\\psi'(x)+\\frac{2mV_0}{\\hbar^2}\\psi(0)$. [5 points] For the following parts we also assume that $\\psi$ is continuous, that is $\\lim_{x\\to0^+}\\psi(x)=\\lim_{x\\to0^-}\\psi(x)$.",
+     "(e) Use the results above to solve the time-independent Schrödinger equation. It is enough to determine the wave function up to normalisation and to derive an algebraic equation for the energy eigenvalues. Hint: consider the even and the odd solutions separately. [15 points]",
+     "(f) Show that for $V_0=0$ the energy eigenvalues have the form $E_n=c\\cdot n^2/a^2$, where $c$ is a constant. How large is $c$? [2 points]"
+    ],
+    "finalAnswers": [
+     {
+      "id": "Pt",
+      "prompt": "(b)(i) The probability at $t=\\frac{\\pi\\hbar}{3(E_1-E_0)}$.",
+      "answer": "3/4",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "T",
+      "prompt": "(b)(ii) $t\\,(E_1-E_0)/\\hbar$ at the first return.",
+      "answer": "2*pi",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "kcot",
+      "prompt": "(e) Value of $ka\\cot(ka)$ for the even states if $V_0=\\frac{\\hbar^2}{2ma}$ (with sign).",
+      "answer": "-1/2",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "c",
+      "prompt": "(f) $c$ in units of $\\frac{\\hbar^2}m$.",
+      "answer": "pi*pi/8",
+      "vars": {},
+      "tol": 0.01
+     }
+    ],
+    "keyPoints": [
+     "(a) $\\hat H=-\\frac{\\hbar^2}{2m}\\frac{d^2}{dx^2}+V(x)$, $\\hat H\\psi=E\\psi$",
+     "(b) $P(t)=\\cos^2\\frac{(E_1-E_0)t}{2\\hbar}$, first return at $t=\\frac{2\\pi\\hbar}{E_1-E_0}$",
+     "(c) Substitution $y=-x$; $V$ even and $\\frac{d^2}{dx^2}$ unchanged by $x\\to-x$; so there is a common eigenbasis and we can solve for even and odd functions separately",
+     "(d) Integrate the Schrödinger equation over $[-\\varepsilon,\\varepsilon]$",
+     "(e) Odd: $\\psi\\propto\\sin kx$, $k=\\frac{l\\pi}a$, $l\\ge1$. Even: $\\psi\\propto\\sin k(a-|x|)$, $ka\\cot ka=-\\frac{mV_0a}{\\hbar^2}$. $E=\\frac{\\hbar^2k^2}{2m}$",
+     "(f) $k=\\frac{n\\pi}{2a}$, $c=\\frac{\\pi^2\\hbar^2}{8m}$"
+    ],
+    "sol": {
+     "topic": "box-well-parity",
+     "intro": "<p>A particle of mass $m$ lives in the interval $[-a,a]$ with $\\psi(-a)=\\psi(a)=0$ and feels a potential $V(x)$.</p>",
+     "idea": "Parity splits the problem. Odd states vanish at the delta and do not feel it. Even states have a kink at 0, and the jump condition for $\\psi^{\\prime}$ gives the energy equation.",
+     "parts": [
+      {
+       "id": "a",
+       "pts": 2,
+       "q": "What are the Hamiltonian $\\hat H$ and the time-independent Schrödinger equation?",
+       "plan": "Kinetic plus potential energy, with $\\hat p=-i\\hbar\\frac d{dx}$.",
+       "hints": [
+        "Write $\\frac{\\hat p^2}{2m}+V$ in position space.",
+        "$\\hat p^2=-\\hbar^2\\frac{d^2}{dx^2}$."
+       ],
+       "solution": "<p>With $\\hat p=-i\\hbar\\frac d{dx}$ we have $\\hat p^2=-\\hbar^2\\frac{d^2}{dx^2}$, so $$\\hat H=-\\frac{\\hbar^2}{2m}\\frac{d^2}{dx^2}+V(x).$$ The time-independent Schrödinger equation is the eigenvalue equation $\\hat H\\psi=E\\psi$: $$-\\frac{\\hbar^2}{2m}\\psi''(x)+V(x)\\psi(x)=E\\psi(x),\\quad-a\\lt x\\lt a,$$ together with the boundary conditions $\\psi(-a)=\\psi(a)=0$.</p>",
+       "why": "<p>The box is not in $\\hat H$, it is in the boundary conditions. They belong to the problem and make the spectrum discrete.</p>",
+       "lost": "Leaving out the boundary conditions, or writing $i\\hbar\\partial_t$, which belongs to the time-dependent equation.",
+       "check": "Each term has the unit of energy times $\\psi$.",
+       "fa": []
+      },
+      {
+       "id": "b-i",
+       "pts": 3,
+       "q": "$|0\\rangle$ and $|1\\rangle$ are energy eigenstates with $E_0$ and $E_1$. At $t=0$ the state is $|\\phi\\rangle=\\frac1{\\sqrt2}(|0\\rangle+|1\\rangle)$. What is the probability to find the particle in $|\\phi\\rangle$ at time $t$?",
+       "plan": "Give each eigenstate its phase, project on $|\\phi\\rangle$, take the modulus squared.",
+       "hints": [
+        "How does an energy eigenstate evolve?",
+        "$P(t)=|\\langle\\phi|\\phi(t)\\rangle|^2$.",
+        "Pull out the common phase $e^{-i(E_0+E_1)t/2\\hbar}$."
+       ],
+       "solution": "<p>Each energy eigenstate only gets a phase, so $$|\\phi(t)\\rangle=\\tfrac1{\\sqrt2}\\big(e^{-iE_0t/\\hbar}|0\\rangle+e^{-iE_1t/\\hbar}|1\\rangle\\big).$$ Project on $\\langle\\phi|=\\frac1{\\sqrt2}(\\langle0|+\\langle1|)$. With $\\langle0|1\\rangle=0$ only two terms remain: $$\\langle\\phi|\\phi(t)\\rangle=\\tfrac12\\big(e^{-iE_0t/\\hbar}+e^{-iE_1t/\\hbar}\\big).$$ Pull out the mean phase. The remaining exponents are $\\pm\\frac{i(E_1-E_0)t}{2\\hbar}$, and $e^{iy}+e^{-iy}=2\\cos y$: $$\\langle\\phi|\\phi(t)\\rangle=e^{-\\frac{i(E_0+E_1)t}{2\\hbar}}\\cos\\frac{(E_1-E_0)t}{2\\hbar}.$$ The phase has modulus 1, so $$P(t)=\\cos^2\\frac{(E_1-E_0)t}{2\\hbar}.$$</p>",
+       "why": "<p>Only energy differences are observable. The same calculation is script (5.9) to (5.14), and it returns for spins in HS23 Q3 (d).</p>",
+       "lost": "Forgetting the factor $\\frac12$ in the argument of $\\cos^2$. Equivalent form: $\\frac12\\big(1+\\cos\\frac{(E_1-E_0)t}\\hbar\\big)$.",
+       "check": "$P(0)=1$, and $0\\le P\\le1$.",
+       "fa": [
+        "Pt"
+       ]
+      },
+      {
+       "id": "b-ii",
+       "pts": 2,
+       "q": "At which time is the particle in the state $|\\phi\\rangle$ again for the first time, if $P(t)=\\cos^2\\frac{(E_1-E_0)t}{2\\hbar}$?",
+       "plan": "Set $P=1$ and take the smallest positive solution.",
+       "hints": [
+        "When is $\\cos^2y=1$?",
+        "$y=0,\\pi,2\\pi,\\dots$ The first one after the start is $y=\\pi$."
+       ],
+       "solution": "<p>The particle is in the state $|\\phi\\rangle$ with certainty if $P(t)=1$. A global phase does not matter, because vectors that differ by a phase describe the same state. $\\cos^2y=1$ holds for $y=0,\\pi,2\\pi,\\dots$ The value $y=0$ is the start. The first return is $y=\\pi$: $$\\frac{(E_1-E_0)t}{2\\hbar}=\\pi\\quad\\Longrightarrow\\quad t=\\frac{2\\pi\\hbar}{E_1-E_0}.$$ Check with the phases: at this time the relative phase $e^{-i(E_1-E_0)t/\\hbar}$ is $e^{-2\\pi i}=1$. So $|\\phi(t)\\rangle=e^{-iE_0t/\\hbar}|\\phi\\rangle$.</p>",
+       "why": "<p>This is the period of the relative phase, $T=2\\pi/\\omega$ with $\\hbar\\omega=E_1-E_0$. Halfway, the state is $\\frac1{\\sqrt2}(|0\\rangle-|1\\rangle)$, orthogonal to $|\\phi\\rangle$.</p>",
+       "lost": "Taking $y=2\\pi$ because the cosine has period $2\\pi$. The square has period $\\pi$.",
+       "check": "$\\hbar/E$ is a time.",
+       "fa": [
+        "T"
+       ]
+      },
+      {
+       "id": "c",
+       "pts": 8,
+       "q": "Let $V(x)=V_0\\delta(x)$ and $(\\hat P\\psi)(x)=\\psi(-x)$. Show that $\\hat P$ is Hermitian and that $[\\hat H,\\hat P]=0$. Why is this property important for the analysis of the system?",
+       "plan": "Hermitian: substitute $y=-x$ in the scalar product. Commutator: apply $\\hat H\\hat P$ and $\\hat P\\hat H$ to a function and use that $V$ is even.",
+       "hints": [
+        "Write $\\langle\\phi,\\hat P\\psi\\rangle$ as an integral. Which substitution moves the minus sign to $\\phi$?",
+        "Chain rule twice: $\\frac{d^2}{dx^2}\\psi(-x)=\\psi^{\\prime\\prime}(-x)$.",
+        "$\\delta(-x)=\\delta(x)$. Commuting Hermitian operators have a common eigenbasis."
+       ],
+       "solution": "<p><b>Hermitian.</b> Let $\\phi,\\psi\\in L^2([-a,a])$. Substitute $y=-x$, $dx=-dy$. The limits $-a,a$ become $a,-a$, and the minus sign turns them back: $$\\begin{aligned}\\langle\\phi,\\hat P\\psi\\rangle&=\\int_{-a}^a\\phi(x)^*\\psi(-x)\\,dx\\\\&=\\int_{-a}^a\\phi(-y)^*\\psi(y)\\,dy=\\langle\\hat P\\phi,\\psi\\rangle .\\end{aligned}$$</p><p><b>Commutator.</b> Apply both orders to a function $\\psi$. By the chain rule $\\frac d{dx}\\psi(-x)=-\\psi'(-x)$ and $\\frac{d^2}{dx^2}\\psi(-x)=\\psi''(-x)$. So $$(\\hat H\\hat P\\psi)(x)=-\\frac{\\hbar^2}{2m}\\psi''(-x)+V(x)\\psi(-x).$$ For the other order, first compute $\\hat H\\psi$ and then replace $x$ by $-x$: $$(\\hat P\\hat H\\psi)(x)=-\\frac{\\hbar^2}{2m}\\psi''(-x)+V(-x)\\psi(-x).$$ The difference is $[V(x)-V(-x)]\\psi(-x)$. It vanishes because $V(-x)=V_0\\delta(-x)=V_0\\delta(x)=V(x)$. The boundary conditions are also symmetric: if $\\psi(\\pm a)=0$, then $(\\hat P\\psi)(\\pm a)=\\psi(\\mp a)=0$. So $[\\hat H,\\hat P]=0$.</p><p><b>Why it matters.</b> Two commuting Hermitian operators can be diagonalised simultaneously. So there is a basis of energy eigenfunctions that are also eigenfunctions of $\\hat P$. From $\\hat P^2=\\mathbb 1$ the eigenvalues of $\\hat P$ are $\\pm1$: $\\psi(-x)=\\psi(x)$ (even) or $\\psi(-x)=-\\psi(x)$ (odd). We may solve the Schrödinger equation for even and odd functions separately. Then it is enough to work on $0\\lt x\\le a$, and there are fewer constants.</p>",
+       "why": "<p>A symmetry always simplifies the eigenvalue problem into smaller blocks. Here the two blocks are even and odd functions. FS26 Q2 and FS24 Q2 (c) ask for the same argument.</p>",
+       "lost": "Forgetting the last question, or not mentioning where $V(-x)=V(x)$ is used.",
+       "check": "Try $\\psi=x$ near 0: $\\hat P\\psi=-x$, and $\\hat P^2\\psi=x$.",
+       "fa": []
+      },
+      {
+       "id": "d",
+       "pts": 5,
+       "q": "Let $\\psi$ solve the time-independent Schrödinger equation with $V=V_0\\delta(x)$. Show that $\\psi^{\\prime}(0^+)=\\psi^{\\prime}(0^-)+\\frac{2mV_0}{\\hbar^2}\\psi(0)$.",
+       "plan": "Integrate the equation over a small interval around 0 and let it shrink.",
+       "hints": [
+        "Which integral turns $\\psi^{\\prime\\prime}$ into a difference of $\\psi^{\\prime}$?",
+        "$\\int_{-\\varepsilon}^\\varepsilon\\delta(x)\\psi(x)dx=\\psi(0)$. What happens to $E\\int\\psi$ for $\\varepsilon\\to0$?"
+       ],
+       "solution": "<p>Solve the Schrödinger equation for the second derivative: $$\\psi''(x)=\\frac{2m}{\\hbar^2}\\big(V_0\\delta(x)-E\\big)\\psi(x).$$ Integrate from $-\\varepsilon$ to $\\varepsilon$ with $\\varepsilon\\gt0$. On the left the fundamental theorem of calculus gives $\\psi'(\\varepsilon)-\\psi'(-\\varepsilon)$. On the right the delta function picks the value at 0: $$\\psi'(\\varepsilon)-\\psi'(-\\varepsilon)=\\frac{2mV_0}{\\hbar^2}\\psi(0)-\\frac{2mE}{\\hbar^2}\\int_{-\\varepsilon}^\\varepsilon\\psi(x)\\,dx .$$ The function $\\psi$ is bounded near 0, $|\\psi|\\le M$. So the last integral is at most $2\\varepsilon M$ and goes to 0 for $\\varepsilon\\to0$. In this limit $$\\psi'(0^+)-\\psi'(0^-)=\\frac{2mV_0}{\\hbar^2}\\psi(0).$$</p>",
+       "why": "<p>An infinite but integrable potential makes a kink in $\\psi$, not a jump. For a finite potential the same integration shows that $\\psi^{\\prime}$ is continuous (script (3.20)).</p>",
+       "lost": "The sign. For $V_0\\gt0$ and $\\psi(0)\\gt0$ the slope increases, so the kink points down, away from the barrier.",
+       "check": "$V_0$ has the unit energy times length, so $\\frac{mV_0}{\\hbar^2}$ is an inverse length. Correct for $\\psi^{\\prime}/\\psi$.",
+       "fa": []
+      },
+      {
+       "id": "e-odd",
+       "pts": 5,
+       "q": "Find the odd solutions for $V=V_0\\delta(x)$ in the box $[-a,a]$, up to normalisation, and their energies.",
+       "plan": "For $x\\ne0$ the particle is free. An odd continuous function vanishes at 0, so it does not feel the delta.",
+       "hints": [
+        "What is $\\psi(0)$ for an odd continuous function?",
+        "Then the jump condition of (d) becomes trivial. Which free solution vanishes at $x=0$ and at $x=a$?"
+       ],
+       "solution": "<p>For $x\\ne0$ the potential is zero and the equation is $\\psi''=-k^2\\psi$ with $$E=\\frac{\\hbar^2k^2}{2m}.$$ For $0\\lt x\\le a$ the general solution with $k\\gt0$ is $\\psi=A\\sin kx+B\\cos kx$. An odd function has $\\psi(0^-)=-\\psi(0^+)$. Continuity demands $\\psi(0^-)=\\psi(0^+)$. So $\\psi(0)=0$ and $B=0$. For negative $x$ oddness gives $\\psi(x)=-A\\sin(-kx)=A\\sin kx$, the same formula: $$\\psi(x)=A\\sin kx\\quad\\text{on }[-a,a].$$ The jump condition is satisfied: $\\psi'(0^+)=\\psi'(0^-)=Ak$ and $\\psi(0)=0$.</p><p>The boundary condition $\\psi(a)=A\\sin ka=0$ with $A\\ne0$ gives $$k=\\frac{l\\pi}a,\\quad l=1,2,3,\\dots\\qquad E=\\frac{\\hbar^2\\pi^2l^2}{2ma^2}.$$ The value $l=0$ gives $\\psi=0$ and is no state. For $E\\le0$ the odd solutions are $\\sinh\\kappa x$ or $x$. They vanish only at $x=0$, so they cannot satisfy $\\psi(a)=0$.</p>",
+       "why": "<p>The odd states have a node exactly where the delta sits. So their energies do not depend on $V_0$. First-order perturbation theory says the same: $E^{(1)}=V_0|\\psi(0)|^2=0$.</p>",
+       "lost": "Writing $k=\\frac{l\\pi}{2a}$. These values include the even states of the empty box.",
+       "check": "The full width is $2a$, and $l=1$ has one node at $x=0$: it is the first excited state of the empty box.",
+       "fa": []
+      },
+      {
+       "id": "e-even",
+       "pts": 10,
+       "q": "Find the even solutions for $V=V_0\\delta(x)$ in the box $[-a,a]$, up to normalisation, and derive the algebraic equation for their energies.",
+       "plan": "Choose the free solution that vanishes at $x=a$, reflect it, and put it into the jump condition at 0.",
+       "hints": [
+        "Write the solution for $x\\gt0$ so that $\\psi(a)=0$ holds automatically.",
+        "$\\psi=A\\sin k(a-|x|)$. What are $\\psi(0)$, $\\psi^{\\prime}(0^+)$ and $\\psi^{\\prime}(0^-)$?",
+        "For an even function $\\psi^{\\prime}(0^-)=-\\psi^{\\prime}(0^+)$, so the jump is $2\\psi^{\\prime}(0^+)$."
+       ],
+       "solution": "<p><b>Ansatz.</b> On $0\\lt x\\le a$ every solution of $\\psi''=-k^2\\psi$ that vanishes at $x=a$ is a multiple of $\\sin k(a-x)$. Evenness gives the other half: $$\\psi(x)=A\\sin\\big(k(a-|x|)\\big).$$ It satisfies both boundary conditions and it is continuous at 0 with $\\psi(0)=A\\sin ka$.</p><p><b>Derivatives at 0.</b> For $x\\gt0$: $\\psi'(x)=-Ak\\cos k(a-x)$, so $\\psi'(0^+)=-Ak\\cos ka$. For $x\\lt0$: $\\psi=A\\sin k(a+x)$, so $\\psi'(0^-)=+Ak\\cos ka$.</p><p><b>Jump condition (d).</b> $$-2Ak\\cos ka=\\frac{2mV_0}{\\hbar^2}A\\sin ka .$$ Here $\\sin ka\\ne0$. If it were zero, the left side would require $\\cos ka=0$ as well, and both cannot vanish together. Divide by $2A\\sin ka$ and multiply by $-a$: $$ka\\,\\cot(ka)=-\\frac{mV_0a}{\\hbar^2},\\qquad E=\\frac{\\hbar^2k^2}{2m}.$$ This is the algebraic equation for the energies of the even states.</p><p><b>Which solutions are there?</b> For $V_0\\gt0$ the right side is negative. The function $y\\cot y$ falls from 0 to $-\\infty$ on $(\\frac\\pi2,\\pi)$, and in the same way on each interval $\\big((n-\\frac12)\\pi,n\\pi\\big)$, $n=1,2,\\dots$ So each interval contains exactly one even state.</p><p><b>Negative energies.</b> For attractive $V_0\\lt0$ put $k=i\\kappa$. Then $\\psi=A\\sinh\\kappa(a-|x|)$ and $\\kappa a\\coth\\kappa a=\\frac{m|V_0|a}{\\hbar^2}$. Since $y\\coth y\\gt1$ for $y\\gt0$, there is one state with $E\\lt0$ if $\\frac{m|V_0|a}{\\hbar^2}\\gt1$.</p>",
+       "why": "<p>The delta pushes the even states up: from $ka=(n-\\frac12)\\pi$ at $V_0=0$ to $ka\\to n\\pi$ for $V_0\\to\\infty$. There they meet the odd states. The box has been cut into two separate boxes of width $a$, and even and odd combinations have the same energy.</p>",
+       "lost": "The sign of $\\psi^{\\prime}$ from the inner derivative of $a-|x|$. Another slip is to require a continuous derivative, which would throw the delta away.",
+       "check": "For $V_0=0$: $\\cot ka=0$, so $ka=\\frac\\pi2$ and $\\psi=A\\sin(\\frac\\pi2-\\frac{\\pi|x|}{2a})=A\\cos\\frac{\\pi x}{2a}$, the ground state of the box.",
+       "fa": [
+        "kcot"
+       ]
+      },
+      {
+       "id": "f",
+       "pts": 2,
+       "q": "Show that for $V_0=0$ the energies have the form $E_n=c\\,n^2/a^2$. How large is $c$?",
+       "plan": "Put $V_0=0$ into both conditions and merge the two lists.",
+       "hints": [
+        "Even: $\\cot ka=0$. Odd: $\\sin ka=0$. Write both as multiples of $\\frac\\pi{2a}$.",
+        "Odd multiples of $\\frac\\pi{2a}$ and even multiples of $\\frac\\pi{2a}$ together give all integers."
+       ],
+       "solution": "<p>Odd states: $k=\\frac{l\\pi}a=\\frac\\pi{2a}\\cdot2l$ with $l=1,2,\\dots$ These are the even multiples of $\\frac\\pi{2a}$.</p><p>Even states with $V_0=0$: $ka\\cot ka=0$ with $ka\\gt0$ gives $\\cos ka=0$, so $k=\\frac\\pi{2a}(2l-1)$ with $l=1,2,\\dots$ These are the odd multiples.</p><p>Together $k_n=\\frac{n\\pi}{2a}$ with $n=1,2,3,\\dots$, and $$E_n=\\frac{\\hbar^2k_n^2}{2m}=\\frac{\\pi^2\\hbar^2}{8m}\\,\\frac{n^2}{a^2},\\qquad c=\\frac{\\pi^2\\hbar^2}{8m}.$$</p>",
+       "why": "<p>This is the box of width $L=2a$: $\\frac{n^2\\pi^2\\hbar^2}{2mL^2}$, script (3.5). Odd $n$ belong to even functions, because the ground state is even.</p>",
+       "lost": "Using the width $a$ instead of $2a$. The factor is $\\frac18$, not $\\frac12$.",
+       "check": "Compare with the box formula for $L=2a$.",
+       "fa": [
+        "c"
+       ]
+      }
+     ],
+     "read": [
+      "qm-wm-L5",
+      "qm-wm-L4",
+      "qm-tunnel-L4"
+     ],
+     "script": "§2.5-2.7, pp. 19-25; §3.1-3.2, pp. 26-30; §5.1, pp. 52-54; §7.1, p. 67",
+     "twins": [
+      "qm-wm-b1",
+      "qm-sheet-s4q1",
+      "qm-ex-fs24q2",
+      "qm-ex-hs18q1",
+      "qm-sheet-s4q2"
+     ],
+     "ptsEstimated": true,
+     "note": "The points inside (b) and (e) are split by us; the exam prints 5 and 15."
+    }
+   }
+  },
+  {
+   "room": "spin-addition-stern-gerlach",
+   "enc": {
+    "type": "boss",
+    "xp": 120,
+    "id": "qm-ex-hs23q3",
+    "title": "Two spins 1/2: phases, total spin, exchange (HS23 Q3)",
+    "source": {
+     "file": "materials/quantum-mechanics/old-exams/HS23.pdf",
+     "where": "Aufgabe 3 [Drehimpuls, 24 Punkte] (German original; statement translated); solution: solutions/Quantenmechanik I HS23 (Solution).pdf"
+    },
+    "paper": "HS23",
+    "q": 3,
+    "points": 24,
+    "minutes": 36,
+    "instructions": "Solve on paper under the timer, then hand in.",
+    "statement": [
+     "We consider two spin-$\\frac12$ particles with the joint Hilbert space $\\mathcal H=D_{1/2}\\otimes D_{1/2}$ and a family of states parametrised by $\\alpha,\\beta\\in\\mathbb C$: $|\\psi\\rangle=\\alpha\\,|-\\tfrac12\\rangle_1|\\tfrac12\\rangle_2+\\beta\\,|\\tfrac12\\rangle_1|-\\tfrac12\\rangle_2$. (6) Here $|s_{i,z}\\rangle_i$ is an eigenstate of $\\hat S_{i,z}$, the $z$-component of the internal angular momentum operator $\\hat{\\vec S}_i$ of particle $i$, with eigenvalue $\\hbar s_{i,z}$, for $i=1,2$.",
+     "(a) Determine all physically distinguishable states of the form (6) for which the probability to measure $S_{1,z}=\\frac\\hbar2$ is $1/3$. [5 points]",
+     "(b) Express the states found in (a) in a basis in which $\\hat{\\vec J}^2$ and $\\hat J_z$ are diagonal, where $\\hat{\\vec J}=\\hat{\\vec S}_1+\\hat{\\vec S}_2$. [5 points]",
+     "(c) Among all states found in (a), determine those for which in addition the probability to measure $\\vec J^2=2\\hbar^2$ is $1/2$. [5 points]",
+     "(d) The time evolution of the two-particle system is now given by the Hamiltonian $\\hat H=\\frac\\omega\\hbar\\hat{\\vec S}_1\\cdot\\hat{\\vec S}_2$. Determine the state $|\\psi(t)\\rangle$ at an arbitrary time $t$, if the state at $t=0$ is $|\\psi(0)\\rangle=|-\\tfrac12\\rangle_1|\\tfrac12\\rangle_2$. [7 points]",
+     "(e) At the time $t=\\frac\\pi\\omega$ we measure $S_{1,z}$. Determine the probability distribution of the results. [2 points]"
+    ],
+    "finalAnswers": [
+     {
+      "id": "b2",
+      "prompt": "(a) $|\\beta|^2$.",
+      "answer": "1/3",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "phi",
+      "prompt": "(c) The relative phase $\\varphi$ with $0\\lt\\varphi\\lt\\pi$.",
+      "answer": "pi/2",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "dE",
+      "prompt": "(d) $(E_{j=1}-E_{j=0})/\\hbar\\omega$.",
+      "answer": "1",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "pe",
+      "prompt": "(e) Probability of $S_{1,z}=+\\frac\\hbar2$ at $t=\\pi/\\omega$.",
+      "answer": "1",
+      "vars": {},
+      "tol": 0.01
+     }
+    ],
+    "keyPoints": [
+     "(a) $|\\beta|^2=\\frac13$, $|\\alpha|^2=\\frac23$; global phase removed: $\\sqrt{\\frac23}|-\\frac12\\rangle|\\frac12\\rangle+e^{i\\varphi}\\sqrt{\\frac13}|\\frac12\\rangle|-\\frac12\\rangle$, $0\\le\\varphi\\lt2\\pi$",
+     "(b) $\\frac1{\\sqrt6}\\big[(\\sqrt2+e^{i\\varphi})|1,0\\rangle-(\\sqrt2-e^{i\\varphi})|0,0\\rangle\\big]$",
+     "(c) $P=\\frac{3+2\\sqrt2\\cos\\varphi}6=\\frac12$, so $\\varphi=\\pm\\frac\\pi2$: two states",
+     "(d) $\\hat H=\\frac\\omega{2\\hbar}(\\hat{\\vec J}^2-\\frac32\\hbar^2)$, energies $\\frac{\\hbar\\omega}4,-\\frac{3\\hbar\\omega}4$; up to a phase $\\frac1{\\sqrt2}(e^{-i\\omega t}|1,0\\rangle-|0,0\\rangle)$",
+     "(e) The spins have swapped: $S_{1,z}=+\\frac\\hbar2$ with probability 1"
+    ],
+    "sol": {
+     "topic": "spin-addition",
+     "intro": "",
+     "idea": "Go back and forth between two bases. Measurements of $S_{1,z}$ are simple in the product basis, $\\vec J^2$ and $\\hat H\\propto\\vec S_1\\cdot\\vec S_2$ are simple in the basis $|j,m\\rangle$. All interesting effects come from the relative phase.",
+     "parts": [
+      {
+       "id": "a",
+       "pts": 5,
+       "q": "$|\\psi\\rangle=\\alpha|-\\frac12\\rangle_1|\\frac12\\rangle_2+\\beta|\\frac12\\rangle_1|-\\frac12\\rangle_2$. Find all physically distinguishable states of this form for which $S_{1,z}=\\frac\\hbar2$ is measured with probability $\\frac13$.",
+       "plan": "The probability fixes $|\\beta|$, the norm fixes $|\\alpha|$. Of the two phases only the relative one is physical.",
+       "hints": [
+        "Which of the two terms belongs to $S_{1,z}=+\\frac\\hbar2$?",
+        "Use the norm $|\\alpha|^2+|\\beta|^2=1$. Then count phases: two complex numbers have two phases."
+       ],
+       "solution": "<p><b>Probability.</b> The result $S_{1,z}=\\frac\\hbar2$ belongs to all states in which particle 1 has $+\\frac12$. The projector is $|\\frac12\\rangle\\langle\\frac12|_1\\otimes\\mathbb 1_2$. Applied to $|\\psi\\rangle$ it keeps only the second term, $\\beta|\\frac12\\rangle_1|-\\frac12\\rangle_2$. So $$\\Pr\\big[S_{1,z}=\\tfrac\\hbar2\\big]=|\\beta|^2=\\tfrac13 .$$</p><p><b>Norm.</b> The two product states are orthonormal, so $|\\alpha|^2+|\\beta|^2=1$ and $|\\alpha|^2=\\frac23$.</p><p><b>Phases.</b> Write $\\alpha=\\sqrt{\\frac23}e^{i\\varphi_1}$ and $\\beta=\\sqrt{\\frac13}e^{i\\varphi_2}$. Multiplying the whole vector by $e^{-i\\varphi_1}$ does not change the physical state. This makes $\\alpha$ real and positive. The relative phase $\\varphi=\\varphi_2-\\varphi_1$ remains: $$|\\psi_\\varphi\\rangle=\\sqrt{\\tfrac23}\\,|-\\tfrac12\\rangle|\\tfrac12\\rangle+e^{i\\varphi}\\sqrt{\\tfrac13}\\,|\\tfrac12\\rangle|-\\tfrac12\\rangle .$$ Each $\\varphi\\in[0,2\\pi)$ gives a different physical state.</p>",
+       "why": "<p>A measurement of $S_{1,z}$ does not see the relative phase. Other observables do, for example $\\vec J^2$ in (c). That is why states with different $\\varphi$ are physically distinguishable.</p>",
+       "lost": "Giving only the state with $\\varphi=0$. The word \"all\" asks for the relative phase. The opposite slip is to keep both phases.",
+       "check": "$\\frac23+\\frac13=1$.",
+       "fa": [
+        "b2"
+       ]
+      },
+      {
+       "id": "b",
+       "pts": 5,
+       "q": "Express $|\\psi_\\varphi\\rangle=\\sqrt{\\frac23}|-\\frac12\\rangle|\\frac12\\rangle+e^{i\\varphi}\\sqrt{\\frac13}|\\frac12\\rangle|-\\frac12\\rangle$ in the common eigenbasis $|j,m\\rangle$ of $\\hat{\\vec J}^2$ and $\\hat J_z$.",
+       "plan": "Both product states have $m=0$. Write them through $|1,0\\rangle$ and $|0,0\\rangle$ and collect.",
+       "hints": [
+        "Which values of $j$ and $m$ occur? $D_{1/2}\\otimes D_{1/2}=D_1\\oplus D_0$.",
+        "Start from $|1,0\\rangle$ and $|0,0\\rangle$ as sum and difference of the product states and invert by adding and subtracting."
+       ],
+       "solution": "<p><b>Basis.</b> The script (9.19), (9.21) gives $$\\begin{aligned}|1,0\\rangle&=\\tfrac1{\\sqrt2}\\big(|\\tfrac12\\rangle|-\\tfrac12\\rangle+|-\\tfrac12\\rangle|\\tfrac12\\rangle\\big),\\\\|0,0\\rangle&=\\tfrac1{\\sqrt2}\\big(|\\tfrac12\\rangle|-\\tfrac12\\rangle-|-\\tfrac12\\rangle|\\tfrac12\\rangle\\big).\\end{aligned}$$</p><p><b>Invert.</b> Add the two lines and subtract them: $$\\begin{aligned}|\\tfrac12\\rangle|-\\tfrac12\\rangle&=\\tfrac1{\\sqrt2}(|1,0\\rangle+|0,0\\rangle),\\\\|-\\tfrac12\\rangle|\\tfrac12\\rangle&=\\tfrac1{\\sqrt2}(|1,0\\rangle-|0,0\\rangle).\\end{aligned}$$</p><p><b>Insert.</b> With $\\sqrt{\\frac23}\\cdot\\frac1{\\sqrt2}=\\frac{\\sqrt2}{\\sqrt6}$ and $\\sqrt{\\frac13}\\cdot\\frac1{\\sqrt2}=\\frac1{\\sqrt6}$ $$\\begin{aligned}|\\psi_\\varphi\\rangle=\\tfrac1{\\sqrt6}\\Big[&(\\sqrt2+e^{i\\varphi})\\,|1,0\\rangle\\\\&-(\\sqrt2-e^{i\\varphi})\\,|0,0\\rangle\\Big].\\end{aligned}$$</p>",
+       "why": "<p>$\\hat J_z=\\hat S_{1,z}+\\hat S_{2,z}$ is zero on both product states, so only $m=0$ can appear. The states $|1,\\pm1\\rangle$ are absent.</p>",
+       "lost": "The sign of the singlet. With the opposite sign convention for $|0,0\\rangle$ the second coefficient changes sign, but no probability changes. State your convention.",
+       "check": "Norm: $\\frac16\\big(|\\sqrt2+e^{i\\varphi}|^2+|\\sqrt2-e^{i\\varphi}|^2\\big)=\\frac16\\cdot2(2+1)=1$.",
+       "fa": []
+      },
+      {
+       "id": "c",
+       "pts": 5,
+       "q": "Among the states $\\frac1{\\sqrt6}\\big[(\\sqrt2+e^{i\\varphi})|1,0\\rangle-(\\sqrt2-e^{i\\varphi})|0,0\\rangle\\big]$ find those for which $\\vec J^2=2\\hbar^2$ is measured with probability $\\frac12$.",
+       "plan": "$2\\hbar^2$ means $j=1$. Take the modulus squared of that coefficient and solve for $\\varphi$.",
+       "hints": [
+        "Which $j$ has $j(j+1)=2$?",
+        "$|u+e^{i\\varphi}|^2=u^2+1+2u\\cos\\varphi$ for real $u$."
+       ],
+       "solution": "<p>The eigenvalue $\\hbar^2j(j+1)=2\\hbar^2$ belongs to $j=1$. Only $|1,0\\rangle$ occurs there, so $$\\Pr\\big[\\vec J^2=2\\hbar^2\\big]=\\tfrac16|\\sqrt2+e^{i\\varphi}|^2=\\frac{3+2\\sqrt2\\cos\\varphi}6 .$$ We used $|\\sqrt2+e^{i\\varphi}|^2=(\\sqrt2+e^{i\\varphi})(\\sqrt2+e^{-i\\varphi})=2+1+2\\sqrt2\\cos\\varphi$.</p><p>Set this equal to $\\frac12=\\frac36$. Then $2\\sqrt2\\cos\\varphi=0$, so $\\cos\\varphi=0$ and $\\varphi=\\pm\\frac\\pi2$, $e^{i\\varphi}=\\pm i$. There are exactly two states: $$|\\psi_\\pm\\rangle=\\sqrt{\\tfrac23}\\,|-\\tfrac12\\rangle|\\tfrac12\\rangle\\pm i\\sqrt{\\tfrac13}\\,|\\tfrac12\\rangle|-\\tfrac12\\rangle .$$ They are physically different, because they are not multiples of each other.</p>",
+       "why": "<p>$\\cos\\varphi$ is the interference term between the two product states. At $\\varphi=\\pm\\frac\\pi2$ it vanishes, and the triplet and the singlet get equal weight.</p>",
+       "lost": "Giving only $\\varphi=+\\frac\\pi2$.",
+       "check": "The probability must lie between $\\frac{3-2\\sqrt2}6\\approx0.03$ and $\\frac{3+2\\sqrt2}6\\approx0.97$. The value $\\frac12$ is possible.",
+       "fa": [
+        "phi"
+       ]
+      },
+      {
+       "id": "d",
+       "pts": 7,
+       "q": "$\\hat H=\\frac\\omega\\hbar\\hat{\\vec S}_1\\cdot\\hat{\\vec S}_2$ and $|\\psi(0)\\rangle=|-\\frac12\\rangle_1|\\frac12\\rangle_2$. Determine $|\\psi(t)\\rangle$.",
+       "plan": "Complete the square: $\\vec S_1\\cdot\\vec S_2$ is a function of $\\vec J^2$. So the states $|j,m\\rangle$ are energy eigenstates, and each gets a phase.",
+       "hints": [
+        "Expand $(\\hat{\\vec S}_1+\\hat{\\vec S}_2)^2$. Which term do you need?",
+        "$\\hat{\\vec S}_i^2=\\frac34\\hbar^2$. Compute the energies for $j=1$ and $j=0$.",
+        "Write the initial state as $\\frac1{\\sqrt2}(|1,0\\rangle-|0,0\\rangle)$."
+       ],
+       "solution": "<p><b>Hamiltonian.</b> $\\hat{\\vec J}^2=\\hat{\\vec S}_1^2+\\hat{\\vec S}_2^2+2\\hat{\\vec S}_1\\cdot\\hat{\\vec S}_2$, because operators of different particles commute. For spin $\\frac12$, $\\hat{\\vec S}_i^2=\\frac12(\\frac12+1)\\hbar^2=\\frac34\\hbar^2$. So $$\\hat H=\\frac\\omega\\hbar\\cdot\\frac12\\Big(\\hat{\\vec J}^2-\\frac32\\hbar^2\\Big).$$</p><p><b>Energies.</b> For $j=1$, $\\vec J^2=2\\hbar^2$: $E_1=\\frac{\\hbar\\omega}2(2-\\frac32)=\\frac{\\hbar\\omega}4$. For $j=0$: $E_0=\\frac{\\hbar\\omega}2(0-\\frac32)=-\\frac{3\\hbar\\omega}4$.</p><p><b>Evolution.</b> By (b) the initial state is $\\frac1{\\sqrt2}(|1,0\\rangle-|0,0\\rangle)$. Each part gets the phase $e^{-iEt/\\hbar}$: $$|\\psi(t)\\rangle=\\tfrac1{\\sqrt2}\\big(e^{-i\\omega t/4}|1,0\\rangle-e^{3i\\omega t/4}|0,0\\rangle\\big).$$ Pull out $e^{3i\\omega t/4}$, which is a global phase: $$|\\psi(t)\\rangle\\sim\\tfrac1{\\sqrt2}\\big(e^{-i\\omega t}|1,0\\rangle-|0,0\\rangle\\big).$$</p><p><b>In the product basis.</b> Insert $|1,0\\rangle$ and $|0,0\\rangle$, and pull out $e^{i\\omega t/4}$ instead. The coefficients become $\\frac12(e^{-i\\omega t/2}\\pm e^{i\\omega t/2})$: $$\\begin{aligned}|\\psi(t)\\rangle=e^{i\\omega t/4}\\Big[&\\cos\\tfrac{\\omega t}2\\,|-\\tfrac12\\rangle|\\tfrac12\\rangle\\\\&-i\\sin\\tfrac{\\omega t}2\\,|\\tfrac12\\rangle|-\\tfrac12\\rangle\\Big].\\end{aligned}$$</p>",
+       "why": "<p>The exchange interaction makes the two spins swap back and forth with the frequency $\\omega$, which is the energy difference divided by $\\hbar$. $\\hat J_z$ commutes with $\\hat H$, so $m=0$ for all times. HS25 Q4 does the same for spin 1.</p>",
+       "lost": "Forgetting $\\hat{\\vec S}_1^2+\\hat{\\vec S}_2^2=\\frac32\\hbar^2$ is harmless here (global phase), but a wrong factor 2 in $2\\vec S_1\\cdot\\vec S_2$ changes the frequency.",
+       "check": "At $t=0$ the initial state comes back. The norm is $\\cos^2+\\sin^2=1$. Energies weighted with the degeneracy: $3\\cdot\\frac14-\\frac34=0$, the trace of $\\hat H$.",
+       "fa": [
+        "dE"
+       ]
+      },
+      {
+       "id": "e",
+       "pts": 2,
+       "q": "At $t=\\frac\\pi\\omega$ we measure $S_{1,z}$. The state is $\\cos\\frac{\\omega t}2|-\\frac12\\rangle|\\frac12\\rangle-i\\sin\\frac{\\omega t}2|\\frac12\\rangle|-\\frac12\\rangle$ up to a phase. Determine the probability distribution.",
+       "plan": "Insert $\\omega t=\\pi$ and look at which product state is left.",
+       "hints": [
+        "What are $\\cos\\frac\\pi2$ and $\\sin\\frac\\pi2$?",
+        "In the $|j,m\\rangle$ form: $e^{-i\\pi}=-1$. Which product state is $-\\frac1{\\sqrt2}(|1,0\\rangle+|0,0\\rangle)$?"
+       ],
+       "solution": "<p>At $\\omega t=\\pi$ we have $\\cos\\frac\\pi2=0$ and $\\sin\\frac\\pi2=1$. Up to a phase the state is $|\\frac12\\rangle_1|-\\frac12\\rangle_2$.</p><p>The other form gives the same: $e^{-i\\pi}=-1$, so $\\frac1{\\sqrt2}(-|1,0\\rangle-|0,0\\rangle)=-\\frac1{\\sqrt2}(|1,0\\rangle+|0,0\\rangle)=-|\\frac12\\rangle|-\\frac12\\rangle$ by part (b).</p><p>Particle 1 has spin up with certainty: $$\\Pr\\big[S_{1,z}=+\\tfrac\\hbar2\\big]=1,\\qquad\\Pr\\big[S_{1,z}=-\\tfrac\\hbar2\\big]=0 .$$</p>",
+       "why": "<p>After half a period the two spins have exchanged their states completely. At $\\omega t=\\frac\\pi2$ the two spins are maximally entangled and both results have probability $\\frac12$.</p>",
+       "lost": "Concluding \"nothing happened\", because $|1,0\\rangle$ and $|0,0\\rangle$ only change by signs. The relative sign is what matters.",
+       "check": "General formula: $\\Pr[+\\frac\\hbar2]=\\sin^2\\frac{\\omega t}2$, which is 0 at $t=0$ and 1 at $\\omega t=\\pi$.",
+       "fa": [
+        "pe"
+       ]
+      }
+     ],
+     "read": [
+      "qm-sa-L1",
+      "qm-sa-L3"
+     ],
+     "script": "§9.3, pp. 95-97",
+     "twins": [
+      "qm-sa-b1",
+      "qm-sheet-s11q3",
+      "qm-ent-b1",
+      "qm-sa-b2"
+     ]
+    }
+   }
+  },
+  {
+   "room": "spin-addition-stern-gerlach",
+   "enc": {
+    "type": "boss",
+    "xp": 120,
+    "id": "qm-va-fs24q3",
+    "title": "Rotated spin and two spins 3/2 (variant of FS24 Q3)",
+    "source": {
+     "file": "materials/quantum-mechanics/old-exams/FS24.pdf",
+     "where": "Constructed variant of FS24 Question 3 (not an original exam problem)"
+    },
+    "variantOf": "qm-sa-b2",
+    "constructed": true,
+    "points": 25,
+    "minutes": 45,
+    "instructions": "Solve on paper under the timer, then hand in.",
+    "statement": [
+     "(a) A spin-$\\frac12$ particle is in the state $|\\psi\\rangle=\\frac1{\\sqrt2}(|\\!\\uparrow\\rangle+i|\\!\\downarrow\\rangle)$. Alice rotates it by the angle $\\theta$ about the $x$-axis, $U=e^{-\\frac i2\\theta\\sigma_x}$, and measures $\\hat S_z$. Show that $U^\\dagger\\hat S_zU=\\cos\\theta\\,\\hat S_z+\\sin\\theta\\,\\hat S_y$, and name the axis along which Bob has to measure the unrotated particle to get the same statistics. [7 points]",
+     "(b) With what probabilities do Alice's results occur in $|\\psi\\rangle=\\frac1{\\sqrt2}(|\\!\\uparrow\\rangle+i|\\!\\downarrow\\rangle)$? For which $\\theta\\in[0,2\\pi)$ is the result $+\\frac\\hbar2$ certain? [4 points]",
+     "(c) Now consider two spin-$\\frac32$ particles $A,B$ with $\\vec J=\\vec S_A+\\vec S_B$. Which values can $\\vec J^2$ take? [2 points]",
+     "(d) The state is $|\\frac32\\rangle_A|\\frac12\\rangle_B$ (labels are $m_A,m_B$). With what probabilities are the values of $\\vec J^2$ found, and what is $\\langle\\vec J^2\\rangle$? [6 points]",
+     "(e) Find all states of the two spin-$\\frac32$ particles with $\\vec J^2=0$, in the basis $|m_A;m_B\\rangle$. [6 points]"
+    ],
+    "finalAnswers": [
+     {
+      "id": "pp",
+      "prompt": "(b) Probability of $+\\frac\\hbar2$ at $\\theta=\\frac\\pi6$.",
+      "answer": "3/4",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "p3",
+      "prompt": "(d) Probability of $\\vec J^2=12\\hbar^2$.",
+      "answer": "1/2",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "J2",
+      "prompt": "(d) $\\langle\\vec J^2\\rangle$ in units of $\\hbar^2$.",
+      "answer": "9",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "cs",
+      "prompt": "(e) Absolute value of each coefficient.",
+      "answer": "1/2",
+      "vars": {},
+      "tol": 0.01
+     }
+    ],
+    "keyPoints": [
+     "(a) Axis $(0,\\sin\\theta,\\cos\\theta)$",
+     "(b) $\\frac12(1\\pm\\sin\\theta)$, certain at $\\theta=\\frac\\pi2$",
+     "(c) $0,2,6,12$ times $\\hbar^2$",
+     "(d) $j=3$ and $j=2$ with probability $\\frac12$ each, mean $9\\hbar^2$",
+     "(e) $\\frac12(|\\frac32;-\\frac32\\rangle-|\\frac12;-\\frac12\\rangle+|{-\\frac12};\\frac12\\rangle-|{-\\frac32};\\frac32\\rangle)$"
+    ],
+    "sol": {
+     "topic": "spin-addition",
+     "intro": "",
+     "idea": "Same two tools as FS24 Q3: move the rotation from the state to the observable, and find multiplets with $J_\\pm$. The state now points along $y$ and the ladder factors are no longer all equal.",
+     "parts": [
+      {
+       "id": "a",
+       "pts": 7,
+       "q": "A spin-$\\frac12$ particle is in the state $|\\psi\\rangle=\\frac1{\\sqrt2}(|\\!\\uparrow\\rangle+i|\\!\\downarrow\\rangle)$. Alice rotates it by the angle $\\theta$ about the $x$-axis, $U=e^{-\\frac i2\\theta\\sigma_x}$, and measures $\\hat S_z$. Show that $U^\\dagger\\hat S_zU=\\cos\\theta\\,\\hat S_z+\\sin\\theta\\,\\hat S_y$, and name the axis along which Bob has to measure the unrotated particle to get the same statistics.",
+       "plan": "Insert $U=c-is\\sigma_x$, multiply out with the Pauli algebra and use double-angle formulas.",
+       "hints": [
+        "Write $U=\\cos\\frac\\theta2-i\\sin\\frac\\theta2\\,\\sigma_x$. What is $U^\\dagger$?",
+        "$\\sigma_x\\sigma_z\\sigma_x=-\\sigma_z$ and $[\\sigma_x,\\sigma_z]=-2i\\sigma_y$."
+       ],
+       "solution": "<p>Let $c=\\cos\\frac\\theta2$, $s=\\sin\\frac\\theta2$. Then $U=c-is\\sigma_x$ and $U^\\dagger=c+is\\sigma_x$: $$\\begin{aligned}U^\\dagger\\sigma_zU&=c^2\\sigma_z+isc[\\sigma_x,\\sigma_z]+s^2\\sigma_x\\sigma_z\\sigma_x\\\\&=(c^2-s^2)\\sigma_z+2sc\\,\\sigma_y\\\\&=\\cos\\theta\\,\\sigma_z+\\sin\\theta\\,\\sigma_y .\\end{aligned}$$ We used $[\\sigma_x,\\sigma_z]=-2i\\sigma_y$ and $\\sigma_x\\sigma_z\\sigma_x=-\\sigma_z\\sigma_x^2=-\\sigma_z$. Multiply by $\\frac\\hbar2$ to get the claim.</p><p>Alice's mean values and projectors are those of $U^\\dagger\\hat S_zU$ in the state $|\\psi\\rangle$. So Bob measures along ${\\vec e}'=(0,\\sin\\theta,\\cos\\theta)$. This is $\\vec e_z$ rotated about $x$ by $-\\theta$.</p>",
+       "why": "<p>Rotating the particle by $\\theta$ equals rotating the device by $-\\theta$.</p>",
+       "lost": "The sign of $[\\sigma_x,\\sigma_z]$, which would give the axis $(0,-\\sin\\theta,\\cos\\theta)$.",
+       "check": "${\\vec e}^{\\prime}$ is a unit vector, and $\\theta=0$ gives $\\vec e_z$.",
+       "fa": []
+      },
+      {
+       "id": "b",
+       "pts": 4,
+       "q": "With what probabilities do Alice's results occur in $|\\psi\\rangle=\\frac1{\\sqrt2}(|\\!\\uparrow\\rangle+i|\\!\\downarrow\\rangle)$? For which $\\theta\\in[0,2\\pi)$ is the result $+\\frac\\hbar2$ certain?",
+       "plan": "$|\\psi\\rangle$ is the spin-up state along $y$. Insert $\\langle\\sigma_y\\rangle=1$ in the projector.",
+       "hints": [
+        "Apply $\\sigma_y$ to $|\\psi\\rangle$.",
+        "$\\Pr[\\pm]=\\frac12(1\\pm\\langle U^\\dagger\\sigma_zU\\rangle)$."
+       ],
+       "solution": "<p>$\\sigma_y|\\!\\uparrow\\rangle=i|\\!\\downarrow\\rangle$ and $\\sigma_y|\\!\\downarrow\\rangle=-i|\\!\\uparrow\\rangle$. So $\\sigma_y|\\psi\\rangle=\\frac1{\\sqrt2}(i|\\!\\downarrow\\rangle+|\\!\\uparrow\\rangle)=|\\psi\\rangle$ and $\\langle\\sigma_y\\rangle=1$. Also $\\langle\\sigma_z\\rangle=\\frac12-\\frac12=0$. With (a) $$\\Pr\\big[\\pm\\tfrac\\hbar2\\big]=\\tfrac12(1\\pm\\sin\\theta).$$ The result $+\\frac\\hbar2$ is certain if $\\sin\\theta=1$, so $\\theta=\\frac\\pi2$.</p><p><b>Direct check.</b> $U|\\psi\\rangle=\\frac1{\\sqrt2}\\big[(c+s)|\\!\\uparrow\\rangle+i(c-s)|\\!\\downarrow\\rangle\\big]$, and $\\frac12(c+s)^2=\\frac12(1+\\sin\\theta)$.</p>",
+       "why": "<p>The rotation about $x$ by $\\frac\\pi2$ turns the $y$-axis into the $z$-axis.</p>",
+       "lost": "Losing the $i$ in the state and treating it as spin along $x$.",
+       "check": "$\\theta=0$: $\\frac12$ each.",
+       "fa": [
+        "pp"
+       ]
+      },
+      {
+       "id": "c",
+       "pts": 2,
+       "q": "Now consider two spin-$\\frac32$ particles $A,B$ with $\\vec J=\\vec S_A+\\vec S_B$. Which values can $\\vec J^2$ take?",
+       "plan": "Clebsch-Gordan series with $j_1=j_2=\\frac32$.",
+       "hints": [
+        "Which $j$ are allowed?",
+        "$j=0,1,2,3$."
+       ],
+       "solution": "<p>The series gives $D_{3/2}\\otimes D_{3/2}=D_3\\oplus D_2\\oplus D_1\\oplus D_0$. The total spin runs from $|\\frac32-\\frac32|=0$ to $\\frac32+\\frac32=3$ in steps of 1. With $\\vec J^2=\\hbar^2j(j+1)$ the possible values are $$0,\\quad2\\hbar^2,\\quad6\\hbar^2,\\quad12\\hbar^2 .$$</p>",
+       "why": "<p>Two half-integer spins always give integer total spin.</p>",
+       "lost": "Listing half-integer values of $j$.",
+       "check": "$7+5+3+1=16=4\\cdot4$.",
+       "fa": []
+      },
+      {
+       "id": "d",
+       "pts": 6,
+       "q": "The state is $|\\frac32\\rangle_A|\\frac12\\rangle_B$ (labels are $m_A,m_B$). With what probabilities are the values of $\\vec J^2$ found, and what is $\\langle\\vec J^2\\rangle$?",
+       "plan": "The state has $m=2$. Find $|3,2\\rangle$ with $J_-$, take the orthogonal state for $|2,2\\rangle$, and project.",
+       "hints": [
+        "Which $j$ contain $m=2$?",
+        "$J_-|\\frac32;\\frac32\\rangle$ with $S_-|\\frac32\\rangle=\\sqrt3\\hbar|\\frac12\\rangle$."
+       ],
+       "solution": "<p>$J_z=2\\hbar$, so only $j=3$ and $j=2$ are possible. The top state is $|3,3\\rangle=|\\frac32;\\frac32\\rangle$. Apply $J_-=S_{A-}+S_{B-}$ with $S_-|\\frac32\\rangle=\\sqrt3\\hbar|\\frac12\\rangle$: $$J_-|3,3\\rangle=\\sqrt3\\hbar\\big(|\\tfrac12;\\tfrac32\\rangle+|\\tfrac32;\\tfrac12\\rangle\\big).$$ Normalise. The orthogonal combination with $m=2$ must be $|2,2\\rangle$: $$\\begin{aligned}|3,2\\rangle&=\\tfrac1{\\sqrt2}\\big(|\\tfrac32;\\tfrac12\\rangle+|\\tfrac12;\\tfrac32\\rangle\\big),\\\\|2,2\\rangle&=\\tfrac1{\\sqrt2}\\big(|\\tfrac32;\\tfrac12\\rangle-|\\tfrac12;\\tfrac32\\rangle\\big).\\end{aligned}$$ The overlap of $|\\frac32;\\frac12\\rangle$ with each is $\\frac1{\\sqrt2}$. So $\\vec J^2=12\\hbar^2$ and $\\vec J^2=6\\hbar^2$ occur with probability $\\frac12$ each, and $\\langle\\vec J^2\\rangle=\\frac{12+6}2\\hbar^2=9\\hbar^2$.</p>",
+       "why": "<p>A product state is in general not an eigenstate of $\\vec J^2$. Only the top state $|\\frac32;\\frac32\\rangle$ has a definite $j$.</p>",
+       "lost": "Concluding $j=2$ from $m=2$.",
+       "check": "$\\langle\\vec J^2\\rangle=\\frac{15}4+\\frac{15}4+2\\cdot\\frac32\\cdot\\frac12=9$ in units of $\\hbar^2$; the ladder terms have no mean value.",
+       "fa": [
+        "p3",
+        "J2"
+       ]
+      },
+      {
+       "id": "e",
+       "pts": 6,
+       "q": "Find all states of the two spin-$\\frac32$ particles with $\\vec J^2=0$, in the basis $|m_A;m_B\\rangle$.",
+       "plan": "$m=0$ and $J_+|\\chi\\rangle=0$.",
+       "hints": [
+        "Which four product states have $m_A+m_B=0$?",
+        "$S_+|\\frac12\\rangle=\\sqrt3\\hbar|\\frac32\\rangle$, $S_+|-\\frac12\\rangle=2\\hbar|\\frac12\\rangle$, $S_+|-\\frac32\\rangle=\\sqrt3\\hbar|-\\frac12\\rangle$."
+       ],
+       "solution": "<p>Ansatz with $m=0$: $$\\begin{aligned}|\\chi\\rangle=\\;&c_1|\\tfrac32;-\\tfrac32\\rangle+c_2|\\tfrac12;-\\tfrac12\\rangle\\\\&+c_3|{-\\tfrac12};\\tfrac12\\rangle+c_4|{-\\tfrac32};\\tfrac32\\rangle .\\end{aligned}$$ $j=0$ requires $J_+|\\chi\\rangle=0$. The factors are $\\sqrt{\\frac{15}4-m(m+1)}$, that is $\\sqrt3,2,\\sqrt3$ for $m=\\frac12,-\\frac12,-\\frac32$. Collect the coefficients, divided by $\\hbar$:</p><ul><li>$|\\frac32;-\\frac12\\rangle$: $\\sqrt3c_1+\\sqrt3c_2=0$</li><li>$|\\frac12;\\frac12\\rangle$: $2c_2+2c_3=0$</li><li>$|{-\\frac12};\\frac32\\rangle$: $\\sqrt3c_3+\\sqrt3c_4=0$</li></ul><p>So $c_2=-c_1$, $c_3=c_1$, $c_4=-c_1$, and the norm gives $4|c_1|^2=1$. Up to a phase there is one state: $$\\begin{aligned}|0,0\\rangle=\\tfrac12\\big(&|\\tfrac32;-\\tfrac32\\rangle-|\\tfrac12;-\\tfrac12\\rangle\\\\&+|{-\\tfrac12};\\tfrac12\\rangle-|{-\\tfrac32};\\tfrac32\\rangle\\big).\\end{aligned}$$</p>",
+       "why": "<p>All coefficients have the same size with alternating signs. This holds for the singlet of any two equal spins. For half-integer spins it is antisymmetric under exchange, for integer spins symmetric.</p>",
+       "lost": "Using the same ladder factor for all steps. Here they differ, but they cancel in each equation.",
+       "check": "One state only, because $D_0$ occurs once.",
+       "fa": [
+        "cs"
+       ]
+      }
+     ],
+     "read": [
+      "qm-am-L2",
+      "qm-sa-L2"
+     ],
+     "script": "§7.5, pp. 75-77; §9.4-9.5, pp. 98-99",
+     "twins": [
+      "qm-sa-b2",
+      "qm-sa-b1",
+      "qm-ent-b2"
+     ]
+    }
+   }
+  },
+  {
+   "room": "perturbation-forge",
+   "enc": {
+    "type": "boss",
+    "xp": 120,
+    "id": "qm-va-fs24q4",
+    "title": "2D oscillator with the perturbation X²Y (variant of FS24 Q4)",
+    "source": {
+     "file": "materials/quantum-mechanics/old-exams/FS24.pdf",
+     "where": "Constructed variant of FS24 Question 4 (not an original exam problem)"
+    },
+    "variantOf": "qm-ex-fs24q4",
+    "constructed": true,
+    "points": 30,
+    "minutes": 54,
+    "instructions": "Solve on paper under the timer, then hand in.",
+    "statement": [
+     "(a) Consider the two-dimensional oscillator $\\hat H_0=\\frac{\\hat P_x^2+\\hat P_y^2}{2m}+\\frac12m\\omega^2(\\hat X^2+\\hat Y^2)$ with Fock states $|n,k\\rangle$ ($n$ quanta in $x$, $k$ in $y$). Write $\\hat H_0$ with ladder operators $\\hat a$ (for $x$) and $\\hat b$ (for $y$). Give all states with $E=4\\hbar\\omega$ and the degeneracy of the level $\\hbar\\omega(N+1)$. [4 points]",
+     "(b) The perturbation is $\\hat H_1=\\lambda\\sqrt{\\frac{m^3\\omega^5}\\hbar}\\,\\hat X^2\\hat Y$ with $|\\lambda|\\ll1$. Show that $\\hat H_1=\\frac{\\lambda\\hbar\\omega}{\\sqrt8}\\big(\\hat a^{\\dagger2}+\\hat a^2+2\\hat N_a+1\\big)(\\hat b^\\dagger+\\hat b)$ with $\\hat N_a=\\hat a^\\dagger\\hat a$. [7 points]",
+     "(c) Show that the first-order energy corrections of the levels $\\hbar\\omega$ and $2\\hbar\\omega$ vanish. [5 points]",
+     "(d) Calculate $\\langle n^{\\prime},k^{\\prime}|\\hat H_1|n,k\\rangle$. [5 points]",
+     "(e) Give the perturbed ground state to first order in $\\lambda$. [5 points]",
+     "(f) Find the second-order energy correction of the ground state and $\\langle\\hat Y\\rangle$ to first order in $\\lambda$. [4 points]"
+    ],
+    "finalAnswers": [
+     {
+      "id": "m21",
+      "prompt": "(d) $\\langle2,1|\\hat H_1|0,0\\rangle$ in units of $\\frac{\\lambda\\hbar\\omega}{\\sqrt8}$.",
+      "answer": "sqrt(2)",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "c21",
+      "prompt": "(e) Coefficient of $|2,1\\rangle$ in units of $\\lambda$ (with sign).",
+      "answer": "-1/6",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "E2",
+      "prompt": "(f) $E^{(2)}$ in units of $\\lambda^2\\hbar\\omega$ (with sign).",
+      "answer": "-5/24",
+      "vars": {},
+      "tol": 0.01
+     }
+    ],
+    "keyPoints": [
+     "(a) $|3,0\\rangle,|2,1\\rangle,|1,2\\rangle,|0,3\\rangle$; degeneracy $N+1$",
+     "(b) $(\\hat a+\\hat a^\\dagger)^2=\\hat a^{\\dagger2}+\\hat a^2+2\\hat N_a+1$",
+     "(c) $k$ changes by $\\pm1$, $n$ by $0,\\pm2$: all relevant elements vanish",
+     "(e) $|0,0\\rangle-\\frac\\lambda{\\sqrt8}(|0,1\\rangle+\\frac{\\sqrt2}3|2,1\\rangle)$",
+     "(f) $-\\frac5{24}\\lambda^2\\hbar\\omega$ and $-\\frac\\lambda2\\sqrt{\\hbar/m\\omega}$"
+    ],
+    "sol": {
+     "topic": "pt-nondegenerate",
+     "intro": "",
+     "idea": "Ladder operators show at once how far the perturbation moves each quantum number. That decides which energy shifts vanish and leaves only two admixtures for the ground state.",
+     "parts": [
+      {
+       "id": "a",
+       "pts": 4,
+       "q": "Consider the two-dimensional oscillator $\\hat H_0=\\frac{\\hat P_x^2+\\hat P_y^2}{2m}+\\frac12m\\omega^2(\\hat X^2+\\hat Y^2)$ with Fock states $|n,k\\rangle$ ($n$ quanta in $x$, $k$ in $y$). Write $\\hat H_0$ with ladder operators $\\hat a$ (for $x$) and $\\hat b$ (for $y$). Give all states with $E=4\\hbar\\omega$ and the degeneracy of the level $\\hbar\\omega(N+1)$.",
+       "plan": "Two independent oscillators, count pairs with $n+k=3$.",
+       "hints": [
+        "$E=\\hbar\\omega(n+k+1)$.",
+        "How many pairs have the sum $N$?"
+       ],
+       "solution": "<p>Each direction contributes $\\hbar\\omega(\\hat a^\\dagger\\hat a+\\frac12)$ or $\\hbar\\omega(\\hat b^\\dagger\\hat b+\\frac12)$: $$\\hat H_0=\\hbar\\omega(\\hat a^\\dagger\\hat a+\\hat b^\\dagger\\hat b+1),\\quad E=\\hbar\\omega(n+k+1).$$ $E=4\\hbar\\omega$ means $n+k=3$. The states are $|3,0\\rangle,|2,1\\rangle,|1,2\\rangle,|0,3\\rangle$. In general $n$ can be $0,1,\\dots,N$ and then $k=N-n$ is fixed. So the degeneracy is $N+1$.</p>",
+       "why": "<p>Only the sum of the quanta matters for the energy.</p>",
+       "lost": "Confusing $E=4\\hbar\\omega$ with $n+k=4$.",
+       "check": "$N=0$ gives one state.",
+       "fa": []
+      },
+      {
+       "id": "b",
+       "pts": 7,
+       "q": "The perturbation is $\\hat H_1=\\lambda\\sqrt{\\frac{m^3\\omega^5}\\hbar}\\,\\hat X^2\\hat Y$ with $|\\lambda|\\ll1$. Show that $\\hat H_1=\\frac{\\lambda\\hbar\\omega}{\\sqrt8}\\big(\\hat a^{\\dagger2}+\\hat a^2+2\\hat N_a+1\\big)(\\hat b^\\dagger+\\hat b)$ with $\\hat N_a=\\hat a^\\dagger\\hat a$.",
+       "plan": "Square $\\hat X$ with care for the order, multiply by $\\hat Y$, collect the prefactor.",
+       "hints": [
+        "$\\hat X=\\sqrt{\\frac\\hbar{2m\\omega}}(\\hat a+\\hat a^\\dagger)$.",
+        "$\\hat a\\hat a^\\dagger=\\hat N_a+1$."
+       ],
+       "solution": "<p>With $\\hat X=\\sqrt{\\frac\\hbar{2m\\omega}}(\\hat a+\\hat a^\\dagger)$, keeping the order of the factors: $$(\\hat a+\\hat a^\\dagger)^2=\\hat a^2+\\hat a\\hat a^\\dagger+\\hat a^\\dagger\\hat a+\\hat a^{\\dagger2}.$$ From $[\\hat a,\\hat a^\\dagger]=1$ we have $\\hat a\\hat a^\\dagger=\\hat N_a+1$. The two middle terms give $2\\hat N_a+1$. Together with $\\hat Y=\\sqrt{\\frac\\hbar{2m\\omega}}(\\hat b+\\hat b^\\dagger)$ the product has the factor $\\big(\\frac\\hbar{2m\\omega}\\big)^{3/2}$, and $$\\sqrt{\\frac{m^3\\omega^5}\\hbar\\cdot\\frac{\\hbar^3}{8m^3\\omega^3}}=\\frac{\\hbar\\omega}{\\sqrt8}.$$ So $\\hat H_1=\\frac{\\lambda\\hbar\\omega}{\\sqrt8}(\\hat a^{\\dagger2}+\\hat a^2+2\\hat N_a+1)(\\hat b^\\dagger+\\hat b)$.</p>",
+       "why": "<p>Each term now has a definite step: $n$ changes by $\\pm2$ or 0, $k$ by $\\pm1$.</p>",
+       "lost": "Writing $2\\hat N_a$ without the $+1$.",
+       "check": "$\\langle0|(\\hat a+\\hat a^\\dagger)^2|0\\rangle=1$, so $\\langle\\hat X^2\\rangle_0=\\frac\\hbar{2m\\omega}$, as known.",
+       "fa": []
+      },
+      {
+       "id": "c",
+       "pts": 5,
+       "q": "Show that the first-order energy corrections of the levels $\\hbar\\omega$ and $2\\hbar\\omega$ vanish.",
+       "plan": "Ground state: expectation value. Level $2\\hbar\\omega$: the whole $2\\times2$ matrix, because it is degenerate.",
+       "hints": [
+        "Which level needs degenerate perturbation theory?",
+        "By how much can $\\hat H_1$ change $n$ and $k$?"
+       ],
+       "solution": "<p>The factor $\\hat b+\\hat b^\\dagger$ changes $k$ by exactly $\\pm1$, and the first factor changes $n$ by $0$ or $\\pm2$.</p><p><b>Ground state</b> (non-degenerate): $\\langle0,0|\\hat H_1|0,0\\rangle=0$, because $k$ must change.</p><p><b>Level $2\\hbar\\omega$</b> (states $|1,0\\rangle,|0,1\\rangle$): we need the eigenvalues of the matrix of $\\hat H_1$ in this space. The diagonal elements vanish because $k$ must change. For the off-diagonal element $\\langle1,0|\\hat H_1|0,1\\rangle$ the number $n$ would have to change by 1. This is impossible. All four entries are zero, so both corrections vanish and the level is not split in first order.</p>",
+       "why": "<p>Symmetry explains both: $y\\to-y$ changes the sign of $\\hat H_1$, and $x\\to-x$ leaves $\\hat H_1$ invariant but distinguishes $|1,0\\rangle$ from $|0,1\\rangle$.</p>",
+       "lost": "Checking only the diagonal elements of the degenerate level.",
+       "check": "In the HS23 perturbation $\\hat X\\hat Y$ the off-diagonal element was not zero, because there $n$ changes by 1.",
+       "fa": []
+      },
+      {
+       "id": "d",
+       "pts": 5,
+       "q": "Calculate $\\langle n^{\\prime},k^{\\prime}|\\hat H_1|n,k\\rangle$.",
+       "plan": "The matrix element factorises into an $x$ part and a $y$ part.",
+       "hints": [
+        "Treat both factors separately.",
+        "$\\hat a^{\\dagger2}|n\\rangle=\\sqrt{(n+1)(n+2)}|n+2\\rangle$."
+       ],
+       "solution": "<p>The $x$ operators act only on $n$ and the $y$ operators only on $k$, so the matrix element is a product of two factors. Use $\\hat a^{\\dagger2}|n\\rangle=\\sqrt{(n+1)(n+2)}|n+2\\rangle$, $\\hat a^2|n\\rangle=\\sqrt{n(n-1)}|n-2\\rangle$: $$\\begin{aligned}\\langle n',k'|\\hat H_1|n,k\\rangle&=\\tfrac{\\lambda\\hbar\\omega}{\\sqrt8}\\,A\\,B,\\\\A&=\\sqrt{(n+1)(n+2)}\\,\\delta_{n',n+2}\\\\&\\quad+\\sqrt{n(n-1)}\\,\\delta_{n',n-2}\\\\&\\quad+(2n+1)\\,\\delta_{n',n},\\\\B&=\\sqrt{k+1}\\,\\delta_{k',k+1}+\\sqrt k\\,\\delta_{k',k-1}.\\end{aligned}$$ For the ground state only two elements are non-zero: $\\langle0,1|\\hat H_1|0,0\\rangle=\\frac{\\lambda\\hbar\\omega}{\\sqrt8}$ and $\\langle2,1|\\hat H_1|0,0\\rangle=\\frac{\\lambda\\hbar\\omega}{\\sqrt8}\\sqrt2$.</p>",
+       "why": "<p>Products of operators on different factors of a tensor product give products of matrix elements.</p>",
+       "lost": "Adding $A$ and $B$ instead of multiplying.",
+       "check": "Exchange primed and unprimed numbers: the result is the same, as it must be for a real Hermitian matrix.",
+       "fa": [
+        "m21"
+       ]
+      },
+      {
+       "id": "e",
+       "pts": 5,
+       "q": "Give the perturbed ground state to first order in $\\lambda$.",
+       "plan": "First-order formula with the two elements from (d).",
+       "hints": [
+        "Which energies do $|0,1\\rangle$ and $|2,1\\rangle$ have?",
+        "$E_{00}-E_{01}=-\\hbar\\omega$, $E_{00}-E_{21}=-3\\hbar\\omega$."
+       ],
+       "solution": "<p>The ground state is non-degenerate, so each other state $|n,k\\rangle$ is mixed in with the weight $\\frac{\\langle n,k|\\hat H_1|0,0\\rangle}{E_{00}-E_{nk}}$. The denominators are $E_{00}-E_{01}=(1-2)\\hbar\\omega=-\\hbar\\omega$ and $E_{00}-E_{21}=(1-4)\\hbar\\omega=-3\\hbar\\omega$. So $$|\\tilde0\\rangle=|0,0\\rangle-\\frac\\lambda{\\sqrt8}\\Big(|0,1\\rangle+\\frac{\\sqrt2}3|2,1\\rangle\\Big).$$ The coefficient of $|2,1\\rangle$ is $-\\frac\\lambda{\\sqrt8}\\cdot\\frac{\\sqrt2}3=-\\frac\\lambda6$.</p>",
+       "why": "<p>States that are far away in energy contribute less, here by the factor $\\frac13$.</p>",
+       "lost": "A wrong sign: for the ground state all denominators are negative.",
+       "check": "Only odd $k$ and even $n$ appear, as the symmetry demands.",
+       "fa": [
+        "c21"
+       ]
+      },
+      {
+       "id": "f",
+       "pts": 4,
+       "q": "Find the second-order energy correction of the ground state and $\\langle\\hat Y\\rangle$ to first order in $\\lambda$.",
+       "plan": "$E^{(2)}=\\sum|\\dots|^2/(E_0-E_l)$, and $\\langle\\hat Y\\rangle$ from the cross term.",
+       "hints": [
+        "Square the two elements of (d).",
+        "$\\langle\\hat Y\\rangle=2\\,\\langle0,0|\\hat Y|0,1\\rangle\\,c_{01}$."
+       ],
+       "solution": "<p><b>Energy.</b> Use the two matrix elements and the same denominators: $$\\begin{aligned}E^{(2)}&=\\frac{(\\lambda\\hbar\\omega)^2}8\\Big(\\frac1{-\\hbar\\omega}+\\frac2{-3\\hbar\\omega}\\Big)\\\\&=-\\frac{\\lambda^2\\hbar\\omega}8\\cdot\\frac53=-\\frac5{24}\\lambda^2\\hbar\\omega .\\end{aligned}$$</p><p><b>Mean value.</b> $\\hat Y$ changes $k$ by 1 and leaves $n$ alone. So to first order only the cross term between $|0,0\\rangle$ and $|0,1\\rangle$ contributes, twice: $$\\langle\\hat Y\\rangle=2\\sqrt{\\frac\\hbar{2m\\omega}}\\Big(-\\frac\\lambda{\\sqrt8}\\Big)=-\\frac\\lambda2\\sqrt{\\frac\\hbar{m\\omega}}.$$</p>",
+       "why": "<p>The mean force in $y$ is $-\\lambda\\sqrt{\\frac{m^3\\omega^5}\\hbar}\\langle\\hat X^2\\rangle$. Dividing by the spring constant $m\\omega^2$ gives the same displacement.</p>",
+       "lost": "Counting the cross term only once.",
+       "check": "For a ground state $E^{(2)}$ is never positive.",
+       "fa": [
+        "E2"
+       ]
+      }
+     ],
+     "read": [
+      "qm-ho-L4",
+      "qm-pf-L1",
+      "qm-pf-L2"
+     ],
+     "script": "§6.1.2, pp. 61-63; §11.1, pp. 114-118; §11.2.1, pp. 119-120",
+     "twins": [
+      "qm-ex-fs24q4",
+      "qm-ho-b2",
+      "qm-ho-b1",
+      "qm-sheet-s14q1"
+     ]
+    }
+   }
+  }
+ ],
+ "sol": {
+  "qm-sa-b2": {
+   "topic": "spin-addition",
+   "intro": "",
+   "idea": "First part: rotating the state forward equals rotating the device backward, because $U$ can move from the state to the operator. Second part: total spin is fixed by the Clebsch-Gordan series, and $S_+$ finds the top states.",
+   "parts": [
+    {
+     "id": "a",
+     "pts": 2,
+     "q": "A spin $\\frac12$ is in the state $|\\psi\\rangle=\\frac1{\\sqrt2}(|\\!\\uparrow\\rangle+|\\!\\downarrow\\rangle)$. What are the possible results of a measurement along $\\vec e_z$, their probabilities and the expectation value?",
+     "plan": "Results are the eigenvalues of $\\hat S_z$, probabilities are the squared coefficients.",
+     "hints": [
+      "In which basis is the state already written?",
+      "$\\Pr=|\\langle\\uparrow|\\psi\\rangle|^2$."
+     ],
+     "solution": "<p>The results are the eigenvalues of $\\hat S_z=\\frac\\hbar2\\sigma_z$: $+\\frac\\hbar2$ and $-\\frac\\hbar2$. The eigenvectors $|\\!\\uparrow\\rangle,|\\!\\downarrow\\rangle$ are orthonormal, so $\\langle\\uparrow|\\psi\\rangle=\\langle\\downarrow|\\psi\\rangle=\\frac1{\\sqrt2}$ and $$\\Pr\\big[+\\tfrac\\hbar2\\big]=\\Pr\\big[-\\tfrac\\hbar2\\big]=\\tfrac12 .$$ The expectation value is $\\langle\\hat S_z\\rangle=\\frac12\\cdot\\frac\\hbar2+\\frac12\\cdot(-\\frac\\hbar2)=0$.</p>",
+     "why": "<p>$|\\psi\\rangle$ is the eigenstate of $\\sigma_x$ with eigenvalue $+1$. A spin that points along $x$ has no preferred $z$ result.</p>",
+     "lost": "Forgetting the expectation value.",
+     "check": "The probabilities add to 1.",
+     "fa": [
+      "pa"
+     ]
+    },
+    {
+     "id": "b",
+     "pts": 6,
+     "q": "Alice applies the rotation $O(\\vec n,\\theta)$ to the particle and measures the spin along $\\vec e_z$. Bob measures the unrotated particle along $O(\\vec n,-\\theta)\\vec e_z$. Show that their probabilities agree for every initial state. Given: $U=e^{-\\frac i2\\theta\\vec n\\cdot\\vec\\sigma}=\\cos\\frac\\theta2\\,\\mathrm{id}-i\\sin\\frac\\theta2\\,\\vec n\\cdot\\vec\\sigma$.",
+     "plan": "Move $U$ from the state to the observable. Then show that $U^\\dagger\\sigma_zU$ is the spin along Bob's axis.",
+     "hints": [
+      "Alice's state is $U|\\phi\\rangle$. Write her probability as an expectation value in $|\\phi\\rangle$.",
+      "Compute $U^\\dagger\\sigma_zU$ with $(\\vec u\\cdot\\vec\\sigma)(\\vec v\\cdot\\vec\\sigma)=\\vec u\\cdot\\vec v+i(\\vec u\\times\\vec v)\\cdot\\vec\\sigma$.",
+      "Compare with the rotation formula $O(\\vec n,\\theta)\\vec v=\\cos\\theta\\,\\vec v+\\sin\\theta\\,\\vec n\\times\\vec v+(1-\\cos\\theta)(\\vec n\\cdot\\vec v)\\vec n$."
+     ],
+     "solution": "<p><b>Alice.</b> The projector onto the result $\\pm\\frac\\hbar2$ along $\\vec e_z$ is $\\Pi_\\pm=\\frac12(\\mathbb 1\\pm\\sigma_z)$. Her state is $U|\\phi\\rangle$, so $$\\begin{aligned}\\Pr\\nolimits_A[\\pm]&=\\langle\\phi|U^\\dagger\\Pi_\\pm U|\\phi\\rangle\\\\&=\\langle\\phi|\\tfrac12(\\mathbb 1\\pm U^\\dagger\\sigma_zU)|\\phi\\rangle .\\end{aligned}$$</p><p><b>Bob.</b> With the axis $\\vec e'=O(\\vec n,-\\theta)\\vec e_z$ his projector is $\\frac12(\\mathbb 1\\pm\\vec e'\\cdot\\vec\\sigma)$. So we have to show $U^\\dagger\\sigma_zU=\\vec e'\\cdot\\vec\\sigma$.</p><p><b>Calculation.</b> Let $c=\\cos\\frac\\theta2$, $s=\\sin\\frac\\theta2$, $\\nu=\\vec n\\cdot\\vec\\sigma$. Then $$\\begin{aligned}U^\\dagger\\sigma_zU&=(c+is\\nu)\\,\\sigma_z\\,(c-is\\nu)\\\\&=c^2\\sigma_z+isc[\\nu,\\sigma_z]+s^2\\nu\\sigma_z\\nu .\\end{aligned}$$ The product rule from the hint gives $[\\nu,\\sigma_z]=2i(\\vec n\\times\\vec e_z)\\cdot\\vec\\sigma$. The sum of both orders is $\\nu\\sigma_z+\\sigma_z\\nu=2n_z$, so $\\nu\\sigma_z\\nu=(2n_z-\\sigma_z\\nu)\\nu=2n_z\\nu-\\sigma_z$, because $\\nu^2=\\mathbb 1$. Insert: $$\\begin{aligned}U^\\dagger\\sigma_zU=\\;&(c^2-s^2)\\sigma_z-2sc\\,(\\vec n\\times\\vec e_z)\\cdot\\vec\\sigma\\\\&+2s^2n_z\\,\\vec n\\cdot\\vec\\sigma .\\end{aligned}$$ With $c^2-s^2=\\cos\\theta$, $2sc=\\sin\\theta$, $2s^2=1-\\cos\\theta$ this is $\\vec e'\\cdot\\vec\\sigma$ with $$\\vec e'=\\cos\\theta\\,\\vec e_z-\\sin\\theta\\,\\vec n\\times\\vec e_z+(1-\\cos\\theta)n_z\\vec n .$$ This is the rotation formula for the angle $-\\theta$, so $\\vec e'=O(\\vec n,-\\theta)\\vec e_z$. The projectors are equal, and so are the probabilities for every $|\\phi\\rangle$.</p>",
+     "why": "<p>Turning the object forward or the device backward is the same experiment. It is the same step as from the Schrödinger to the Heisenberg picture: $U$ moves from the state to the operator.</p>",
+     "lost": "Proving it only for the special state $|\\psi\\rangle$. The question asks for every state.",
+     "check": "$\\vec n=\\vec e_z$: the axis does not move and $U$ commutes with $\\sigma_z$.",
+     "fa": []
+    },
+    {
+     "id": "c",
+     "pts": 4,
+     "q": "Bob measures $|\\psi\\rangle=\\frac1{\\sqrt2}(|\\!\\uparrow\\rangle+|\\!\\downarrow\\rangle)$ along ${\\vec e}^{\\prime}=O(\\vec n,-\\theta)\\vec e_z$. With what probabilities do the results occur?",
+     "plan": "Use the projector $\\frac12(\\mathbb 1\\pm{\\vec e}^{\\prime}\\cdot\\vec\\sigma)$. I only need $\\langle\\vec\\sigma\\rangle$ in $|\\psi\\rangle$.",
+     "hints": [
+      "What are $\\langle\\sigma_x\\rangle,\\langle\\sigma_y\\rangle,\\langle\\sigma_z\\rangle$ in $|\\psi\\rangle$?",
+      "Only the $x$-component of ${\\vec e}^{\\prime}$ is needed: $\\vec n\\times\\vec e_z=(n_y,-n_x,0)$."
+     ],
+     "solution": "<p>$\\sigma_x$ exchanges up and down, so $\\sigma_x|\\psi\\rangle=|\\psi\\rangle$ and $\\langle\\sigma_x\\rangle=1$. For the others $\\langle\\sigma_y\\rangle=\\frac12(-i+i)=0$ and $\\langle\\sigma_z\\rangle=\\frac12-\\frac12=0$. Therefore $$\\Pr\\big[\\pm\\tfrac\\hbar2\\big]=\\tfrac12\\big(1\\pm\\langle{\\vec e}'\\cdot\\vec\\sigma\\rangle\\big)=\\tfrac12(1\\pm e'_x).$$ From (b), with $\\vec n\\times\\vec e_z=(n_y,-n_x,0)$, the component is $e'_x=-n_y\\sin\\theta+n_xn_z(1-\\cos\\theta)$. So $$\\begin{aligned}\\Pr\\big[\\pm\\tfrac\\hbar2\\big]=\\tfrac12\\big(1\\pm[&n_xn_z(1-\\cos\\theta)\\\\&-n_y\\sin\\theta]\\big).\\end{aligned}$$</p>",
+     "why": "<p>For any spin-$\\frac12$ state that points along $\\vec u$ the probability of $+$ along $\\vec v$ is $\\frac12(1+\\vec u\\cdot\\vec v)=\\cos^2\\frac\\gamma2$, with the angle $\\gamma$ between them.</p>",
+     "lost": "The sign of the $n_y$ term. The official solution uses $U^\\dagger$ where its own part (b) requires $U$, and so it has $+n_y\\sin\\theta$.",
+     "check": "$\\theta=0$ gives $\\frac12$ each, as in (a).",
+     "fa": []
+    },
+    {
+     "id": "d",
+     "pts": 1,
+     "q": "How must the measurement axis be chosen so that the expectation value is $\\frac\\hbar2$?",
+     "plan": "The mean is maximal only if the result is certain.",
+     "hints": [
+      "Write $\\langle S\\rangle=\\frac\\hbar2e^{\\prime}_x$.",
+      "Which unit vector has $x$-component 1?"
+     ],
+     "solution": "<p>The expectation value along ${\\vec e}'$ is $\\frac\\hbar2\\Pr[+]-\\frac\\hbar2\\Pr[-]=\\frac\\hbar2e'_x$. It equals $\\frac\\hbar2$ exactly if $e'_x=1$. Since ${\\vec e}'$ is a unit vector, this means ${\\vec e}'=\\vec e_x$: Bob measures along $x$. For example $\\vec n=-\\vec e_y$, $\\theta=\\frac\\pi2$ gives $e'_x=-n_y\\sin\\theta=1$.</p>",
+     "why": "<p>$|\\psi\\rangle$ is the spin-up state of the $x$-axis.</p>",
+     "lost": "The official solution names $n_y=1$, $\\theta=\\frac\\pi2$. With Bob's axis $O(\\vec n,-\\theta)\\vec e_z$ this gives $-\\vec e_x$. The stated $x$-direction is right.",
+     "check": "Insert in (c): $\\Pr[+]=1$.",
+     "fa": []
+    },
+    {
+     "id": "e",
+     "pts": 2,
+     "q": "Two spin-1 particles $A$ and $B$. Which values can $(\\vec S_A+\\vec S_B)^2$ take?",
+     "plan": "Clebsch-Gordan series, then $\\hbar^2j(j+1)$.",
+     "hints": [
+      "Between which limits does $j$ run?",
+      "$|j_1-j_2|\\le j\\le j_1+j_2$ in steps of 1."
+     ],
+     "solution": "<p>The Clebsch-Gordan series (script (9.24)) gives $D_1\\otimes D_1=D_2\\oplus D_1\\oplus D_0$, so the total spin is $j=0,1,2$. The eigenvalues of $(\\vec S_A+\\vec S_B)^2$ are $\\hbar^2j(j+1)$: $$0,\\qquad2\\hbar^2,\\qquad6\\hbar^2 .$$</p>",
+     "why": "<p>The two spins can be parallel, antiparallel or in between, but only in integer steps.</p>",
+     "lost": "Giving $j$ instead of $j(j+1)\\hbar^2$.",
+     "check": "Dimensions: $5+3+1=9=3\\cdot3$.",
+     "fa": [
+      "S2max"
+     ]
+    },
+    {
+     "id": "f",
+     "pts": 4,
+     "q": "The state is $|1,1\\rangle_A\\otimes|1,1\\rangle_B$. Show that $(\\vec S_A+\\vec S_B)^2$ has the value $2(2+1)\\hbar^2$.",
+     "plan": "Write the square with ladder operators and apply it to the top state.",
+     "hints": [
+      "Expand $(\\vec S_A+\\vec S_B)^2$.",
+      "$2\\vec S_A\\cdot\\vec S_B=2S_{Az}S_{Bz}+S_{A+}S_{B-}+S_{A-}S_{B+}$."
+     ],
+     "solution": "<p>Operators of different particles commute, so $(\\vec S_A+\\vec S_B)^2=\\vec S_A^2+\\vec S_B^2+2\\vec S_A\\cdot\\vec S_B$. With $S_\\pm=S_x\\pm iS_y$ $$2\\vec S_A\\cdot\\vec S_B=2S_{Az}S_{Bz}+S_{A+}S_{B-}+S_{A-}S_{B+}.$$ Apply this to $|1,1\\rangle_A|1,1\\rangle_B$. $\\vec S_A^2$ and $\\vec S_B^2$ each give $1\\cdot2\\hbar^2$. $2S_{Az}S_{Bz}$ gives $2\\hbar^2$. The last two terms give zero, because $S_+|1,1\\rangle=0$. The sum is $(2+2+2)\\hbar^2=6\\hbar^2=2(2+1)\\hbar^2$.</p><p><b>Short way.</b> The state has $J_z=2\\hbar$. Only $j=2$ contains $m=2$.</p>",
+     "why": "<p>The state with the largest $m$ is always the top of the largest multiplet.</p>",
+     "lost": "Adding the squares only, $2+2=4$, and forgetting $2\\vec S_A\\cdot\\vec S_B$.",
+     "check": "6 is in the list of (e).",
+     "fa": [
+      "S2f"
+     ]
+    },
+    {
+     "id": "g",
+     "pts": 6,
+     "q": "Two spin-1 particles: find all states with total angular momentum zero, in the basis in which $\\hat S_{A,z}$ and $\\hat S_{B,z}$ are diagonal.",
+     "plan": "Such a state has $m=0$ and is annihilated by $S_+$. This fixes the coefficients.",
+     "hints": [
+      "Which product states $|m_A;m_B\\rangle$ have $m_A+m_B=0$?",
+      "$S_+|1,0\\rangle=\\sqrt2\\hbar|1,1\\rangle$ and $S_+|1,-1\\rangle=\\sqrt2\\hbar|1,0\\rangle$."
+     ],
+     "solution": "<p>Write $|m_A;m_B\\rangle$ for the product states. $j=0$ implies $m=0$, so $$|\\chi\\rangle=a|1;-1\\rangle+b|0;0\\rangle+c|{-1};1\\rangle .$$ For $j=0$ also $S_+|\\chi\\rangle=0$ with $S_+=S_{A+}+S_{B+}$. Each step has the factor $\\sqrt2\\hbar$, and $S_+|1,1\\rangle=0$:</p><ul><li>$|1;-1\\rangle\\to\\sqrt2\\hbar|1;0\\rangle$</li><li>$|0;0\\rangle\\to\\sqrt2\\hbar(|1;0\\rangle+|0;1\\rangle)$</li><li>$|{-1};1\\rangle\\to\\sqrt2\\hbar|0;1\\rangle$</li></ul><p>So $S_+|\\chi\\rangle=\\sqrt2\\hbar\\big[(a+b)|1;0\\rangle+(b+c)|0;1\\rangle\\big]=0$, which gives $a=c=-b$. Normalise: $3|a|^2=1$. Up to a phase there is one state: $$|0,0\\rangle=\\tfrac1{\\sqrt3}\\big(|1;-1\\rangle-|0;0\\rangle+|{-1};1\\rangle\\big).$$ Conversely, $S_+|\\chi\\rangle=0$ and $m=0$ give $j=0$, because this is a highest state with $m=j=0$.</p>",
+     "why": "<p>$D_0$ occurs once in the series, so the solution must be unique. The condition $S_+|\\chi\\rangle=0$ finds the top state of every multiplet.</p>",
+     "lost": "The minus sign in front of $|0;0\\rangle$, and the missing normalisation (also missing in the official solution).",
+     "check": "It is orthogonal to $|2,0\\rangle\\propto|1;-1\\rangle+2|0;0\\rangle+|{-1};1\\rangle$: $1-2+1=0$.",
+     "fa": [
+      "nzero",
+      "coef"
+     ]
+    }
+   ],
+   "read": [
+    "qm-am-L2",
+    "qm-sa-L2"
+   ],
+   "script": "§7.5, pp. 75-77; §9.4-9.5, pp. 98-99",
+   "twins": [
+    "qm-va-fs24q3",
+    "qm-sa-b1",
+    "qm-sheet-s9q3",
+    "qm-ent-b2"
+   ],
+   "note": "The official solution of (c) has the wrong sign in the $n_y$ term, and (d) names $n_y=+1$ instead of $-1$. Checked numerically."
+  },
+  "qm-ho-b2": {
+   "topic": "ho-ladder",
+   "intro": "",
+   "idea": "Ladder operators do everything here: matrix elements with $\\Delta n=\\pm1$, classical motion of $\\hat X_H$, and a $2\\times2$ matrix for the degenerate level of the 2D oscillator.",
+   "parts": [
+    {
+     "id": "a",
+     "pts": 2,
+     "q": "Express $\\hat H=\\frac{\\hat P^2}{2m}+\\frac12m\\omega^2\\hat X^2$ through $\\hat a,\\hat a^\\dagger$. How do they act on a Fock state $|n\\rangle$?",
+     "plan": "Write it down from memory.",
+     "hints": [
+      "Use the number operator.",
+      "$\\hat N=\\hat a^\\dagger\\hat a$, $\\hat N|n\\rangle=n|n\\rangle$."
+     ],
+     "solution": "<p>With $\\hat a=\\sqrt{\\frac{m\\omega}{2\\hbar}}\\hat X+\\frac i{\\sqrt{2m\\hbar\\omega}}\\hat P$ and $[\\hat a,\\hat a^\\dagger]=1$ (script (6.14) to (6.18)): $$\\hat H=\\hbar\\omega\\big(\\hat a^\\dagger\\hat a+\\tfrac12\\big).$$ The action on Fock states is $\\hat a|n\\rangle=\\sqrt n\\,|n-1\\rangle$ and $\\hat a^\\dagger|n\\rangle=\\sqrt{n+1}\\,|n+1\\rangle$. In particular $\\hat a|0\\rangle=0$.</p>",
+     "why": "<p>$\\hat a^\\dagger$ adds one energy quantum $\\hbar\\omega$, $\\hat a$ removes one.</p>",
+     "lost": "Exchanging $\\sqrt n$ and $\\sqrt{n+1}$.",
+     "check": "$\\hat a^\\dagger\\hat a|n\\rangle=\\sqrt n\\sqrt n|n\\rangle=n|n\\rangle$.",
+     "fa": []
+    },
+    {
+     "id": "b",
+     "pts": 3,
+     "q": "Compute $\\langle n|\\hat X|m\\rangle$ and $\\langle n|\\hat P|m\\rangle$.",
+     "plan": "Write $\\hat X,\\hat P$ through ladder operators and use orthonormality.",
+     "hints": [
+      "Solve the definitions of $\\hat a$ and $\\hat a^\\dagger$ for $\\hat X$ and $\\hat P$.",
+      "$\\hat X\\propto\\hat a^\\dagger+\\hat a$ and $\\hat P\\propto i(\\hat a^\\dagger-\\hat a)$."
+     ],
+     "solution": "<p>Adding and subtracting $\\hat a$ and $\\hat a^\\dagger$ gives $\\hat X=\\sqrt{\\frac\\hbar{2m\\omega}}(\\hat a^\\dagger+\\hat a)$ and $\\hat P=i\\sqrt{\\frac{m\\hbar\\omega}2}(\\hat a^\\dagger-\\hat a)$. Further $\\langle n|\\hat a^\\dagger|m\\rangle=\\sqrt{m+1}\\,\\delta_{n,m+1}$ and $\\langle n|\\hat a|m\\rangle=\\sqrt m\\,\\delta_{n,m-1}$. So $$\\begin{aligned}\\langle n|\\hat X|m\\rangle&=\\sqrt{\\tfrac\\hbar{2m_0\\omega}}\\big(\\sqrt{m+1}\\,\\delta_{n,m+1}+\\sqrt m\\,\\delta_{n,m-1}\\big),\\\\\\langle n|\\hat P|m\\rangle&=i\\sqrt{\\tfrac{m_0\\hbar\\omega}2}\\big(\\sqrt{m+1}\\,\\delta_{n,m+1}-\\sqrt m\\,\\delta_{n,m-1}\\big).\\end{aligned}$$ Here $m_0$ is the mass, written differently to separate it from the quantum number $m$.</p>",
+     "why": "<p>Only neighbouring levels are connected, $\\Delta n=\\pm1$. All mean values $\\langle n|\\hat X|n\\rangle$ vanish.</p>",
+     "lost": "The relative minus sign and the $i$ in $\\hat P$.",
+     "check": "$\\hat X$ is real symmetric. $\\hat P$ is imaginary antisymmetric, so also Hermitian.",
+     "fa": [
+      "M"
+     ]
+    },
+    {
+     "id": "c",
+     "pts": 8,
+     "q": "Show that $\\hat X_H(t)=\\hat X\\cos\\omega t+\\frac{\\hat P}{m\\omega}\\sin\\omega t$ and $\\hat P_H(t)=-m\\omega\\hat X\\sin\\omega t+\\hat P\\cos\\omega t$.",
+     "plan": "Heisenberg equation for both operators, then solve the coupled linear system with the initial values $\\hat X,\\hat P$.",
+     "hints": [
+      "$\\frac{d\\hat O_H}{dt}=\\frac1{i\\hbar}[\\hat O_H,\\hat H]$. Which commutators do you need?",
+      "$[\\hat O_H,\\hat H]=\\hat U^\\dagger[\\hat O,\\hat H]\\hat U$, $[\\hat X,\\hat P^2]=2i\\hbar\\hat P$, $[\\hat P,\\hat X^2]=-2i\\hbar\\hat X$.",
+      "Differentiate the first equation once more: $\\ddot{\\hat X}_H=-\\omega^2\\hat X_H$."
+     ],
+     "solution": "<p>Let $\\hat U=e^{-i\\hat Ht/\\hbar}$. It commutes with $\\hat H$, so $[\\hat O_H,\\hat H]=\\hat U^\\dagger[\\hat O,\\hat H]\\hat U$.</p><p><b>Commutators.</b> From $[\\hat X,\\hat P]=i\\hbar$: $[\\hat X,\\hat P^2]=2i\\hbar\\hat P$ and $[\\hat P,\\hat X^2]=-2i\\hbar\\hat X$. Hence $[\\hat X,\\hat H]=\\frac{i\\hbar}m\\hat P$ and $[\\hat P,\\hat H]=-i\\hbar m\\omega^2\\hat X$.</p><p><b>Equations of motion.</b> $$\\frac{d\\hat X_H}{dt}=\\frac{\\hat P_H}m,\\qquad\\frac{d\\hat P_H}{dt}=-m\\omega^2\\hat X_H .$$</p><p><b>Solve.</b> Differentiate the first and insert the second: $\\frac{d^2\\hat X_H}{dt^2}=-\\omega^2\\hat X_H$. The general solution is $\\hat X_H=\\hat A\\cos\\omega t+\\hat B\\sin\\omega t$ with constant operators $\\hat A,\\hat B$. At $t=0$, $\\hat X_H(0)=\\hat X$ gives $\\hat A=\\hat X$, and $\\dot{\\hat X}_H(0)=\\frac{\\hat P}m$ gives $\\omega\\hat B=\\frac{\\hat P}m$. So $$\\hat X_H(t)=\\hat X\\cos\\omega t+\\frac{\\hat P}{m\\omega}\\sin\\omega t .$$ Then $\\hat P_H=m\\frac{d\\hat X_H}{dt}$: $$\\hat P_H(t)=-m\\omega\\hat X\\sin\\omega t+\\hat P\\cos\\omega t .$$</p>",
+     "why": "<p>For a quadratic Hamiltonian the Heisenberg equations are linear and equal to Hamilton's equations. The operators follow the classical orbit.</p>",
+     "lost": "The sign of $[\\hat P,\\hat X^2]$. Also state the initial conditions, they fix $\\hat A$ and $\\hat B$.",
+     "check": "$[\\hat X_H,\\hat P_H]=i\\hbar(\\cos^2\\omega t+\\sin^2\\omega t)=i\\hbar$.",
+     "fa": []
+    },
+    {
+     "id": "d",
+     "pts": 6,
+     "q": "$|\\psi\\rangle=\\exp\\big(\\frac{r\\hat P}{i\\hbar}\\big)|0\\rangle$, $r\\in\\mathbb R$. Determine $\\langle\\hat X_H(t)\\rangle$ for $t\\ge0$. What would $r$ mean for a classical oscillator?",
+     "plan": "The exponential is a translation by $r$. So I need $\\langle\\hat X\\rangle$ and $\\langle\\hat P\\rangle$ at $t=0$ and insert them in (c).",
+     "hints": [
+      "What does $T=e^{-ir\\hat P/\\hbar}$ do to $\\hat X$ and to $\\hat P$?",
+      "$[\\hat X,f(\\hat P)]=i\\hbar f^{\\prime}(\\hat P)$."
+     ],
+     "solution": "<p>Let $T=e^{r\\hat P/(i\\hbar)}$. It is unitary because $r\\hat P$ is Hermitian. From $[\\hat X,f(\\hat P)]=i\\hbar f'(\\hat P)$ we get $[\\hat X,T]=i\\hbar\\frac r{i\\hbar}T=rT$, that is $\\hat XT=T(\\hat X+r)$. So $$T^\\dagger\\hat XT=\\hat X+r,\\qquad T^\\dagger\\hat PT=\\hat P .$$ Use this in $\\langle\\psi|\\hat X_H(t)|\\psi\\rangle=\\langle0|T^\\dagger\\hat X_H(t)T|0\\rangle$ with (c): $$\\begin{aligned}\\langle\\hat X_H(t)\\rangle=\\;&\\langle0|\\hat X+r|0\\rangle\\cos\\omega t\\\\&+\\tfrac1{m\\omega}\\langle0|\\hat P|0\\rangle\\sin\\omega t .\\end{aligned}$$ By (b) $\\langle0|\\hat X|0\\rangle=\\langle0|\\hat P|0\\rangle=0$, and $\\langle0|0\\rangle=1$. Therefore $$\\langle\\hat X_H(t)\\rangle=r\\cos\\omega t .$$ A classical oscillator that is released from rest at $x=r$ moves in exactly this way. $r$ is the initial displacement and $|r|$ the amplitude.</p>",
+     "why": "<p>$|\\psi\\rangle$ is the shifted ground state $\\psi_0(x-r)$, a coherent state (sheet 7).</p>",
+     "lost": "The sign of the shift: $e^{-ir\\hat P/\\hbar}$ moves the packet to $+r$.",
+     "check": "$t=0$: $\\langle\\hat X\\rangle=r$ and $\\langle\\hat P\\rangle=0$.",
+     "fa": [
+      "xh"
+     ]
+    },
+    {
+     "id": "e",
+     "pts": 3,
+     "q": "Now $\\hat H=\\frac{\\hat P_x^2+\\hat P_y^2}{2m}+\\frac12m\\omega^2(\\hat X^2+\\hat Y^2)$. Give the energies of the three lowest eigenstates. Is a level degenerate?",
+     "plan": "Two independent oscillators, $E=\\hbar\\omega(n+m+1)$.",
+     "hints": [
+      "Add the two one-dimensional energies.",
+      "How many ways are there to get $n+m=1$?"
+     ],
+     "solution": "<p>$\\hat H=\\hbar\\omega(\\hat a_x^\\dagger\\hat a_x+\\hat a_y^\\dagger\\hat a_y+1)$, so the product states $|n,m\\rangle$ have $$E_{n,m}=\\hbar\\omega(n+m+1).$$ The three lowest states are $|0,0\\rangle$ with $E=\\hbar\\omega$, and $|1,0\\rangle$, $|0,1\\rangle$ with $E=2\\hbar\\omega$. The level $2\\hbar\\omega$ is two-fold degenerate. The ground state is not degenerate.</p>",
+     "why": "<p>The degeneracy reflects that $x$ and $y$ are equivalent.</p>",
+     "lost": "Using $\\frac12\\hbar\\omega$ as the zero-point energy. There are two directions.",
+     "check": "Level $N$ has $N+1$ states.",
+     "fa": [
+      "E0"
+     ]
+    },
+    {
+     "id": "f",
+     "pts": 12,
+     "q": "Perturbation $\\hat H^{\\prime}=\\lambda m\\omega^2\\hat X\\hat Y$, $\\lambda\\ll1$. Find the first-order energy corrections of the three lowest states.",
+     "plan": "Ground state: simple expectation value. Degenerate level: build the $2\\times2$ matrix of $\\hat H^{\\prime}$ and diagonalise it.",
+     "hints": [
+      "For which of the states is the formula $E^{(1)}=\\langle n|\\hat H^{\\prime}|n\\rangle$ allowed?",
+      "$\\hat X\\hat Y=\\frac\\hbar{2m\\omega}(\\hat a_x+\\hat a_x^\\dagger)(\\hat a_y+\\hat a_y^\\dagger)$.",
+      "Diagonal elements vanish. Compute $\\langle1,0|\\hat H^{\\prime}|0,1\\rangle$."
+     ],
+     "solution": "<p><b>Ladder form.</b> $\\hat H'=\\lambda m\\omega^2\\frac\\hbar{2m\\omega}(\\hat a_x+\\hat a_x^\\dagger)(\\hat a_y+\\hat a_y^\\dagger)=\\frac{\\lambda\\hbar\\omega}2(\\hat a_x+\\hat a_x^\\dagger)(\\hat a_y+\\hat a_y^\\dagger)$. Each factor changes its own quantum number by $\\pm1$.</p><p><b>Ground state</b> (non-degenerate). $\\langle0,0|\\hat H'|0,0\\rangle=\\frac{\\lambda\\hbar\\omega}2\\langle0|\\hat a_x+\\hat a_x^\\dagger|0\\rangle\\langle0|\\hat a_y+\\hat a_y^\\dagger|0\\rangle=0$. So $E^{(1)}=0$.</p><p><b>Level $2\\hbar\\omega$</b> (degenerate). In the basis $|1,0\\rangle,|0,1\\rangle$ the diagonal elements vanish for the same reason. The off-diagonal element is $$\\begin{aligned}\\langle1,0|\\hat H'|0,1\\rangle&=\\tfrac{\\lambda\\hbar\\omega}2\\langle1|\\hat a_x^\\dagger|0\\rangle\\langle0|\\hat a_y|1\\rangle\\\\&=\\tfrac{\\lambda\\hbar\\omega}2 .\\end{aligned}$$ The perturbation matrix is $$W=\\frac{\\lambda\\hbar\\omega}2\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}.$$ Its characteristic equation is $E^2-\\big(\\frac{\\lambda\\hbar\\omega}2\\big)^2=0$. So $$E^{(1)}=\\pm\\frac{\\lambda\\hbar\\omega}2,\\qquad|\\pm\\rangle=\\tfrac1{\\sqrt2}\\big(|1,0\\rangle\\pm|0,1\\rangle\\big).$$ The level splits into $2\\hbar\\omega\\pm\\frac12\\lambda\\hbar\\omega$. The degeneracy is lifted.</p>",
+     "why": "<p>In a degenerate level any combination is an eigenstate of $\\hat H_0$. The perturbation selects the right ones: here oscillations along the diagonals $x=\\pm y$. Script (11.34) with equal diagonal elements.</p>",
+     "lost": "Using $\\langle1,0|\\hat H^{\\prime}|1,0\\rangle=0$ and concluding that there is no shift.",
+     "check": "Exact solution: with $u,v=\\frac{x\\pm y}{\\sqrt2}$ the frequencies are $\\omega\\sqrt{1\\pm\\lambda}$. One quantum in $u$ gives $2+\\frac\\lambda2$ to first order, one in $v$ gives $2-\\frac\\lambda2$.",
+     "fa": [
+      "shift"
+     ]
+    }
+   ],
+   "read": [
+    "qm-ho-L2",
+    "qm-ho-L3",
+    "qm-pf-L2"
+   ],
+   "script": "§6.1.2, pp. 61-63; §11.2.1, pp. 119-120; §11.3.2, pp. 127-128",
+   "twins": [
+    "qm-ho-b3",
+    "qm-pf-b3",
+    "qm-ex-fs24q4",
+    "qm-sheet-s7q2"
+   ]
+  }
+ }
+}

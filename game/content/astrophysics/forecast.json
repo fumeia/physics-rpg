@@ -1,0 +1,356 @@
+{
+ "about": "Astrophysics I: what the four written papers by Prof. Refregier asked, and what is likely next.",
+ "method": "Every open question and every multiple-choice question of the four written papers was sorted by type; weights combine open appearances, points, multiple-choice appearances and how recent they are, and are a judgement, not a calculated probability. Four papers are few, so an unusual question is always possible. White dwarfs, neutron stars and the Chandrasekhar limit did not appear in any of the four, but older oral exams asked them, so keep one page of notes on them.",
+ "papers": [
+  "HS24",
+  "HS24S",
+  "HS25P",
+  "HS25"
+ ],
+ "types": [
+  {
+   "id": "friedmann-solution",
+   "title": "Friedmann equation: solve for the scale factor",
+   "topics": [
+    "friedmann"
+   ],
+   "asked": {
+    "HS24": "Q7, 12 pt: closed matter universe, sketch, lifetime, limit on $H_0$; MC 14, 15",
+    "HS24S": "Q7, 11 pt: flat universe with a fluid of general $w$, $a\\propto t^{2/(3(1+w))}$; MC 14 (curvature)",
+    "HS25P": "Q7, 12 pt: cosmological constant only, $a\\propto e^{Ht}$",
+    "HS25": "Q7, 12 pt: radiation only, $a\\propto t^{1/2}$, $T\\propto t^{-1/2}$, time of nucleosynthesis; MC 15 (density and geometry)"
+   },
+   "chance": "very likely",
+   "weight": 0.98,
+   "pattern": "Always the last question. Write the equation, insert $\\rho(a)$, separate $a$ and $t$, integrate from the Big Bang, then use the result for one number.",
+   "twist": "Each paper took another content: closed matter, general $w$, $\\Lambda$, radiation. Flat matter alone appeared only as a special case, and two components together never. Natural next: matter plus radiation (equality) or matter plus $\\Lambda$, the age $2/(3H_0)$, or the derivation from an expanding sphere.",
+   "problems": [
+    "astro-fc-a7",
+    "astro-cosmo-b1",
+    "astro-cosmo-b2",
+    "astro-ex-ss24q7",
+    "astro-ex-pr25q7",
+    "astro-book-10-4",
+    "astro-book-10-2"
+   ]
+  },
+  {
+   "id": "galaxy-mass-profile",
+   "title": "From density or potential to rotation curve and escape velocity",
+   "topics": [
+    "stellar-dynamics",
+    "galaxy-structure"
+   ],
+   "asked": {
+    "HS24": "Q4, 12 pt: black hole plus $r^{-2}$ halo, $v(r)$, constant $k$",
+    "HS24S": "MC 13: density of a flat rotation curve",
+    "HS25P": "Q6, 15 pt: cut-off $r^{-2}$ halo, escape velocity, mass of the Galaxy; MC 12 (isothermal sphere)",
+    "HS25": "Q4, 14 pt: Plummer sphere from $f(E)$, circular velocity, density from Poisson; MC 12 (flat curve, $M_r\\propto r$)"
+   },
+   "chance": "very likely",
+   "weight": 0.93,
+   "pattern": "One of the longest questions. Chain: density, enclosed mass, $v_c^2=GM_r/r=r\\,d\\Phi/dr$; backwards with the Poisson equation.",
+   "twist": "The last paper went from a distribution function to a density. The isothermal sphere was only multiple choice so far, but the lecturer asked it in several oral exams, so it is the natural next one. Other options: a halo with a core, or a disk plus halo with dark-matter fraction.",
+   "problems": [
+    "astro-fc-a4",
+    "astro-dyn-b1",
+    "astro-dyn-b2",
+    "astro-exam-b6",
+    "astro-book-7-1",
+    "astro-book-1-1"
+   ]
+  },
+  {
+   "id": "magnitudes-angles",
+   "title": "Magnitudes, distances and angular resolution",
+   "topics": [
+    "magnitudes",
+    "angular-size"
+   ],
+   "asked": {
+    "HS24": "MC 1, 2: naked-eye distance, colour",
+    "HS24S": "Q1, 4 pt: supernova in Andromeda, flux ratio; MC 1 (parallax)",
+    "HS25P": "Q1, 6 pt: is the Moon resolved at 150 GHz; MC 1 (extinction)",
+    "HS25": "Q1, 6 pt: resolving and seeing the Sun; MC 1, 2 (flux ratio, parallax)"
+   },
+   "chance": "very likely",
+   "weight": 0.9,
+   "pattern": "The short opening question, 4 to 6 points. Distance modulus, $F_1/F_2=10^{0.4(m_2-m_1)}$, $\\theta=s/d$, $\\theta_{min}=1.22\\lambda/D$.",
+   "twist": "The last paper combined an angle and a magnitude for the Sun. Parallax and extinction were only multiple choice, so a question that starts from a parallax or a dimmed standard candle is the natural next step.",
+   "problems": [
+    "astro-fc-a1",
+    "astro-ex-hs25q1",
+    "astro-ex-ss24q1",
+    "astro-ex-pr25q1",
+    "astro-book-1-2",
+    "astro-book-1-3",
+    "astro-book-3-6"
+   ]
+  },
+  {
+   "id": "virial",
+   "title": "Virial theorem: stars, galaxies, clusters",
+   "topics": [
+    "virial"
+   ],
+   "asked": {
+    "HS24": "MC 10: $E=V/2$",
+    "HS24S": "Q5, 9 pt: $\\sigma_v^2=GM/(2r_H)$ for $N$ bodies",
+    "HS25P": "Q5, 7 pt: $\\langle v^2\\rangle=GM/(2\\langle R\\rangle)$; Q3, 8 pt: thermal against gravitational energy of the Sun",
+    "HS25": "Q5(b), part of 11 pt: virial temperature of cluster gas; MC 10"
+   },
+   "chance": "very likely",
+   "weight": 0.89,
+   "pattern": "Write $K=\\frac12M\\langle v^2\\rangle$ and $V=-GM^2/(2R)$, insert into $2K+V=0$, solve.",
+   "twist": "The derivation came twice almost unchanged and was then used for cluster gas. Numbers were never asked for a cluster: weighing one from line-of-sight velocities (factor 3) and finding the dark matter is the natural next step. For stars: the Kelvin-Helmholtz time.",
+   "problems": [
+    "astro-fc-a5",
+    "astro-exam-b5",
+    "astro-ex-pr25q5",
+    "astro-ex-pr25q3",
+    "astro-book-9-5",
+    "astro-book-3-1"
+   ]
+  },
+  {
+   "id": "hydrostatic-star",
+   "title": "Hydrostatic equilibrium: pressure and temperature inside a star",
+   "topics": [
+    "hydrostatic"
+   ],
+   "asked": {
+    "HS24": "Q1, 12 pt: constant density, $P(r)$, $T(r)$, energy production",
+    "HS24S": "Q3(a), 4 of 10 pt: derive $dP/dr=-GM_r\\rho/r^2$",
+    "HS25P": "Q2(a), (b), 6 of 10 pt: $P\\propto M^2/R^4$, $T\\propto M/R$"
+   },
+   "chance": "very likely",
+   "weight": 0.86,
+   "pattern": "Start from $dP/dr=-GM_r\\rho/r^2$, get $M_r$ from the density, integrate with $P(R)=0$, then use the ideal gas with two particles per proton.",
+   "twist": "The winter 2026 paper had no such question, so it may return. Likely twists: a density that falls linearly, the ratio of radiation to gas pressure, or contraction of a star through equilibrium states.",
+   "problems": [
+    "astro-forge-b2",
+    "astro-forge-b1",
+    "astro-ex-pr25q2",
+    "astro-fc-a3",
+    "astro-book-3-3"
+   ]
+  },
+  {
+   "id": "blackbody-transfer",
+   "title": "Blackbody radiation, CMB and radiative transfer",
+   "topics": [
+    "blackbody",
+    "cmb",
+    "radiative-transfer"
+   ],
+   "asked": {
+    "HS24": "MC 3, 4: local equilibrium, $I_\\nu$ against $S_\\nu$",
+    "HS24S": "Q2, 12 pt: Rayleigh-Jeans limit, power in a band, $\\delta T$; MC 3, 4 (optical depth, units)",
+    "HS25P": "MC 2, 3: constant intensity, optically thick cloud",
+    "HS25": "Q2, 10 pt: CMB against dust, modified blackbody; MC 3, 4"
+   },
+   "chance": "very likely",
+   "weight": 0.85,
+   "pattern": "Two radiation questions in multiple choice every time. Open questions start from $B_\\nu(T)$, use $x=h\\nu/k_BT$, and end with a number.",
+   "twist": "The last paper compared two temperatures and added a thin dust layer. Not yet asked openly: the integrals for energy and photon density, the CMB at high redshift, and the solution $I_\\nu=I_0e^{-\\tau}+S_\\nu(1-e^{-\\tau})$.",
+   "problems": [
+    "astro-fc-a2",
+    "astro-light-b1",
+    "astro-ex-ss24q2",
+    "astro-book-2-1",
+    "astro-book-2-5"
+   ]
+  },
+  {
+   "id": "black-holes-eddington",
+   "title": "Eddington limit, accretion and quasars",
+   "topics": [
+    "eddington",
+    "tde-quasar",
+    "agn-morphology"
+   ],
+   "asked": {
+    "HS24": "Q6, 8 pt: size and mass limit from variability",
+    "HS24S": "Q3(b), (c), 6 of 10 pt: derive $L_{Edd}=4\\pi cGM/\\chi$; MC 12 (Seyfert galaxies)",
+    "HS25": "Q6, 8 pt: growth at the Eddington limit, Salpeter time; MC 6 (upper stellar mass)"
+   },
+   "chance": "very likely",
+   "weight": 0.84,
+   "pattern": "About 8 points. Four formulas: $L_{Edd}$, $L=\\eta\\dot Mc^2$, $r_s=2GM/c^2$, $D\\lesssim c\\,\\Delta t$.",
+   "twist": "Asked so far: the limit itself, the size, the growth. Natural next: start from an observed magnitude and redshift, get $L$, then a lower limit on the mass and the accretion rate. Growth of a seed black hole up to an early quasar is also close.",
+   "problems": [
+    "astro-fc-a6",
+    "astro-exam-b2",
+    "astro-agn-b1",
+    "astro-forge-b1",
+    "astro-book-3-5"
+   ]
+  },
+  {
+   "id": "ms-scaling",
+   "title": "Scaling laws of stars, lifetimes and nuclear energy",
+   "topics": [
+    "hr-diagram",
+    "nucleosynthesis"
+   ],
+   "asked": {
+    "HS24": "MC 5, 7: red giants, hydrogen fusion",
+    "HS24S": "MC 5, 6: scaling with mass, colour",
+    "HS25P": "Q2, 10 pt: derive $L\\propto M^3$; MC 5, 6 (spectral class, pp and CNO)",
+    "HS25": "Q3, 7 pt: surface temperature and Wien peak of a $10M_\\odot$ star; MC 5 (lifetime)"
+   },
+   "chance": "very likely",
+   "weight": 0.82,
+   "pattern": "$L\\propto M^3$, $L\\propto T_{eff}^6$, $\\tau\\propto M^{-2}$ and $\\lambda_{max}T=b$, used as ratios to the Sun.",
+   "twist": "The derivation and the temperature have been used. Lifetime was only multiple choice: the nuclear time scale of the Sun, its scaling with mass, and the turn-off age of a cluster are next.",
+   "problems": [
+    "astro-fc-a3",
+    "astro-ex-hs25q3",
+    "astro-ex-pr25q2",
+    "astro-book-3-7"
+   ]
+  },
+  {
+   "id": "redshift-thermal-history",
+   "title": "Redshift, Hubble law and thermal history",
+   "topics": [
+    "redshift-distances",
+    "bbn-recombination"
+   ],
+   "asked": {
+    "HS24S": "MC 15: energy scale of recombination",
+    "HS25P": "MC 7, 15: energy scale of nucleosynthesis, homogeneity",
+    "HS25": "Q7(b), (c), 8 of 12 pt: $T\\propto t^{-1/2}$, time of nucleosynthesis; MC 13, 14 (Hubble law, redshifted 21 cm line)"
+   },
+   "chance": "likely",
+   "weight": 0.72,
+   "pattern": "$1+z=a_0/a=\\lambda_{obs}/\\lambda_{em}$, $T=T_0(1+z)$, $v=cz=H_0d$. Know 1 MeV for nucleosynthesis and about 1 eV, 3000 K for atoms.",
+   "twist": "The last paper asked for nucleosynthesis. Natural next: recombination, the redshift of matter-radiation equality, or the helium fraction from the neutron to proton ratio.",
+   "problems": [
+    "astro-fc-a7",
+    "astro-cosmo-b1",
+    "astro-fc-a2",
+    "astro-book-11-2",
+    "astro-book-11-4"
+   ]
+  },
+  {
+   "id": "ism-jeans",
+   "title": "Interstellar gas: HII regions, 21 cm, molecular clouds, Jeans",
+   "topics": [
+    "ism",
+    "jeans-bremsstrahlung"
+   ],
+   "asked": {
+    "HS24": "MC 8, 9: molecular clouds, curve of growth",
+    "HS24S": "MC 8, 10: molecular clouds, Jeans modes oscillate",
+    "HS25P": "Q4, 6 pt: derive the Strömgren radius; MC 10, 13 (HII against HI, Jeans mass)",
+    "HS25": "MC 7: origin of the 21 cm line"
+   },
+   "chance": "likely",
+   "weight": 0.68,
+   "pattern": "Phases with temperature and density, one balance equation (ionisations equal recombinations), and who wins on which scale: pressure below $\\lambda_J$, gravity above.",
+   "twist": "Multiple choice in every paper, open only once. The Jeans criterion came twice as multiple choice and never openly, so a Jeans mass with numbers is the clearest gap; a Strömgren radius with numbers is the other.",
+   "problems": [
+    "astro-ex-pr25q4",
+    "astro-book-2-3",
+    "astro-book-6-7"
+   ]
+  },
+  {
+   "id": "sketch-explain",
+   "title": "Short explanations and sketches: galaxies, populations, binding energy",
+   "topics": [
+    "agn-morphology",
+    "galaxy-structure",
+    "nucleosynthesis",
+    "neutrinos-sn"
+   ],
+   "asked": {
+    "HS24": "Q5, 6 pt: three differences between spirals and ellipticals; Q2, 6 pt: binding energy sketch; MC 6 (solar neutrinos)",
+    "HS24S": "MC 7: population II stars",
+    "HS25P": "MC 8, 9: support of disk, bulge and halo; colours",
+    "HS25": "MC 8: population II stars"
+   },
+   "chance": "likely",
+   "weight": 0.6,
+   "pattern": "Labelled sketch or three short contrasts: morphology, motion, colour, age, gas, environment.",
+   "twist": "Full questions of this kind came only in the first paper, but the facts come back in multiple choice each time. A labelled HR diagram with an evolutionary track, or three pieces of evidence for dark matter, would be the natural next ones.",
+   "problems": [
+    "astro-ex-ws24q5",
+    "astro-nuc-b1",
+    "astro-book-9-1"
+   ]
+  },
+  {
+   "id": "cluster-radiation",
+   "title": "Hot cluster gas, bremsstrahlung and synchrotron",
+   "topics": [
+    "jeans-bremsstrahlung"
+   ],
+   "asked": {
+    "HS24": "MC 12, 13: $\\rho^2$ emission, size of a cluster",
+    "HS24S": "MC 11: synchrotron radiation",
+    "HS25P": "MC 14: $10^8$ K gas",
+    "HS25": "Q5, 11 pt: $L_X\\propto M^{4/3}$; MC 11 (synchrotron spectrum)"
+   },
+   "chance": "likely",
+   "weight": 0.58,
+   "pattern": "Emission per volume $\\propto\\rho^2T^{1/2}$, temperature from the virial theorem, synchrotron spectrum $\\nu^{(1-p)/2}$.",
+   "twist": "The last paper asked the scaling relation, so the same derivation is less likely. Natural next: the cooling time $nk_BT$ divided by emissivity, or the mass of the gas from its X-ray luminosity.",
+   "problems": [
+    "astro-exam-b1",
+    "astro-fc-a5",
+    "astro-book-9-4",
+    "astro-book-11-5"
+   ]
+  },
+  {
+   "id": "collisionless-tides",
+   "title": "Collisionless systems, relaxation, dynamical friction and tides",
+   "topics": [
+    "stellar-dynamics",
+    "tde-quasar"
+   ],
+   "asked": {
+    "HS24": "MC 11: relaxation without collisions",
+    "HS24S": "Q6, 10 pt: tidal disruption of a galaxy; MC 9 (dynamical friction)",
+    "HS25P": "MC 11: order of the relaxation times",
+    "HS25": "MC 9: why galaxies are collisionless; Q4(a), 6 of 14 pt: density from $f(E)$"
+   },
+   "chance": "likely",
+   "weight": 0.55,
+   "pattern": "One multiple-choice question per paper: $T_{rel}\\gg T_{VR}\\gtrsim T_{cross}$, friction points backwards. Tides: expand $GM/d^2$ for $r\\ll d$.",
+   "twist": "Relaxation has never been an open question; an estimate of the relaxation time of a globular cluster fits well. For tides, a star torn apart by a black hole uses the same formula.",
+   "problems": [
+    "astro-exam-b3",
+    "astro-dyn-b1",
+    "astro-fc-a4",
+    "astro-book-7-1"
+   ]
+  },
+  {
+   "id": "extinction-counts",
+   "title": "Star counts and extinction along a line of sight",
+   "topics": [
+    "extinction",
+    "galaxy-structure"
+   ],
+   "asked": {
+    "HS24": "Q3, 12 pt: $N(F\\gt F_0)\\propto F_0^{-3/2}$",
+    "HS24S": "Q4, 12 pt: extinction against galactic latitude; MC 2 (galactic longitude)",
+    "HS25P": "MC 1: distance modulus with extinction"
+   },
+   "chance": "possible",
+   "weight": 0.48,
+   "pattern": "Turn a flux limit into a distance, count or integrate along the line of sight, and translate $A_V=m_{ext}-m_0$ into a flux ratio.",
+   "twist": "Long questions in both 2024 papers, none in the two 2025 ones. If it returns: a plane-parallel dust layer with $A\\propto1/\\sin b$, or star counts with extinction.",
+   "problems": [
+    "astro-ism-b1",
+    "astro-exam-b4",
+    "astro-book-6-1",
+    "astro-book-6-2"
+   ]
+  }
+ ]
+}

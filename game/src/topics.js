@@ -237,6 +237,7 @@ const chapterOf = (e) => { const m = String(e.title || '').match(/Choudhuri\s+(\
 
 // Which topic a card belongs to, with the rule that decided (pin, chapter, single, keyword, fallback).
 export function assignTopic(cid, roomSlug, e, topics) {
+  if (e.sol?.topic && topics.some((t) => t.id === e.sol.topic)) return { topic: e.sol.topic, via: 'pin' };
   if (PIN[e.id]) return { topic: PIN[e.id], via: 'pin' };
   const inRoom = topics.filter((t) => t.rooms.includes(roomSlug));
   if (cid === 'astrophysics' && (e.book || /^Choudhuri/.test(e.title || ''))) { const ch = chapterOf(e), t = ch && CHAPTER[ch];
@@ -262,7 +263,7 @@ function bestOf(cid, cand, e, roomSlug = null) {
 
 // Is a card counted for mastery? Simulations, the sandbox, generated cards and book exercises outside the sheet plan are assigned a
 // topic (so they show up under it) but do not count for progress.
-export const isCounted = (e) => !!e && e.type !== 'sandbox' && !e.sim && !e.synthetic && !(e.book && !e.sheet);
+export const isCounted = (e) => !!e && e.type !== 'sandbox' && !e.sim && !e.synthetic && !(e.book && !e.sheet) && !e.constructed; // constructed problems (variants, expected papers) are training, not course progress
 // The bucket of a card inside its topic: reading (guided script reading), theory (lesson, quiz), sheet (exercise sheet / book plan
 // question), exam (old-exam problem), practice (derivations, calculations, labs, predict-observe), extra (not counted).
 export function bucketOf(e) {

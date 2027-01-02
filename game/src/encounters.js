@@ -1,3 +1,4 @@
+import { mountProblem, clock } from './problem.js';
 import { TunnelSim } from './sim.js';
 import { ic } from './icons.js';
 import { evaluate, parseNumber, withinTolerance, checkSymbolic } from './expr.js';
@@ -344,6 +345,7 @@ function mountSandbox(enc, el, env) {
 
 // ---------------------------------------------------------------- boss
 function mountBoss(enc, el, env) {
+  if (enc.sol && !env.noTrainer) { env.previewBanner(enc); return mountProblem(enc, el, env); }
   env.previewBanner(enc);
   let timer = null;
   el.innerHTML = M(`<h2>${enc.title}</h2>
@@ -600,16 +602,21 @@ function sheetHtml(enc) {
 }
 // a step "(b) ..." shows subquestion (b) of the sheet under it, so the step's short prompt never loses the context
 function sheetPart(enc, prompt) { const t = sheetTextFor(enc.id), m = String(prompt || '').match(/^\s*(?:<b>)?\(([a-h]|[ivx]+)\)/); return t && m ? t.parts?.[m[1]] || '' : ''; }
+const sheetMin = (enc) => Math.max(12, Math.min(35, 8 * enc.steps.length)); // exam pace for a sheet question
 function mountDerive(enc, el, env) {
   env.previewBanner(enc);
   el.innerHTML = M(`<h2>${enc.title} <span class="src">(${enc.sheet ? 'exercise sheet' : enc.book ? 'textbook exercise' : 'derivation practice'})</span></h2>${sourceHtml(enc.source)}
     ${sheetHtml(enc)}
     ${enc.given?.length ? `<h3>Given</h3><ul>${enc.given.map((g) => `<li>${g}</li>`).join('')}</ul>` : ''}
     <p class="src">Do each step on paper first, then reveal the reference step and compare. Never seen it before? Walk through the reference solution first, then try it on paper.</p>
-    <div class="row">${guideFor(enc.id) ? `<button class="chip btn gbtn" id="dguide">${ic('speech')} Guide me: small questions, one at a time</button>` : ''}<button class="chip btn" id="dwalk">${ic('steps')} Walk me through it: open the next step</button>${env.sideQuest ? `<button class="chip btn sidebtn" id="dside" title="Concentration gone, nothing clicks? Take a smaller related question, see why this one matters, earn XP and a free hint for when you come back">${ic('compass')} Losing focus? Side quest</button>` : ''}</div>
+    <div class="row">${guideFor(enc.id) ? `<button class="chip btn gbtn" id="dguide">${ic('speech')} Guide me: small questions, one at a time</button>` : ''}${enc.sheet ? `<button class="go" id="dclock">On the clock: ${sheetMin(enc)} minutes</button>` : ''}<button class="chip btn" id="dwalk">${ic('steps')} Walk me through it: open the next step</button>${env.sideQuest ? `<button class="chip btn sidebtn" id="dside" title="Concentration gone, nothing clicks? Take a smaller related question, see why this one matters, earn XP and a free hint for when you come back">${ic('compass')} Losing focus? Side quest</button>` : ''}</div>
     ${env.bounty ? `<div class="bountytag">${ic('swords')} Bounty <b>+${env.bounty.xp} XP</b> when you pass it${env.bounty.clean ? `, <b>+${env.bounty.clean}</b> more for a clean kill (no hints)` : ''}${env.freeHints?.() ? ` \u00b7 <span class="freeh">${env.freeHints()} free hint${env.freeHints() === 1 ? '' : 's'} from side quests</span>` : ''}</div>` : ''}
     <div id="dguidebox"></div><div id="dsteps"></div><div id="dkeys"></div><div id="result"></div>`);
   const host = el.querySelector('#dsteps'); let revealed = 0;
+  // on the clock: the steps stay closed until you hand in, then the whole reference solution opens at once
+  const cb = el.querySelector('#dclock'); if (cb) cb.onclick = () => { const end = Date.now() + sheetMin(enc) * 60000, bar = document.createElement('div'); bar.className = 'pb-clock'; bar.innerHTML = '<span class="timer"></span><button class="go">Hand in</button>'; cb.parentElement.replaceWith(bar); host.style.display = 'none';
+    const tick = () => { const t = bar.querySelector('.timer'); if (!t.isConnected) return clearInterval(iv); const s = (end - Date.now()) / 1000; t.textContent = clock(s); t.classList.toggle('low', s < 180); }, iv = setInterval(tick, 500); tick();
+    bar.querySelector('button').onclick = () => { clearInterval(iv); bar.querySelector('button').remove(); host.style.display = ''; host.querySelectorAll('[data-rv]').forEach((b) => { if (b.style.display !== 'none') b.click(); }); }; };
   enc.steps.forEach((s, n) => {
     const d = document.createElement('div'); d.className = 'step';
     // hints: only the step's own graded hints (never the explanation: that is shown after the reveal, the same text twice helps nobody);

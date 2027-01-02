@@ -14,7 +14,8 @@ export const GOAL_EXERCISES = { light: 2, normal: 4, intense: 8 };
 // Exam dates per course, set in Profile > settings (flags.examDates {course: 'YYYY-MM-DD'}); EXAM_DATE is the fallback until they are known.
 let examDates = {};
 export const setExamDates = (o) => { examDates = Object.fromEntries(Object.entries(o || {}).filter(([, v]) => /^\d{4}-\d{2}-\d{2}$/.test(v || ''))); };
-export const examDateOf = (course) => examDates[course] || EXAM_DATE;
+const DEFAULT_DATES = { qm: '2027-01-24', astrophysics: '2027-02-10' }; // from "23 and 40 days left" on 1 Jan 2027, until the exact dates are set
+export const examDateOf = (course) => examDates[course] || DEFAULT_DATES[course] || EXAM_DATE;
 export const examDateKnown = (course) => !!examDates[course];
 // days to the exam of a course, or (no course given) to the first exam that is still ahead
 export const daysToExam = (d = new Date(), course = null) => {

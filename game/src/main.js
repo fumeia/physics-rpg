@@ -35,6 +35,8 @@ import { createTower } from './towerui.js';
 import { buildCrypt } from './rooms/crypt.js';
 import { ACH, context as achContext, unlockedNow, achHtml, nextUp } from './achievements.js';
 import { isShelved, setShelved, shelvedCourses } from './shelf.js';
+import { createDesk } from './desk.js';
+import { estMin } from './campaign.js';
 import { buildMissions, examPlan, levelOf, todayStr, yesterdayStr, dayBeforeYesterdayStr, daysToExam, setExamDates, examDateOf, examDateKnown, EXAM_DATE } from './missions.js';
 
 const $ = (id) => document.getElementById(id);
@@ -97,6 +99,7 @@ const sheetShift = new Map(); // sheet -> days added to its due date (see sheetD
 let sheetsByCourse = {}; // course id -> {title, sheets: [{n, title, due, questions: [{q, title, room, related, enc}]}]}
 const readingPacks = []; // {probe, base, label, links} from content extras
 let catalog = [], encIndex = new Map(), codexByCourse = {}, groups = [], linksData = [], route = [], banks = {}, dayMissions = null, dayKey = '';
+const examPacks = {}; let desk = null, deskArg = null, deskFlow = false; // the exam desk (desk.js): worked papers and the forecast per course; deskFlow: cards open full screen and close back to the desk
 let inNexus = false, nexusFocusKey = null, summaryStart = null;
 const modules = {};
 const pb = { speed: 1, loop: false, paused: false };
@@ -121,6 +124,7 @@ async function boot() {
   // all rooms, extras and codices of all courses in parallel
   const roomsP = COURSES.map((c, ci) => Promise.all(idxs[ci].rooms.map(async (id) => { const r = await fetchJson(`content/${c.dir}/${id}.json`); progress(6 + 54 * (++roomsGot) / roomTotal); return r; })));
   const extrasP = COURSES.map((c, ci) => Promise.all((idxs[ci].extras || []).map((f) => fetchJson(`content/${c.dir}/${f}`).catch((err) => { console.warn('extra content failed', f, err.message); return null; }))));
+  const examsP = COURSES.map((c, ci) => Promise.all([...(idxs[ci].exams || []).map((f) => soft(`content/${c.dir}/exams/${f}.json`)), idxs[ci].forecast ? soft(`content/${c.dir}/${idxs[ci].forecast}`) : null]));
   const codexP = COURSES.map((c, ci) => (idxs[ci].codex ? fetchJson(`content/${c.dir}/${idxs[ci].codex}`) : Promise.resolve(null)));
   const labs = (await labsP).filter(Boolean).flatMap((x) => x.labs || []);
   progress(6, 'Loading the courses...');
@@ -137,6 +141,10 @@ async function boot() {
       if (x.readings) readingPacks.push(x.readings);
       if (x.sheets) { sheetsByCourse[c.id] = { title: x.title, note: x.note, sheets: x.sheets, plan: !!x.plan }; for (const sh of x.sheets) if (Number.isFinite(x.dueShiftDays)) sheetShift.set(sh, x.dueShiftDays); for (const sh of x.sheets) for (const q of sh.questions) if (q.enc) place(q.room, q.enc); } // q.ref: the question is an existing encounter (resolved below)
     }
+    { const got = (await examsP[ci]).filter(Boolean), pack = { papers: got.flatMap((x) => (Array.isArray(x.types) ? [] : x.papers || [])), types: got.find((x) => x.types)?.types || [] };
+      for (const x of got) for (const it of x.items || []) rooms.find((r) => r.slug === it.room)?.encounters.push(it.enc);
+      const sols = Object.assign({}, ...got.map((x) => x.sol || {})); for (const r of rooms) for (const e of r.encounters) if (sols[e.id]) e.sol = sols[e.id];
+      if (idx.exams) examPacks[c.id] = pack; }
     catalog.push({ ...c, region: idx.region, rooms });
     const bank = await soft(`content/${c.dir}/blitz.json`); if (bank) banks[c.id] = bank;
     const cx = await codexP[ci]; if (cx) codexByCourse[c.id] = cx;
@@ -164,11 +172,13 @@ async function boot() {
   try { forgeItems = (await fetchJson('content/qm/forge.json')).items; } catch { forgeItems = []; }
   try { unitsDuel = await fetchJson('content/units-duel.json'); } catch { /* optional */ }
   try { derivItems = (await fetchJson('content/qm/derivations.json')).items; } catch { derivItems = []; }
-  try { campaign = createCampaign({ runMode: (step, done) => tower?.runStop(step, done), modesFor: (key) => { try { const p = questPools().byTopic.get(key); return p ? modesOf(p, key.split('/')[0]) : []; } catch { return []; } }, modeName: (m) => QMODES[m]?.name || m, modeVerb: (m) => QMODES[m]?.verb || '', blocking: () => blocking(),
+  try { campaign = createCampaign({ sprint: () => (params.has('test') && !params.has('desk') ? null : desk), openDesk: (k, arg) => { deskArg = arg; openOverlay(k); }, runMode: (step, done) => tower?.runStop(step, done), modesFor: (key) => { try { const p = questPools().byTopic.get(key); return p ? modesOf(p, key.split('/')[0]) : []; } catch { return []; } }, modeName: (m) => QMODES[m]?.name || m, modeVerb: (m) => QMODES[m]?.verb || '', blocking: () => blocking(),
     cfg: await fetchJson('content/campaign.json'), store, catalog, sheetsByCourse, encIndex, isLockedId: (id) => { const e = encIndex.get(id)?.enc; return !e || isLocked(e); },
     openQueue: (ids, label, startId) => { queueLabel = label || 'pile'; pileQueue = label ? ids : []; closeOverlay(true); openById(startId); player.enabled = true; }, toast, courseName: (id) => findCourse(id)?.name || id, sheetDue, M, onChange: () => refresh(), openCampaign: () => openOverlay('campaign'), setDungeon: (on) => document.body.classList.toggle('dungeon', !!on), forgeDue: () => forgeDue(forgeItems).length, nextDeriv: () => runDeriv(derivItems), mistakes, openTab: (t, arg) => { derivStart = t === 'derivs' ? arg || null : null; summaryStart = t === 'summary' ? arg || null : null; openOverlay('pile'); renderStudy(t); derivStart = null; summaryStart = null; }, openExam: (c) => { if (c) store.setVal('exam-course', c); closeOverlay(true); openOverlay('exam'); }, openMissions: () => openOverlay('missions'), openConnection: (k) => { closeOverlay(true); openConnections(k); }, go: (k) => { closeOverlay(true); if (k === 'quick') startQuick(); else if (k === 'codex') openCodex(); else if (k === 'nexus') { loadNexus({ silent: false }); player.enabled = true; } else if (k === 'map') openOverlay('map'); },
     missions: () => { const day = store.missionsOf(todayStr()); return todays().map((m) => ({ title: String(m.title || '').replace(/<[^>]+>/g, ''), done: !!day.done[m.id] })); },
     openTower: (cid) => { if (tower) { if (cid) tower.show(cid); openOverlay('tower'); } }, dayStreak: () => streakNow().count, radar: () => drillData.radar?.topics || (Array.isArray(drillData.radar) ? drillData.radar : []), links: () => linksData }); } catch (e) { console.warn('campaign unavailable', e); campaign = null; }
+  desk = createDesk({ catalog, packs: examPacks, campaign: () => campaign, encIndex, sheetsByCourse, courseName: (id) => findCourse(id)?.name || id, estMin, isLocked: (id) => { const e = encIndex.get(id)?.enc; return !e || isLocked(e); }, refresh: () => refresh(),
+    open: (id) => { closeOverlay(true); deskFlow = true; openById(id); player.enabled = true; }, openKind: (k, arg) => { deskArg = arg; openOverlay(k); } });
   try { initSideQuests(); } catch (e) { console.warn('side quests unavailable', e); }
   try { if (campaign) initTower(); } catch (e) { console.warn('tower unavailable', e); tower = null; }
   try { initHub(); } catch (e) { console.warn('hub unavailable', e); hub = null; }
@@ -225,7 +235,7 @@ async function boot() {
   if (params.has('test') && !params.has('nexus')) await loadRoom(start.course, start.room, { silent: true });
   else await loadNexus({ silent: true });
   exposeTestApi();
-  if (params.has('test')) { $('start').style.display = 'none'; player.enabled = true; if (params.has('tutorial')) startTutorial(); if (params.has('hub')) openOverlay('hub'); if (params.has('tour')) setTimeout(() => tutorial?.start(), 300); }
+  if (params.has('test')) { $('start').style.display = 'none'; player.enabled = true; if (params.has('tutorial')) startTutorial(); if (params.has('hub')) openOverlay('hub'); if (params.has('desk')) openOverlay('desk'); if (params.has('tour')) setTimeout(() => tutorial?.start(), 300); }
   $('xp').onclick = () => openLedger('stats'); $('xp').title = 'Your stats'; $('xp').style.cursor = 'pointer';
   $('btn-gear').onclick = () => (overlay === 'settings' ? closeOverlay() : openOverlay('settings'));
   $('reviews').onclick = () => { closeOverlay(true); if (dueTarget) openById(dueTarget); }; $('reviews').title = 'Open the first card that is due again';
@@ -240,7 +250,7 @@ async function boot() {
   if (!touch && !lite && (matchMedia('(pointer: coarse)').matches || (navigator.maxTouchPoints > 0 && innerWidth < 1000))) {
     const bt = $('back-to-touch'); bt.style.display = ''; bt.onclick = () => { setControlsChoice('touch'); reloadWithout('touch', 'controls'); };
   }
-  if (lite) { document.body.classList.add('lite'); $('start').style.display = 'none'; player.enabled = true; if (!inNexus) await loadNexus({ silent: true }); setTimeout(() => openOverlay('hub'), 200); }
+  if (lite) { document.body.classList.add('lite'); $('start').style.display = 'none'; player.enabled = true; if (!inNexus) await loadNexus({ silent: true }); setTimeout(() => openOverlay(desk?.on() ? 'desk' : 'hub'), 200); }
   else if (touch) {
     touchUI = initTouch({ player, canvas, act: () => { if (promptTarget && !blocking()) interact(promptTarget); }, fullscreen: toggleFullscreen, zoom: { get: () => world.zoom, set: (z) => world.setZoom(z) } });
     $('pb-replay').textContent = 'Replay';
@@ -320,6 +330,7 @@ function startPlay() {
   player.enabled = true;
   // the playable tutorial starts on the first launch (and whenever the Settings checkbox is ticked)
   const wantTut = tutorial && !params.has('test') && !lite && (!store.flag('tutorial-done') || (store.val('settings', {}) || {}).tutorial);
+  if (desk?.on() && (!params.has('test') || params.has('desk'))) { openOverlay('desk'); return; }
   if (hub && !(params.has('test') && !params.has('hub'))) { openOverlay('hub'); if (wantTut) setTimeout(() => tutorial.start(), 400); return; }
   if (offerTour()) return; } // the hub is the start screen (Phase 3) // the mouse stays free: a click into the 3D view makes you the player
 // The tour used to open by itself and block the screen for 5 taps. Now it is a small offer on the first visit of the Nexus and of each room.
@@ -722,10 +733,10 @@ function initHub() {
   hub = createHub({ campaign, store, tower, M, level: () => levelOf(store.xp), streak: () => streakNow().count, days: () => daysToExam(), trophies: () => Object.keys(store.val('ach', {}) || {}).filter((k) => ACH.some((a) => a.id === k)).length,
     dueCount: () => store.dueReviews().filter((id) => encIndex.has(id)).length,
     badge: (k) => { if (k === 'pile') { const n = store.dueReviews().filter((id) => encIndex.has(id)).length; return n ? `${n} due` : ''; } if (k === 'calib' || k === 'weak') { const n = k === 'weak' ? weakSpots(encIndex, 9).length : 0; return n ? `${n}` : ''; } return campaign?.portalBadge(k) || ''; },
-    open: (k) => { if (k === 'glossary' || k === 'sims') { openOverlay(k); return; } if (!campaign) return; campaign.openPortal(k); },
+    open: (k) => { if (k === 'desk') { openOverlay(desk?.on() ? 'desk' : 'exam'); return; } if (k === 'glossary' || k === 'sims') { openOverlay(k); return; } if (!campaign) return; campaign.openPortal(k); },
     openTower: (cid) => { if (!tower) return; tower.show(cid); openOverlay('tower'); },
     openLedger: (tab) => openLedger(tab), openCard: (id) => { closeOverlay(true); openById(id); player.enabled = true; },
-    walk: async () => { closeOverlay(true); player.enabled = true; const l = store.last; if (inNexus && l && findRoom(l.course, l.room)) await loadRoom(l.course, l.room, { silent: false }); },
+    walk: async () => { deskFlow = false; closeOverlay(true); player.enabled = true; const l = store.last; if (inNexus && l && findRoom(l.course, l.room)) await loadRoom(l.course, l.room, { silent: false }); },
     gear: () => openOverlay('settings'),
     todayMin: () => Math.round((studyToday() + studyAcc) / 60), hearts: () => tower?.heartsInfo() || { max: 3, relics: [] }, startBounty: (id) => tower?.startBounty(id) });
 }
@@ -1413,7 +1424,7 @@ function onKey(e) {
   if (e.code === 'KeyC' && !tut && !current) { overlay === 'campaign' ? closeOverlay() : openOverlay('campaign'); return; } // C: the run ledger (Today, Progress, Trophies, Stats, Log)
   if ((e.code === 'KeyR' && !e.shiftKey || e.code === 'KeyG') && !tut && !current && campaign) { closeOverlay(true); campaign.startRun(); return; } // R: today's run (G still works)
   if (e.code === 'KeyV' && !tut && !current) { overlay === 'pile' ? closeOverlay() : openOverlay('pile'); return; } // V: the last practice place you used
-  if (e.code === 'KeyX' && !tut && !current) { overlay === 'exam' ? closeOverlay() : openOverlay('exam'); return; }
+  if (e.code === 'KeyX' && !tut && !current) { const k = desk?.on() ? 'desk' : 'exam'; overlay === k ? closeOverlay() : openOverlay(k); return; }
   if (e.code === 'KeyJ' && !tut && !current) { overlay === 'missions' ? closeOverlay() : openOverlay('missions'); return; }
   if (e.code === 'KeyM' && e.shiftKey && !tut && !current) { overlay === 'map' ? closeOverlay() : openOverlay('map'); return; } // Shift+M: map
   if (e.code === 'KeyM' && !tut && !current) { overlay === 'hub' ? closeOverlay() : openOverlay('hub'); return; } // M: the hub (it replaced the menu)
@@ -1459,8 +1470,11 @@ function openOverlay(kind, { back = false } = {}) {
   overlay = kind; player.unlock();
   $('overlay').style.display = '';
   $('ov-title').textContent = { stats: 'Your stats', settings: 'Settings and help', campaign: 'Today', missions: 'Daily missions', profile: 'Profile, settings and achievements', exam: 'Exam hall: pure exam training', pile: 'Practice', roomMenu: room?.title || 'Room', help: 'Controls and help', suggest: 'Ready?', glossary: 'Glossary', sims: 'Simulation gallery' }[kind] || 'Map: choose a room';
-  $('overlay').dataset.kind = kind;
+  $('overlay').dataset.kind = kind; if (['desk', 'paper', 'plan'].includes(kind)) { $('ov-title').textContent = kind === 'desk' ? 'Exam desk' : kind === 'paper' ? 'Whole paper' : 'Plans from memory'; }
   if (stopExam) { stopExam(); stopExam = null; }
+  if (kind === 'desk') { deskFlow = true; desk.render($('ov-body')); return; }
+  if (kind === 'paper') { stopExam = desk.paper($('ov-body'), deskArg, () => openOverlay('desk')); return; }
+  if (kind === 'plan') { stopExam = desk.plans($('ov-body'), deskArg, () => openOverlay('desk')); return; }
   if (kind === 'exam') { $('ov-body').innerHTML = ''; stopExam = mountExamHall($('ov-body'), { catalog, banks, store, onGoto: (k) => { const [c, r] = k.split('/'); closeOverlay(true); loadRoom(c, r, { silent: false }); player.enabled = true; } }); return; }
   if (kind === 'pile') { if (studyTab === 'today' && !studyOpened) studyTab = 'sheets'; studyOpened = true; renderStudy(); return; }
   if (kind === 'glossary') { renderGlossary(); return; }
@@ -1715,6 +1729,7 @@ function openEncounter(enc, fromGroup) {
       freeHints: () => sideq.freeHints(enc.id), useFreeHint: () => sideq.useFreeHint(enc.id), noteHint: () => sideq.noteHint(enc.id) } : {}),
     groundwork: enc.synthetic || enc.type === 'sandbox' ? null : (why) => needGroundwork(enc, why, inRun),
     openRead: (id) => { closePanel(true); openById(id); },
+    course: encIndex.get(enc.id)?.course, titleOf: (id) => encIndex.get(id)?.enc.title, home: deskFlow ? () => closePanel() : null, noTrainer: inTowerFloor,
     hasNext: !!next,
     next: () => next && next(),
     onChange: refresh,
@@ -1740,14 +1755,14 @@ function openEncounter(enc, fromGroup) {
     },
     previewBanner: () => { runner = null; view = { variant: null, sim: null }; if (bridgeOn) world.clearSim(); updateBar(); },
   };
-  $('side').classList.remove('hidden');
+  $('side').classList.remove('hidden'); if (deskFlow && !inTowerFloor) $('side').classList.add('max');
   unmountPanel = mount(enc, $('panel'), env) || null;
   if (grp) {
     const back = document.createElement('button'); back.className = 'link back'; back.textContent = `← ${grp.label} list`;
     back.onclick = () => openGroup(grp); $('panel').prepend(back);
   }
   const sl = sheetLinksHtml(enc); if (sl) { const box = document.createElement('div'); box.innerHTML = M(sl); wireSheetLinks(box); $('panel').prepend(box); }
-  if ((store.val('settings', {}) || {}).fights !== 'off') { const cid = encIndex.get(enc.id)?.course || course?.id, shown = new Set(); battle.begin(enc, $('panel'), { course: cid, onChange: null, M, recharge: env.readFirst ? () => env.openRead(env.readFirst.id) : rechargeFor(enc), cards: enc.type === 'lesson' ? null : cid !== 'qm' ? { summary: true, list: () => pinned(cid, catalog, (id) => store.isPassed(id)).map((c) => ({ ...c, charge: 3, shown: true })), more: () => cards.deck(catalog, (id) => store.isPassed(id)).filter((c) => c.course === cid && !pinned(cid, catalog, (id) => store.isPassed(id)).some((p) => p.key === c.key)).slice(0, 40), pin: (k) => pin(cid, k, 5), play: () => true, recharge: () => {} } : { list: () => cards.deck(catalog, (id) => store.isPassed(id)).filter((c) => c.course === cid).sort((a, b) => (b.room === room?.slug) - (a.room === room?.slug)).slice(0, 30).map((c) => ({ ...c, shown: shown.has(c.key) })), play: (k) => { const ok = cards.play(k); if (ok) shown.add(k); return ok; }, recharge: (k) => cards.recharge(k) } }); } // fights with stakes: enemy, focus, combo
+  if ((store.val('settings', {}) || {}).fights !== 'off' && !(enc.type === 'boss' && enc.sol && !inTowerFloor)) { const cid = encIndex.get(enc.id)?.course || course?.id, shown = new Set(); battle.begin(enc, $('panel'), { course: cid, onChange: null, M, recharge: env.readFirst ? () => env.openRead(env.readFirst.id) : rechargeFor(enc), cards: enc.type === 'lesson' ? null : cid !== 'qm' ? { summary: true, list: () => pinned(cid, catalog, (id) => store.isPassed(id)).map((c) => ({ ...c, charge: 3, shown: true })), more: () => cards.deck(catalog, (id) => store.isPassed(id)).filter((c) => c.course === cid && !pinned(cid, catalog, (id) => store.isPassed(id)).some((p) => p.key === c.key)).slice(0, 40), pin: (k) => pin(cid, k, 5), play: () => true, recharge: () => {} } : { list: () => cards.deck(catalog, (id) => store.isPassed(id)).filter((c) => c.course === cid).sort((a, b) => (b.room === room?.slug) - (a.room === room?.slug)).slice(0, 30).map((c) => ({ ...c, shown: shown.has(c.key) })), play: (k) => { const ok = cards.play(k); if (ok) shown.add(k); return ok; }, recharge: (k) => cards.recharge(k) } }); } // fights with stakes: enemy, focus, combo
   if (!enc.synthetic) { $('panel').prepend(pileBar(enc)); const fp = formulaPickBox(enc); if (fp) $('panel').appendChild(fp); }
   const nb = navBackBar(enc); if (nb) $('panel').prepend(nb);
   updateBar();
@@ -1786,7 +1801,7 @@ function closePanel(silent) {
   const had = !!current; current = null;
   if (inTowerFloor) setTimeout(() => tower?.onPanelClosed(), 0);
   if (pendingOverlay && !silent) { const k = pendingOverlay; pendingOverlay = null; setTimeout(() => openOverlay(k), 0); updateBar(); return; }
-  // (no automatic pointer lock: a click into the 3D view takes the mouse)
+  if (deskFlow && had && !silent && !inTowerFloor) { $('side').classList.remove('max'); setTimeout(() => { if (!current && !overlay) openOverlay('desk'); }, 0); }
   updateBar();
 }
 

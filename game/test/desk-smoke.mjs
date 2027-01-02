@@ -1,0 +1,33 @@
+// Exam desk and problem trainer: start screen, one problem on the clock, correction, result, whole paper, forecast, phone width.
+import { createServer } from 'node:http'; import { readFile } from 'node:fs/promises'; import { extname, join, normalize } from 'node:path';
+import { chromium } from 'playwright-core';
+const root = new URL('..', import.meta.url).pathname; const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.woff2': 'font/woff2', '.png': 'image/png' };
+const server = createServer(async (q, res) => { try { const p = normalize(decodeURIComponent(new URL(q.url, 'http://x').pathname)); if (p === '/api/ping') { res.writeHead(200); return res.end('{"ok":false}'); } const f = await readFile(join(root, p === '/' ? 'index.html' : p)); res.writeHead(200, { 'content-type': types[extname(p)] || 'application/octet-stream' }); res.end(f); } catch { res.writeHead(404); res.end(); } }).listen(0);
+const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const shots = process.env.SHOTS; let fails = 0; const ck = (n, c, x = '') => { if (!c) fails++; console.log(`${c ? 'PASS' : 'FAIL'} ${n} ${c ? '' : x}`); };
+const page = await b.newPage({ viewport: { width: 1440, height: 900 } }); const errs = []; page.on('pageerror', (e) => errs.push(e.message)); page.setDefaultTimeout(20000); page.on('console', (m) => m.type() === 'error' && !m.text().includes('404') && errs.push(m.text())); process.on('uncaughtException', async (e) => { console.log(String(e.message).slice(0, 300), errs, (await page.innerText('body').catch(() => '')).slice(0, 500)); await shot('crash'); process.exit(1); });
+const shot = async (n) => { if (shots) { await page.waitForTimeout(400); await page.screenshot({ path: `${shots}/${n}.png` }); } };
+const tab = (k) => page.click(`[data-page="${k}"]`);
+await page.goto(`http://localhost:${server.address().port}/index.html?test&desk`); await page.waitForSelector('.dk-next [data-open]'); ck('desk opens as start screen', true); await shot('today');
+ck('run has core stops and no forks', await page.locator('.dk-run li:not(.bonus)').count() >= 2);
+ck('no raw LaTeX', !/\$|\\frac/.test(await page.innerText('.dk')));
+await tab('types'); ck('forecast ranked', await page.locator('.dk-type').count() >= 10); await page.click('.dk-type summary'); await shot('types');
+await tab('papers'); ck('papers', await page.locator('[data-paper]').count() >= 4); await shot('papers');
+await tab('sheets'); ck('sheets', await page.locator('.dk-papers .dk-cell').count() > 30);
+await tab('papers'); await page.click('.dk-papers [data-open="qm-pf-b2"]'); await page.waitForSelector('#boss-start'); await shot('cover');
+await page.click('#boss-start'); ck('clock runs', /\d\d:\d\d/.test(await page.innerText('#timer'))); ck('answer fields', await page.locator('#panel [data-fa]').count() >= 1);
+await page.click('.pb-hints summary'); await page.click('[data-hint]'); ck('hint shown', await page.locator('#panel .hint').count() === 1); await shot('work');
+await page.click('#submit'); await page.waitForSelector('.pc'); ck('solution open', await page.locator('.psol[open]').count() >= 1); ck('no KaTeX errors', await page.locator('.katex-error').count() === 0); await shot('fix');
+for (const s of await page.locator('.pc').all()) await s.locator('[data-pt]').first().click(); await page.locator('.pc').first().locator('[data-pt]').last().click();
+await page.click('#grade'); await page.waitForSelector('.pb-res'); await shot('result');
+const log = await page.evaluate(async () => (await import('/src/store.js')).store.val('ex-log', {})['qm-pf-b2']); ck('attempt logged with lost parts', log?.length === 1 && log[0].lost.length >= 1, JSON.stringify(log));
+await page.click('[data-home]'); await page.waitForSelector('.dk'); ck('back to the desk', true);
+await page.click('[data-page="papers"]'); await page.click('[data-open="qm-pf-b2"]'); await page.waitForSelector('[data-go="repair"]'); ck('repair of lost parts offered', true);
+await page.click('[data-go="plan"]'); await page.click('[data-r]'); ck('plan shown', await page.locator('.pw').count() >= 1); await page.keyboard.press('Escape'); await page.waitForSelector('.dk'); ck('Esc returns to the desk', true);
+await page.click('[data-c="astrophysics"]'); await page.click('[data-page="papers"]'); await page.click('[data-paper="HS25"]'); await page.click('[data-go]'); await page.waitForSelector('[data-tab="mc"]'); ck('paper with MC', await page.locator('[data-pane="mc"] .exq').count() === 15); await shot('paper');
+await page.click('[data-hand]'); await page.click('[data-hand]'); await page.waitForSelector('.pc', { state: 'attached' }); await page.evaluate(() => document.querySelectorAll('.pc [data-pt]:last-child').forEach((x) => x.click())); await page.click('#grade'); await page.waitForSelector('.pb-res');
+ck('paper graded', (await page.evaluate(async () => (await import('/src/store.js')).store.val('exam-hist', []))).some((h) => h.paper === 'HS25' && h.grade > 3)); await page.click('#boss-final [data-x]'); await page.waitForSelector('.dk');
+await page.click('[data-page="sheets"]'); await page.click('.dk-papers [data-open]'); await page.waitForTimeout(600); ck('exercise opens', await page.locator('#panel').isVisible()); if (await page.locator('#dclock').count()) { await page.click('#dclock'); await page.click('.pb-clock .go'); ck('timed sheet reveals solution', await page.locator('#dsteps').isVisible()); }
+await page.keyboard.press('Escape'); await page.waitForSelector('.dk'); await page.setViewportSize({ width: 390, height: 844 }); await page.click('[data-page="today"]'); await shot('phone');
+ck('no sideways scroll on phone', await page.evaluate(() => document.documentElement.scrollWidth <= 391 && document.getElementById('ov-body').scrollWidth <= document.getElementById('ov-body').clientWidth + 1)); ck('no page errors', !errs.length, errs.join(' | '));
+await b.close(); server.close(); console.log(fails ? `${fails} FAILED` : 'ALL OK'); process.exit(fails ? 1 : 0);

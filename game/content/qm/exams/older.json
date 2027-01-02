@@ -1,0 +1,474 @@
+{
+ "about": "Worked solutions of older bosses (FS22, FS16, sheets)",
+ "papers": [],
+ "items": [],
+ "sol": {
+  "qm-tunnel-b1": {
+   "topic": "scattering-1d",
+   "intro": "<p>$\\Psi(x,t)$ solves the time-dependent Schrödinger equation in one dimension, $\\rho=|\\Psi|^2$. In (ii) to (iv) $k$ is a momentum, $E=k^2/2m$, as in the exam, so waves are $e^{ikx/\\hbar}$.</p>",
+   "idea": "The probability current $j$ measures flow. For a stationary state $j$ must be the same everywhere, which ties reflection and transmission at a step together: $R+T=1$.",
+   "parts": [
+    {
+     "id": "i",
+     "pts": 4,
+     "q": "Show the continuity equation $\\partial_t\\rho+\\partial_xj=0$, where $j(x,t)$ is the probability current that you should define.",
+     "plan": "Differentiate $\\Psi^*\\Psi$ in time, insert the Schrödinger equation, and write the rest as an $x$ derivative.",
+     "hints": [
+      "What is $\\partial_t\\Psi^*$?",
+      "$V$ is real and cancels.",
+      "$\\Psi^*\\Psi''-\\Psi\\Psi^{*\\prime\\prime}=\\partial_x(\\Psi^*\\Psi'-\\Psi\\Psi^{*\\prime})$."
+     ],
+     "solution": "<p>From $i\\hbar\\partial_t\\Psi=-\\frac{\\hbar^2}{2m}\\Psi''+V\\Psi$ and its complex conjugate (real $V$):</p>\n$$\\begin{aligned}\\partial_t\\Psi&=\\tfrac{i\\hbar}{2m}\\Psi''-\\tfrac i\\hbar V\\Psi,\\\\ \\partial_t\\Psi^*&=-\\tfrac{i\\hbar}{2m}\\Psi^{*\\prime\\prime}+\\tfrac i\\hbar V\\Psi^*.\\end{aligned}$$\n<p>Insert into $\\partial_t\\rho=\\Psi^*\\partial_t\\Psi+\\Psi\\,\\partial_t\\Psi^*$. The $V$ terms cancel:</p>\n$$\\begin{aligned}\\partial_t\\rho&=\\tfrac{i\\hbar}{2m}\\left(\\Psi^*\\Psi''-\\Psi\\Psi^{*\\prime\\prime}\\right)\\\\&=\\tfrac{i\\hbar}{2m}\\,\\partial_x\\left(\\Psi^*\\Psi'-\\Psi\\Psi^{*\\prime}\\right).\\end{aligned}$$\n<p>In the last step the terms $\\Psi^{*\\prime}\\Psi'$ cancel. This is $-\\partial_xj$ with</p>\n$$j=\\frac\\hbar{2mi}\\left(\\Psi^*\\Psi'-\\Psi\\Psi^{*\\prime}\\right)=\\frac\\hbar m\\,\\mathrm{Im}(\\Psi^*\\Psi').$$",
+     "why": "<p>Integrated over an interval: the probability inside changes only by what flows through the ends. That is why the total norm is conserved.</p>",
+     "lost": "Sign of $j$: $-\\frac{i\\hbar}{2m}=\\frac{\\hbar}{2mi}$.",
+     "check": "A plane wave moving to the right must have $j\\gt0$.",
+     "fa": []
+    },
+    {
+     "id": "ii",
+     "pts": 4,
+     "q": "For a free particle ($V=0$), state the most general (non-normalised) solution of the time-dependent Schrödinger equation with energy $E=k^2/2m$. Determine its probability current.",
+     "plan": "Two plane waves, left and right moving, times one phase. In $j$ the interference terms cancel.",
+     "hints": [
+      "How many independent solutions does a second-order equation have?",
+      "Compute $\\Psi^*\\Psi'$ and keep the imaginary part."
+     ],
+     "solution": "<p>$-\\frac{\\hbar^2}{2m}\\psi''=E\\psi$ means $\\psi''=-\\frac{k^2}{\\hbar^2}\\psi$, with two independent solutions $e^{\\pm ikx/\\hbar}$:</p>\n$$\\Psi=\\left(Ae^{ikx/\\hbar}+Be^{-ikx/\\hbar}\\right)e^{-iEt/\\hbar}.$$\n<p>The time phase cancels in $\\Psi^*\\Psi'$:</p>\n$$\\begin{aligned}\\Psi^*\\Psi'=\\tfrac{ik}\\hbar\\big(&|A|^2-|B|^2\\\\&+AB^*e^{2ikx/\\hbar}-A^*Be^{-2ikx/\\hbar}\\big).\\end{aligned}$$\n<p>The last two terms have the form $w-w^*$, which is imaginary. Times $i$ this is real and does not contribute to the imaginary part. So</p>\n$$j=\\frac km\\left(|A|^2-|B|^2\\right).$$\n<p>Numbers ($\\hbar=1$, $k=2$, $m=1$, $A=1$, $B=\\frac12$): $j=2\\cdot\\frac34=\\frac32$.</p>",
+     "why": "<p>Current is velocity $k/m$ times density, and the two directions subtract without interference. With a wavenumber $k$ the formula reads $\\frac{\\hbar k}m(\\dots)$.</p>",
+     "lost": "Mixing up momentum and wavenumber, or keeping interference terms.",
+     "check": "$|A|=|B|$ is a standing wave: $j=0$.",
+     "fa": [
+      "j2"
+     ]
+    },
+    {
+     "id": "iii",
+     "pts": 7,
+     "q": "Let $V(x)=0$ for $x\\lt0$ and $V(x)=V_0\\gt0$ for $x\\gt0$. Derive the most general (non-normalised) solution of the time-independent Schrödinger equation with $E\\gt V_0$ for a particle coming in from the left. Determine its probability current and confirm the continuity equation.",
+     "plan": "Incoming plus reflected wave on the left, transmitted wave on the right. Match $\\psi$ and $\\psi'$ at $0$ and compare the currents.",
+     "hints": [
+      "Which wave on the right would describe a particle coming from the right?",
+      "$l=\\sqrt{2m(E-V_0)}$ is the momentum on the right.",
+      "$A+B=C$ and $k(A-B)=lC$."
+     ],
+     "solution": "<p><b>Ansatz.</b> With $k=\\sqrt{2mE}$, $l=\\sqrt{2m(E-V_0)}$:</p>\n$$\\psi=\\begin{cases}Ae^{ikx/\\hbar}+Be^{-ikx/\\hbar}&x\\lt0\\\\ Ce^{ilx/\\hbar}&x\\gt0\\end{cases}$$\n<p>There is no $e^{-ilx/\\hbar}$, because nothing comes in from the right.</p>\n<p><b>Matching.</b> $V$ has only a finite jump, so $\\psi$ and $\\psi'$ are continuous at $0$: $A+B=C$ and $k(A-B)=lC$. Insert the first into the second, $k(A-B)=l(A+B)$:</p>\n$$\\frac BA=\\frac{k-l}{k+l},\\qquad\\frac CA=1+\\frac BA=\\frac{2k}{k+l}.$$\n<p><b>Currents.</b> By (ii):</p>\n$$\\begin{aligned}j_{x\\lt0}&=\\tfrac km|A|^2\\left[1-\\tfrac{(k-l)^2}{(k+l)^2}\\right]=\\tfrac{|A|^2}m\\tfrac{4k^2l}{(k+l)^2},\\\\ j_{x\\gt0}&=\\tfrac lm|C|^2=\\tfrac{|A|^2}m\\tfrac{4k^2l}{(k+l)^2}.\\end{aligned}$$\n<p>$j$ is the same constant on both sides, so $\\partial_xj=0$. The state is stationary, so $\\partial_t\\rho=0$. The continuity equation holds.</p>\n<p><b>Coefficients.</b> $R=\\left(\\frac{k-l}{k+l}\\right)^2$, $T=\\frac{j_{x\\gt0}}{j_{\\text{in}}}=\\frac{4kl}{(k+l)^2}$. For $E=2V_0$, $\\frac lk=\\frac1{\\sqrt2}$:</p>\n$$R=\\left(\\frac{\\sqrt2-1}{\\sqrt2+1}\\right)^2=(\\sqrt2-1)^4\\approx0.029,\\quad T\\approx0.971.$$",
+     "why": "<p>Classically every particle with $E\\gt V_0$ passes. Reflection is a wave effect of the change of wavelength, as for light at a glass surface.</p>",
+     "lost": "Writing $T=|C/A|^2$ without the velocity factor $\\frac lk$.",
+     "check": "$R+T=1$, and $V_0\\to0$ gives $l=k$, $R=0$.",
+     "fa": [
+      "R",
+      "Tt"
+     ]
+    },
+    {
+     "id": "iv",
+     "pts": 2,
+     "q": "For $E\\lt V_0$, briefly argue that the probability current vanishes, $j(x,t)=0$.",
+     "plan": "On the right the wave is a real exponential times a constant, so $j=0$ there, and $j$ is constant in $x$.",
+     "hints": [
+      "What does the solution for $x\\gt0$ look like now?",
+      "$j=\\frac\\hbar m\\mathrm{Im}(\\Psi^*\\Psi')$ for a real function times a constant phase."
+     ],
+     "solution": "<p>For $x\\gt0$ the normalisable solution is $\\psi=Ce^{-\\kappa x/\\hbar}$ with $\\kappa=\\sqrt{2m(V_0-E)}$ real. Then $\\psi^*\\psi'=-\\frac\\kappa\\hbar|C|^2e^{-2\\kappa x/\\hbar}$ is real, so $j=0$ for $x\\gt0$.</p>\n<p>The state is stationary, so $\\partial_t\\rho=0$ and $\\partial_xj=0$ everywhere. $j$ is constant and equal to its value on the right, $j=0$. On the left this means $|B|=|A|$: total reflection, $R=1$.</p>",
+     "why": "<p>The particle enters the forbidden region ($\\rho\\ne0$) but nothing flows through it, because there is no allowed region behind the step.</p>",
+     "lost": "Concluding from $j=0$ that $\\psi=0$ for $x\\gt0$.",
+     "check": "$\\frac BA=\\frac{k-i\\kappa}{k+i\\kappa}$ has modulus 1.",
+     "fa": []
+    }
+   ],
+   "read": [
+    "qm-tunnel-L1",
+    "qm-tunnel-L2"
+   ],
+   "script": "§2.2, pp. 16-17; §3.3, pp. 31-33",
+   "twins": [
+    "qm-wm-b3",
+    "qm-sheet-s2q3",
+    "qm-sheet-s2q4",
+    "qm-sheet-s5q1"
+   ]
+  },
+  "qm-hl-b2": {
+   "topic": "hydrogen",
+   "intro": "<p>$H=\\frac{p^2}{2m}-\\frac\\kappa r$ has the conserved Pauli-Lenz vector $\\vec J=\\frac1{2m}(\\vec p\\wedge\\vec L-\\vec L\\wedge\\vec p)-\\kappa\\frac{\\vec x}r$. At fixed negative energy $\\vec S=\\frac12(\\vec L+a\\vec J)$ and $\\vec D=\\frac12(\\vec L-a\\vec J)$ form su(2)$\\oplus$su(2), with an energy dependent number $a\\ne0$. $V_\\pm=V_1\\pm iV_2$.</p>",
+   "idea": "At fixed energy hydrogen has two commuting su(2) algebras, $\\vec S$ and $\\vec D$. The level $E_n$ is one representation with equal spins $s=\\frac{n-1}2$, so it has $(2s+1)^2=n^2$ states. The state at the top is $|n,n-1,n-1\\rangle$.",
+   "parts": [
+    {
+     "id": "i",
+     "pts": 3,
+     "q": "The eigenspace of $E_n$ is spanned by $|n,l,m\\rangle$, $l=0,\\dots,n-1$. It contains a highest weight vector $|\\psi\\rangle$ annihilated by $S_+$ and $D_+$. Show that $J_+|\\psi\\rangle=L_+|\\psi\\rangle=0$, and that $|\\psi\\rangle$ is a superposition of $|n,l,l\\rangle$.",
+     "plan": "Add and subtract the two conditions, then use $L_+|l,m\\rangle=0$ only for $m=l$.",
+     "hints": [
+      "What are $S_++D_+$ and $S_+-D_+$?",
+      "$L_+|n,l,m\\rangle=\\hbar\\sqrt{l(l+1)-m(m+1)}|n,l,m+1\\rangle$."
+     ],
+     "solution": "<p>From the definitions $S_++D_+=L_+$ and $S_+-D_+=aJ_+$. Both $S_+$ and $D_+$ annihilate $|\\psi\\rangle$, so $L_+|\\psi\\rangle=0$ and $aJ_+|\\psi\\rangle=0$. Since $a\\ne0$, $J_+|\\psi\\rangle=0$.</p>\n<p>Expand $|\\psi\\rangle=\\sum_{l,m}c_{lm}|n,l,m\\rangle$. Then</p>\n$$L_+|\\psi\\rangle=\\hbar\\sum_{l,m}c_{lm}\\sqrt{(l-m)(l+m+1)}\\,|n,l,m+1\\rangle=0.$$\n<p>The states on the right are linearly independent, so each coefficient vanishes. The root is zero only for $m=l$, so $c_{lm}=0$ for $m\\lt l$ and $|\\psi\\rangle=\\sum_lc_l|n,l,l\\rangle$.</p>",
+     "why": "<p>A highest weight vector is the top of both ladders at once. All other states follow by lowering.</p>",
+     "lost": "Concluding at once that only one $l$ occurs. That needs part (ii).",
+     "check": "$n=1$: only $|1,0,0\\rangle$ exists.",
+     "fa": []
+    },
+    {
+     "id": "ii",
+     "pts": 5,
+     "q": "Calculate $[L_\\pm,J_+]$ and $[L_3,J_+]$ and use them to show $J_+|n,l,l\\rangle\\propto|n,l+1,l+1\\rangle$. Conclude that $|\\psi\\rangle=|n,n-1,n-1\\rangle$. Hint: $[L_j,J_k]=i\\hbar\\varepsilon_{jkl}J_l$.",
+     "plan": "Expand in components. $J_+$ commutes with $L_+$ and raises $L_3$ by $\\hbar$, so it maps a top state to the next top state.",
+     "hints": [
+      "Write $[L_1\\pm iL_2,J_1+iJ_2]$ as four commutators.",
+      "$[L_1,J_2]=i\\hbar J_3$ and $[L_2,J_1]=-i\\hbar J_3$.",
+      "Apply $L_+$ and $L_3$ to $J_+|n,l,l\\rangle$."
+     ],
+     "solution": "<p><b>Commutators.</b> With $[L_1,J_1]=[L_2,J_2]=0$:</p>\n$$\\begin{aligned}[L_\\pm,J_+]&=i[L_1,J_2]\\pm i[L_2,J_1]\\\\&=-\\hbar J_3\\pm\\hbar J_3,\\end{aligned}$$\n<p>so $[L_+,J_+]=0$ and $[L_-,J_+]=-2\\hbar J_3$. Also $[L_3,J_+]=i\\hbar J_2+i(-i\\hbar J_1)=\\hbar J_+$.</p>\n<p><b>Action on a top state.</b> Let $|\\chi\\rangle=J_+|n,l,l\\rangle$. Then</p>\n$$\\begin{aligned}L_+|\\chi\\rangle&=J_+L_+|n,l,l\\rangle=0,\\\\ L_3|\\chi\\rangle&=(J_+L_3+\\hbar J_+)|n,l,l\\rangle=\\hbar(l+1)|\\chi\\rangle.\\end{aligned}$$\n<p>So $|\\chi\\rangle$ is zero or a top state with $m=l+1$. Top states have $m$ equal to their $l$, and $J_+$ commutes with $H$, so $n$ is unchanged: $|\\chi\\rangle\\propto|n,l+1,l+1\\rangle$.</p>\n<p><b>Conclusion.</b> For $l=n-1$ the state $|n,n,n\\rangle$ does not exist in the level, so $J_+|n,n-1,n-1\\rangle=0$. Together with $L_+|n,n-1,n-1\\rangle=0$ it is annihilated by $S_+$ and $D_+$. It is the highest weight vector with the largest $L_3$, so $|\\psi\\rangle=|n,n-1,n-1\\rangle$.</p>",
+     "why": "<p>$J_+$ changes $l$, which $\\vec L$ alone cannot do. This is why all $l$ of one $n$ have the same energy. The largest $l$ is $n-1$, for $n=5$ it is $4$.</p>",
+     "lost": "The sign of $[L_2,J_1]=i\\hbar\\varepsilon_{213}J_3=-i\\hbar J_3$.",
+     "check": "$\\vec J=\\vec L$ would give the usual $[L_-,L_+]=-2\\hbar L_3$.",
+     "fa": [
+      "lmax"
+     ]
+    },
+    {
+     "id": "iii",
+     "pts": 7,
+     "q": "Show by explicit calculation: (a) the wave function of $|n,n-1,n-1\\rangle$ is $\\psi\\propto r^{n-1}\\sin^{n-1}\\theta\\,e^{i(n-1)\\phi}e^{-m\\kappa r/\\hbar^2n}$; (b) $J_+=\\frac im(p_3L_+-\\hbar p_+-p_+L_3)-\\kappa\\sin\\theta\\,e^{i\\phi}$; (c) $J_+\\psi=0$.",
+     "plan": "(a) top spherical harmonic times a radial function without nodes, (b) write out the cross products and move $\\vec L$ to the right, (c) differentiate.",
+     "hints": [
+      "For $l=n-1$ the radial power series has only one term.",
+      "$[L_+,p_3]=-\\hbar p_+$ and $[L_3,p_+]=\\hbar p_+$.",
+      "$p_+=-i\\hbar e^{i\\phi}\\left(\\sin\\theta\\,\\partial_r+\\frac{\\cos\\theta}r\\partial_\\theta+\\frac i{r\\sin\\theta}\\partial_\\phi\\right)$."
+     ],
+     "solution": "<p><b>(a)</b> $\\psi=\\frac{u(r)}rY_{l,l}$ with $Y_{l,l}\\propto\\sin^l\\theta\\,e^{il\\phi}$. Try $u=r^{l+1}e^{-\\gamma r}$ in $-\\frac{\\hbar^2}{2m}u''+\\left[\\frac{\\hbar^2l(l+1)}{2mr^2}-\\frac\\kappa r\\right]u=Eu$. Here</p>\n$$\\frac{u''}u=\\frac{l(l+1)}{r^2}-\\frac{2\\gamma(l+1)}r+\\gamma^2.$$\n<p>The $r^{-2}$ terms cancel. The $r^{-1}$ terms require $\\frac{\\hbar^2}m\\gamma(l+1)=\\kappa$, so for $l=n-1$ $\\gamma=\\frac{m\\kappa}{\\hbar^2n}$, and $E=-\\frac{\\hbar^2\\gamma^2}{2m}=E_n$. This gives the stated $\\psi$.</p>\n<p><b>(b)</b> Writing out components:</p>\n$$\\begin{aligned}(\\vec p\\wedge\\vec L)_+&=p_2L_3-p_3L_2+i(p_3L_1-p_1L_3)\\\\&=i(p_3L_+-p_+L_3),\\\\ -(\\vec L\\wedge\\vec p)_+&=i(L_+p_3-L_3p_+).\\end{aligned}$$\n<p>$\\vec p$ is a vector operator, $[L_j,p_k]=i\\hbar\\varepsilon_{jkl}p_l$, so $L_+p_3=p_3L_+-\\hbar p_+$ and $L_3p_+=p_+L_3+\\hbar p_+$. Adding both lines gives $2i(p_3L_+-\\hbar p_+-p_+L_3)$. Divide by $2m$, and use $\\frac{x_1+ix_2}r=\\sin\\theta\\,e^{i\\phi}$ for the last term.</p>\n<p><b>(c)</b> $L_+\\psi=0$ and $L_3\\psi=\\hbar(n-1)\\psi$, so</p>\n$$J_+\\psi=-\\tfrac{i\\hbar n}m\\,p_+\\psi-\\kappa\\sin\\theta\\,e^{i\\phi}\\psi.$$\n<p>The derivatives are $\\partial_r\\psi=\\left(\\frac{n-1}r-\\gamma\\right)\\psi$, $\\partial_\\theta\\psi=(n-1)\\cot\\theta\\,\\psi$, $\\partial_\\phi\\psi=i(n-1)\\psi$. In $p_+\\psi$ the terms with $\\frac{n-1}r$ are</p>\n$$\\sin\\theta+\\frac{\\cos^2\\theta}{\\sin\\theta}-\\frac1{\\sin\\theta}=0.$$\n<p>What is left is $p_+\\psi=i\\hbar\\gamma\\sin\\theta\\,e^{i\\phi}\\psi=\\frac{im\\kappa}{\\hbar n}\\sin\\theta\\,e^{i\\phi}\\psi$. Therefore $-\\frac{i\\hbar n}m\\cdot\\frac{im\\kappa}{\\hbar n}=+\\kappa$, and the two terms cancel: $J_+\\psi=0$.</p>",
+     "why": "<p>The simplest state of each level (one term, no radial node) generates the whole level. Part (c) proves $l\\le n-1$ without solving the radial equation for general $l$.</p>",
+     "lost": "Forgetting the commutator terms in (b): $\\vec L$ and $\\vec p$ do not commute.",
+     "check": "$n=1$: $\\psi\\propto e^{-r/a_B}$ with $a_B=\\frac{\\hbar^2}{m\\kappa}$.",
+     "fa": []
+    },
+    {
+     "id": "v",
+     "pts": 3,
+     "q": "Describe the energy eigenspace in terms of ladder operators acting on $|n,n-1,n-1\\rangle$ and count its degeneracy once more. Counting check (HS22 A.7): for $N=2$ commuting operators with $\\vec A^{(m)2}=\\frac{15}4\\hbar^2$, how many simultaneous eigenstates of $\\vec A^{(m)2}$ and $A_3^{(m)}$ are there?",
+     "plan": "Find the eigenvalues of $S_3$ and $D_3$ on the top state. They are the two spins. Multiply the dimensions.",
+     "hints": [
+      "What is $J_3\\psi$? Think of parity.",
+      "$S_3\\psi=D_3\\psi=\\frac12L_3\\psi$."
+     ],
+     "solution": "<p><b>$J_3\\psi=0$.</b> $J_3$ commutes with $H$ and $L_3$, and $|n,n-1,n-1\\rangle$ is the only state of the level with $m=n-1$. So $J_3\\psi=c\\psi$. $\\vec J$ is odd under parity and $\\psi$ has definite parity, so $c=\\langle\\psi|J_3|\\psi\\rangle=0$.</p>\n<p><b>The spins.</b> $S_3\\psi=D_3\\psi=\\frac12L_3\\psi=\\hbar\\frac{n-1}2\\psi$. Since $S_+\\psi=D_+\\psi=0$, both su(2) have spin $s=\\frac{n-1}2$.</p>\n<p><b>The level.</b> $\\vec S$ and $\\vec D$ commute, so the states</p>\n$$(S_-)^i(D_-)^j\\,|n,n-1,n-1\\rangle,\\quad i,j=0,\\dots,n-1$$\n<p>span $D_s\\otimes D_s$ with $(2s+1)^2=n^2$ states. For $n=3$: $s=1$. For $n=4$: $16$ states. Direct count: $\\sum_{l=0}^{n-1}(2l+1)=n^2$.</p>\n<p><b>A.7.</b> $s(s+1)=\\frac{15}4$ gives $s=\\frac32$, and two independent spins have $4^2=16$ states.</p>",
+     "why": "<p>$\\vec L=\\vec S+\\vec D$ adds two spins $\\frac{n-1}2$, so $l=0,1,\\dots,n-1$, each once. The Clebsch-Gordan series gives the hydrogen level scheme.</p>",
+     "lost": "Adding dimensions ($2n$) instead of multiplying them.",
+     "check": "$n=2$: $2\\cdot2=4=1+3$.",
+     "fa": [
+      "s",
+      "deg",
+      "A7"
+     ]
+    }
+   ],
+   "read": [
+    "qm-hl-L2",
+    "qm-hl-L1"
+   ],
+   "script": "§8.2-8.3, pp. 84-92",
+   "twins": [
+    "qm-sheet-s11q1",
+    "qm-sheet-s8q2",
+    "qm-sheet-s8q3"
+   ],
+   "ptsEstimated": true,
+   "note": "The key point (ii) of the card has a sign error: $[L_-,J_+]=-2\\hbar J_3$ (as in the official solution S.4). The argument does not use it."
+  },
+  "qm-hl-b3": {
+   "topic": "zeeman-finestructure",
+   "intro": "<p>$\\Delta H=\\frac1{2m_e^2c^2}\\frac1r\\frac{dV}{dr}\\vec L\\cdot\\vec S+\\frac{\\mu_BB_z}\\hbar(L_z+2S_z)$ with $V=-\\frac{e^2}r$, $\\mu_B=\\frac{e\\hbar}{2m_ec}$, and $\\langle\\frac1{r^3}\\rangle_{n\\ell}=\\frac1{a_0^3n^3\\ell(\\ell+\\frac12)(\\ell+1)}$. Short: $b=\\mu_BB_z$ and $K=\\frac{\\hbar^2e^2}{2m_e^2c^2}\\langle\\frac1{r^3}\\rangle_{n\\ell}$, so inside a level with $\\ell\\ge1$ $\\Delta H=\\frac K{\\hbar^2}\\vec L\\cdot\\vec S+\\frac b\\hbar(L_z+2S_z)$.</p>",
+   "idea": "Two perturbations compete: $\\vec L\\cdot\\vec S$ wants the basis $|j,m_j\\rangle$, the magnetic field wants $|m,m_s\\rangle$. Both conserve $m_j=m+m_s$, so the general case is only a $2\\times2$ matrix.",
+   "parts": [
+    {
+     "id": "i",
+     "pts": 6,
+     "q": "The magnetic term dominates (Paschen-Back effect). Determine the first order perturbation of the spectrum, treating only the spin-orbit coupling as a perturbation. How big must $B_z$ be?",
+     "plan": "Use the basis $|\\ell,m,m_s\\rangle$, where $H_Z$ is diagonal. Only $L_zS_z$ has diagonal elements.",
+     "hints": [
+      "In which basis is $H_0+H_Z$ diagonal?",
+      "$\\vec L\\cdot\\vec S=L_zS_z+\\frac12(L_+S_-+L_-S_+)$.",
+      "Levels with equal $m+2m_s$ are still degenerate. Which conserved quantities kill the off-diagonal elements?"
+     ],
+     "solution": "<p><b>Unperturbed levels.</b> $|n,\\ell,m,m_s\\rangle$ has energy $E_n+b(m+2m_s)$.</p>\n<p><b>Remaining degeneracy.</b> States with the same $m+2m_s$ are degenerate, so in principle a matrix must be diagonalised. $H_{SO}$ commutes with $\\vec L^2$ and with $L_z+S_z$, so it connects only states with equal $\\ell$ and equal $m+m_s$. Equal $m+2m_s$ and equal $m+m_s$ means equal $m$ and $m_s$. The matrix is already diagonal.</p>\n<p><b>Diagonal elements.</b> $L_\\pm S_\\mp$ change $m$ and $m_s$ and drop out, $\\langle L_zS_z\\rangle=\\hbar^2mm_s$. With $\\frac1r\\frac{dV}{dr}=\\frac{e^2}{r^3}$:</p>\n$$\\begin{aligned}E={}&E_n+\\mu_BB_z(m+2m_s)\\\\&+\\frac{e^2\\hbar^2\\,m\\,m_s}{2m_e^2c^2a_0^3n^3\\ell(\\ell+\\frac12)(\\ell+1)}.\\end{aligned}$$\n<p>For $\\ell=0$ the spin-orbit term is absent.</p>\n<p><b>Condition.</b> $b\\gg K$. With $K\\sim\\alpha^2\\,\\mathrm{Ry}$ up to numbers, $B_z\\gg\\alpha^2\\mathrm{Ry}/\\mu_B\\approx10\\,\\mathrm T$ as a rough estimate. For $n=2$ the real splitting $4.5\\cdot10^{-5}$ eV corresponds to about $0.8$ T.</p>",
+     "why": "<p>The stronger term chooses the basis, the weaker one is evaluated in it. A strong field decouples $\\vec L$ and $\\vec S$.</p>",
+     "lost": "Not mentioning the leftover degeneracy, or using $j$ as a quantum number here.",
+     "check": "The spin-orbit shifts add to zero over all $m,m_s$.",
+     "fa": []
+    },
+    {
+     "id": "ii",
+     "pts": 6,
+     "q": "Determine the spectrum to first order, treating both terms $\\Delta H$ as a perturbation. Hint: the $2n^2\\times2n^2$ matrix is block-diagonal with $2\\times2$ blocks, since $[\\vec L^2,\\Delta H]=[L_z+S_z,\\Delta H]=0$.",
+     "plan": "Fix $\\ell$ and $m_j$. At most two states have this $m_j$. Diagonalise.",
+     "hints": [
+      "Which two states $|m,m_s\\rangle$ have a given $m_j=m+m_s$?",
+      "The off-diagonal element is $\\frac K2\\sqrt{(\\ell+\\frac12)^2-m_j^2}$.",
+      "Eigenvalues of a symmetric $2\\times2$ matrix: mean $\\pm\\sqrt{(\\text{half difference})^2+\\delta^2}$."
+     ],
+     "solution": "<p><b>Block.</b> Basis $|m_j-\\frac12,\\uparrow\\rangle$, $|m_j+\\frac12,\\downarrow\\rangle$. The diagonal elements are</p>\n$$\\begin{aligned}A&=b(m_j+\\tfrac12)+\\tfrac K2(m_j-\\tfrac12),\\\\ D&=b(m_j-\\tfrac12)-\\tfrac K2(m_j+\\tfrac12).\\end{aligned}$$\n<p>The off-diagonal element comes from $\\frac{K}{2\\hbar^2}L_+S_-$:</p>\n$$\\begin{aligned}\\delta&=\\tfrac K2\\sqrt{\\ell(\\ell+1)-(m_j-\\tfrac12)(m_j+\\tfrac12)}\\\\&=\\tfrac K2\\sqrt{(\\ell+\\tfrac12)^2-m_j^2}.\\end{aligned}$$\n<p><b>Eigenvalues.</b> $\\frac{A+D}2=bm_j-\\frac K4$ and $\\frac{A-D}2=\\frac12(b+Km_j)$. Under the root $K^2m_j^2$ cancels:</p>\n$$\\begin{aligned}\\Delta E_\\pm={}&bm_j-\\tfrac K4\\\\&\\pm\\tfrac12\\sqrt{K^2(\\ell+\\tfrac12)^2+2Kbm_j+b^2}.\\end{aligned}$$\n<p><b>Extreme states.</b> For $m_j=\\pm(\\ell+\\frac12)$ there is only one state, a $1\\times1$ block: $\\Delta E=\\frac{K\\ell}2\\pm b(\\ell+1)$. For $\\ell=0$: $\\Delta E=\\pm b$.</p>\n<p><b>Count for $n=2$.</b> $\\ell=0$: two $1\\times1$ blocks. $\\ell=1$: $m_j=\\pm\\frac32$ are $1\\times1$, $m_j=\\pm\\frac12$ are $2\\times2$. So there are 2 blocks of size $2\\times2$ ($2+2+4=8=2n^2$ states).</p>",
+     "why": "<p>Symmetry reduces the large matrix. Look for conserved quantities before diagonalising anything.</p>",
+     "lost": "Applying the $\\pm$ formula to the extreme states, where only one of the two signs exists.",
+     "check": "$b\\gg K$ gives $b(m_j\\pm\\frac12)$, which is $b(m+2m_s)$ of (i).",
+     "fa": [
+      "blocks"
+     ]
+    },
+    {
+     "id": "iii",
+     "pts": 6,
+     "q": "For $B_z=0$ reproduce the spin-orbit result of the lecture. Show that the first order correction in $B_z$ is $\\Delta E=g_{\\ell j}\\mu_BB_zm_j$ with $g_{\\ell,\\ell+1/2}=\\frac{2+2\\ell}{1+2\\ell}$ and $g_{\\ell,\\ell-1/2}=\\frac{2\\ell}{1+2\\ell}$.",
+     "plan": "Set $b=0$ in the formula of (ii), then expand the root to first order in $b$.",
+     "hints": [
+      "$\\sqrt{u^2+\\epsilon}\\approx u+\\frac\\epsilon{2u}$.",
+      "$u=K(\\ell+\\frac12)$ and $\\epsilon=2Kbm_j$."
+     ],
+     "solution": "<p><b>$B_z=0$.</b></p>\n$$\\Delta E_\\pm=-\\tfrac K4\\pm\\tfrac K2(\\ell+\\tfrac12)=\\begin{cases}\\frac{K\\ell}2\\\\-\\frac{K(\\ell+1)}2\\end{cases}$$\n<p>This is $\\frac K2[j(j+1)-\\ell(\\ell+1)-\\frac34]$ for $j=\\ell+\\frac12$ and $j=\\ell-\\frac12$. That is the result of $\\vec L\\cdot\\vec S=\\frac12(\\vec J^2-\\vec L^2-\\vec S^2)$.</p>\n<p><b>First order in $b$.</b> The root is $K(\\ell+\\frac12)+\\frac{bm_j}{\\ell+\\frac12}+O(b^2)$. So</p>\n$$\\begin{aligned}\\Delta E_\\pm-\\Delta E_\\pm(0)&=bm_j\\left(1\\pm\\frac1{2\\ell+1}\\right)\\\\&=\\mu_BB_zm_j\\begin{cases}\\frac{2\\ell+2}{2\\ell+1}&j=\\ell+\\frac12\\\\ \\frac{2\\ell}{2\\ell+1}&j=\\ell-\\frac12\\end{cases}\\end{aligned}$$\n<p>For the extreme states $b(\\ell+1)=\\frac{2\\ell+2}{2\\ell+1}b(\\ell+\\frac12)$, the same $g$.</p>\n<p><b>Numbers.</b> $2p_{3/2}$: $g=\\frac43$, and $m_j=\\frac32$ shifts by $2\\mu_BB$. $2p_{1/2}$: $g=\\frac23$.</p>",
+     "why": "<p>In a weak field $\\vec L$ and $\\vec S$ are locked to $\\vec J$. $L_z+2S_z=J_z+S_z$, and the average of $S_z$ is a fixed fraction of $J_z$. This is the anomalous Zeeman effect.</p>",
+     "lost": "Using $g=2$ or $g=1$ for every level. That holds only for $\\ell=0$ or without spin.",
+     "check": "$2p_{3/2},m_j=\\frac32$ is $|m=1,\\uparrow\\rangle$: $m+2m_s=2$.",
+     "fa": [
+      "gp",
+      "gm",
+      "shift"
+     ]
+    }
+   ],
+   "read": [
+    "qm-hl-L4",
+    "qm-sa-L4",
+    "qm-pf-L2"
+   ],
+   "script": "§9.6-9.7, pp. 102-107; §11.2, pp. 118-121",
+   "twins": [
+    "qm-sheet-s14q3",
+    "qm-pf-b2",
+    "qm-fu-b2"
+   ],
+   "ptsEstimated": true
+  },
+  "qm-sa-b3": {
+   "topic": "spin-addition",
+   "intro": "",
+   "idea": "Count $m$ values to get beams and representations, then lower the highest state step by step to get Clebsch-Gordan coefficients.",
+   "parts": [
+    {
+     "id": "Q1",
+     "pts": 5,
+     "q": "Sketch the expected measurement results of Stern-Gerlach experiments with neutral molecules composed of (i) two spin-$\\frac12$ atoms, (ii) three spin-$\\frac12$ atoms.",
+     "plan": "The deflection is proportional to the total $m$. Count how many product states have each $m$.",
+     "hints": [
+      "What does the apparatus measure, $j$ or $m$?",
+      "List all $2^N$ product states and their $m=\\sum m_i$."
+     ],
+     "solution": "<p>The force is proportional to $S_z$ of the whole molecule, so there is one spot for each value of $m=m_1+\\dots+m_N$. For unpolarised spins all $2^N$ product states are equally likely.</p>\n<p><b>(i) Two atoms.</b> $m=1$ ($\\uparrow\\uparrow$), $m=0$ ($\\uparrow\\downarrow,\\downarrow\\uparrow$), $m=-1$ ($\\downarrow\\downarrow$): three equally spaced spots, intensities $1:2:1$. In representations: $D_{1/2}\\otimes D_{1/2}=D_1\\oplus D_0$.</p>\n<p><b>(ii) Three atoms.</b> $m=\\frac32,\\frac12,-\\frac12,-\\frac32$ with $1,3,3,1$ states: four spots, intensities $1:3:3:1$. In representations: $(D_1\\oplus D_0)\\otimes D_{1/2}=D_{3/2}\\oplus2D_{1/2}$.</p>\n<p>If the molecules are bound in one definite total spin, only the spots of that representation remain: for a singlet molecule just the undeflected one.</p>",
+     "why": "<p>Several representations share the same $m$ values, so their spots overlap. The number of spots is $2j_{\\max}+1=N+1$.</p>",
+     "lost": "Counting $2^N$ spots.",
+     "check": "An even number of spins has an undeflected spot $m=0$, an odd number has none.",
+     "fa": [
+      "beams2",
+      "beams3"
+     ]
+    },
+    {
+     "id": "Q3i",
+     "pts": 7,
+     "q": "Prove $\\langle l,\\frac12,m\\mp\\frac12,\\pm\\frac12|l,\\frac12,l+\\frac12,m\\rangle=\\sqrt{\\frac{l\\pm m+\\frac12}{2l+1}}$, using a recursion for the $m_2=\\frac12$ coefficients.",
+     "plan": "Apply $J_-=L_-+S_-$ to $|j,m\\rangle$, compare the coefficients of spin up, start from the top state, and get spin down from $J_+$.",
+     "hints": [
+      "Which state is $|l+\\frac12,l+\\frac12\\rangle$?",
+      "Spin up after lowering can only come from spin up, because $S_-$ produces spin down.",
+      "With $j=l+\\frac12$: $J_-|j,m\\rangle=\\hbar\\sqrt{(j+m)(j-m+1)}\\,|j,m-1\\rangle$."
+     ],
+     "solution": "<p>Let $j=l+\\frac12$ and</p>\n$$|j,m\\rangle=\\alpha_m|m-\\tfrac12,\\uparrow\\rangle+\\beta_m|m+\\tfrac12,\\downarrow\\rangle.$$\n<p><b>Recursion.</b> Apply $J_-=L_-+S_-$ and compare the coefficient of $|m-\\frac32,\\uparrow\\rangle$. It arises only from $L_-$ on the first term:</p>\n$$\\begin{aligned}&\\sqrt{(j+m)(j-m+1)}\\;\\alpha_{m-1}\\\\&\\quad=\\sqrt{(l+m-\\tfrac12)(l-m+\\tfrac32)}\\;\\alpha_m.\\end{aligned}$$\n<p>With $j=l+\\frac12$: $j+m=l+m+\\frac12$ and $j-m+1=l-m+\\frac32$. The second factors cancel:</p>\n$$\\alpha_{m-1}=\\sqrt{\\frac{l+m-\\frac12}{l+m+\\frac12}}\\;\\alpha_m.$$\n<p><b>Start.</b> The only product state with $m=l+\\frac12$ is $|l,\\uparrow\\rangle$, so $\\alpha_{l+1/2}=1$.</p>\n<p><b>Solve.</b> The recursion says that $\\alpha_m^2/(l+m+\\frac12)$ is the same for all $m$. At $m=l+\\frac12$ it is $\\frac1{2l+1}$. So</p>\n$$\\alpha_m=\\sqrt{\\frac{l+m+\\frac12}{2l+1}}.$$\n<p><b>Spin down.</b> Apply $J_+=L_++S_+$ and compare the coefficient of $|m+\\frac32,\\downarrow\\rangle$. In the same way</p>\n$$\\beta_{m+1}=\\sqrt{\\frac{l-m-\\frac12}{l-m+\\frac12}}\\;\\beta_m,$$\n<p>so $\\beta_m^2/(l-m+\\frac12)$ is constant. At the bottom, $|j,-j\\rangle=|{-l},\\downarrow\\rangle$ (reached by $J_-$ with positive factors), so $\\beta_{-l-1/2}=1$ and $\\beta_m=\\sqrt{\\frac{l-m+\\frac12}{2l+1}}$.</p>",
+     "why": "<p>Lowering from the top state is the general method for every multiplet. All factors are positive, so all coefficients with $j=l+\\frac12$ are positive. The states with $j=l-\\frac12$ follow from orthogonality.</p>",
+     "lost": "Mixing up the $m$ of the multiplet with the $m$ of the orbital part, which is $m\\mp\\frac12$.",
+     "check": "$\\alpha_m^2+\\beta_m^2=\\frac{2l+1}{2l+1}=1$.",
+     "fa": []
+    },
+    {
+     "id": "Q3ii",
+     "pts": 4,
+     "q": "An electron in hydrogen has $l=1$. Find the eigenstates $|j,j_z\\rangle$ of the total angular momentum in $D_{3/2}$ in terms of $|m,s\\rangle$.",
+     "plan": "Insert $l=1$ into the formula, or lower $|1,\\uparrow\\rangle$.",
+     "hints": [
+      "What is the top state?",
+      "$L_-|1\\rangle=\\hbar\\sqrt2|0\\rangle$, $S_-|\\uparrow\\rangle=\\hbar|\\downarrow\\rangle$, $J_-|\\frac32,\\frac32\\rangle=\\hbar\\sqrt3|\\frac32,\\frac12\\rangle$."
+     ],
+     "solution": "<p>Insert $l=1$, so the coefficients are $\\sqrt{(\\frac32\\pm m)/3}$:</p>\n$$\\begin{aligned}|\\tfrac32,\\tfrac32\\rangle&=|1,\\uparrow\\rangle,\\\\ |\\tfrac32,\\tfrac12\\rangle&=\\sqrt{\\tfrac23}\\,|0,\\uparrow\\rangle+\\sqrt{\\tfrac13}\\,|1,\\downarrow\\rangle,\\\\ |\\tfrac32,-\\tfrac12\\rangle&=\\sqrt{\\tfrac13}\\,|{-1},\\uparrow\\rangle+\\sqrt{\\tfrac23}\\,|0,\\downarrow\\rangle,\\\\ |\\tfrac32,-\\tfrac32\\rangle&=|{-1},\\downarrow\\rangle.\\end{aligned}$$\n<p><b>Check of the second line by lowering.</b> $J_-|1,\\uparrow\\rangle=\\hbar(\\sqrt2|0,\\uparrow\\rangle+|1,\\downarrow\\rangle)=\\hbar\\sqrt3\\,|\\frac32,\\frac12\\rangle$. Dividing by $\\sqrt3$ gives the same.</p>\n<p><b>Probabilities.</b> In $|\\frac32,\\frac12\\rangle$ spin up has probability $\\frac23$ and spin down $\\frac13$.</p>",
+     "why": "<p>In a state of definite $j$ the spin is entangled with the orbital motion. These states diagonalise the spin-orbit coupling.</p>",
+     "lost": "Swapping $\\frac23$ and $\\frac13$.",
+     "check": "$\\langle L_z\\rangle+\\langle S_z\\rangle=\\hbar(\\frac13\\cdot1+\\frac23\\cdot\\frac12-\\frac13\\cdot\\frac12)=\\frac\\hbar2$.",
+     "fa": [
+      "pup",
+      "pdn"
+     ]
+    },
+    {
+     "id": "S11",
+     "pts": 2,
+     "q": "Write $D_{1/2}\\otimes D_1$ as a sum of irreducible representations.",
+     "plan": "List $m=m_1+m_2$ with multiplicities and peel off from the top.",
+     "hints": [
+      "Which $m$ values occur, and how often?",
+      "The largest is $\\frac32$, so $D_{3/2}$ occurs. What is left?"
+     ],
+     "solution": "<p>$m_1=\\pm\\frac12$ and $m_2=1,0,-1$ give $m=\\frac32,\\frac12,-\\frac12,-\\frac32$ with multiplicities $1,2,2,1$.</p>\n<p>The largest value $\\frac32$ occurs once, so $D_{3/2}$ appears exactly once. It uses each of the four values once. What remains is $m=\\pm\\frac12$, once each, which is $D_{1/2}$:</p>\n$$D_{1/2}\\otimes D_1=D_{3/2}\\oplus D_{1/2}.$$\n<p>Dimensions: $2\\cdot3=6=4+2$.</p>",
+     "why": "<p>This is the general rule $j=|j_1-j_2|,\\dots,j_1+j_2$ in steps of one.</p>",
+     "lost": "Adding a $D_1$ or $D_0$: integer spin cannot appear, because all $m$ are half-integer.",
+     "check": "Dimensions must multiply: $6=6$.",
+     "fa": [
+      "dim"
+     ]
+    }
+   ],
+   "read": [
+    "qm-sa-L1",
+    "qm-sa-L4"
+   ],
+   "script": "§9.2-9.5, pp. 94-102",
+   "twins": [
+    "qm-sheet-s12q1",
+    "qm-sheet-s12q3",
+    "qm-sheet-s11q3",
+    "qm-sa-b1"
+   ],
+   "ptsEstimated": true
+  },
+  "qm-ent-b3": {
+   "topic": "density-matrices",
+   "intro": "<p>The card asks D.3 to D.7 (13 points). D.1 and D.2 belong to the same exam problem and are worked here too, so the points add up to the 18 of the paper.</p>",
+   "idea": "A pure state is a projector ($\\rho^2=\\rho$), a mixed one is not. Looking at one half of an entangled pair gives a mixed state, unless the other half has been measured and the result is known.",
+   "parts": [
+    {
+     "id": "D1",
+     "pts": 2,
+     "q": "A tritium atom (nucleus: one proton, two neutrons) is in the electronic $l=1$ sector. Give the possible total angular momenta and their multiplicities. How many states are there?",
+     "plan": "Couple four spins $\\frac12$ (three nucleons, one electron) and $l=1$.",
+     "hints": [
+      "How many spin-$\\frac12$ particles are there?",
+      "$(D_0\\oplus D_1)\\otimes(D_0\\oplus D_1)=2D_0\\oplus3D_1\\oplus D_2$."
+     ],
+     "solution": "<p>As in the official solution the three nucleon spins are free. Two spins $\\frac12$ give $D_0\\oplus D_1$, so four give</p>\n$$\\begin{aligned}&(D_0\\oplus D_1)\\otimes(D_0\\oplus D_1)\\\\&=D_0\\oplus2D_1\\oplus(D_2\\oplus D_1\\oplus D_0)=2D_0\\oplus3D_1\\oplus D_2.\\end{aligned}$$\n<p>Now couple $l=1$. $D_0\\to D_1$, $D_1\\to D_2\\oplus D_1\\oplus D_0$, $D_2\\to D_3\\oplus D_2\\oplus D_1$:</p>\n$$3D_0\\oplus6D_1\\oplus4D_2\\oplus D_3.$$\n<p>Number of states: $3+18+20+7=48$.</p>",
+     "why": "<p>Couple pairwise and collect equal spins. The order of coupling does not change the result.</p>",
+     "lost": "Forgetting the electron spin.",
+     "check": "Product counting: four spins and $l=1$ give $2^4\\cdot3=48$ states, the same number.",
+     "fa": []
+    },
+    {
+     "id": "D2",
+     "pts": 3,
+     "q": "The state $|\\psi\\rangle=\\frac1{\\sqrt2}(|\\uparrow\\rangle-i|\\downarrow\\rangle)$ is exposed to a magnetic field $B$ in $z$-direction. Calculate $\\langle\\psi(t)|\\vec S|\\psi(t)\\rangle$.",
+     "plan": "$H=\\mu_BB\\sigma_z$ for an electron. Attach phases, then compute the three expectation values.",
+     "hints": [
+      "$|\\uparrow\\rangle$ and $|\\downarrow\\rangle$ are energy eigenstates with $\\pm\\mu_BB$.",
+      "$\\langle\\sigma_x\\rangle+i\\langle\\sigma_y\\rangle=2c_\\uparrow^*c_\\downarrow$."
+     ],
+     "solution": "<p>With $H=\\mu_BB\\,\\sigma_z$ and $\\Omega=\\frac{2\\mu_BB}\\hbar$:</p>\n$$|\\psi(t)\\rangle=\\tfrac1{\\sqrt2}\\left(e^{-i\\Omega t/2}|\\uparrow\\rangle-ie^{i\\Omega t/2}|\\downarrow\\rangle\\right).$$\n<p>For $c_\\uparrow|\\uparrow\\rangle+c_\\downarrow|\\downarrow\\rangle$: $\\langle\\sigma_x\\rangle+i\\langle\\sigma_y\\rangle=2c_\\uparrow^*c_\\downarrow$. Here this is $-ie^{i\\Omega t}=\\sin\\Omega t-i\\cos\\Omega t$. And $\\langle\\sigma_z\\rangle=\\frac12-\\frac12=0$. With $\\vec S=\\frac\\hbar2\\vec\\sigma$:</p>\n$$\\langle\\vec S\\rangle=\\tfrac\\hbar2\\,(\\sin\\Omega t,\\,-\\cos\\Omega t,\\,0).$$",
+     "why": "<p>Larmor precession: the spin starts along $-y$ and turns in the $xy$-plane with the frequency given by the level splitting.</p>",
+     "lost": "Precession frequency: it is the full splitting $2\\mu_BB/\\hbar$, not half of it.",
+     "check": "The length of $\\langle\\vec S\\rangle$ stays $\\frac\\hbar2$.",
+     "fa": []
+    },
+    {
+     "id": "D3",
+     "pts": 2,
+     "q": "Are the pair states $|11\\rangle$, $|10\\rangle-|01\\rangle$, $|11\\rangle+|00\\rangle$, $|10\\rangle+|11\\rangle$ entangled?",
+     "plan": "Try to factorise, or test the determinant $c_{00}c_{11}-c_{01}c_{10}$.",
+     "hints": [
+      "When can $\\sum c_{ij}|ij\\rangle$ be written as a product?",
+      "For a product $c_{ij}=a_ib_j$, so $c_{00}c_{11}-c_{01}c_{10}=0$."
+     ],
+     "solution": "<p>A product $(\\sum a_i|i\\rangle)(\\sum b_j|j\\rangle)$ has $c_{ij}=a_ib_j$, so $\\Delta=c_{00}c_{11}-c_{01}c_{10}=0$. If $\\Delta=0$, the $2\\times2$ matrix $c$ has rank one and factorises. So $\\Delta\\ne0$ means entangled.</p>\n<ul><li>$|11\\rangle$: $\\Delta=0$, product $|1\\rangle|1\\rangle$.</li>\n<li>$|10\\rangle-|01\\rangle$: $\\Delta=-(-1)(1)=1$, entangled.</li>\n<li>$|11\\rangle+|00\\rangle$: $\\Delta=1$, entangled.</li>\n<li>$|10\\rangle+|11\\rangle=|1\\rangle(|0\\rangle+|1\\rangle)$: $\\Delta=0$, product.</li></ul>\n<p>Two of the four are entangled.</p>",
+     "why": "<p>A sum of two terms is not automatically entangled. What counts is whether the state of $B$ depends on the state of $A$.</p>",
+     "lost": "Calling $|10\\rangle+|11\\rangle$ entangled.",
+     "check": "Normalisation does not matter for the test.",
+     "fa": [
+      "nent"
+     ]
+    },
+    {
+     "id": "D4",
+     "pts": 2,
+     "q": "Given $\\rho_{AB}=\\frac12\\begin{pmatrix}1&0&0&1\\\\0&0&0&0\\\\0&0&0&0\\\\1&0&0&1\\end{pmatrix}$ in the basis $\\{|00\\rangle,|01\\rangle,|10\\rangle,|11\\rangle\\}$. Is the state pure or mixed? Find the wave function or the mixture.",
+     "plan": "Compute $\\rho^2$ and read off the vector.",
+     "hints": [
+      "What is $\\rho^2$ for a pure state?",
+      "Write $\\rho$ with the kets $|00\\rangle,|11\\rangle$."
+     ],
+     "solution": "<p>Only the corners matter, so look at the $2\\times2$ matrix $M=\\frac12\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix}$: $M^2=\\frac14\\begin{pmatrix}2&2\\\\2&2\\end{pmatrix}=M$. Hence $\\rho_{AB}^2=\\rho_{AB}$, $\\mathrm{tr}\\rho_{AB}^2=1$: pure.</p>\n<p>Written out, $\\rho_{AB}=\\frac12(|00\\rangle\\langle00|+|00\\rangle\\langle11|+|11\\rangle\\langle00|+|11\\rangle\\langle11|)=|\\psi\\rangle\\langle\\psi|$ with</p>\n$$|\\psi\\rangle=\\tfrac1{\\sqrt2}(|00\\rangle+|11\\rangle).$$",
+     "why": "<p>The off-diagonal elements are the coherence. Without them it would be the mixture of $|00\\rangle$ and $|11\\rangle$ with probability $\\frac12$ each.</p>",
+     "lost": "Reading the diagonal only and answering \"mixed\".",
+     "check": "$\\mathrm{tr}\\rho=1$, and the eigenvalues are $1,0,0,0$.",
+     "fa": [
+      "pur4"
+     ]
+    },
+    {
+     "id": "D5",
+     "pts": 2,
+     "q": "Measure $\\rho_{AB}$ of D.4 in the basis $|x_{1,2}\\rangle=\\frac1{\\sqrt2}(|00\\rangle\\pm|11\\rangle)$, $|x_{3,4}\\rangle=\\frac1{\\sqrt2}(|01\\rangle\\pm|10\\rangle)$. Determine the probabilities $P_{x_i}$.",
+     "plan": "$P_{x_i}=\\langle x_i|\\rho|x_i\\rangle=|\\langle x_i|\\psi\\rangle|^2$.",
+     "hints": [
+      "Compare $|\\psi\\rangle$ of D.4 with the basis.",
+      "The $|x_i\\rangle$ are orthonormal."
+     ],
+     "solution": "<p>From D.4, $\\rho_{AB}=|x_1\\rangle\\langle x_1|$. So $P_{x_i}=\\langle x_i|\\rho_{AB}|x_i\\rangle=|\\langle x_i|x_1\\rangle|^2$.</p>\n<p>The basis is orthonormal: $\\langle x_2|x_1\\rangle=\\frac12(1-1)=0$, and $|x_3\\rangle,|x_4\\rangle$ contain only $|01\\rangle,|10\\rangle$, which do not occur in $|x_1\\rangle$. Therefore</p>\n$$P_{x_1}=1,\\qquad P_{x_2}=P_{x_3}=P_{x_4}=0.$$",
+     "why": "<p>For every pure state there is a measurement with a certain result: the one whose basis contains the state. This is a Bell measurement.</p>",
+     "lost": "Answering $\\frac12,\\frac12$ from the basis $|00\\rangle,|11\\rangle$.",
+     "check": "The probabilities add to 1.",
+     "fa": [
+      "Px1"
+     ]
+    },
+    {
+     "id": "D6",
+     "pts": 4,
+     "q": "The measurement of D.5 gave $|x_1\\rangle$. Now the state of subsystem $B$ is measured. Give the density matrix of $A$ if a) the result on $B$ is not known, b) $B$ was found in $|1\\rangle$.",
+     "plan": "Apply the projectors $\\mathbb 1\\otimes|b\\rangle\\langle b|$. Unknown result: add the two outcomes with their probabilities.",
+     "hints": [
+      "What is the pair state after the result $B=0$, and after $B=1$?",
+      "Unknown result: $\\rho_A=\\sum_bp_b\\,\\rho_A^{(b)}$."
+     ],
+     "solution": "<p>The pair is in $|x_1\\rangle=\\frac1{\\sqrt2}(|00\\rangle+|11\\rangle)$. The result $B=0$ has probability $\\frac12$ and leaves $|00\\rangle$. The result $B=1$ has probability $\\frac12$ and leaves $|11\\rangle$.</p>\n<p><b>a) Unknown.</b> The pair is the mixture $\\frac12|00\\rangle\\langle00|+\\frac12|11\\rangle\\langle11|$. Tracing over $B$:</p>\n$$\\rho_A=\\tfrac12|0\\rangle\\langle0|+\\tfrac12|1\\rangle\\langle1|=\\tfrac12\\mathbb 1,\\qquad\\mathrm{tr}\\rho_A^2=\\tfrac12.$$\n<p><b>b) $B=1$.</b> The pair is in $|11\\rangle$:</p>\n$$\\rho_A=|1\\rangle\\langle1|,\\qquad\\mathrm{tr}\\rho_A^2=1.$$",
+     "why": "<p>Result a) is the same as before the measurement on $B$, $\\mathrm{tr}_B|x_1\\rangle\\langle x_1|=\\frac12\\mathbb 1$. So $A$ cannot notice that $B$ was measured: no signalling. Only the information about the result changes the description of $A$.</p>",
+     "lost": "Giving $\\frac1{\\sqrt2}(|0\\rangle+|1\\rangle)$ in a): that would be a pure state.",
+     "check": "$\\mathrm{tr}\\rho_A=1$ in both cases.",
+     "fa": [
+      "purA",
+      "purAb"
+     ]
+    },
+    {
+     "id": "D7",
+     "pts": 3,
+     "q": "Consider $\\rho_1=\\frac12\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}$ and $\\rho_2=\\frac12\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix}$. Which is pure, which mixed? Determine the representations on or in the Bloch sphere.",
+     "plan": "Compare with $\\rho=\\frac12(\\mathbb 1+\\vec b\\cdot\\vec\\sigma)$.",
+     "hints": [
+      "Which Pauli matrix is $\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$?",
+      "Pure means $|\\vec b|=1$."
+     ],
+     "solution": "<p>Every $2\\times2$ density matrix is $\\rho=\\frac12(\\mathbb 1+\\vec b\\cdot\\vec\\sigma)$, and because $\\mathrm{tr}\\,\\sigma_i=0$, $\\mathrm{tr}\\,\\sigma_i\\sigma_j=2\\delta_{ij}$:</p>\n$$\\mathrm{tr}\\rho^2=\\tfrac14(2+2|\\vec b|^2)=\\tfrac12(1+|\\vec b|^2).$$\n<p>Pure ($\\mathrm{tr}\\rho^2=1$) means $|\\vec b|=1$, mixed means $|\\vec b|\\lt1$.</p>\n<ul><li>$\\rho_1=\\frac12\\mathbb 1$: $\\vec b=0$, $\\mathrm{tr}\\rho_1^2=\\frac12$. Mixed, the centre of the sphere.</li>\n<li>$\\rho_2=\\frac12(\\mathbb 1+\\sigma_x)$: $\\vec b=(1,0,0)$, $\\mathrm{tr}\\rho_2^2=1$. Pure, on the surface. The state is $\\frac1{\\sqrt2}(|0\\rangle+|1\\rangle)$.</li></ul>",
+     "why": "<p>$\\vec b=\\langle\\vec\\sigma\\rangle$. The length of the Bloch vector says how much is known about the spin.</p>",
+     "lost": "Calling $\\rho_1$ an equal superposition. It is an equal mixture.",
+     "check": "$\\rho_2^2=\\rho_2$ by direct multiplication.",
+     "fa": [
+      "b1",
+      "b2"
+     ]
+    }
+   ],
+   "read": [
+    "qm-ent-L2",
+    "qm-ent-L1"
+   ],
+   "script": "§9.1, p. 93; §10.1, pp. 108-109 (density matrices are not in the script, see the lesson)",
+   "twins": [
+    "qm-ent-b1",
+    "qm-ent-b2",
+    "qm-sheet-s5q2"
+   ],
+   "note": "D.1 and D.2 are not in the statement of the card. In D.2 the official key uses the state with $+i$ and no normalisation. Here the printed state is used."
+  }
+ }
+}

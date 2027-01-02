@@ -7,7 +7,7 @@ const p=await b.newPage({viewport:{width:1280,height:900}});const errs=[];p.on('
 await p.goto(`http://127.0.0.1:${server.address().port}/index.html?test=1`);await p.evaluate(()=>localStorage.clear());await p.reload();await p.waitForFunction(()=>!!window.__game);
 await p.evaluate(()=>{const t=document.getElementById('tut');if(t&&t.style.display!=='none')document.getElementById('tut-skip')?.click()});
 for (const course of ['qm','solid-state','astrophysics']) {
-  await p.keyboard.press('KeyX'); await p.waitForTimeout(400);
+  await p.keyboard.press('KeyX'); await p.waitForSelector('[data-page="papers"]'); await p.click('[data-page="papers"]'); await p.click('[data-kind="exam"]'); await p.waitForTimeout(400);
   await p.click(`[data-c="${course}"]`); await p.waitForTimeout(200);
   await p.selectOption('#ex-min','120'); await p.click('[data-mode="full"]'); await p.waitForTimeout(500);
   const info=await p.evaluate(()=>({parts:document.querySelectorAll('.expart').length,mc:document.querySelectorAll('.exq').length,inputs:document.querySelectorAll('[data-fa]').length,top:document.querySelector('.examtop .src').textContent,err:document.querySelectorAll('.katex-error').length}));

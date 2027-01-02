@@ -1,0 +1,1535 @@
+{
+ "about": "Worked solutions for the old exams FS22, HS21 and HS22 (format: docs/EXAM_FORMAT.md)",
+ "papers": [
+  {
+   "id": "FS22",
+   "label": "FS22 (16 August 2022)",
+   "minutes": 180,
+   "points": 64,
+   "style": "gaberdiel",
+   "problems": [
+    "qm-wm-b3",
+    "qm-am-b2",
+    "qm-ex-fs22q3",
+    "qm-pf-b3"
+   ]
+  },
+  {
+   "id": "HS21",
+   "label": "HS21 (31 January 2022)",
+   "minutes": 180,
+   "points": 55,
+   "style": "gaberdiel",
+   "problems": [
+    "qm-ex-hs21q1",
+    "qm-ex-hs21q2",
+    "qm-ent-b1",
+    "qm-ex-hs21q4"
+   ]
+  },
+  {
+   "id": "HS22",
+   "label": "HS22",
+   "minutes": 180,
+   "points": 68,
+   "style": "older",
+   "problems": [
+    "qm-ex-hs22a",
+    "qm-fu-b3",
+    "qm-ex-hs22b2"
+   ]
+  }
+ ],
+ "items": [
+  {
+   "room": "formalism-and-uncertainty",
+   "enc": {
+    "type": "boss",
+    "xp": 120,
+    "id": "qm-ex-fs22q3",
+    "title": "Heisenberg picture (FS22 Q3)",
+    "source": {
+     "file": "materials/quantum-mechanics/old-exams/FS22.pdf",
+     "where": "Question 3 [Heisenberg picture, 17 pt]"
+    },
+    "paper": "FS22",
+    "q": 3,
+    "points": 17,
+    "minutes": 48,
+    "instructions": "Solve on paper under the timer, no calculator. Then enter the final answers (a number or an expression such as sqrt(2/3)) and compare with the worked solution.",
+    "statement": [
+     "The propagator is defined by $\\Psi(t)=U(t,s)\\,\\Psi(s)$, where $\\Psi(t)$ is a solution of the time-dependent Schrödinger equation.",
+     "(i) State the time-dependent Schrödinger equation, and the differential equation (in $t$) for $U(t,s)$. [2 pt]",
+     "(ii) We denote the wave function in the Schrödinger picture by $\\Psi_S(t)$. Define the wave function $\\Psi_H$ and the operators $A_H$ in the Heisenberg picture. Using the differential equation satisfied by the propagator (or alternatively starting from the Schrödinger equation), show that the equation of motion of an operator $A_H$ in the Heisenberg picture is $$\\frac d{dt}A_H=\\frac i\\hbar[H_H,A_H]+\\partial_tA_H ,$$ where $H_H$ is the Hamilton operator in the Heisenberg picture. [6 pt]",
+     "(iii) A particle in three dimensions is described by the Hamiltonian $H=\\frac{\\vec p^{\\,2}}{2m}+k_1x+k_2y$, where $k_1$ and $k_2$ are constants. Evaluate the commutators $[H,p_x]$, $[H,p_y]$, $[H,p_z]$, $[H,x]$. Which, if any, of $\\langle p_x\\rangle$, $\\langle p_y\\rangle$, or $\\langle p_z\\rangle$ are conserved under time evolution (for an arbitrary initial state)? [3 pt]",
+     "(iv) Suppose $A$ is a hermitian operator, and the $\\psi_n$ represent energy eigenstates satisfying the eigenvalue equation $H\\psi_n=E_n\\psi_n$. Show that $$\\langle\\psi_n|[H,A]|\\psi_\\ell\\rangle=(E_n-E_\\ell)\\,\\langle\\psi_n|A|\\psi_\\ell\\rangle .$$ [2 pt]",
+     "(v) Consider now a general Hamilton operator of the form $H=\\frac{\\vec p^{\\,2}}{2m}+V(\\vec r)$. Using the result of (iv) deduce that for eigenstates $\\psi_n$ and $\\psi_\\ell$ of $H$ $$\\langle\\psi_n|\\vec p\\,|\\psi_\\ell\\rangle=\\frac{im}\\hbar(E_n-E_\\ell)\\,\\langle\\psi_n|\\vec r\\,|\\psi_\\ell\\rangle .$$ The case $\\ell=n$ can be obtained from a known theorem from the lecture. State that theorem in general, and explain how your result follows from it. [4 pt]"
+    ],
+    "finalAnswers": [
+     {
+      "id": "hpx",
+      "prompt": "(iii) $[H,p_x]=c\\,i\\hbar k_1$: the number $c$.",
+      "answer": "1",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "hx",
+      "prompt": "(iii) $[H,x]=c\\,\\frac{i\\hbar}mp_x$: the number $c$ (with sign).",
+      "answer": "-1",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "ncons",
+      "prompt": "(iii) How many of $\\langle p_x\\rangle,\\langle p_y\\rangle,\\langle p_z\\rangle$ are conserved for general $k_1,k_2\\ne0$?",
+      "answer": "1",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "osc",
+      "prompt": "(v) Oscillator, $\\langle1|x|0\\rangle=\\sqrt{\\hbar/2m\\omega}$: give $|\\langle1|p|0\\rangle|$ in units of $\\sqrt{\\hbar m\\omega}$.",
+      "answer": "1/sqrt(2)",
+      "vars": {},
+      "tol": 0.01
+     }
+    ],
+    "keyPoints": [
+     "(i) $i\\hbar\\partial_t\\Psi=H\\Psi$, hence $i\\hbar\\partial_tU(t,s)=HU(t,s)$ with $U(s,s)=\\mathbb 1$",
+     "(ii) $\\Psi_H=\\Psi_S(t_0)=U^\\dagger\\Psi_S(t)$, $A_H=U^\\dagger AU$; product rule with $\\partial_tU=-\\frac i\\hbar HU$, $\\partial_tU^\\dagger=\\frac i\\hbar U^\\dagger H$; insert $UU^\\dagger=\\mathbb 1$",
+     "(iii) $[H,p_x]=i\\hbar k_1$, $[H,p_y]=i\\hbar k_2$, $[H,p_z]=0$, $[H,x]=-\\frac{i\\hbar}mp_x$; only $\\langle p_z\\rangle$ is conserved",
+     "(iv) $H$ acts to the left on $\\langle\\psi_n|$ ($H=H^\\dagger$, $E_n$ real) and to the right on $|\\psi_\\ell\\rangle$",
+     "(v) $\\vec p=\\frac{im}\\hbar[H,\\vec r\\,]$ and (iv) with $A=\\vec r$; $\\ell=n$: Ehrenfest $\\frac d{dt}\\langle\\vec r\\,\\rangle=\\frac1m\\langle\\vec p\\,\\rangle$ and $\\langle\\vec r\\,\\rangle$ constant in a stationary state, so $\\langle\\vec p\\,\\rangle=0$"
+    ],
+    "sol": {
+     "topic": "heisenberg-picture",
+     "intro": "<p>The propagator $U(t,s)$ is defined by $\\Psi(t)=U(t,s)\\,\\Psi(s)$, where $\\Psi(t)$ is a solution of the time-dependent Schrödinger equation.</p>",
+     "idea": "In the Heisenberg picture the states stand still and the operators carry the time dependence, $A_H=U^\\dagger AU$. Every time derivative then becomes a commutator with $H$. Parts (iii) to (v) use one trick in three forms: compute $[H,A]$ and take matrix elements between energy eigenstates.",
+     "parts": [
+      {
+       "id": "i",
+       "pts": 2,
+       "q": "State the time-dependent Schrödinger equation, and the differential equation (in $t$) for $U(t,s)$.",
+       "plan": "Insert $\\Psi(t)=U(t,s)\\Psi(s)$ into $i\\hbar\\partial_t\\Psi=H\\Psi$ and use that $\\Psi(s)$ is arbitrary and does not depend on $t$.",
+       "hints": [
+        "Which part of $U(t,s)\\Psi(s)$ depends on $t$?",
+        "The equation must hold for every start vector $\\Psi(s)$, so it is an equation for the operator $U$ itself. What is $U(s,s)$?"
+       ],
+       "solution": "<p>The time-dependent Schrödinger equation is</p><p>$$i\\hbar\\,\\partial_t\\Psi(t)=H\\,\\Psi(t).$$</p><p>Insert $\\Psi(t)=U(t,s)\\Psi(s)$. The vector $\\Psi(s)$ is the state at the fixed time $s$, so it does not depend on $t$ and the derivative acts on $U$ only:</p><p>$$\\big(i\\hbar\\,\\partial_tU(t,s)\\big)\\Psi(s)=H\\,U(t,s)\\,\\Psi(s).$$</p><p>This holds for every initial vector $\\Psi(s)$. Two operators that agree on every vector are equal, therefore</p><p>$$i\\hbar\\,\\partial_tU(t,s)=H\\,U(t,s),\\qquad U(s,s)=\\mathbb 1 .$$</p><p>The initial condition comes from $\\Psi(s)=U(s,s)\\Psi(s)$. Because $H$ is self-adjoint, $U$ is unitary, $U^\\dagger U=\\mathbb 1$. If $H$ does not depend on time, the solution is $U(t,s)=e^{-iH(t-s)/\\hbar}$.</p>",
+       "why": "<p>The propagator contains the dynamics of all initial states at once. The Schrödinger equation is linear and of first order in time, so the state at one time fixes the state at all times, and the map between them is linear. That map is $U$.</p>",
+       "lost": "Forgetting the initial condition $U(s,s)=\\mathbb 1$. Without it the differential equation does not fix $U$.",
+       "check": "Differentiate $e^{-iH(t-s)/\\hbar}$: you get $-\\frac i\\hbar H$ times itself, and $i\\hbar\\cdot(-\\frac i\\hbar)=1$.",
+       "fa": []
+      },
+      {
+       "id": "ii",
+       "pts": 6,
+       "q": "We denote the wave function in the Schrödinger picture by $\\Psi_S(t)$. Define the wave function $\\Psi_H$ and the operators $A_H$ in the Heisenberg picture. Using the differential equation satisfied by the propagator (or alternatively starting from the Schrödinger equation), show that the equation of motion of an operator $A_H$ in the Heisenberg picture is $\\frac d{dt}A_H=\\frac i\\hbar[H_H,A_H]+\\partial_tA_H$, where $H_H$ is the Hamilton operator in the Heisenberg picture.",
+       "plan": "Define $\\Psi_H=U^\\dagger\\Psi_S$ and $A_H=U^\\dagger AU$ so that all expectation values stay the same. Differentiate the product of three factors, use the equation for $U$ and its adjoint, and insert $UU^\\dagger=\\mathbb 1$ between $H$ and $A$.",
+       "hints": [
+        "Expectation values must not depend on the picture. If the state no longer moves, what must the operator look like so that $\\langle A\\rangle$ is unchanged?",
+        "$A_H=U^\\dagger AU$ is a product of three factors that may all depend on $t$. Use the product rule and $i\\hbar\\partial_tU=HU$, together with its adjoint $-i\\hbar\\partial_tU^\\dagger=U^\\dagger H$.",
+        "Insert $\\mathbb 1=UU^\\dagger$: $U^\\dagger HAU=(U^\\dagger HU)(U^\\dagger AU)=H_HA_H$."
+       ],
+       "solution": "<p><b>Definitions.</b> Choose a fixed reference time $t_0$ and write $U=U(t,t_0)$. The Heisenberg state is the Schrödinger state at that fixed time:</p><p>$$\\Psi_H=\\Psi_S(t_0)=U^\\dagger\\,\\Psi_S(t).$$</p><p>The second equality follows from $\\Psi_S(t)=U\\Psi_S(t_0)$ and $U^\\dagger U=\\mathbb 1$. So $\\Psi_H$ does not depend on time. The operators are</p><p>$$A_H(t)=U^\\dagger A\\,U .$$</p><p>This choice keeps all expectation values:</p><p>$$\\begin{aligned}\\langle\\Psi_S(t)|A|\\Psi_S(t)\\rangle&=\\langle U\\Psi_H|A\\,U\\Psi_H\\rangle\\\\&=\\langle\\Psi_H|U^\\dagger AU|\\Psi_H\\rangle\\\\&=\\langle\\Psi_H|A_H|\\Psi_H\\rangle .\\end{aligned}$$</p><p><b>Equation for $U^\\dagger$.</b> We have $\\partial_tU=-\\frac i\\hbar HU$. Take the adjoint: products reverse their order, $i\\to-i$ and $H^\\dagger=H$, so</p><p>$$\\partial_tU^\\dagger=+\\frac i\\hbar U^\\dagger H .$$</p><p><b>Differentiate.</b> The operator $A$ itself may depend on time explicitly (for example $A=x\\cos\\omega t$). The product rule gives three terms:</p><p>$$\\begin{aligned}\\frac d{dt}A_H&=(\\partial_tU^\\dagger)AU+U^\\dagger A(\\partial_tU)+U^\\dagger(\\partial_tA)U\\\\&=\\frac i\\hbar U^\\dagger HAU-\\frac i\\hbar U^\\dagger AHU\\\\&\\quad+U^\\dagger(\\partial_tA)U .\\end{aligned}$$</p><p>Now insert $UU^\\dagger=\\mathbb 1$ between $H$ and $A$:</p><p>$$\\begin{aligned}U^\\dagger HAU&=(U^\\dagger HU)(U^\\dagger AU)=H_HA_H,\\\\U^\\dagger AHU&=(U^\\dagger AU)(U^\\dagger HU)=A_HH_H .\\end{aligned}$$</p><p>Here $H_H=U^\\dagger HU$ is the Hamilton operator in the Heisenberg picture. With the notation $\\partial_tA_H\\equiv U^\\dagger(\\partial_tA)U$ for the explicit time dependence we obtain</p><p>$$\\frac d{dt}A_H=\\frac i\\hbar[H_H,A_H]+\\partial_tA_H .$$</p><p>If $H$ does not depend on time, $U=e^{-iH(t-t_0)/\\hbar}$ commutes with $H$, so $H_H=H$.</p>",
+       "why": "<p>Both pictures give the same numbers, they only move the time dependence from the state to the operator. The equation has the form of the classical law $\\frac{dA}{dt}=\\{A,H\\}+\\partial_tA$, with the Poisson bracket $\\{A,B\\}$ replaced by $-\\frac i\\hbar[A,B]$ (script (11.85) and (11.86)). This is why the Heisenberg picture is the one that looks like mechanics.</p><p>The interaction picture of time-dependent perturbation theory uses the same calculation with $U_0$ in place of $U$.</p>",
+       "lost": "Writing $\\partial_tU^\\dagger=\\frac i\\hbar HU^\\dagger$ with $H$ on the wrong side. The adjoint reverses the order. Another loss: writing $U^\\dagger HAU=H_HA_H$ without saying that $UU^\\dagger=\\mathbb 1$ was inserted.",
+       "check": "Put $A=H$ with $\\partial_tH=0$: the commutator vanishes and energy is conserved.",
+       "fa": []
+      },
+      {
+       "id": "iii",
+       "pts": 3,
+       "q": "A particle in three dimensions is described by the Hamiltonian $H=\\frac{\\vec p^{\\,2}}{2m}+k_1x+k_2y$, where $k_1$ and $k_2$ are constants. Evaluate the commutators $[H,p_x]$, $[H,p_y]$, $[H,p_z]$, $[H,x]$. Which, if any, of $\\langle p_x\\rangle$, $\\langle p_y\\rangle$, or $\\langle p_z\\rangle$ are conserved under time evolution (for an arbitrary initial state)?",
+       "plan": "Only pairs of a coordinate with its own momentum give something, with $[x,p_x]=i\\hbar$. A quantity without explicit time dependence is conserved if its commutator with $H$ vanishes.",
+       "hints": [
+        "Which terms of $H$ do not commute with $p_x$? Which do not commute with $x$?",
+        "Use $[x,p_x]=i\\hbar$ and $[AB,C]=A[B,C]+[A,C]B$. Then put $A=p_x$ into $\\frac d{dt}\\langle A\\rangle=\\frac i\\hbar\\langle[H,A]\\rangle$."
+       ],
+       "solution": "<p>The basic commutators are $[x,p_x]=[y,p_y]=[z,p_z]=i\\hbar$. All other pairs of $x,y,z,p_x,p_y,p_z$ commute.</p><p><b>Momenta.</b> $\\vec p^{\\,2}$ commutes with every component of $\\vec p$, so only the potential contributes:</p><p>$$\\begin{aligned}{}[H,p_x]&=k_1[x,p_x]+k_2[y,p_x]=i\\hbar k_1,\\\\ [H,p_y]&=k_1[x,p_y]+k_2[y,p_y]=i\\hbar k_2,\\\\ [H,p_z]&=0 .\\end{aligned}$$</p><p>The last one vanishes because $z$ does not appear in the potential.</p><p><b>Position.</b> The potential commutes with $x$, and so do $p_y^2$ and $p_z^2$. For $p_x^2$ use the product rule $[AB,C]=A[B,C]+[A,C]B$ and $[p_x,x]=-i\\hbar$:</p><p>$$\\begin{aligned}{}[H,x]&=\\frac1{2m}[p_x^2,x]\\\\&=\\frac1{2m}\\big(p_x[p_x,x]+[p_x,x]p_x\\big)\\\\&=-\\frac{i\\hbar}m\\,p_x .\\end{aligned}$$</p><p><b>Conservation.</b> The operators have no explicit time dependence. Take the expectation value of the Heisenberg equation in the fixed state $\\Psi_H$:</p><p>$$\\frac d{dt}\\langle A\\rangle=\\frac i\\hbar\\langle[H,A]\\rangle .$$</p><p>With $\\frac i\\hbar\\cdot i\\hbar=-1$:</p><p>$$\\begin{aligned}\\frac d{dt}\\langle p_x\\rangle&=-k_1,\\\\\\frac d{dt}\\langle p_y\\rangle&=-k_2,\\\\\\frac d{dt}\\langle p_z\\rangle&=0 .\\end{aligned}$$</p><p>For an arbitrary initial state only $\\langle p_z\\rangle$ is conserved. ($\\langle p_x\\rangle$ would be conserved only if $k_1=0$, and $\\langle p_y\\rangle$ only if $k_2=0$.)</p>",
+       "why": "<p>The potential $k_1x+k_2y$ is a uniform force $\\vec F=-\\nabla V=(-k_1,-k_2,0)$, as for a weight. The result is Newton's law $\\frac d{dt}\\langle\\vec p\\rangle=\\vec F$. The potential does not change under a shift in $z$, and that symmetry is the reason why $p_z$, the generator of shifts in $z$, is conserved. Symmetry of $H$ and conservation law are the same statement, $[H,A]=0$.</p>",
+       "lost": "The sign of $[H,x]$: it is $[p_x^2,x]$, not $[x,p_x^2]$. Check it with Ehrenfest: $\\frac i\\hbar\\langle[H,x]\\rangle$ must be $+\\langle p_x\\rangle/m$.",
+       "check": "$\\frac i\\hbar\\cdot(-\\frac{i\\hbar}m)p_x=\\frac{p_x}m$: velocity equals momentum over mass, as it must.",
+       "fa": [
+        "hpx",
+        "hx",
+        "ncons"
+       ]
+      },
+      {
+       "id": "iv",
+       "pts": 2,
+       "q": "Suppose $A$ is a hermitian operator, and the $\\psi_n$ represent energy eigenstates satisfying the eigenvalue equation $H\\psi_n=E_n\\psi_n$. Show that $\\langle\\psi_n|[H,A]|\\psi_\\ell\\rangle=(E_n-E_\\ell)\\langle\\psi_n|A|\\psi_\\ell\\rangle$.",
+       "plan": "Write out the commutator. In $HA$ let $H$ act to the left on the bra, in $AH$ let it act to the right on the ket.",
+       "hints": [
+        "In which direction can $H$ act in the term $HA$ so that it meets an eigenstate?",
+        "$H$ is self-adjoint: $\\langle\\psi_n|H=E_n\\langle\\psi_n|$, with a real $E_n$."
+       ],
+       "solution": "<p>Write out the commutator and split the matrix element:</p><p>$$\\begin{aligned}\\langle\\psi_n|[H,A]|\\psi_\\ell\\rangle&=\\langle\\psi_n|HA|\\psi_\\ell\\rangle\\\\&\\quad-\\langle\\psi_n|AH|\\psi_\\ell\\rangle .\\end{aligned}$$</p><p><b>Second term.</b> $H$ stands next to the ket, so $H|\\psi_\\ell\\rangle=E_\\ell|\\psi_\\ell\\rangle$ gives $E_\\ell\\langle\\psi_n|A|\\psi_\\ell\\rangle$.</p><p><b>First term.</b> $H$ stands next to the bra. Since $H$ is self-adjoint, we can move it into the first slot of the scalar product:</p><p>$$\\langle\\psi_n|HA\\psi_\\ell\\rangle=\\langle H\\psi_n|A\\psi_\\ell\\rangle=E_n\\langle\\psi_n|A|\\psi_\\ell\\rangle .$$</p><p>In the last step $E_n$ comes out of the first slot as $E_n^*$, and $E_n^*=E_n$ because the eigenvalues of a self-adjoint operator are real.</p><p>The difference of the two terms is</p><p>$$\\langle\\psi_n|[H,A]|\\psi_\\ell\\rangle=(E_n-E_\\ell)\\,\\langle\\psi_n|A|\\psi_\\ell\\rangle .$$</p><p>Nothing was needed about $A$ here: the formula holds for any operator $A$.</p>",
+       "why": "<p>Between energy eigenstates the commutator with $H$ is just multiplication by an energy difference. In the Heisenberg picture this is the statement that the matrix element of $A_H(t)$ oscillates as $e^{i(E_n-E_\\ell)t/\\hbar}$. For $n=\\ell$ it says that the average of any commutator with $H$ vanishes in an energy eigenstate. The virial theorem is the special case $A=\\vec r\\cdot\\vec p$.</p>",
+       "lost": "Not mentioning that $H$ is self-adjoint and $E_n$ is real. These are the two facts that the first term needs.",
+       "check": "Exchange $n$ and $\\ell$: the energy factor changes its sign, as it should for a commutator of hermitian operators, which is anti-hermitian.",
+       "fa": []
+      },
+      {
+       "id": "v",
+       "pts": 4,
+       "q": "Consider now a general Hamilton operator of the form $H=\\frac{\\vec p^{\\,2}}{2m}+V(\\vec r)$. Using the result of (iv) deduce that for eigenstates $\\psi_n$ and $\\psi_\\ell$ of $H$: $\\langle\\psi_n|\\vec p\\,|\\psi_\\ell\\rangle=\\frac{im}\\hbar(E_n-E_\\ell)\\langle\\psi_n|\\vec r\\,|\\psi_\\ell\\rangle$. The case $\\ell=n$ can be obtained from a known theorem from the lecture. State that theorem in general, and explain how your result follows from it.",
+       "plan": "Write $\\vec p$ as a commutator of $H$ with $\\vec r$, as found in (iii), and apply (iv) with $A=\\vec r$. For $\\ell=n$ use Ehrenfest's theorem in a stationary state.",
+       "hints": [
+        "In (iii) you found that one commutator with $H$ is proportional to the momentum. Which one?",
+        "$[H,\\vec r\\,]=-\\frac{i\\hbar}m\\vec p$ holds for every potential $V(\\vec r)$. Solve it for $\\vec p$.",
+        "For $\\ell=n$: in a stationary state $\\langle\\vec r\\,\\rangle$ does not depend on time. What does Ehrenfest's theorem say about $\\langle\\vec p\\,\\rangle$ then?"
+       ],
+       "solution": "<p><b>Commutator.</b> $V(\\vec r)$ commutes with each component of $\\vec r$. The kinetic term gives the same calculation as in (iii), for each of the three components:</p><p>$$[H,\\vec r\\,]=-\\frac{i\\hbar}m\\,\\vec p .$$</p><p>Solve for $\\vec p$. Multiply by $\\frac{im}\\hbar$ and use $\\frac{im}\\hbar\\cdot\\big(-\\frac{i\\hbar}m\\big)=1$:</p><p>$$\\vec p=\\frac{im}\\hbar\\,[H,\\vec r\\,].$$</p><p><b>Matrix element.</b> Take the matrix element and use (iv) with $A=x$, $y$ and $z$:</p><p>$$\\begin{aligned}\\langle\\psi_n|\\vec p\\,|\\psi_\\ell\\rangle&=\\frac{im}\\hbar\\langle\\psi_n|[H,\\vec r\\,]|\\psi_\\ell\\rangle\\\\&=\\frac{im}\\hbar(E_n-E_\\ell)\\langle\\psi_n|\\vec r\\,|\\psi_\\ell\\rangle .\\end{aligned}$$</p><p><b>The case $\\ell=n$.</b> The formula gives $\\langle\\psi_n|\\vec p\\,|\\psi_n\\rangle=0$. The theorem from the lecture is <b>Ehrenfest's theorem</b>: for any solution $\\Psi(t)$ of the Schrödinger equation with $H=\\frac{\\vec p^{\\,2}}{2m}+V(\\vec r)$</p><p>$$\\begin{aligned}\\frac d{dt}\\langle\\vec r\\,\\rangle&=\\frac1m\\langle\\vec p\\,\\rangle,\\\\\\frac d{dt}\\langle\\vec p\\,\\rangle&=-\\langle\\nabla V\\rangle .\\end{aligned}$$</p><p>The energy eigenstate evolves as $\\Psi(t)=e^{-iE_nt/\\hbar}\\psi_n$. The phase cancels in every expectation value, so $\\langle\\vec r\\,\\rangle$ is constant. The first equation then gives $\\langle\\vec p\\,\\rangle=m\\frac d{dt}\\langle\\vec r\\,\\rangle=0$, in agreement with the formula.</p>",
+       "why": "<p>The identity converts momentum matrix elements into position matrix elements, which are often easier. In atomic physics it is the step from the coupling $\\vec A\\cdot\\vec p$ to the dipole matrix element $\\langle\\psi_n|\\vec r\\,|\\psi_\\ell\\rangle$ that decides which spectral lines exist.</p><p>Physically: a bound stationary state does not go anywhere, so its average momentum is zero. This needs normalisable states. A plane wave has $\\langle p\\rangle\\ne0$, but there $\\langle\\vec r\\,\\rangle$ is not defined.</p>",
+       "lost": "Naming Ehrenfest's theorem without stating it, or stating it without the remark that the expectation values are constant in a stationary state.",
+       "check": "Oscillator: $\\langle1|x|0\\rangle=\\sqrt{\\frac\\hbar{2m\\omega}}$ and $E_1-E_0=\\hbar\\omega$ give $\\langle1|p|0\\rangle=i\\sqrt{\\frac{\\hbar m\\omega}2}$. This agrees with $p=-i\\sqrt{\\frac{\\hbar m\\omega}2}(a-a^\\dagger)$.",
+       "fa": [
+        "osc"
+       ]
+      }
+     ],
+     "read": [
+      "qm-fu-L4",
+      "qm-ho-L2",
+      "qm-wm-L2"
+     ],
+     "script": "§11.3.1-11.3.2, pp. 124-128 (propagator, Heisenberg picture); §2.3, pp. 17-18 (Ehrenfest)",
+     "twins": [
+      "qm-fu-b2",
+      "qm-ho-b2",
+      "qm-ex-hs21q1",
+      "qm-ex-hs23q1"
+     ],
+     "note": "The script writes the equation of motion as $i\\hbar\\frac d{dt}A_H=[A_H,H_H]+i\\hbar\\,\\partial_tA_H$ (11.82). Divided by $i\\hbar$ this is the form of the exam."
+    }
+   }
+  },
+  {
+   "room": "harmonic-oscillator-elevator",
+   "enc": {
+    "type": "boss",
+    "xp": 120,
+    "id": "qm-ex-hs21q1",
+    "title": "Ehrenfest's theorem (HS21 Q1)",
+    "source": {
+     "file": "materials/quantum-mechanics/old-exams/HS21.pdf",
+     "where": "Question 1 [Ehrenfest's Theorem, 10 pt]"
+    },
+    "paper": "HS21",
+    "q": 1,
+    "points": 10,
+    "minutes": 33,
+    "instructions": "Solve on paper under the timer, no calculator. Then enter the final answers (a number or an expression such as sqrt(2/3)) and compare with the worked solution.",
+    "statement": [
+     "The time-dependent Schrödinger equation takes the form $i\\hbar\\,\\partial_t|\\psi(t)\\rangle=H|\\psi(t)\\rangle$, where $H$ is the Hamilton operator.",
+     "(i) State Ehrenfest's theorem for the case of a one-dimensional system. [1 pt]",
+     "(ii) Using $i\\hbar\\partial_t|\\psi(t)\\rangle=H|\\psi(t)\\rangle$ and working in Dirac notation, show that $\\frac d{dt}\\langle x\\rangle$ can be expressed in terms of the expectation value of the commutator $[H,x]$. [2 pt]",
+     "(iii) Consider a particle of mass $m$ moving in one dimension subject to a potential $V(x)$. Write down the Hamilton operator and calculate $[H,x]$. [2 pt]",
+     "(iv) Using (ii) and (iii) deduce Ehrenfest's theorem as stated in (i). [1 pt]",
+     "(v) The Hamiltonian of the harmonic oscillator can be written as $H=\\hbar\\omega(a^\\dagger a+\\frac12)$, where $a$ and $a^\\dagger$ are the annihilation and creation operators defined by $x=\\sqrt{\\frac\\hbar{2m\\omega}}(a+a^\\dagger)$, $p=-\\sqrt{\\frac{\\hbar m\\omega}2}\\,i(a-a^\\dagger)$. Calculate $[H,x]$ using the commutation relations for $a$ and $a^\\dagger$. Show that this reproduces what you calculated in (iii). Compute the expectation value of $[H,x]$ in the eigenstate $|n\\rangle$ for which $H|n\\rangle=\\hbar\\omega(n+\\frac12)|n\\rangle$. [4 pt]"
+    ],
+    "finalAnswers": [
+     {
+      "id": "sgn",
+      "prompt": "(ii) $\\frac d{dt}\\langle x\\rangle=c\\,\\frac i\\hbar\\langle[H,x]\\rangle$: the number $c$.",
+      "answer": "1",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "c3",
+      "prompt": "(iii) $[H,x]=c\\,\\frac{i\\hbar}mp$: the number $c$.",
+      "answer": "-1",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "cad",
+      "prompt": "(v) Coefficient of $a^\\dagger$ in $[H,x]$ in units of $\\hbar\\sqrt{\\hbar\\omega/m}$.",
+      "answer": "1/sqrt(2)",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "ca",
+      "prompt": "(v) Coefficient of $a$ in $[H,x]$ in the same units.",
+      "answer": "-1/sqrt(2)",
+      "vars": {},
+      "tol": 0.01
+     }
+    ],
+    "keyPoints": [
+     "(i) $\\frac d{dt}\\langle x\\rangle=\\frac1m\\langle p\\rangle$, $\\frac d{dt}\\langle p\\rangle=-\\langle V^\\prime\\rangle$",
+     "(ii) product rule on bra and ket: $\\frac d{dt}\\langle x\\rangle=\\frac i\\hbar\\langle[H,x]\\rangle$",
+     "(iii) $H=\\frac{p^2}{2m}+V(x)$, $[H,x]=-\\frac{i\\hbar}mp$",
+     "(iv) insert (iii) in (ii)",
+     "(v) $[H,x]=\\hbar\\omega\\sqrt{\\frac\\hbar{2m\\omega}}(a^\\dagger-a)=-\\frac{i\\hbar}mp$; expectation value in $|n\\rangle$ is $0$"
+    ],
+    "sol": {
+     "topic": "ehrenfest-continuity",
+     "intro": "<p>The time-dependent Schrödinger equation takes the form $i\\hbar\\,\\partial_t|\\psi(t)\\rangle=H|\\psi(t)\\rangle$, where $H$ is the Hamilton operator.</p>",
+     "idea": "The time derivative of an expectation value is the expectation value of a commutator with $H$. For $x$ this commutator is proportional to $p$, and that is Ehrenfest's theorem. The oscillator part checks the same commutator with ladder operators.",
+     "parts": [
+      {
+       "id": "i",
+       "pts": 1,
+       "q": "State Ehrenfest's theorem for the case of a one-dimensional system.",
+       "plan": "Write the two equations that look like Newton's mechanics, with averages.",
+       "hints": [
+        "Which classical equations connect $x$, $p$ and the force?",
+        "Velocity equals momentum over mass, and the change of momentum equals the force, each for expectation values."
+       ],
+       "solution": "<p>For every solution $|\\psi(t)\\rangle$ of the Schrödinger equation with $H=\\frac{p^2}{2m}+V(x)$:</p><p>$$\\frac d{dt}\\langle x\\rangle=\\frac1m\\langle p\\rangle,\\qquad\\frac d{dt}\\langle p\\rangle=-\\langle V'(x)\\rangle .$$</p><p>Here $\\langle A\\rangle=\\langle\\psi(t)|A|\\psi(t)\\rangle$ and $V'=\\frac{dV}{dx}$. Differentiate the first equation and insert the second. This gives the form of the script:</p><p>$$m\\frac{d^2}{dt^2}\\langle x\\rangle=-\\langle V'(x)\\rangle .$$</p>",
+       "why": "<p>Expectation values obey the classical equations of motion. But $\\langle V'(x)\\rangle$ is in general not $V'(\\langle x\\rangle)$. The two agree if $V$ is at most quadratic, and then $\\langle x\\rangle$ moves exactly as a classical particle.</p>",
+       "lost": "Writing $V'(\\langle x\\rangle)$ instead of $\\langle V'(x)\\rangle$.",
+       "check": "Set $V=0$: $\\langle p\\rangle$ is constant and $\\langle x\\rangle$ grows linearly.",
+       "fa": []
+      },
+      {
+       "id": "ii",
+       "pts": 2,
+       "q": "Using $i\\hbar\\partial_t|\\psi(t)\\rangle=H|\\psi(t)\\rangle$ and working in Dirac notation, show that $\\frac d{dt}\\langle x\\rangle$ can be expressed in terms of the expectation value of the commutator $[H,x]$.",
+       "plan": "Differentiate the bra and the ket in $\\langle\\psi|x|\\psi\\rangle$, and use the Schrödinger equation and its adjoint.",
+       "hints": [
+        "Which parts of $\\langle\\psi(t)|x|\\psi(t)\\rangle$ depend on time?",
+        "The adjoint of the Schrödinger equation is $-i\\hbar\\,\\partial_t\\langle\\psi|=\\langle\\psi|H$."
+       ],
+       "solution": "<p>In the Schrödinger picture the operator $x$ does not depend on time. Only bra and ket do, so the product rule gives two terms:</p><p>$$\\frac d{dt}\\langle x\\rangle=(\\partial_t\\langle\\psi|)\\,x|\\psi\\rangle+\\langle\\psi|x\\,(\\partial_t|\\psi\\rangle).$$</p><p>The Schrödinger equation divided by $i\\hbar$ is $\\partial_t|\\psi\\rangle=-\\frac i\\hbar H|\\psi\\rangle$. Its adjoint, with $H^\\dagger=H$ and $-i\\to+i$, is $\\partial_t\\langle\\psi|=+\\frac i\\hbar\\langle\\psi|H$. Insert both:</p><p>$$\\begin{aligned}\\frac d{dt}\\langle x\\rangle&=\\frac i\\hbar\\langle\\psi|Hx|\\psi\\rangle-\\frac i\\hbar\\langle\\psi|xH|\\psi\\rangle\\\\&=\\frac i\\hbar\\,\\langle[H,x]\\rangle .\\end{aligned}$$</p>",
+       "why": "<p>Nothing special about $x$ was used. For any operator $A$ without explicit time dependence $\\frac d{dt}\\langle A\\rangle=\\frac i\\hbar\\langle[H,A]\\rangle$. So $\\langle A\\rangle$ is conserved in every state if $[H,A]=0$.</p>",
+       "lost": "The sign of the bra equation. If both terms carry $-\\frac i\\hbar$ you get an anticommutator, which is wrong.",
+       "check": "For $A=\\mathbb 1$ the commutator vanishes: the norm is conserved.",
+       "fa": [
+        "sgn"
+       ]
+      },
+      {
+       "id": "iii",
+       "pts": 2,
+       "q": "Consider a particle of mass $m$ moving in one dimension subject to a potential $V(x)$. Write down the Hamilton operator and calculate $[H,x]$.",
+       "plan": "The potential commutes with $x$. Use the product rule for $[p^2,x]$.",
+       "hints": [
+        "Which term of $H$ does not commute with $x$?",
+        "$[AB,C]=A[B,C]+[A,C]B$ with $A=B=p$, $C=x$ and $[p,x]=-i\\hbar$."
+       ],
+       "solution": "<p>The Hamilton operator is $H=\\frac{p^2}{2m}+V(x)$ with $p=-i\\hbar\\partial_x$.</p><p>$V(x)$ is a function of $x$ only, so $[V(x),x]=0$. For the kinetic term use the product rule and $[p,x]=-[x,p]=-i\\hbar$:</p><p>$$\\begin{aligned}{}[H,x]&=\\frac1{2m}[p^2,x]\\\\&=\\frac1{2m}\\big(p\\,[p,x]+[p,x]\\,p\\big)\\\\&=\\frac1{2m}(-2i\\hbar\\,p)=-\\frac{i\\hbar}m\\,p .\\end{aligned}$$</p>",
+       "why": "<p>The result does not depend on $V$. The relation between velocity and momentum comes from the kinetic term alone. The potential enters only in $[H,p]=i\\hbar V'(x)$, which gives the force.</p>",
+       "lost": "Writing $[p,x]=+i\\hbar$. Then $\\langle p\\rangle$ would point against the velocity.",
+       "check": "Units: $[H,x]$ is energy times length, and $\\hbar p/m$ has the same units.",
+       "fa": [
+        "c3"
+       ]
+      },
+      {
+       "id": "iv",
+       "pts": 1,
+       "q": "Using (ii) and (iii) deduce Ehrenfest's theorem as stated in (i).",
+       "plan": "Insert (iii) into (ii). For the second equation repeat the two steps with $p$.",
+       "hints": [
+        "What is $\\frac i\\hbar$ times $-\\frac{i\\hbar}m$?",
+        "For the force equation you need $[V(x),p]=i\\hbar V'(x)$."
+       ],
+       "solution": "<p>Insert (iii) into (ii):</p><p>$$\\frac d{dt}\\langle x\\rangle=\\frac i\\hbar\\Big(-\\frac{i\\hbar}m\\Big)\\langle p\\rangle=\\frac1m\\langle p\\rangle .$$</p><p>This is the first equation of (i). For the second one, the formula of (ii) holds for $p$ as well. $p^2$ commutes with $p$. For the potential let the commutator act on a function $f$:</p><p>$$\\begin{aligned}{}[V,p]f&=-i\\hbar\\big(Vf'-(Vf)'\\big)\\\\&=i\\hbar V'f .\\end{aligned}$$</p><p>So $[H,p]=i\\hbar V'(x)$ and $\\frac d{dt}\\langle p\\rangle=\\frac i\\hbar\\cdot i\\hbar\\langle V'\\rangle=-\\langle V'(x)\\rangle$.</p>",
+       "why": "<p>The script derives the theorem with wave functions and three partial integrations. The commutator does the same job in two lines. The partial integrations are hidden in the statement that $H$ is self-adjoint.</p>",
+       "lost": "If you stated the theorem in (i) as $m\\frac{d^2}{dt^2}\\langle x\\rangle=-\\langle V'\\rangle$, you also need the commutator with $p$ here.",
+       "check": "$\\frac i\\hbar\\cdot(-i\\hbar)=+1$.",
+       "fa": []
+      },
+      {
+       "id": "v",
+       "pts": 4,
+       "q": "The Hamiltonian of the harmonic oscillator can be written as $H=\\hbar\\omega(a^\\dagger a+\\frac12)$, where $a$ and $a^\\dagger$ are the annihilation and creation operators defined by $x=\\sqrt{\\frac\\hbar{2m\\omega}}(a+a^\\dagger)$, $p=-\\sqrt{\\frac{\\hbar m\\omega}2}\\,i(a-a^\\dagger)$. Calculate $[H,x]$ using the commutation relations for $a$ and $a^\\dagger$. Show that this reproduces what you calculated in (iii). Compute the expectation value of $[H,x]$ in the eigenstate $|n\\rangle$ for which $H|n\\rangle=\\hbar\\omega(n+\\frac12)|n\\rangle$.",
+       "plan": "Only $a^\\dagger a$ matters in the commutator. Compute $[a^\\dagger a,a]$ and $[a^\\dagger a,a^\\dagger]$ from $[a,a^\\dagger]=1$, compare with $p$, and use orthogonality for the expectation value.",
+       "hints": [
+        "Does the constant $\\frac12$ matter in a commutator? What is $[a,a^\\dagger]$?",
+        "Use the product rule to get $[a^\\dagger a,a]=-a$ and $[a^\\dagger a,a^\\dagger]=a^\\dagger$.",
+        "$[H,x]=\\hbar\\omega\\sqrt{\\frac\\hbar{2m\\omega}}\\,(a^\\dagger-a)$. Now write $p$ in terms of $a^\\dagger-a$."
+       ],
+       "solution": "<p><b>Commutators.</b> The basic relation is $[a,a^\\dagger]=1$. With the product rule</p><p>$$\\begin{aligned}{}[a^\\dagger a,a]&=a^\\dagger[a,a]+[a^\\dagger,a]a=-a,\\\\ [a^\\dagger a,a^\\dagger]&=a^\\dagger[a,a^\\dagger]+[a^\\dagger,a^\\dagger]a=a^\\dagger .\\end{aligned}$$</p><p>The constant $\\frac12$ commutes with everything. Therefore</p><p>$$\\begin{aligned}{}[H,x]&=\\hbar\\omega\\sqrt{\\tfrac\\hbar{2m\\omega}}\\,[a^\\dagger a,a+a^\\dagger]\\\\&=\\hbar\\omega\\sqrt{\\tfrac\\hbar{2m\\omega}}\\,(a^\\dagger-a).\\end{aligned}$$</p><p><b>Comparison with (iii).</b> Insert the given $p$ into $-\\frac{i\\hbar}mp$. Here $(-i)(-i)=-1$:</p><p>$$\\begin{aligned}-\\frac{i\\hbar}mp&=-\\frac\\hbar m\\sqrt{\\tfrac{\\hbar m\\omega}2}\\,(a-a^\\dagger)\\\\&=\\frac\\hbar m\\sqrt{\\tfrac{\\hbar m\\omega}2}\\,(a^\\dagger-a).\\end{aligned}$$</p><p>Both prefactors equal $\\hbar\\sqrt{\\frac{\\hbar\\omega}{2m}}$: in the first, $\\omega\\sqrt{\\frac1{m\\omega}}=\\sqrt{\\frac\\omega m}$. In the second, $\\frac1m\\sqrt{m\\omega}=\\sqrt{\\frac\\omega m}$. So the two results agree.</p><p><b>Expectation value.</b> $a|n\\rangle=\\sqrt n|n-1\\rangle$ and $a^\\dagger|n\\rangle=\\sqrt{n+1}|n+1\\rangle$. Both are orthogonal to $|n\\rangle$, so</p><p>$$\\langle n|[H,x]|n\\rangle=0 .$$</p><p>The same follows without ladder operators: $\\langle n|Hx-xH|n\\rangle=(E_n-E_n)\\langle n|x|n\\rangle=0$.</p>",
+       "why": "<p>An energy eigenstate is stationary, so $\\langle x\\rangle$ cannot change, and by Ehrenfest $\\langle p\\rangle=0$. To see motion you must superpose neighbouring levels, because $a^\\dagger-a$ connects $|n\\rangle$ with $|n\\pm1\\rangle$.</p>",
+       "lost": "The sign of $[a^\\dagger a,a]=-a$. Also: stopping at the formula without showing that the prefactors agree.",
+       "check": "$a$ lowers the energy by $\\hbar\\omega$, so $[H,a]$ must be $-\\hbar\\omega a$.",
+       "fa": [
+        "cad",
+        "ca"
+       ]
+      }
+     ],
+     "read": [
+      "qm-wm-L2",
+      "qm-fu-L4",
+      "qm-ho-L1"
+     ],
+     "script": "§2.3, pp. 17-18 (Ehrenfest); §6.1.2, pp. 61-64 (ladder operators)",
+     "twins": [
+      "qm-ho-b3",
+      "qm-sheet-s2q1",
+      "qm-ex-fs22q3",
+      "qm-fu-b2"
+     ]
+    }
+   }
+  },
+  {
+   "room": "hydrogen-lamp",
+   "enc": {
+    "type": "boss",
+    "xp": 120,
+    "id": "qm-ex-hs21q2",
+    "title": "3d wave mechanics: spherical well (HS21 Q2)",
+    "source": {
+     "file": "materials/quantum-mechanics/old-exams/HS21.pdf",
+     "where": "Question 2 [3d wave mechanics, 15 pt]"
+    },
+    "paper": "HS21",
+    "q": 2,
+    "points": 15,
+    "minutes": 49,
+    "instructions": "Solve on paper under the timer, no calculator. Then enter the final answers (a number or an expression such as sqrt(2/3)) and compare with the worked solution.",
+    "statement": [
+     "We consider a particle of mass $m$ moving in three dimensions subject to a rotationally symmetric potential $V(r)$.",
+     "(i) Write down the time-independent Schrödinger equation for an energy eigenfunction $\\psi(\\vec x)$. [1 pt]",
+     "(ii) The Laplace operator in three dimensions can be written as $\\Delta=\\frac1r\\frac{\\partial^2}{\\partial r^2}r-\\frac1{r^2}\\vec M^2$, where $\\vec M=-i\\vec x\\wedge\\vec\\nabla$ are the infinitesimal rotation generators. Using this form, make an ansatz for the wave function as $\\psi(\\vec x)=R(r)Y_{l,m}(\\theta,\\phi)$, where $Y_{l,m}$ is a spherical harmonic, and show that the differential equation for the radial part $R(r)$ takes the form $$\\Big[-\\frac{\\hbar^2}{2mr}\\frac{\\partial^2}{\\partial r^2}+\\frac{\\hbar^2l(l+1)}{2mr^3}+\\frac{V(r)}r\\Big]rR(r)=ER(r).$$ Hint: you may use (without proof) that $\\vec M^2Y_{l,m}=l(l+1)Y_{l,m}$. [2 pt]",
+     "(iii) For the three-dimensional version of the infinite square well, $V(r)=0$ for $r\\lt a$ and $V(r)=\\infty$ for $r\\gt a$, introduce the variable $\\rho=\\alpha r$ with $\\alpha=\\frac{\\sqrt{2mE}}\\hbar$, and show that the function $\\chi(\\rho)$ defined by $R(r)=\\chi(\\rho)/\\rho$ satisfies for $r\\lt a$: $$\\frac{d^2\\chi}{d\\rho^2}+\\Big[1-\\frac{l(l+1)}{\\rho^2}\\Big]\\chi(\\rho)=0 .$$ State the boundary conditions that $\\chi(\\rho)$ has to satisfy. [4 pt]",
+     "(iv) Find the solution with $l=0$ explicitly, and determine the possible energy eigenvalues. [3 pt]",
+     "(v) One can show (you do not need to prove this) that if $\\chi_k(\\rho)$ solves the equation of (iii) with $l=k$, then $\\chi_{k+1}(\\rho)\\equiv-\\chi_k'(\\rho)+(k+1)\\frac{\\chi_k(\\rho)}\\rho$ solves the equation for $l=k+1$. Use this and your result from (iv) to find the solution for $l=1$. Derive an equation that determines the possible energy eigenvalues for $l=1$, and briefly comment on the structure of the solutions. (You do not need to solve the equation explicitly.) [5 pt]"
+    ],
+    "finalAnswers": [
+     {
+      "id": "e0",
+      "prompt": "(iv) Lowest $l=0$ energy in units of $\\frac{\\hbar^2}{2ma^2}$.",
+      "answer": "pi**2",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "ratio",
+      "prompt": "(iv) Ratio of the second to the first $l=0$ energy.",
+      "answer": "4",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "lim",
+      "prompt": "(v) For $\\chi_1=\\frac{\\sin\\rho}\\rho-\\cos\\rho$: the limit of $\\chi_1/\\rho^2$ for $\\rho\\to0$.",
+      "answer": "1/3",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "deg",
+      "prompt": "(v) Degeneracy of each $l=1$ level.",
+      "answer": "3",
+      "vars": {},
+      "tol": 0.01
+     }
+    ],
+    "keyPoints": [
+     "(i) $[-\\frac{\\hbar^2}{2m}\\Delta+V(r)]\\psi=E\\psi$",
+     "(ii) $\\vec M^2$ acts on $Y_{l,m}$ only, divide by $Y_{l,m}$",
+     "(iii) $rR=\\chi/\\alpha$, $\\partial_r=\\alpha\\partial_\\rho$, $\\hbar^2\\alpha^2/2m=E$; boundary conditions $\\chi(0)=0$, $\\chi(\\alpha a)=0$",
+     "(iv) $\\chi_0=\\sin\\rho$, $E_n=\\frac{\\hbar^2\\pi^2n^2}{2ma^2}$, $n\\ge1$",
+     "(v) $\\chi_1=\\frac{\\sin\\rho}\\rho-\\cos\\rho$; $\\tan(\\alpha a)=\\alpha a$; one solution in each $(n\\pi,(n+\\frac12)\\pi)$, threefold degenerate, above the $l=0$ level"
+    ],
+    "sol": {
+     "topic": "central-potential",
+     "intro": "<p>We consider a particle of mass $m$ moving in three dimensions subject to a rotationally symmetric potential $V(r)$.</p>",
+     "idea": "Rotational symmetry removes the angles, and the substitution $R=\\chi/\\rho$ removes the first derivative. What is left is a one-dimensional problem on $0\\lt r\\lt a$ with walls at both ends. For $l=0$ it is the ordinary box, for $l=1$ one step with the given ladder formula leads to $\\tan\\rho=\\rho$.",
+     "parts": [
+      {
+       "id": "i",
+       "pts": 1,
+       "q": "Write down the time-independent Schrödinger equation for an energy eigenfunction $\\psi(\\vec x)$.",
+       "plan": "Kinetic term with the Laplace operator plus potential.",
+       "hints": [
+        "What is $\\vec p^{\\,2}$ as a differential operator?",
+        "$\\vec p=-i\\hbar\\vec\\nabla$, so $\\vec p^{\\,2}=-\\hbar^2\\Delta$."
+       ],
+       "solution": "<p>The Hamilton operator is $H=\\frac{\\vec p^{\\,2}}{2m}+V(r)$ with $\\vec p=-i\\hbar\\vec\\nabla$, so $\\vec p^{\\,2}=-\\hbar^2\\Delta$. An energy eigenfunction satisfies $H\\psi=E\\psi$:</p><p>$$\\Big[-\\frac{\\hbar^2}{2m}\\Delta+V(r)\\Big]\\psi(\\vec x)=E\\,\\psi(\\vec x),\\qquad r=|\\vec x| .$$</p><p>The full time-dependent solution is $\\psi(\\vec x)e^{-iEt/\\hbar}$.</p>",
+       "why": "<p>$V$ depends on $r$ only, so $H$ commutes with all rotations. That is why energy and angular momentum can be fixed together in the next step.</p>",
+       "lost": "Writing $\\frac{d^2}{dx^2}$ instead of the Laplace operator, or forgetting the minus sign.",
+       "check": "For $V=0$ the plane wave $e^{i\\vec k\\cdot\\vec x}$ must give $E=\\hbar^2k^2/2m$.",
+       "fa": []
+      },
+      {
+       "id": "ii",
+       "pts": 2,
+       "q": "The Laplace operator in three dimensions can be written as $\\Delta=\\frac1r\\frac{\\partial^2}{\\partial r^2}r-\\frac1{r^2}\\vec M^2$, where $\\vec M=-i\\vec x\\wedge\\vec\\nabla$ are the infinitesimal rotation generators. Using this form, make an ansatz for the wave function as $\\psi(\\vec x)=R(r)Y_{l,m}(\\theta,\\phi)$, where $Y_{l,m}$ is a spherical harmonic, and show that the differential equation for the radial part $R(r)$ takes the form $$\\Big[-\\frac{\\hbar^2}{2mr}\\frac{\\partial^2}{\\partial r^2}+\\frac{\\hbar^2l(l+1)}{2mr^3}+\\frac{V(r)}r\\Big]rR(r)=ER(r).$$ Hint: you may use (without proof) that $\\vec M^2Y_{l,m}=l(l+1)Y_{l,m}$.",
+       "plan": "Insert the ansatz. The radial part of $\\Delta$ acts on $R$ only, $\\vec M^2$ acts on $Y_{l,m}$ only and gives a number. Then divide by $Y_{l,m}$.",
+       "hints": [
+        "On which variables do the two parts of $\\Delta$ act?",
+        "$\\vec M^2Y_{l,m}=l(l+1)Y_{l,m}$, then cancel the common factor $Y_{l,m}$."
+       ],
+       "solution": "<p>In $\\frac1r\\frac{\\partial^2}{\\partial r^2}r$ the last $r$ multiplies the function first, then the second derivative acts. Apply $\\Delta$ to $\\psi=R\\,Y_{l,m}$:</p><p>$$\\begin{aligned}\\Delta\\psi&=\\frac1r\\frac{\\partial^2(rR)}{\\partial r^2}Y_{l,m}-\\frac R{r^2}\\vec M^2Y_{l,m}\\\\&=\\Big[\\frac1r\\frac{\\partial^2(rR)}{\\partial r^2}-\\frac{l(l+1)}{r^2}R\\Big]Y_{l,m}.\\end{aligned}$$</p><p>Here I used that $\\vec M$ contains only derivatives with respect to the angles, so it does not act on $R(r)$. Insert this into (i). Every term has the factor $Y_{l,m}$, so it can be divided out:</p><p>$$-\\frac{\\hbar^2}{2mr}\\frac{\\partial^2(rR)}{\\partial r^2}+\\frac{\\hbar^2l(l+1)}{2mr^2}R+V(r)R=ER .$$</p><p>Write $R=\\frac1r(rR)$ in the second and third term. Then $\\frac1{r^2}R=\\frac1{r^3}(rR)$ and $VR=\\frac Vr(rR)$, and $rR$ can be pulled out to the right:</p><p>$$\\Big[-\\frac{\\hbar^2}{2mr}\\frac{\\partial^2}{\\partial r^2}+\\frac{\\hbar^2l(l+1)}{2mr^3}+\\frac Vr\\Big]rR=ER .$$</p>",
+       "why": "<p>The term $\\frac{\\hbar^2l(l+1)}{2mr^2}$ is the centrifugal barrier, the rotational energy at distance $r$. The quantum number $m$ of $Y_{l,m}$ does not appear in the equation, so each energy is at least $(2l+1)$-fold degenerate.</p>",
+       "lost": "Letting $\\partial_r^2$ act on $R$ instead of on $rR$.",
+       "check": "For $l=0$ and $u=rR$ you get the one-dimensional equation $-\\frac{\\hbar^2}{2m}u''+Vu=Eu$.",
+       "fa": []
+      },
+      {
+       "id": "iii",
+       "pts": 4,
+       "q": "For the three-dimensional version of the infinite square well, $V(r)=0$ for $r\\lt a$ and $V(r)=\\infty$ for $r\\gt a$, introduce the variable $\\rho=\\alpha r$ with $\\alpha=\\frac{\\sqrt{2mE}}\\hbar$, and show that the function $\\chi(\\rho)$ defined by $R(r)=\\chi(\\rho)/\\rho$ satisfies for $r\\lt a$: $$\\frac{d^2\\chi}{d\\rho^2}+\\Big[1-\\frac{l(l+1)}{\\rho^2}\\Big]\\chi(\\rho)=0 .$$ State the boundary conditions that $\\chi(\\rho)$ has to satisfy.",
+       "plan": "Set $V=0$, replace $rR$ by $\\chi/\\alpha$ and $\\partial_r$ by $\\alpha\\,\\partial_\\rho$, and divide by the common factor. The boundary conditions are $\\chi=0$ at the centre and at the wall.",
+       "hints": [
+        "What is $rR(r)$ in terms of $\\chi$?",
+        "$\\rho=\\alpha r$ gives $\\frac\\partial{\\partial r}=\\alpha\\frac d{d\\rho}$ and $rR=\\chi/\\alpha$.",
+        "At $r=a$ the wave function must vanish. At $r=0$ ask what happens to $R=\\chi/\\rho$ if $\\chi(0)\\ne0$."
+       ],
+       "solution": "<p><b>Change of variable.</b> For $r\\lt a$ we have $V=0$. Multiply the radial equation by $r$:</p><p>$$-\\frac{\\hbar^2}{2m}\\frac{\\partial^2(rR)}{\\partial r^2}+\\frac{\\hbar^2l(l+1)}{2mr^2}(rR)=E\\,(rR).$$</p><p>From $R=\\chi/\\rho$ and $\\rho=\\alpha r$ we get $rR=\\frac{r\\chi}{\\alpha r}=\\frac\\chi\\alpha$. The constant $\\frac1\\alpha$ cancels in every term. Also $\\frac{\\partial^2}{\\partial r^2}=\\alpha^2\\frac{d^2}{d\\rho^2}$ and $\\frac1{r^2}=\\frac{\\alpha^2}{\\rho^2}$:</p><p>$$-\\frac{\\hbar^2\\alpha^2}{2m}\\chi''+\\frac{\\hbar^2\\alpha^2}{2m}\\frac{l(l+1)}{\\rho^2}\\chi=E\\chi .$$</p><p>By definition $\\frac{\\hbar^2\\alpha^2}{2m}=E$. Divide by $-E$:</p><p>$$\\chi''-\\frac{l(l+1)}{\\rho^2}\\chi=-\\chi\\;\\Rightarrow\\;\\chi''+\\Big[1-\\frac{l(l+1)}{\\rho^2}\\Big]\\chi=0 .$$</p><p><b>Boundary conditions.</b></p><ul><li>At the wall: $\\psi=0$ for $r\\ge a$ and $\\psi$ is continuous, so $\\chi(\\alpha a)=0$.</li><li>At the centre: $\\chi(0)=0$. Near $\\rho=0$ the solutions behave as $\\rho^{l+1}$ or $\\rho^{-l}$. If $\\chi(0)\\ne0$ for $l=0$, then $\\psi\\sim\\frac1r$, and $\\Delta\\frac1r=-4\\pi\\delta(\\vec x)$ produces a term that nothing in the equation cancels. For $l\\ge1$ the solution $\\rho^{-l}$ is not square integrable. So only $\\chi\\sim\\rho^{l+1}$ is allowed.</li></ul>",
+       "why": "<p>The energy has disappeared from the equation and sits only in the boundary condition $\\chi(\\alpha a)=0$. You solve one universal equation per $l$, find its zeros $z$, and get $E=\\frac{\\hbar^2z^2}{2ma^2}$.</p>",
+       "lost": "Giving only the condition at the wall. The condition at $\\rho=0$ is the one that removes half of the solutions.",
+       "check": "Near $\\rho=0$ the equation is $\\chi''\\approx\\frac{l(l+1)}{\\rho^2}\\chi$, and $\\chi=\\rho^{l+1}$ solves it: $(l+1)l=l(l+1)$.",
+       "fa": []
+      },
+      {
+       "id": "iv",
+       "pts": 3,
+       "q": "Find the solution with $l=0$ explicitly, and determine the possible energy eigenvalues.",
+       "plan": "For $l=0$ this is $\\chi''=-\\chi$. The centre selects the sine and the wall selects the energies.",
+       "hints": [
+        "What does the equation become for $l=0$?",
+        "General solution $A\\sin\\rho+B\\cos\\rho$. Apply $\\chi(0)=0$ first, then $\\chi(\\alpha a)=0$."
+       ],
+       "solution": "<p>For $l=0$ the equation is $\\chi''+\\chi=0$, with the general solution $\\chi=A\\sin\\rho+B\\cos\\rho$. The condition $\\chi(0)=0$ gives $B=0$, so</p><p>$$\\chi_0(\\rho)=A\\sin\\rho,\\qquad R(r)=A\\,\\frac{\\sin(\\alpha r)}{\\alpha r}.$$</p><p>The wall demands $\\sin(\\alpha a)=0$ with $\\alpha\\gt0$, so $\\alpha a=n\\pi$, $n=1,2,3,\\dots$. The value $n=0$ would give $\\chi=0$ everywhere, which is not a state. With $E=\\frac{\\hbar^2\\alpha^2}{2m}$:</p><p>$$E_{n,l=0}=\\frac{\\hbar^2\\pi^2n^2}{2ma^2},\\qquad n=1,2,3,\\dots$$</p><p>(If normalised: $\\psi=\\frac1{\\sqrt{2\\pi a}}\\frac{\\sin(n\\pi r/a)}r$, because $4\\pi\\int_0^a\\sin^2(n\\pi r/a)dr=2\\pi a$.)</p>",
+       "why": "<p>The radial problem with $l=0$ is a one-dimensional box of width $a$, so the energies are the box energies. The wave function $\\frac{\\sin\\alpha r}r$ is finite at the centre because $\\sin\\alpha r\\approx\\alpha r$.</p>",
+       "lost": "Keeping the cosine, or starting at $n=0$.",
+       "check": "The energies are those of the box $0\\le x\\le a$ in one dimension.",
+       "fa": [
+        "e0",
+        "ratio"
+       ]
+      },
+      {
+       "id": "v",
+       "pts": 5,
+       "q": "One can show (you do not need to prove this) that if $\\chi_k(\\rho)$ solves the equation of (iii) with $l=k$, then $\\chi_{k+1}(\\rho)\\equiv-\\chi_k'(\\rho)+(k+1)\\frac{\\chi_k(\\rho)}\\rho$ solves the equation for $l=k+1$. Use this and your result from (iv) to find the solution for $l=1$. Derive an equation that determines the possible energy eigenvalues for $l=1$, and briefly comment on the structure of the solutions. (You do not need to solve the equation explicitly.)",
+       "plan": "Apply the formula with $k=0$ to $\\chi_0=\\sin\\rho$. The zero at the wall gives $\\tan(\\alpha a)=\\alpha a$. Discuss it with a graph.",
+       "hints": [
+        "Which $k$ leads from $l=0$ to $l=1$?",
+        "Compute $-\\chi_0'+\\frac{\\chi_0}\\rho$ and set it to zero at $\\rho=\\alpha a$.",
+        "Divide by $\\cos\\rho$ and draw both sides of the equation as functions of $\\rho$. How often does the line $\\rho$ cross each branch of $\\tan\\rho$?"
+       ],
+       "solution": "<p><b>Solution.</b> Use the formula with $k=0$ and $\\chi_0=\\sin\\rho$ (the constant factor is irrelevant):</p><p>$$\\chi_1(\\rho)=-\\cos\\rho+\\frac{\\sin\\rho}\\rho .$$</p><p>It satisfies the condition at the centre: with $\\cos\\rho\\approx1-\\frac{\\rho^2}2$ and $\\frac{\\sin\\rho}\\rho\\approx1-\\frac{\\rho^2}6$ we get $\\chi_1\\approx\\frac{\\rho^2}2-\\frac{\\rho^2}6=\\frac{\\rho^2}3$. This is the expected $\\rho^{l+1}$.</p><p><b>Energies.</b> The wall demands $\\chi_1(\\alpha a)=0$. Write $z=\\alpha a$: $\\frac{\\sin z}z=\\cos z$. Here $\\cos z\\ne0$, since otherwise $\\sin z$ would have to vanish too. Divide by $\\cos z$ and multiply by $z$:</p><p>$$\\tan z=z,\\qquad z=\\alpha a=\\frac{a\\sqrt{2mE}}\\hbar .$$</p><p>Each solution $z_n\\gt0$ gives an energy $E_{n,l=1}=\\frac{\\hbar^2z_n^2}{2ma^2}$.</p><p><b>Structure.</b> Draw $\\tan z$ and the line $z$.</p><ul><li>For $0\\lt z\\lt\\frac\\pi2$ we have $\\tan z\\gt z$, so there is no solution. The value $z=0$ gives $\\chi_1=0$ and is no state.</li><li>For $\\frac\\pi2\\lt z\\lt\\pi$ the tangent is negative, so again no solution. The same holds in every interval $((n-\\frac12)\\pi,n\\pi)$.</li><li>In each interval $(n\\pi,(n+\\frac12)\\pi)$, $n=1,2,\\dots$, the tangent rises from $0$ to $\\infty$ and crosses the line exactly once.</li></ul><p>So the spectrum is discrete and infinite, with $n\\pi\\lt z_n\\lt(n+\\frac12)\\pi$. For large $n$ the line is high, so the crossing moves towards the pole: $z_n\\to(n+\\frac12)\\pi$. Each level has the degeneracy $2l+1=3$. The $n$-th level with $l=1$ lies above the $n$-th level with $l=0$. (Numerically $z_1\\approx4.493$, compared with $\\pi$.)</p>",
+       "why": "<p>The centrifugal barrier pushes the particle away from the centre and raises the energy, so the lowest $l=1$ state lies above the ground state. Equations like $\\tan z=z$ are typical: you get the structure of the spectrum from a graph, as for the finite well. The functions $\\chi_l/\\rho$ are the spherical Bessel functions.</p>",
+       "lost": "Counting $z=0$ as a solution, or searching for a zero in $(0,\\pi)$. Also forgetting the factor 3 from $m=-1,0,1$.",
+       "check": "Insert $\\chi_1$ for large $\\rho$: $\\chi_1\\approx-\\cos\\rho$ has its zeros at $(n+\\frac12)\\pi$.",
+       "fa": [
+        "lim",
+        "deg"
+       ]
+      }
+     ],
+     "read": [
+      "qm-hl-L1",
+      "qm-wm-L4"
+     ],
+     "script": "§8.1, pp. 82-83 and §8.2, pp. 84-86 (radial equation); §3.1, pp. 26-28 (box)",
+     "twins": [
+      "qm-ex-hs25q1",
+      "qm-sheet-s10q1",
+      "qm-sheet-s4q4",
+      "qm-hl-b1"
+     ]
+    }
+   }
+  },
+  {
+   "room": "perturbation-forge",
+   "enc": {
+    "type": "boss",
+    "xp": 120,
+    "id": "qm-ex-hs21q4",
+    "title": "Time-dependent perturbation theory (HS21 Q4)",
+    "source": {
+     "file": "materials/quantum-mechanics/old-exams/HS21.pdf",
+     "where": "Question 4 [Time-dependent perturbation theory, 18 pt]"
+    },
+    "paper": "HS21",
+    "q": 4,
+    "points": 18,
+    "minutes": 59,
+    "instructions": "Solve on paper under the timer, no calculator. Then enter the final answers (a number or an expression such as sqrt(2/3)) and compare with the worked solution.",
+    "statement": [
+     "The Hamiltonian of our system is of the form $H=H_0+\\lambda H'(t)$, where $H_0$ is a time-independent Hamiltonian whose complete set of eigenfunctions is known, $H_0\\psi_n=E_n\\psi_n$, $n=0,1,2,\\dots$, while $H'(t)$ describes a (small) perturbation.",
+     "(i) The solution of the time-dependent Schrödinger equation of the unperturbed problem (i.e. with Hamiltonian equal to $H_0$) can be expressed in terms of the propagator $U_0(t,t_0)$, with $\\Psi(t)=U_0(t,t_0)\\Psi(t_0)$. Starting from the Schrödinger equation for $\\Psi(t)$, derive a differential equation (in $t$) for $U_0(t,t_0)$. State the solution of this differential equation in terms of a suitable exponential. [2 pt]",
+     "(ii) We denote the states in the Dirac (or interaction) picture by $\\Psi_D(t)$, and express their time-dependence via $\\Psi_D(t)=U_D(t,t_0)\\Psi_D(t_0)$. Give an explicit expression for $U_D(t,t_0)$ in terms of $U_0$ (the propagator for $H_0$) and $U$ (the propagator for the full Hamiltonian $H$). From this, derive the differential equation (in $t$) that $U_D(t,t_0)$ satisfies. Write down the general solution for $U_D(t,t_0)$ in terms of a time-ordered exponential. [6 pt]",
+     "(iii) Consider two eigenstates $|i\\rangle$ and $|f\\rangle$ of $H_0$ with $H_0|i\\rangle=E_i|i\\rangle$, $H_0|f\\rangle=E_f|f\\rangle$, and $\\langle f|i\\rangle=0$. Suppose that the system is in state $|i\\rangle$ at time $t_0$. To first order in perturbation theory, show that the probability of finding the system in state $|f\\rangle$ at time $t\\gt t_0$ is $$P_{i\\to f}=\\frac1{\\hbar^2}\\left|\\int_{t_0}^tdt'\\,e^{i(E_f-E_i)t'/\\hbar}\\langle f|H'(t')|i\\rangle\\right|^2 .$$ [2 pt]",
+     "(iv) A charged particle of mass $m$ is confined to the rectangular box $0\\le x\\le a$, $0\\le y\\le b$, $0\\le z\\le c$. Show that the functions $$\\begin{aligned}\\phi_{qrs}(x,y,z)&=\\Big(\\frac8{abc}\\Big)^{\\frac12}\\sin\\Big(\\frac{q\\pi x}a\\Big)\\\\&\\quad\\times\\sin\\Big(\\frac{r\\pi y}b\\Big)\\sin\\Big(\\frac{s\\pi z}c\\Big),\\end{aligned}$$ where $(q,r,s)$ are positive integers, define normalised energy eigenstates, and determine the corresponding energy eigenvalues. [3 pt]",
+     "(v) At time $t=0$ an electric field along the $x$-axis is switched on, leading to the perturbation $V=-eEx$. The electric field remains constant in time, until it is switched off at time $t=T$. For $t\\lt0$, the system is in the eigenstate $\\phi_{qrs}$. Show that the probability that the system is in the state $\\phi_{QRS}$ for time $t\\gt T$ (where $(Q,R,S)\\ne(q,r,s)$ is another set of positive integers) vanishes unless $R=r$, $S=s$, and $Q-q$ is odd. Hint: You should work to first order in perturbation theory. You may want to use the trigonometric identity $$\\begin{aligned}\\sin\\Big(\\frac{q\\pi x}a\\Big)&\\sin\\Big(\\frac{Q\\pi x}a\\Big)=\\frac12\\Big[\\cos\\frac{(Q-q)\\pi x}a\\\\&-\\cos\\frac{(Q+q)\\pi x}a\\Big].\\end{aligned}$$ [5 pt]"
+    ],
+    "finalAnswers": [
+     {
+      "id": "e",
+      "prompt": "(iv) Energy of the state $(q,r,s)=(2,1,1)$ for $a=b=c$ in units of $\\frac{\\hbar^2\\pi^2}{2ma^2}$.",
+      "answer": "6",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "x21",
+      "prompt": "(v) $\\langle\\phi_{211}|x|\\phi_{111}\\rangle$ in units of $a$ (with sign).",
+      "answer": "-16/(9*pi**2)",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "x41",
+      "prompt": "(v) Ratio $\\langle\\phi_{411}|x|\\phi_{111}\\rangle/\\langle\\phi_{211}|x|\\phi_{111}\\rangle$.",
+      "answer": "2/25",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "pmax",
+      "prompt": "(v) Largest first-order probability for $(1,1,1)\\to(2,1,1)$ over all $T$, in units of $(eEa/\\varepsilon)^2$ with $\\varepsilon=\\frac{\\hbar^2\\pi^2}{2ma^2}$.",
+      "answer": "1024/(729*pi**4)",
+      "vars": {},
+      "tol": 0.01
+     }
+    ],
+    "keyPoints": [
+     "(i) $i\\hbar\\partial_tU_0=H_0U_0$, $U_0=e^{-iH_0(t-t_0)/\\hbar}$",
+     "(ii) $U_D=U_0^\\dagger U$; $i\\hbar\\partial_tU_D=\\lambda H^\\prime_DU_D$ with $H^\\prime_D=U_0^\\dagger H^\\prime U_0$; $U_D=\\mathcal T\\exp(-\\frac{i\\lambda}\\hbar\\int_{t_0}^tH^\\prime_Ddt^\\prime)$",
+     "(iii) first-order term, $H_0$ exponentials act on bra and ket, phases drop out of the modulus",
+     "(iv) zero on the walls, norm 1, $E_{qrs}=\\frac{\\hbar^2\\pi^2}{2m}(\\frac{q^2}{a^2}+\\frac{r^2}{b^2}+\\frac{s^2}{c^2})$",
+     "(v) $y,z$ integrals give $\\delta_{Rr}\\delta_{Ss}$; $x$ integral is zero for $Q-q$ even; for odd: $-\\frac{8a}{\\pi^2}\\frac{Qq}{(Q^2-q^2)^2}$"
+    ],
+    "sol": {
+     "topic": "pt-time-dependent",
+     "intro": "<p>The Hamiltonian of our system is of the form $H=H_0+\\lambda H'(t)$, where $H_0$ is a time-independent Hamiltonian whose complete set of eigenfunctions is known, $H_0\\psi_n=E_n\\psi_n$, $n=0,1,2,\\dots$, while $H'(t)$ describes a (small) perturbation.</p>",
+     "idea": "Remove the trivial time evolution of $H_0$ by going to the Dirac picture. What is left is driven by the small perturbation alone, and its first-order term gives the transition probability as a Fourier integral of $\\langle f|H'(t)|i\\rangle$. In the box everything then depends on one matrix element of $x$, and parity decides when it is zero.",
+     "parts": [
+      {
+       "id": "i",
+       "pts": 2,
+       "q": "The solution of the time-dependent Schrödinger equation of the unperturbed problem (i.e. with Hamiltonian equal to $H_0$) can be expressed in terms of the propagator $U_0(t,t_0)$, with $\\Psi(t)=U_0(t,t_0)\\Psi(t_0)$. Starting from the Schrödinger equation for $\\Psi(t)$, derive a differential equation (in $t$) for $U_0(t,t_0)$. State the solution of this differential equation in terms of a suitable exponential.",
+       "plan": "Insert $\\Psi(t)=U_0\\Psi(t_0)$ into the Schrödinger equation. The equation for $U_0$ is solved by an exponential because $H_0$ is constant in time.",
+       "hints": [
+        "Which factor in $U_0(t,t_0)\\Psi(t_0)$ depends on $t$?",
+        "The equation holds for every $\\Psi(t_0)$. Which function satisfies $\\dot u=-\\frac i\\hbar H_0u$ with $u(t_0)=1$?"
+       ],
+       "solution": "<p>Insert $\\Psi(t)=U_0(t,t_0)\\Psi(t_0)$ into $i\\hbar\\,\\partial_t\\Psi=H_0\\Psi$. The vector $\\Psi(t_0)$ is constant:</p><p>$$\\big(i\\hbar\\,\\partial_tU_0(t,t_0)\\big)\\Psi(t_0)=H_0U_0(t,t_0)\\Psi(t_0).$$</p><p>This is true for every $\\Psi(t_0)$, so it is an equation between operators:</p><p>$$i\\hbar\\,\\partial_tU_0(t,t_0)=H_0\\,U_0(t,t_0),\\qquad U_0(t_0,t_0)=\\mathbb 1 .$$</p><p>$H_0$ does not depend on time, so the solution is</p><p>$$U_0(t,t_0)=e^{-iH_0(t-t_0)/\\hbar}.$$</p><p>Check: the derivative brings down $-\\frac i\\hbar H_0$, and $i\\hbar\\cdot(-\\frac i\\hbar)=1$. At $t=t_0$ the exponent is zero. On eigenstates $U_0|n\\rangle=e^{-iE_n(t-t_0)/\\hbar}|n\\rangle$.</p>",
+       "why": "<p>In the eigenbasis of $H_0$ the unperturbed evolution is only a set of phases, so no probabilities change. All transitions come from $H'$.</p>",
+       "lost": "Forgetting the initial condition $U_0(t_0,t_0)=\\mathbb 1$.",
+       "check": "$U_0$ must be unitary: $e^{iH_0\\tau/\\hbar}e^{-iH_0\\tau/\\hbar}=\\mathbb 1$.",
+       "fa": []
+      },
+      {
+       "id": "ii",
+       "pts": 6,
+       "q": "We denote the states in the Dirac (or interaction) picture by $\\Psi_D(t)$, and express their time-dependence via $\\Psi_D(t)=U_D(t,t_0)\\Psi_D(t_0)$. Give an explicit expression for $U_D(t,t_0)$ in terms of $U_0$ (the propagator for $H_0$) and $U$ (the propagator for the full Hamiltonian $H$). From this, derive the differential equation (in $t$) that $U_D(t,t_0)$ satisfies. Write down the general solution for $U_D(t,t_0)$ in terms of a time-ordered exponential.",
+       "plan": "Define $\\Psi_D=U_0^\\dagger\\Psi$, read off $U_D=U_0^\\dagger U$, differentiate the product, watch $H_0$ cancel, insert $U_0U_0^\\dagger=\\mathbb 1$, and iterate the integral equation.",
+       "hints": [
+        "The Dirac picture should have no time dependence if $H'=0$. Which operator removes the evolution by $H_0$?",
+        "Differentiate $U_0^\\dagger U$ with the product rule. You need $i\\hbar\\,\\partial_tU_0^\\dagger=-U_0^\\dagger H_0$.",
+        "You reach $i\\hbar\\,\\partial_tU_D=\\lambda U_0^\\dagger H'U$. Insert $U_0U_0^\\dagger$ before $U$ to get $U_D$ back."
+       ],
+       "solution": "<p><b>Definition.</b> The Dirac picture removes the known motion caused by $H_0$ from the state:</p><p>$$\\Psi_D(t)=U_0(t,t_0)^\\dagger\\,\\Psi(t).$$</p><p>Here $U_0^\\dagger=U_0^{-1}=U_0(t_0,t)$, because $U_0$ is unitary. At $t=t_0$ both pictures agree, $\\Psi_D(t_0)=\\Psi(t_0)$. The full state evolves with $U$, so</p><p>$$\\Psi_D(t)=U_0^\\dagger(t,t_0)\\,U(t,t_0)\\,\\Psi_D(t_0),$$</p><p>and by comparison</p><p>$$U_D(t,t_0)=U_0^\\dagger(t,t_0)\\,U(t,t_0).$$</p><p><b>Differential equation.</b> We need two derivatives. The full propagator obeys $i\\hbar\\,\\partial_tU=(H_0+\\lambda H')U$. The adjoint of $i\\hbar\\,\\partial_tU_0=H_0U_0$ is $-i\\hbar\\,\\partial_tU_0^\\dagger=U_0^\\dagger H_0$, so $i\\hbar\\,\\partial_tU_0^\\dagger=-U_0^\\dagger H_0$. Product rule:</p><p>$$\\begin{aligned}i\\hbar\\,\\partial_tU_D&=(i\\hbar\\,\\partial_tU_0^\\dagger)U+U_0^\\dagger(i\\hbar\\,\\partial_tU)\\\\&=-U_0^\\dagger H_0U+U_0^\\dagger(H_0+\\lambda H')U\\\\&=\\lambda\\,U_0^\\dagger H'(t)\\,U .\\end{aligned}$$</p><p>The two terms with $H_0$ cancel. That is the purpose of the picture. Now insert $\\mathbb 1=U_0U_0^\\dagger$ between $H'$ and $U$:</p><p>$$\\begin{aligned}i\\hbar\\,\\partial_tU_D&=\\lambda\\,\\big(U_0^\\dagger H'U_0\\big)\\big(U_0^\\dagger U\\big)\\\\&=\\lambda H'_D(t)\\,U_D(t,t_0),\\end{aligned}$$</p><p>with the perturbation in the Dirac picture</p><p>$$H'_D(t)=U_0^\\dagger H'U_0=e^{iH_0(t-t_0)/\\hbar}H'(t)e^{-iH_0(t-t_0)/\\hbar},$$</p><p>and the initial condition $U_D(t_0,t_0)=\\mathbb 1$.</p><p><b>Solution.</b> Integrate the equation from $t_0$ to $t$:</p><p>$$U_D(t,t_0)=\\mathbb 1-\\frac{i\\lambda}\\hbar\\int_{t_0}^tdt_1\\,H'_D(t_1)\\,U_D(t_1,t_0).$$</p><p>Insert the equation into itself again and again. The second-order term is</p><p>$$\\Big(\\!-\\frac{i\\lambda}\\hbar\\Big)^2\\int_{t_0}^tdt_1\\int_{t_0}^{t_1}dt_2\\,H'_D(t_1)H'_D(t_2).$$</p><p>The later time always stands on the left. The time-ordering symbol $\\mathcal T$ orders products in this way. If all $n$ integrals run up to $t$, each ordering of the $n$ times is counted once, so one divides by $n!$. This is the exponential series:</p><p>$$U_D(t,t_0)=\\mathcal T\\exp\\Big(-\\frac{i\\lambda}\\hbar\\int_{t_0}^tdt'\\,H'_D(t')\\Big).$$</p>",
+       "why": "<p>The Dirac picture lies between the Schrödinger and the Heisenberg picture: states move with the perturbation only, operators move with $H_0$. Since $U_D$ changes slowly if $\\lambda$ is small, the iteration converges quickly and the first term is a good approximation.</p><p>Time ordering is needed because $H'_D(t_1)$ and $H'_D(t_2)$ do not commute in general. If they do, $\\mathcal T$ can be dropped.</p>",
+       "lost": "Writing the solution without $\\mathcal T$, or using $H'$ instead of $H'_D$. Also the order of $U_0^\\dagger$ and $U$: $U_0^\\dagger$ stands on the left.",
+       "check": "For $\\lambda=0$ the equation gives $U_D=\\mathbb 1$: the state does not move in the Dirac picture.",
+       "fa": []
+      },
+      {
+       "id": "iii",
+       "pts": 2,
+       "q": "Consider two eigenstates $|i\\rangle$ and $|f\\rangle$ of $H_0$ with $H_0|i\\rangle=E_i|i\\rangle$, $H_0|f\\rangle=E_f|f\\rangle$, and $\\langle f|i\\rangle=0$. Suppose that the system is in state $|i\\rangle$ at time $t_0$. To first order in perturbation theory, show that the probability of finding the system in state $|f\\rangle$ at time $t\\gt t_0$ is $$P_{i\\to f}=\\frac1{\\hbar^2}\\left|\\int_{t_0}^tdt'\\,e^{i(E_f-E_i)t'/\\hbar}\\langle f|H'(t')|i\\rangle\\right|^2 .$$",
+       "plan": "Keep the first-order term of the time-ordered exponential, take its matrix element, and let the exponentials with $H_0$ act on the eigenstates.",
+       "hints": [
+        "What are the first two terms of the series for $U_D$?",
+        "$\\langle f|U_D|i\\rangle\\approx\\langle f|i\\rangle-\\frac i\\hbar\\int\\langle f|H'_D|i\\rangle$. Let $e^{\\pm iH_0(t'-t_0)/\\hbar}$ act on bra and ket."
+       ],
+       "solution": "<p>Here $\\lambda$ is absorbed into $H'$ (set $\\lambda=1$, otherwise $P$ carries a factor $\\lambda^2$). At $t_0$ the state is $|i\\rangle$, so $\\Psi_D(t)=U_D(t,t_0)|i\\rangle$. To first order</p><p>$$\\begin{aligned}\\langle f|\\Psi_D(t)\\rangle&\\approx\\langle f|i\\rangle-\\frac i\\hbar\\int_{t_0}^tdt'\\,\\langle f|H'_D(t')|i\\rangle .\\end{aligned}$$</p><p>The first term is zero because $\\langle f|i\\rangle=0$. In $H'_D=e^{iH_0(t'-t_0)/\\hbar}H'e^{-iH_0(t'-t_0)/\\hbar}$ the left exponential acts on the bra and the right one on the ket:</p><p>$$\\langle f|H'_D(t')|i\\rangle=e^{i(E_f-E_i)(t'-t_0)/\\hbar}\\langle f|H'(t')|i\\rangle .$$</p><p>The probability uses the Schrödinger state $\\Psi(t)=U_0\\Psi_D(t)$. Since $\\langle f|U_0=e^{-iE_f(t-t_0)/\\hbar}\\langle f|$ is only a phase, $|\\langle f|\\Psi(t)\\rangle|^2=|\\langle f|\\Psi_D(t)\\rangle|^2$. The constant phase $e^{-i(E_f-E_i)t_0/\\hbar}$ also drops out of the modulus, and $|-\\frac i\\hbar|^2=\\frac1{\\hbar^2}$:</p><p>$$P_{i\\to f}=\\frac1{\\hbar^2}\\left|\\int_{t_0}^tdt'\\,e^{i(E_f-E_i)t'/\\hbar}\\langle f|H'(t')|i\\rangle\\right|^2 .$$</p>",
+       "why": "<p>The integral is the Fourier component of the perturbation at the frequency $(E_f-E_i)/\\hbar$. A transition happens if the perturbation contains this frequency and if $\\langle f|H'|i\\rangle\\ne0$. For a constant perturbation and a continuum of final states the same formula leads to Fermi's golden rule $\\Gamma=\\frac{2\\pi}\\hbar|\\langle f|V|i\\rangle|^2\\rho(E_f)$.</p>",
+       "lost": "Dropping the phase $e^{i(E_f-E_i)t'/\\hbar}$, or not saying why the phases outside the integral do not matter.",
+       "check": "Units: $\\frac1\\hbar\\int dt\\,H'$ is energy times time over $\\hbar$, a pure number. The result is valid only if $P\\ll1$.",
+       "fa": []
+      },
+      {
+       "id": "iv",
+       "pts": 3,
+       "q": "A charged particle of mass $m$ is confined to the rectangular box $0\\le x\\le a$, $0\\le y\\le b$, $0\\le z\\le c$. Show that the functions $$\\begin{aligned}\\phi_{qrs}(x,y,z)&=\\Big(\\frac8{abc}\\Big)^{\\frac12}\\sin\\Big(\\frac{q\\pi x}a\\Big)\\\\&\\quad\\times\\sin\\Big(\\frac{r\\pi y}b\\Big)\\sin\\Big(\\frac{s\\pi z}c\\Big),\\end{aligned}$$ where $(q,r,s)$ are positive integers, define normalised energy eigenstates, and determine the corresponding energy eigenvalues.",
+       "plan": "Check the boundary conditions, apply $H_0=-\\frac{\\hbar^2}{2m}\\Delta$, and integrate the square.",
+       "hints": [
+        "What three things must you show: boundary values, eigenvalue equation and what else?",
+        "Each second derivative gives the function back with a factor $-(q\\pi/a)^2$ and so on. For the norm use $\\int_0^a\\sin^2\\frac{q\\pi x}a\\,dx=\\frac a2$."
+       ],
+       "solution": "<p><b>Boundary conditions.</b> The wave function must vanish on the walls. At $x=0$ and $x=a$: $\\sin0=0$ and $\\sin q\\pi=0$. The same holds for $y$ and $z$.</p><p><b>Eigenvalue equation.</b> Inside the box $H_0=-\\frac{\\hbar^2}{2m}\\big(\\partial_x^2+\\partial_y^2+\\partial_z^2\\big)$. With $\\partial_x^2\\sin\\frac{q\\pi x}a=-\\frac{q^2\\pi^2}{a^2}\\sin\\frac{q\\pi x}a$, and the same for $y$, $z$:</p><p>$$\\begin{aligned}H_0\\phi_{qrs}&=E_{qrs}\\phi_{qrs},\\\\E_{qrs}&=\\frac{\\hbar^2\\pi^2}{2m}\\Big(\\frac{q^2}{a^2}+\\frac{r^2}{b^2}+\\frac{s^2}{c^2}\\Big).\\end{aligned}$$</p><p><b>Normalisation.</b> Use $\\sin^2u=\\frac12(1-\\cos2u)$:</p><p>$$\\begin{aligned}\\int_0^a\\sin^2\\frac{q\\pi x}a\\,dx&=\\frac a2-\\frac12\\Big[\\frac a{2q\\pi}\\sin\\frac{2q\\pi x}a\\Big]_0^a\\\\&=\\frac a2 .\\end{aligned}$$</p><p>The three factors give $\\frac a2\\cdot\\frac b2\\cdot\\frac c2=\\frac{abc}8$, and the prefactor squared is $\\frac8{abc}$. So $\\int|\\phi_{qrs}|^2d^3x=1$.</p>",
+       "why": "<p>The Hamiltonian is a sum of three independent one-dimensional boxes. Therefore the eigenfunctions are products and the energies are sums. The integers start at 1, because $q=0$ would give the zero function.</p>",
+       "lost": "Forgetting the boundary conditions. A product of cosines also satisfies the differential equation.",
+       "check": "For a cube the ground state energy is $3\\cdot\\frac{\\hbar^2\\pi^2}{2ma^2}$.",
+       "fa": [
+        "e"
+       ]
+      },
+      {
+       "id": "v",
+       "pts": 5,
+       "q": "At time $t=0$ an electric field along the $x$-axis is switched on, leading to the perturbation $V=-eEx$. The electric field remains constant in time, until it is switched off at time $t=T$. For $t\\lt0$, the system is in the eigenstate $\\phi_{qrs}$. Show that the probability that the system is in the state $\\phi_{QRS}$ for time $t\\gt T$ (where $(Q,R,S)\\ne(q,r,s)$ is another set of positive integers) vanishes unless $R=r$, $S=s$, and $Q-q$ is odd. Hint: You should work to first order in perturbation theory. You may want to use the trigonometric identity $$\\begin{aligned}\\sin\\Big(\\frac{q\\pi x}a\\Big)&\\sin\\Big(\\frac{Q\\pi x}a\\Big)=\\frac12\\Big[\\cos\\frac{(Q-q)\\pi x}a\\\\&-\\cos\\frac{(Q+q)\\pi x}a\\Big].\\end{aligned}$$",
+       "plan": "Put the constant perturbation into the formula of (iii). The time integral is a number, so everything depends on $\\langle\\phi_{QRS}|x|\\phi_{qrs}\\rangle$. The $y$ and $z$ integrals give Kronecker deltas, the $x$ integral gives the parity rule.",
+       "hints": [
+        "Which factor in the formula of (iii) can be zero for every $T$?",
+        "Factorise the matrix element of $x$ into an $x$, a $y$ and a $z$ integral. Two of them are orthogonality relations.",
+        "With the identity you need $\\int_0^ax\\cos\\frac{k\\pi x}a\\,dx=\\frac{a^2}{k^2\\pi^2}[(-1)^k-1]$ for $k=Q\\pm q$."
+       ],
+       "solution": "<p><b>Set up.</b> We use (iii) with $|i\\rangle=\\phi_{qrs}$, $|f\\rangle=\\phi_{QRS}$ and $\\lambda H'(t)=-eEx$ for $0\\lt t\\lt T$, zero otherwise. The start time can be any $t_0\\le0$. For $t\\gt T$ the integrand is zero after $T$, so the integral stops at $T$. The matrix element does not depend on time and comes out of the integral. With $\\Delta=E_{QRS}-E_{qrs}$:</p><p>$$P=\\frac{e^2E^2}{\\hbar^2}\\,\\big|\\langle\\phi_{QRS}|x|\\phi_{qrs}\\rangle\\big|^2\\left|\\int_0^Tdt'e^{i\\Delta t'/\\hbar}\\right|^2 .$$</p><p>So $P$ vanishes if the matrix element of $x$ vanishes.</p><p><b>The $y$ and $z$ integrals.</b> The operator $x$ does not act on $y$ and $z$. The matrix element is a product of three one-dimensional integrals. With $\\frac8{abc}=\\frac2a\\cdot\\frac2b\\cdot\\frac2c$, the $y$ integral is the orthogonality relation</p><p>$$\\frac2b\\int_0^b\\sin\\frac{R\\pi y}b\\sin\\frac{r\\pi y}b\\,dy=\\delta_{Rr},$$</p><p>and the $z$ integral gives $\\delta_{Ss}$. So $R=r$ and $S=s$ are necessary. Since $(Q,R,S)\\ne(q,r,s)$, this leaves $Q\\ne q$.</p><p><b>The $x$ integral.</b> With the identity from the hint</p><p>$$\\begin{aligned}X_{Qq}&=\\frac2a\\int_0^ax\\sin\\frac{Q\\pi x}a\\sin\\frac{q\\pi x}a\\,dx\\\\&=\\frac1a\\int_0^ax\\Big[\\cos\\frac{(Q-q)\\pi x}a\\\\&\\qquad\\qquad-\\cos\\frac{(Q+q)\\pi x}a\\Big]dx .\\end{aligned}$$</p><p>We need $\\int_0^ax\\cos\\frac{k\\pi x}a\\,dx$ for an integer $k\\ne0$. Integrate by parts. The boundary term $\\frac a{k\\pi}\\big[x\\sin\\frac{k\\pi x}a\\big]_0^a$ is zero because $\\sin k\\pi=0$:</p><p>$$\\begin{aligned}\\int_0^ax\\cos\\frac{k\\pi x}a\\,dx&=-\\frac a{k\\pi}\\int_0^a\\sin\\frac{k\\pi x}a\\,dx\\\\&=\\frac{a^2}{k^2\\pi^2}\\big[(-1)^k-1\\big].\\end{aligned}$$</p><p>This is $0$ for even $k$ and $-\\frac{2a^2}{k^2\\pi^2}$ for odd $k$.</p><p>Here $k=Q-q$ and $k=Q+q$. They differ by $2q$, which is even, so both are even or both are odd. If $Q-q$ is even, both integrals vanish and $P=0$. This completes the proof: $P=0$ unless $R=r$, $S=s$ and $Q-q$ is odd.</p><p><b>The allowed transitions (not asked, but this is the natural next question).</b> For odd $Q-q$:</p><p>$$\\begin{aligned}X_{Qq}&=-\\frac{2a}{\\pi^2}\\Big[\\frac1{(Q-q)^2}-\\frac1{(Q+q)^2}\\Big]\\\\&=-\\frac{8a}{\\pi^2}\\,\\frac{Qq}{(Q^2-q^2)^2},\\end{aligned}$$</p><p>because $(Q+q)^2-(Q-q)^2=4Qq$. The time integral is</p><p>$$\\begin{aligned}\\left|\\int_0^Te^{i\\Delta t'/\\hbar}dt'\\right|^2&=\\left|\\frac{e^{i\\Delta T/\\hbar}-1}{i\\Delta/\\hbar}\\right|^2\\\\&=\\frac{4\\hbar^2}{\\Delta^2}\\sin^2\\frac{\\Delta T}{2\\hbar},\\end{aligned}$$</p><p>where $|e^{i\\theta}-1|=2|\\sin\\frac\\theta2|$ was used. Together</p><p>$$P=\\frac{4e^2E^2X_{Qq}^2}{\\Delta^2}\\sin^2\\frac{\\Delta T}{2\\hbar},\\qquad\\Delta=\\frac{\\hbar^2\\pi^2}{2ma^2}(Q^2-q^2).$$</p><p>Example $1\\to2$: $X_{21}=-\\frac{16a}{9\\pi^2}$, $\\Delta=3\\varepsilon$ with $\\varepsilon=\\frac{\\hbar^2\\pi^2}{2ma^2}$. The largest value over all $T$ is $\\frac{4}{9}\\cdot\\frac{256}{81\\pi^4}=\\frac{1024}{729\\pi^4}$ in units of $(eEa/\\varepsilon)^2$.</p>",
+       "why": "<p>Selection rules follow from symmetry. The field points along $x$, so the motion in $y$ and $z$ is not touched. The box is symmetric under reflection at $x=\\frac a2$, and the state $q$ has the parity $(-1)^{q+1}$. Write $x=\\frac a2+(x-\\frac a2)$: the constant gives zero by orthogonality, and the rest is odd, so it connects only states of opposite parity. That means $Q-q$ odd.</p><p>After $T$ the probability stays constant, because $H_0$ only adds phases. It oscillates with $T$ and vanishes for $\\Delta T=2\\pi\\hbar n$. For $T\\to0$ it grows like $T^2$.</p>",
+       "lost": "Saying \"odd times odd\" without showing that $Q+q$ and $Q-q$ have the same parity. Another loss is to forget the case $Q=q$, which is excluded because then all three numbers would be equal.",
+       "check": "Short times: $\\sin u\\approx u$ gives $P\\approx\\frac{e^2E^2X^2T^2}{\\hbar^2}$, independent of $\\Delta$. First order is good only for $|eEX_{Qq}|\\ll|\\Delta|$.",
+       "fa": [
+        "x21",
+        "pmax",
+        "x41"
+       ]
+      }
+     ],
+     "read": [
+      "qm-pf-L4",
+      "qm-wm-L4",
+      "qm-fu-L4"
+     ],
+     "script": "§11.3.1-11.3.4, pp. 124-131 (propagator, Dirac picture, first order, golden rule); §3.1, pp. 26-28 (box)",
+     "twins": [
+      "qm-sheet-s13q1",
+      "qm-wm-b2",
+      "qm-fu-b2",
+      "qm-sheet-s3q2"
+     ],
+     "note": "Formula (20) of the exam has no factor $\\lambda^2$. It is meant with $\\lambda$ absorbed into $H'$, as in the script (11.98)."
+    }
+   }
+  },
+  {
+   "room": "formalism-and-uncertainty",
+   "enc": {
+    "type": "boss",
+    "xp": 120,
+    "id": "qm-ex-hs22a",
+    "title": "Part A: seven short questions (HS22 A)",
+    "source": {
+     "file": "materials/quantum-mechanics/old-exams/HS22.pdf",
+     "where": "A - Questions [30 points]"
+    },
+    "paper": "HS22",
+    "q": 1,
+    "points": 30,
+    "minutes": 79,
+    "instructions": "Solve on paper under the timer, no calculator. Then enter the final answers (a number or an expression such as sqrt(2/3)) and compare with the worked solution.",
+    "statement": [
+     "A.1 [3p] In a one-dimensional quantum system with $\\hat H=\\frac{\\hat p^2}{2m}+V(x)$ the wave function $\\psi_E(x)$ of an energy eigenstate is shown in a plot with marked points $x_1,\\dots,x_6$. Identify which of the points satisfy $V(x)=E$, where $E$ is the energy eigenvalue of $\\psi_E$. (Figure described in words, reconstructed: the wave function oscillates, and $x_1,\\dots,x_5$ are zeros and extrema of this oscillation. At $x_6$, to the right of the last extremum, $\\psi_E\\ne0$ and the curve changes from bending towards the axis to bending away from it. Beyond $x_6$ it decays to zero.)",
+     "A.2 [6p] Consider quantum mechanics in one space and one time dimension. The commutators of position $\\hat x$ and momentum $\\hat p$ with a certain operator $f(\\hat x,\\hat p)$ are $[\\hat x,f]=i\\hbar f$ and $[\\hat p,f]=-i\\hbar f$. Find the operator $f(\\hat x,\\hat p)$.",
+     "A.3 [3p] The wave function $\\psi(x)=Axe^{-\\alpha x^2}$ describes an energy eigenstate of the harmonic oscillator with $V(x)=\\frac12m\\omega^2x^2$, provided the constant $\\alpha$ is chosen appropriately. Determine $\\alpha$ and the energy of this state.",
+     "A.4 [4p] Let $\\hat A,\\hat B$ be two hermitian operators in the Heisenberg picture. Show that $[\\hat A(0),\\hat B(0)]=c\\in\\mathbb C$ implies $[\\hat A(t),\\hat B(t)]=c$ for any positive time $t$.",
+     "A.5 [3p] Consider a spin-$\\frac32$ and a spin-$\\frac12$ particle and let $\\hat J=\\hat S_1+\\hat S_2$ be the total angular momentum operator. What are the simultaneous eigenstates of the operators $\\hat J^2,\\hat J_z,\\hat S_1^2,\\hat S_2^2$?",
+     "A.6 [6p] The uncertainty in the position of a particle at $t_0=0$ is $(\\Delta x)_{t_0}^2=\\langle\\psi,t_0|\\hat x^2|\\psi,t_0\\rangle-\\langle\\psi,t_0|\\hat x|\\psi,t_0\\rangle^2$. The momentum uncertainty at a later time $t\\gt t_0$ is $(\\Delta p)_t^2=\\langle\\psi,t|\\hat p^2|\\psi,t\\rangle-\\langle\\psi,t|\\hat p|\\psi,t\\rangle^2$. a) Is it possible to have a state $|\\psi,t_0\\rangle$ with $(\\Delta x)_{t_0}(\\Delta p)_t=0$? b) For an eigenstate of the Hamiltonian, $\\hat H|\\psi,t_0\\rangle=E|\\psi,t_0\\rangle$, is it possible to have $(\\Delta x)_{t_0}(\\Delta p)_t=0$?",
+     "A.7 [5p] Consider $N$ vector operators $\\vec A^{(m)}=(A_1^{(m)},A_2^{(m)},A_3^{(m)})$, $m=1,\\dots,N$, which satisfy the Lie algebra $[A_i^{(m)},A_j^{(n)}]=i\\hbar\\,\\varepsilon_{ijk}A_k^{(m)}\\delta_{mn}$. In addition $\\vec A^{(m)2}=\\sum_{i=1}^3A_i^{(m)}A_i^{(m)}\\equiv\\vec A^2$ for all $m$. How many degenerate states are simultaneous eigenstates of $\\vec A^{(m)2}$ with eigenvalue $\\frac{15}4\\hbar^2$ and of $A_3^{(m)}$, $m=1,\\dots,N$? Hint: the case $N=2$ corresponds to the hydrogen atom (algebraic solution)."
+    ],
+    "finalAnswers": [
+     {
+      "id": "x6",
+      "prompt": "A.1: the index $k$ of the point $x_k$ with $V(x_k)=E$.",
+      "answer": "6",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "alpha",
+      "prompt": "A.3: $\\alpha$ in units of $m\\omega/\\hbar$.",
+      "answer": "1/2",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "E",
+      "prompt": "A.3: the energy in units of $\\hbar\\omega$.",
+      "answer": "3/2",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "n8",
+      "prompt": "A.5: the number of simultaneous eigenstates.",
+      "answer": "8",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "bound",
+      "prompt": "A.6 b): the lower bound of the product in units of $\\hbar$.",
+      "answer": "1/2",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "n16",
+      "prompt": "A.7: the number of states for $N=2$.",
+      "answer": "16",
+      "vars": {},
+      "tol": 0.01
+     }
+    ],
+    "keyPoints": [
+     "A.1 only $x_6$: curvature changes sign at $\\psi\\ne0$",
+     "A.2 $f=e^{\\hat x+\\hat p}$ (up to a constant), from $[\\hat x,(\\hat x+\\hat p)^n]=ni\\hbar(\\hat x+\\hat p)^{n-1}$",
+     "A.3 $\\alpha=\\frac{m\\omega}{2\\hbar}$, $E=\\frac32\\hbar\\omega$",
+     "A.4 $[A(t),B(t)]=U^\\dagger[A(0),B(0)]U=c$",
+     "A.5 $|j,m;\\frac32,\\frac12\\rangle$ with $j=2,1$ and $-j\\le m\\le j$",
+     "A.6 a) yes, different times; b) no, stationary state, product $\\ge\\frac\\hbar2$",
+     "A.7 $j=\\frac32$, $(2j+1)^N=4^N$"
+    ],
+    "sol": {
+     "topic": "postulates",
+     "intro": "",
+     "idea": "Seven independent short questions. Each needs one idea: curvature of $\\psi$, commutators as derivatives, inserting an ansatz, $UU^\\dagger=\\mathbb 1$, the series $j=s_1+s_2,\\dots$, the uncertainty relation at equal times, and $2j+1$ states per angular momentum.",
+     "parts": [
+      {
+       "id": "A1",
+       "pts": 3,
+       "q": "In a one-dimensional quantum system with $\\hat H=\\frac{\\hat p^2}{2m}+V(x)$ the wave function $\\psi_E(x)$ of an energy eigenstate is shown in a plot with marked points $x_1,\\dots,x_6$. Identify which of the points satisfy $V(x)=E$, where $E$ is the energy eigenvalue of $\\psi_E$. (Figure described in words, reconstructed: the wave function oscillates, and $x_1,\\dots,x_5$ are zeros and extrema of this oscillation. At $x_6$, to the right of the last extremum, $\\psi_E\\ne0$ and the curve changes from bending towards the axis to bending away from it. Beyond $x_6$ it decays to zero.)",
+       "plan": "Read the sign of $V-E$ from the curvature $\\psi''/\\psi$. $V=E$ is where the curvature changes sign although $\\psi\\ne0$.",
+       "hints": [
+        "What does the Schrödinger equation say about $\\psi''$ at a point with $V(x)=E$?",
+        "Zeros of $\\psi$ also have $\\psi''=0$. How do you tell the two cases apart?"
+       ],
+       "solution": "<p>The time-independent Schrödinger equation can be written as</p><p>$$\\psi_E''(x)=\\frac{2m}{\\hbar^2}\\big(V(x)-E\\big)\\psi_E(x).$$</p><ul><li>If $V\\lt E$, then $\\psi''$ and $\\psi$ have opposite signs. The curve bends towards the axis and oscillates.</li><li>If $V\\gt E$, they have the same sign. The curve bends away from the axis, as a decaying exponential does.</li><li>If $V=E$ at a point with $\\psi\\ne0$, the curvature is zero there and changes its sign.</li></ul><p>At zeros of $\\psi$ we also have $\\psi''=0$, but only because $\\psi=0$. This says nothing about $V$. At the extrema the curve is strongly bent, so $V\\ne E$. The only point with zero curvature and $\\psi\\ne0$ is $x_6$, between the oscillating and the decaying part. So the answer is $x_6$.</p>",
+       "why": "<p>$x_6$ is the classical turning point: the kinetic energy $E-V$ is zero there. Beyond it a classical particle cannot go, and the wave function decays.</p>",
+       "lost": "Choosing the zeros of $\\psi$, because they are inflection points too.",
+       "check": "To the left of the chosen point the wave must oscillate, to the right it must decay.",
+       "fa": [
+        "x6"
+       ]
+      },
+      {
+       "id": "A2",
+       "pts": 6,
+       "q": "Consider quantum mechanics in one space and one time dimension. The commutators of position $\\hat x$ and momentum $\\hat p$ with a certain operator $f(\\hat x,\\hat p)$ are $[\\hat x,f]=i\\hbar f$ and $[\\hat p,f]=-i\\hbar f$. Find the operator $f(\\hat x,\\hat p)$.",
+       "plan": "Commutators with $\\hat x$ and $\\hat p$ act as derivatives. Both derivatives of $f$ must give $f$ back, which suggests an exponential. Then prove it with the power series.",
+       "hints": [
+        "What is $[\\hat x,g(\\hat p)]$ for a function $g$?",
+        "$[\\hat x,\\cdot]$ acts like $i\\hbar\\,\\partial_p$ and $[\\hat p,\\cdot]$ like $-i\\hbar\\,\\partial_x$. Which function equals both of its derivatives?",
+        "Try a function of $\\hat x+\\hat p$ and compute $[\\hat x,(\\hat x+\\hat p)^n]$."
+       ],
+       "solution": "<p><b>Guess.</b> From $[\\hat x,\\hat p]=i\\hbar$ we know $[\\hat x,g(\\hat p)]=i\\hbar g'(\\hat p)$ and $[\\hat p,g(\\hat x)]=-i\\hbar g'(\\hat x)$. The two conditions therefore say $\\partial_pf=f$ and $\\partial_xf=f$. This suggests $f=e^{\\hat x+\\hat p}$.</p><p><b>Proof.</b> Let $B=\\hat x+\\hat p$. Then $[\\hat x,B]=[\\hat x,\\hat p]=i\\hbar$ and $[\\hat p,B]=[\\hat p,\\hat x]=-i\\hbar$. Both are numbers, so they commute with $B$. By the product rule each of the $n$ factors in $B^n$ gives the same contribution:</p><p>$$[\\hat x,B^n]=n\\,i\\hbar\\,B^{n-1},\\qquad[\\hat p,B^n]=-n\\,i\\hbar\\,B^{n-1}.$$</p><p>Insert this into the series $f=\\sum_n\\frac{B^n}{n!}$. The term $n=0$ gives zero, and $\\frac n{n!}=\\frac1{(n-1)!}$:</p><p>$$\\begin{aligned}{}[\\hat x,f]&=i\\hbar\\sum_{n=1}^\\infty\\frac{B^{n-1}}{(n-1)!}=i\\hbar f,\\\\ [\\hat p,f]&=-i\\hbar\\sum_{n=1}^\\infty\\frac{B^{n-1}}{(n-1)!}=-i\\hbar f .\\end{aligned}$$</p><p>So $f(\\hat x,\\hat p)=e^{\\hat x+\\hat p}$. The conditions are linear in $f$, so any constant multiple $Ce^{\\hat x+\\hat p}$ is a solution too. (Here $x$ and $p$ are taken as dimensionless numbers in suitable units.)</p>",
+       "why": "<p>A commutator with $\\hat x$ is a derivative with respect to $\\hat p$. The same rule gives $e^{iap/\\hbar}xe^{-iap/\\hbar}=x+a$. Because $[\\hat x,\\hat p]$ is a number, $e^{\\hat x+\\hat p}=e^{\\hat x}e^{\\hat p}e^{-i\\hbar/2}$, so $e^{\\hat x}e^{\\hat p}$ is also a correct answer.</p>",
+       "lost": "Giving the answer without the check, or pulling $[\\hat x,B]$ out of $B^n$ without saying that it is a number.",
+       "check": "First order in the exponent: $[\\hat x,1+\\hat x+\\hat p]=i\\hbar$, the leading term of $i\\hbar f$.",
+       "fa": []
+      },
+      {
+       "id": "A3",
+       "pts": 3,
+       "q": "The wave function $\\psi(x)=Axe^{-\\alpha x^2}$ describes an energy eigenstate of the harmonic oscillator with $V(x)=\\frac12m\\omega^2x^2$, provided the constant $\\alpha$ is chosen appropriately. Determine $\\alpha$ and the energy of this state.",
+       "plan": "Insert $\\psi$ into the Schrödinger equation and compare the coefficients of $x^2$ and of $1$.",
+       "hints": [
+        "What must be true of $H\\psi/\\psi$ for an eigenstate?",
+        "$\\psi''=(4\\alpha^2x^2-6\\alpha)\\psi$. The $x^2$ terms must cancel."
+       ],
+       "solution": "<p>Two derivatives of $\\psi=Axe^{-\\alpha x^2}$:</p><p>$$\\begin{aligned}\\psi'&=A(1-2\\alpha x^2)e^{-\\alpha x^2},\\\\\\psi''&=A(-4\\alpha x-2\\alpha x+4\\alpha^2x^3)e^{-\\alpha x^2}\\\\&=(4\\alpha^2x^2-6\\alpha)\\psi .\\end{aligned}$$</p><p>Insert this into $-\\frac{\\hbar^2}{2m}\\psi''+\\frac12m\\omega^2x^2\\psi=E\\psi$ and divide by $\\psi$:</p><p>$$\\frac{3\\hbar^2\\alpha}m+\\Big(\\frac{m\\omega^2}2-\\frac{2\\hbar^2\\alpha^2}m\\Big)x^2=E .$$</p><p>This must hold for all $x$, so the bracket is zero: $\\alpha^2=\\frac{m^2\\omega^2}{4\\hbar^2}$. We take the positive root, because $\\psi$ must be normalisable:</p><p>$$\\alpha=\\frac{m\\omega}{2\\hbar},\\qquad E=\\frac{3\\hbar^2\\alpha}m=\\frac32\\hbar\\omega .$$</p>",
+       "why": "<p>The function has one zero, at $x=0$, so it is the first excited state $n=1$, and $E_1=\\hbar\\omega(1+\\frac12)$.</p>",
+       "lost": "Losing a term in the product rule, so that $-2\\alpha$ or $-4\\alpha$ appears instead of $-6\\alpha$.",
+       "check": "Count the zeros: $n$ zeros means $E=\\hbar\\omega(n+\\frac12)$.",
+       "fa": [
+        "alpha",
+        "E"
+       ]
+      },
+      {
+       "id": "A4",
+       "pts": 4,
+       "q": "Let $\\hat A,\\hat B$ be two hermitian operators in the Heisenberg picture. Show that $[\\hat A(0),\\hat B(0)]=c\\in\\mathbb C$ implies $[\\hat A(t),\\hat B(t)]=c$ for any positive time $t$.",
+       "plan": "Write $A(t)=U^\\dagger A(0)U$ and use $UU^\\dagger=\\mathbb 1$ between the operators.",
+       "hints": [
+        "How are $A(t)$ and $A(0)$ connected?",
+        "Insert $A(t)=U^\\dagger A(0)U$ into the commutator. What stands between $A(0)$ and $B(0)$?"
+       ],
+       "solution": "<p>Let $U=U(t,0)$ be the time evolution operator. In the Heisenberg picture $A(t)=U^\\dagger A(0)U$ and $B(t)=U^\\dagger B(0)U$. Since $H$ is hermitian, $U$ is unitary: $UU^\\dagger=U^\\dagger U=\\mathbb 1$. Then</p><p>$$\\begin{aligned}{}[A(t),B(t)]&=U^\\dagger A(0)UU^\\dagger B(0)U\\\\&\\quad-U^\\dagger B(0)UU^\\dagger A(0)U\\\\&=U^\\dagger[A(0),B(0)]U\\\\&=U^\\dagger c\\,U=c\\,U^\\dagger U=c .\\end{aligned}$$</p><p>In the last line $c$ is a number, so it commutes with $U$.</p>",
+       "why": "<p>The canonical relation $[x(t),p(t)]=i\\hbar$ holds at all times. This is needed for the uncertainty relation to hold at all times. Both operators must be taken at the same time: $[x(t),x(0)]$ is not zero in general.</p>",
+       "lost": "Using $U=e^{-iHt/\\hbar}$ only. The proof needs just unitarity, so it also works for a time-dependent $H$.",
+       "check": "Set $t=0$: $U=\\mathbb 1$.",
+       "fa": []
+      },
+      {
+       "id": "A5",
+       "pts": 3,
+       "q": "Consider a spin-$\\frac32$ and a spin-$\\frac12$ particle and let $\\hat J=\\hat S_1+\\hat S_2$ be the total angular momentum operator. What are the simultaneous eigenstates of the operators $\\hat J^2,\\hat J_z,\\hat S_1^2,\\hat S_2^2$?",
+       "plan": "Use the Clebsch-Gordan series for the possible $j$ and count the states.",
+       "hints": [
+        "Which values can the total angular momentum of $\\frac32$ and $\\frac12$ take?",
+        "$j$ runs from $|s_1-s_2|$ to $s_1+s_2$ in steps of 1, and $m$ from $-j$ to $j$."
+       ],
+       "solution": "<p>The four operators commute with each other: $\\hat S_1^2$ and $\\hat S_2^2$ commute with all spin components, and $\\hat J^2$ commutes with $\\hat J_z$. So they have common eigenstates, labelled by the four eigenvalues:</p><p>$$|j,m;s_1=\\tfrac32,s_2=\\tfrac12\\rangle .$$</p><p>The allowed $j$ run from $|\\frac32-\\frac12|=1$ to $\\frac32+\\frac12=2$:</p><ul><li>$j=2$ with $m=2,1,0,-1,-2$ (5 states),</li><li>$j=1$ with $m=1,0,-1$ (3 states).</li></ul><p>The eigenvalues are $\\hbar^2j(j+1)$ for $\\hat J^2$, $\\hbar m$ for $\\hat J_z$, $\\frac{15}4\\hbar^2$ for $\\hat S_1^2$ and $\\frac34\\hbar^2$ for $\\hat S_2^2$. There are $5+3=8$ states.</p>",
+       "why": "<p>These are the coupled states. The product states $|m_1\\rangle|m_2\\rangle$ are eigenstates of $\\hat S_{1z}$ and $\\hat S_{2z}$ instead. These do not commute with $\\hat J^2$, so the product states are in general not eigenstates of $\\hat J^2$.</p>",
+       "lost": "Listing $j=0$ or $j=\\frac12$, or leaving out $m=\\pm j$.",
+       "check": "The number of product states is $4\\cdot2=8$.",
+       "fa": [
+        "n8"
+       ]
+      },
+      {
+       "id": "A6",
+       "pts": 6,
+       "q": "The uncertainty in the position of a particle at $t_0=0$ is $(\\Delta x)_{t_0}^2=\\langle\\psi,t_0|\\hat x^2|\\psi,t_0\\rangle-\\langle\\psi,t_0|\\hat x|\\psi,t_0\\rangle^2$. The momentum uncertainty at a later time $t\\gt t_0$ is $(\\Delta p)_t^2=\\langle\\psi,t|\\hat p^2|\\psi,t\\rangle-\\langle\\psi,t|\\hat p|\\psi,t\\rangle^2$. a) Is it possible to have a state $|\\psi,t_0\\rangle$ with $(\\Delta x)_{t_0}(\\Delta p)_t=0$? b) For an eigenstate of the Hamiltonian, $\\hat H|\\psi,t_0\\rangle=E|\\psi,t_0\\rangle$, is it possible to have $(\\Delta x)_{t_0}(\\Delta p)_t=0$?",
+       "plan": "The uncertainty relation holds for $x$ and $p$ at the same time. At different times it gives no bound in general. In a stationary state nothing changes, so the equal-time bound applies.",
+       "hints": [
+        "Does the uncertainty relation say anything about $x$ at one time and $p$ at another?",
+        "For a) let the state be an eigenstate of $\\hat x$ at $t_0$. For b) ask how $\\Delta p$ changes in time in a stationary state."
+       ],
+       "solution": "<p><b>a) Yes.</b> The relation $\\Delta x\\,\\Delta p\\ge\\frac\\hbar2$ refers to one state at one time. Take a state that is an eigenstate of $\\hat x$ at $t_0$. Then $(\\Delta x)_{t_0}=0$ and the product is zero. The state evolves away from it, and $\\Delta p$ at the later time can be finite. In the harmonic oscillator this can be seen explicitly: the Heisenberg operator is $p(t)=p\\cos\\omega t-m\\omega x\\sin\\omega t$. After a quarter period, $\\omega t=\\frac\\pi2$, it is $p(t)=-m\\omega x$. So</p><p>$$(\\Delta p)_t=m\\omega(\\Delta x)_{t_0},\\qquad(\\Delta x)_{t_0}(\\Delta p)_t=m\\omega(\\Delta x)_{t_0}^2,$$</p><p>which goes to zero for a sharply localised initial state. (An exact position eigenstate is not normalisable, so strictly the product gets as small as you like.)</p><p><b>b) No.</b> An eigenstate of $\\hat H$ evolves only by a phase, $|\\psi,t\\rangle=e^{-iE(t-t_0)/\\hbar}|\\psi,t_0\\rangle$. The phase cancels in every expectation value, so $(\\Delta p)_t=(\\Delta p)_{t_0}$. Therefore</p><p>$$(\\Delta x)_{t_0}(\\Delta p)_t=(\\Delta x)_{t_0}(\\Delta p)_{t_0}\\ge\\frac\\hbar2\\gt0 .$$</p><p>This holds for normalisable eigenstates.</p>",
+       "why": "<p>The bound comes from a commutator. At different times it is $[x(t_0),p(t)]$ that matters, and this can vanish: in the oscillator it is $i\\hbar\\cos\\omega t$, which is zero after a quarter period.</p>",
+       "lost": "Answering \"no\" in a) by quoting the relation $\\Delta x\\Delta p\\ge\\frac\\hbar2$ without looking at the times.",
+       "check": "For $t\\to t_0$ the product in a) must return to at least $\\frac\\hbar2$: the commutator $i\\hbar\\cos\\omega t$ does.",
+       "fa": [
+        "bound"
+       ]
+      },
+      {
+       "id": "A7",
+       "pts": 5,
+       "q": "Consider $N$ vector operators $\\vec A^{(m)}=(A_1^{(m)},A_2^{(m)},A_3^{(m)})$, $m=1,\\dots,N$, which satisfy the Lie algebra $[A_i^{(m)},A_j^{(n)}]=i\\hbar\\,\\varepsilon_{ijk}A_k^{(m)}\\delta_{mn}$. In addition $\\vec A^{(m)2}=\\sum_{i=1}^3A_i^{(m)}A_i^{(m)}\\equiv\\vec A^2$ for all $m$. How many degenerate states are simultaneous eigenstates of $\\vec A^{(m)2}$ with eigenvalue $\\frac{15}4\\hbar^2$ and of $A_3^{(m)}$, $m=1,\\dots,N$? Hint: the case $N=2$ corresponds to the hydrogen atom (algebraic solution).",
+       "plan": "Each $\\vec A^{(m)}$ is an angular momentum. Find $j$ from $j(j+1)=\\frac{15}4$ and multiply the $2j+1$ states of the $N$ independent copies.",
+       "hints": [
+        "Which algebra does each $\\vec A^{(m)}$ satisfy for fixed $m$?",
+        "Solve $j(j+1)=\\frac{15}4$. Operators with different $m$ commute, so states multiply."
+       ],
+       "solution": "<p>For fixed $m$ the relation $[A_i,A_j]=i\\hbar\\varepsilon_{ijk}A_k$ is the angular momentum algebra. So $\\vec A^{(m)2}$ has the eigenvalues $\\hbar^2j(j+1)$ with $j=0,\\frac12,1,\\dots$, and for given $j$ the operator $A_3^{(m)}$ has the $2j+1$ eigenvalues $-\\hbar j,\\dots,\\hbar j$.</p><p>The given eigenvalue fixes $j$: $j(j+1)=\\frac{15}4$ gives $j=\\frac32$ (check: $\\frac32\\cdot\\frac52=\\frac{15}4$). The other root $-\\frac52$ is not allowed. The value of $j$ is the same for all $m$.</p><p>Operators with different $m$ commute ($\\delta_{mn}$), so the eigenvalue of each $A_3^{(m)}$ can be chosen independently among $2j+1=4$ values. The number of states is</p><p>$$(2j+1)^N=4^N .$$</p><p>For $N=2$ this is $16$.</p>",
+       "why": "<p>In hydrogen $N=2$: the angular momentum and the Runge-Lenz vector combine into two commuting su(2) algebras with equal $j$, and $n=2j+1$. The degeneracy is $n^2$. For $j=\\frac32$ this is the level $n=4$ with 16 states (without spin).</p>",
+       "lost": "Adding instead of multiplying, $4N$ instead of $4^N$.",
+       "check": "$N=2$ must give a square number $n^2$: $16=4^2$.",
+       "fa": [
+        "n16"
+       ]
+      }
+     ],
+     "read": [
+      "qm-fu-L1",
+      "qm-fu-L4",
+      "qm-hl-L2"
+     ],
+     "script": "§4.4-4.5, pp. 44-48; §5.3, pp. 56-58; §6.1, pp. 59-64; §8.3, pp. 88-92; §9.4, p. 98; §11.3.2, pp. 127-128",
+     "twins": [
+      "qm-hl-b2",
+      "qm-fu-b1",
+      "qm-sheet-s5q3",
+      "qm-ho-b3"
+     ],
+     "note": "A.1: the figure is not available, so its description is a reconstruction from the official answer ($x_6$). A.6: the exam writes $(\\Delta x)_t$ for the momentum uncertainty, here it is $(\\Delta p)_t$. The official solution prints the bound in b) as $\\frac{\\hbar^2}4$, but for the product of uncertainties it is $\\frac\\hbar2$. A.5: the official solution prints $-j\\lt j_z\\lt j$, the correct range is $-j\\le j_z\\le j$."
+    }
+   }
+  },
+  {
+   "room": "tunneling-bridge",
+   "enc": {
+    "type": "boss",
+    "xp": 120,
+    "id": "qm-ex-hs22b2",
+    "title": "WKB approximation with infinite walls (HS22 B.2)",
+    "source": {
+     "file": "materials/quantum-mechanics/old-exams/HS22.pdf",
+     "where": "B.2 - Semi-classical WKB approximation with infinite potential walls [18 points]"
+    },
+    "paper": "HS22",
+    "q": 3,
+    "points": 18,
+    "minutes": 48,
+    "instructions": "Solve on paper under the timer, no calculator. Then enter the final answers (a number or an expression such as sqrt(2/3)) and compare with the worked solution.",
+    "statement": [
+     "In this problem we set $\\hbar=1$ for simplicity.",
+     "a) [6p] Applying the semi-classical WKB approximation for a slowly varying bounded potential $V(x)$, we can approximate the energy eigenfunctions for $E\\gg V(x)$ by $$\\begin{aligned}\\psi_E(x)&=\\frac{C_1}{\\sqrt{p(x)}}e^{i\\int_{x_0}^xp(x')dx'}\\\\&\\quad+\\frac{C_2}{\\sqrt{p(x)}}e^{-i\\int_{x_0}^xp(x')dx'},\\end{aligned}$$ where $E$ is the energy and $p(x):=\\sqrt{2m(E-V(x))}$. The constants $C_1,C_2$ and $x_0$ can be determined from boundary conditions. Show that for a general potential well, $V(x)=\\tilde V(x)$ for $x\\in[0,a]$ and $V(x)=\\infty$ else, and energies $E\\gg\\tilde V(x)$, the energy eigenvalues of $H=\\frac{\\hat p^2}{2m}+V$ must obey the quantisation condition $\\int_0^ap(x)dx=n\\pi$ for $n\\in\\mathbb Z$.",
+     "b) [3p] Use your result from a) to deduce the quantisation of energy levels in the infinite potential well, namely $V(x)=0$ for $x\\in[0,a]$ and $V(x)=\\infty$ else.",
+     "c) [9p] The WKB approximation can also be carried out around a point $x_1$ where $V(x_1)=E\\ge0$. One can show that the wave functions to the left of $x_1$ (I), near $x_1$ (II) and to the right of $x_1$ (III) must have the form $$\\begin{aligned}\\psi_I&=\\frac{2D}{\\sqrt{p(x)}}\\sin\\Big(\\int_x^{x_1}p(y)dy+\\frac\\pi4\\Big),\\\\\\psi_{II}&=\\sqrt{\\frac{4\\pi}\\alpha}D\\,\\mathrm{Ai}(\\alpha x),\\\\\\psi_{III}&=\\frac D{\\sqrt{|p(x)|}}\\exp\\Big(i\\int_{x_1}^xdy\\,p(y)\\Big),\\end{aligned}$$ where $D$ is a normalisation constant, $\\mathrm{Ai}$ is the Airy function and $p(x)=\\sqrt{2m(E-V(x))}$ as before. Use this (and the same idea you used in a)) to show that the half-harmonic oscillator with $V(x)=\\infty$ for $x\\lt0$ and $V(x)=\\frac12m\\omega^2x^2$ for $x\\ge0$ has the energy eigenvalues $E_n=(2n-\\frac12)\\omega$."
+    ],
+    "finalAnswers": [
+     {
+      "id": "r21",
+      "prompt": "b) The ratio $E_2/E_1$.",
+      "answer": "4",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "int",
+      "prompt": "c) $\\int_0^{x_1}p(y)dy$ in units of $E/\\omega$.",
+      "answer": "pi/2",
+      "vars": {},
+      "tol": 0.01
+     },
+     {
+      "id": "e1",
+      "prompt": "c) The lowest energy in units of $\\omega$.",
+      "answer": "3/2",
+      "vars": {},
+      "tol": 0.01
+     }
+    ],
+    "keyPoints": [
+     "a) $\\psi(0)=0$: $C_2=-C_1$, sine; $\\psi(a)=0$: $\\int_0^ap\\,dx=n\\pi$",
+     "b) $p=\\sqrt{2mE}$ constant: $E_n=\\frac{n^2\\pi^2}{2ma^2}$",
+     "c) $\\psi_I(0)=0$: $\\int_0^{x_1}p\\,dy=(n-\\frac14)\\pi$",
+     "c) $x_1=\\sqrt{2E/m\\omega^2}$, integral $\\frac{\\pi E}{2\\omega}$, $E_n=(2n-\\frac12)\\omega$, $n\\ge1$"
+    ],
+    "sol": {
+     "topic": "wkb",
+     "intro": "<p>In this problem we set $\\hbar=1$ for simplicity.</p>",
+     "idea": "In the WKB approximation the phase of the wave at $x$ is the integral of the local momentum. The walls demand that the wave vanishes, so the total phase is fixed up to multiples of $\\pi$. A hard wall contributes nothing extra, a soft turning point contributes $\\frac\\pi4$.",
+     "parts": [
+      {
+       "id": "a",
+       "pts": 6,
+       "q": "Applying the semi-classical WKB approximation for a slowly varying bounded potential $V(x)$, we can approximate the energy eigenfunctions for $E\\gg V(x)$ by $$\\begin{aligned}\\psi_E(x)&=\\frac{C_1}{\\sqrt{p(x)}}e^{i\\int_{x_0}^xp(x')dx'}\\\\&\\quad+\\frac{C_2}{\\sqrt{p(x)}}e^{-i\\int_{x_0}^xp(x')dx'},\\end{aligned}$$ where $E$ is the energy and $p(x):=\\sqrt{2m(E-V(x))}$. The constants $C_1,C_2$ and $x_0$ can be determined from boundary conditions. Show that for a general potential well, $V(x)=\\tilde V(x)$ for $x\\in[0,a]$ and $V(x)=\\infty$ else, and energies $E\\gg\\tilde V(x)$, the energy eigenvalues of $H=\\frac{\\hat p^2}{2m}+V$ must obey the quantisation condition $\\int_0^ap(x)dx=n\\pi$ for $n\\in\\mathbb Z$.",
+       "plan": "The wave function vanishes at both walls. The wall at 0 turns the two exponentials into a sine, the wall at $a$ quantises its argument.",
+       "hints": [
+        "What is $\\psi_E$ outside $[0,a]$, and what follows at the walls?",
+        "Choose $x_0=0$. Then both integrals vanish at $x=0$ and you can read off $C_2$.",
+        "$\\psi_E\\propto\\frac1{\\sqrt p}\\sin\\int_0^xp\\,dx'$. Now use $x=a$."
+       ],
+       "solution": "<p>Outside $[0,a]$ the potential is infinite, so $\\psi_E=0$ there. Continuity gives $\\psi_E(0)=\\psi_E(a)=0$.</p><p><b>Choice of $x_0$.</b> Another $x_0$ only multiplies the two exponentials by constant phases, which can be absorbed into $C_1$ and $C_2$. So we may take $x_0=0$.</p><p><b>Wall at $x=0$.</b> Both integrals are zero there, hence</p><p>$$\\psi_E(0)=\\frac{C_1+C_2}{\\sqrt{p(0)}}=0\\;\\Rightarrow\\;C_2=-C_1 .$$</p><p>With $e^{i\\theta}-e^{-i\\theta}=2i\\sin\\theta$:</p><p>$$\\psi_E(x)=\\frac{2iC_1}{\\sqrt{p(x)}}\\sin\\Big(\\int_0^xp(x')dx'\\Big).$$</p><p><b>Wall at $x=a$.</b> We need $C_1\\ne0$, otherwise $\\psi_E$ vanishes everywhere, and $\\frac1{\\sqrt{p(a)}}\\ne0$. So the sine must be zero:</p><p>$$\\sin\\Big(\\int_0^ap(x)dx\\Big)=0\\;\\Rightarrow\\;\\int_0^ap(x)dx=n\\pi .$$</p><p>Since $E\\gg\\tilde V$, $p(x)$ is real and positive, so the integral is positive and only $n=1,2,3,\\dots$ occur.</p>",
+       "why": "<p>The phase advances by $p\\,dx$ on each small piece. The condition says that a whole number of half waves fits into the well, now with a wavelength that changes with $x$. In units with $\\hbar$: $\\int_0^ap\\,dx=n\\pi\\hbar$, which is the Bohr-Sommerfeld rule $\\oint p\\,dx=nh$ for the way there and back.</p>",
+       "lost": "Leaving out why $C_1\\ne0$ and why $n\\ge1$.",
+       "check": "The sine has $n-1$ zeros inside the well, as the $n$-th state should.",
+       "fa": []
+      },
+      {
+       "id": "b",
+       "pts": 3,
+       "q": "Use your result from a) to deduce the quantisation of energy levels in the infinite potential well, namely $V(x)=0$ for $x\\in[0,a]$ and $V(x)=\\infty$ else.",
+       "plan": "Put $\\tilde V=0$. The momentum is constant and the integral is a product.",
+       "hints": [
+        "What is $p(x)$ if the potential is zero?",
+        "$a\\sqrt{2mE}=n\\pi$. Solve for $E$."
+       ],
+       "solution": "<p>With $\\tilde V=0$ the momentum is constant, $p=\\sqrt{2mE}$. The integral is $\\int_0^a\\sqrt{2mE}\\,dx=a\\sqrt{2mE}$. The condition of a) gives</p><p>$$a\\sqrt{2mE}=n\\pi\\;\\Rightarrow\\;E_n=\\frac{n^2\\pi^2}{2ma^2},\\qquad n=1,2,3,\\dots$$</p><p>(with $\\hbar$ restored: $\\frac{n^2\\pi^2\\hbar^2}{2ma^2}$). The energies are discrete because $n$ is an integer. The wave functions are $\\propto\\sin\\frac{n\\pi x}a$.</p>",
+       "why": "<p>This is the exact result. For constant $V$ the WKB wave function solves the Schrödinger equation exactly, so nothing is lost.</p>",
+       "lost": "Keeping $n=0$: it would give $\\psi=0$.",
+       "check": "Compare with the known box levels: $E_2/E_1=4$.",
+       "fa": [
+        "r21"
+       ]
+      },
+      {
+       "id": "c",
+       "pts": 9,
+       "q": "The WKB approximation can also be carried out around a point $x_1$ where $V(x_1)=E\\ge0$. One can show that the wave functions to the left of $x_1$ (I), near $x_1$ (II) and to the right of $x_1$ (III) must have the form $$\\begin{aligned}\\psi_I&=\\frac{2D}{\\sqrt{p(x)}}\\sin\\Big(\\int_x^{x_1}p(y)dy+\\frac\\pi4\\Big),\\\\\\psi_{II}&=\\sqrt{\\frac{4\\pi}\\alpha}D\\,\\mathrm{Ai}(\\alpha x),\\\\\\psi_{III}&=\\frac D{\\sqrt{|p(x)|}}\\exp\\Big(i\\int_{x_1}^xdy\\,p(y)\\Big),\\end{aligned}$$ where $D$ is a normalisation constant, $\\mathrm{Ai}$ is the Airy function and $p(x)=\\sqrt{2m(E-V(x))}$ as before. Use this (and the same idea you used in a)) to show that the half-harmonic oscillator with $V(x)=\\infty$ for $x\\lt0$ and $V(x)=\\frac12m\\omega^2x^2$ for $x\\ge0$ has the energy eigenvalues $E_n=(2n-\\frac12)\\omega$.",
+       "plan": "Use region I, which reaches to the wall at $x=0$, and demand $\\psi_I(0)=0$. Then compute $\\int_0^{x_1}p\\,dy$, a quarter of an ellipse.",
+       "hints": [
+        "Which of the three wave functions touches the hard wall, and what must it do there?",
+        "$\\psi_I(0)=0$ means $\\int_0^{x_1}p\\,dy+\\frac\\pi4=n\\pi$. Find $x_1$ from $V(x_1)=E$.",
+        "Substitute $y=x_1\\sin\\theta$ in $\\int_0^{x_1}\\sqrt{2mE-m^2\\omega^2y^2}\\,dy$."
+       ],
+       "solution": "<p><b>Boundary condition.</b> For $x\\lt0$ the potential is infinite, so $\\psi=0$ and continuity gives $\\psi(0)=0$. The point $x=0$ lies in region I, to the left of the turning point $x_1$. There $p(0)=\\sqrt{2mE}\\ne0$, so</p><p>$$\\psi_I(0)=0\\;\\Rightarrow\\;\\sin\\Big(\\int_0^{x_1}p(y)dy+\\frac\\pi4\\Big)=0 ,$$</p><p>$$\\int_0^{x_1}p(y)dy=n\\pi-\\frac\\pi4 .$$</p><p>The decaying side for $x\\gt x_1$ is already built into $\\psi_I$: the phase $\\frac\\pi4$ comes from joining it to the decaying $\\psi_{III}$.</p><p><b>Turning point.</b> $\\frac12m\\omega^2x_1^2=E$ with $x_1\\gt0$ gives $x_1=\\sqrt{\\frac{2E}{m\\omega^2}}$.</p><p><b>Integral.</b> In the well $p(y)=\\sqrt{2mE-m^2\\omega^2y^2}=\\sqrt{2mE}\\sqrt{1-y^2/x_1^2}$. Substitute $y=x_1\\sin\\theta$, $dy=x_1\\cos\\theta\\,d\\theta$. The limits are $\\theta=0$ and $\\theta=\\frac\\pi2$, and $\\sqrt{1-\\sin^2\\theta}=\\cos\\theta$:</p><p>$$\\begin{aligned}\\int_0^{x_1}p\\,dy&=\\sqrt{2mE}\\,x_1\\int_0^{\\pi/2}\\cos^2\\theta\\,d\\theta\\\\&=\\sqrt{2mE}\\sqrt{\\frac{2E}{m\\omega^2}}\\cdot\\frac\\pi4=\\frac{2E}\\omega\\cdot\\frac\\pi4=\\frac{\\pi E}{2\\omega}.\\end{aligned}$$</p><p>Here $\\cos^2\\theta=\\frac12(1+\\cos2\\theta)$ gives $\\int_0^{\\pi/2}\\cos^2\\theta\\,d\\theta=\\frac\\pi4$.</p><p><b>Energies.</b></p><p>$$\\frac{\\pi E}{2\\omega}=\\pi\\Big(n-\\frac14\\Big)\\;\\Rightarrow\\;E_n=\\Big(2n-\\frac12\\Big)\\omega .$$</p><p>The integral is positive, so $n-\\frac14\\gt0$ and $n=1,2,3,\\dots$. The energies are $\\frac32\\omega,\\frac72\\omega,\\frac{11}2\\omega,\\dots$</p>",
+       "why": "<p>The result is exact. The eigenfunctions of the half oscillator are those of the full oscillator that vanish at $x=0$, the odd ones. Their energies are $(k+\\frac12)\\omega$ with $k=2n-1$, which is $(2n-\\frac12)\\omega$.</p><p>General rule for $\\int p\\,dx$ between the turning points ($n=1,2,\\dots$): $n\\pi$ for two hard walls, $(n-\\frac14)\\pi$ for one hard and one soft, $(n-\\frac12)\\pi$ for two soft ones.</p>",
+       "lost": "Dropping the $\\frac\\pi4$, or starting with $n=0$, which would give the impossible energy $-\\frac\\omega2$.",
+       "check": "The lowest level must be the first odd level of the full oscillator, $\\frac32\\omega$.",
+       "fa": [
+        "int",
+        "e1"
+       ]
+      }
+     ],
+     "read": [
+      "qm-wm-L0",
+      "qm-wm-L4",
+      "qm-ho-L5"
+     ],
+     "script": "§1.3, pp. 10-12 (Bohr-Sommerfeld rule); §3.1, pp. 26-28 (box). WKB itself is not in the QM25 script.",
+     "twins": [
+      "qm-wm-b1",
+      "qm-ho-b3",
+      "qm-sheet-s3q2"
+     ],
+     "note": "The exam writes $n\\in\\mathbb Z$ in a) and $n\\in\\mathbb N_0$ in c). Physically only $n\\ge1$ is possible, and the official solution of c) also uses $n=1,2,\\dots$ The figure of the three regions in c) is replaced by words."
+    }
+   }
+  }
+ ],
+ "sol": {
+  "qm-wm-b3": {
+   "topic": "scattering-1d",
+   "intro": "<p>Let $\\Psi(x,t)$ be a solution of the time-dependent Schrödinger equation in one dimension, and let $\\rho(x,t)=|\\Psi(x,t)|^2$ be the probability density.</p>",
+   "idea": "Probability can only change in a region if it flows through the edges, and the current $j=\\frac\\hbar m\\,\\mathrm{Im}(\\Psi^*\\partial_x\\Psi)$ measures this flow. In a state of fixed energy $\\rho$ does not depend on time, so $j$ must be the same number at every $x$. Hence the current left of the step equals the current right of the step, and this one fact checks every amplitude you compute.",
+   "parts": [
+    {
+     "id": "i",
+     "pts": 4,
+     "q": "Show the continuity equation $\\frac{d}{dt}\\rho(x,t)+\\partial_xj(x,t)=0$, where $j(x,t)$ is the probability current that you should define.",
+     "plan": "Differentiate $\\rho=\\Psi^*\\Psi$ with respect to time, replace $\\partial_t\\Psi$ and $\\partial_t\\Psi^*$ with the Schrödinger equation and its complex conjugate, and write what is left as a total $x$-derivative.",
+     "hints": [
+      "$\\rho$ is a product of $\\Psi^*$ and $\\Psi$. Which equation tells you what the time derivative of each factor is?",
+      "Use the product rule, then the Schrödinger equation for $\\partial_t\\Psi$ and its complex conjugate for $\\partial_t\\Psi^*$. The potential is real.",
+      "After the potential has cancelled, use $\\Psi^*\\Psi''-\\Psi\\Psi^{*\\prime\\prime}=\\partial_x(\\Psi^*\\Psi'-\\Psi\\Psi^{*\\prime})$."
+     ],
+     "solution": "<p>A prime means $\\partial_x$. The Schrödinger equation is $i\\hbar\\,\\partial_t\\Psi=-\\frac{\\hbar^2}{2m}\\Psi''+V\\Psi$. We divide by $i\\hbar$ and use $\\frac1i=-i$:</p><p>$$\\partial_t\\Psi=\\frac{i\\hbar}{2m}\\Psi''-\\frac i\\hbar V\\Psi .$$</p><p>We also need $\\partial_t\\Psi^*$. Complex conjugation of the whole equation replaces $i$ by $-i$ and $\\Psi$ by $\\Psi^*$. The potential is real, so $V^*=V$:</p><p>$$\\partial_t\\Psi^*=-\\frac{i\\hbar}{2m}\\Psi^{*\\prime\\prime}+\\frac i\\hbar V\\Psi^* .$$</p><p>Now the product rule for $\\rho=\\Psi^*\\Psi$, with both expressions inserted:</p><p>$$\\begin{aligned}\\partial_t\\rho&=\\Psi^*\\,\\partial_t\\Psi+\\Psi\\,\\partial_t\\Psi^*\\\\ &=\\frac{i\\hbar}{2m}\\big(\\Psi^*\\Psi''-\\Psi\\Psi^{*\\prime\\prime}\\big)\\\\ &\\quad-\\frac i\\hbar V\\Psi^*\\Psi+\\frac i\\hbar V\\Psi\\Psi^* .\\end{aligned}$$</p><p>The two potential terms are equal and have opposite signs, so they cancel. The bracket is a derivative. To see this, differentiate $\\Psi^*\\Psi'-\\Psi\\Psi^{*\\prime}$ with the product rule:</p><p>$$\\begin{aligned}\\partial_x(\\Psi^*\\Psi'-\\Psi\\Psi^{*\\prime})&=\\Psi^{*\\prime}\\Psi'+\\Psi^*\\Psi''\\\\&\\quad-\\Psi'\\Psi^{*\\prime}-\\Psi\\Psi^{*\\prime\\prime}\\\\&=\\Psi^*\\Psi''-\\Psi\\Psi^{*\\prime\\prime}.\\end{aligned}$$</p><p>Therefore $\\partial_t\\rho=\\frac{i\\hbar}{2m}\\,\\partial_x(\\Psi^*\\Psi'-\\Psi\\Psi^{*\\prime})$. We want the form $\\partial_t\\rho=-\\partial_xj$, so we define</p><p>$$\\begin{aligned}j&=-\\frac{i\\hbar}{2m}\\big(\\Psi^*\\Psi'-\\Psi\\Psi^{*\\prime}\\big)\\\\&=\\frac{\\hbar}{m}\\,\\mathrm{Im}\\big(\\Psi^*\\Psi'\\big).\\end{aligned}$$</p><p>The second form follows because $\\Psi\\Psi^{*\\prime}$ is the complex conjugate of $z=\\Psi^*\\Psi'$, and $z-z^*=2i\\,\\mathrm{Im}\\,z$. With this $j$ we have $\\partial_t\\rho+\\partial_xj=0$, which is the claim.</p>",
+     "why": "<p>Integrate the equation over an interval $[x_1,x_2]$: $\\frac d{dt}\\int_{x_1}^{x_2}\\rho\\,dx=j(x_1)-j(x_2)$. The probability in the interval changes only by what flows in at $x_1$ and out at $x_2$. It is the same structure as charge conservation in electrodynamics.</p><p>The step where $V$ cancels is where the physics sits: a real potential can push a particle but cannot create or destroy it. The same pattern (equation times $\\Psi^*$ minus conjugate equation times $\\Psi$) appears in the proof of Ehrenfest's theorem.</p>",
+     "lost": "A wrong sign of $j$, or a missing sentence that $V$ is real. Without $V^*=V$ the potential terms do not cancel, and examiners look for this remark.",
+     "check": "Insert $\\Psi=e^{i(kx-Et)/\\hbar}$: the formula must give a positive current $j=k/m$, the velocity times the density $1$.",
+     "fa": []
+    },
+    {
+     "id": "ii",
+     "pts": 4,
+     "q": "For a free particle of mass $m$ in one dimension ($V(x)=0$) state the most general (non-normalised) solution of the time-dependent Schrödinger equation with energy $E=\\frac{k^2}{2m}$. Determine the probability current of this solution.",
+     "plan": "Fixed energy means separation: $\\Psi=\\psi(x)e^{-iEt/\\hbar}$. The equation for $\\psi$ has two independent solutions, a wave to the right and a wave to the left. Insert the sum into $j=\\frac\\hbar m\\mathrm{Im}(\\psi^*\\psi')$.",
+     "hints": [
+      "How many linearly independent solutions does a second-order equation such as $\\psi''=-(k/\\hbar)^2\\psi$ have?",
+      "Write $\\psi=Ae^{ikx/\\hbar}+Be^{-ikx/\\hbar}$ and compute $\\psi^*\\psi'$ term by term. There are four terms.",
+      "The two mixed terms have the form $z-z^*$, which is purely imaginary. Multiplied by the factor $ik/\\hbar$ they become real, so they do not enter the imaginary part."
+     ],
+     "solution": "<p>Since $E=\\frac{k^2}{2m}$ has no $\\hbar$, the symbol $k$ is a momentum here, and the wave is $e^{ikx/\\hbar}$. We take $k\\gt0$.</p><p>For a fixed energy the time dependence is a phase, $\\Psi(x,t)=\\psi(x)e^{-iEt/\\hbar}$. Inserting this into the Schrödinger equation with $V=0$ gives $-\\frac{\\hbar^2}{2m}\\psi''=E\\psi$, that is</p><p>$$\\psi''=-\\frac{2mE}{\\hbar^2}\\psi=-\\Big(\\frac k\\hbar\\Big)^2\\psi .$$</p><p>This is a linear equation of second order, so it has exactly two independent solutions, $e^{ikx/\\hbar}$ and $e^{-ikx/\\hbar}$. The most general solution is</p><p>$$\\Psi(x,t)=\\big(Ae^{ikx/\\hbar}+Be^{-ikx/\\hbar}\\big)e^{-iEt/\\hbar}$$</p><p>with complex constants $A,B$. The phase $e^{-iEt/\\hbar}$ cancels in $\\Psi^*\\Psi'$, so we only need $\\psi^*\\psi'$. The derivative is $\\psi'=\\frac{ik}\\hbar\\big(Ae^{ikx/\\hbar}-Be^{-ikx/\\hbar}\\big)$. Multiply with $\\psi^*=A^*e^{-ikx/\\hbar}+B^*e^{ikx/\\hbar}$:</p><p>$$\\begin{aligned}\\psi^*\\psi'=\\frac{ik}\\hbar\\Big(&|A|^2-|B|^2\\\\&+AB^*e^{2ikx/\\hbar}-A^*Be^{-2ikx/\\hbar}\\Big).\\end{aligned}$$</p><p>The last two terms are $z-z^*$ with $z=AB^*e^{2ikx/\\hbar}$. This equals $2i\\,\\mathrm{Im}\\,z$. Times $\\frac{ik}\\hbar$ it is the real number $-\\frac{2k}\\hbar\\mathrm{Im}\\,z$, so it drops out of the imaginary part. What remains is</p><p>$$j=\\frac\\hbar m\\,\\mathrm{Im}(\\psi^*\\psi')=\\frac km\\big(|A|^2-|B|^2\\big).$$</p><p>For a single wave $e^{ikx/\\hbar}$ ($A=1$, $B=0$) this is $j=1$ in units of $k/m$.</p>",
+     "why": "<p>$k/m$ is the classical velocity. So the current is density times velocity for the wave to the right, minus the same for the wave to the left. The interference terms appear in $\\rho$ but not in $j$. They cannot appear in $j$: a stationary state has $\\partial_t\\rho=0$, hence $\\partial_xj=0$, while the interference terms would depend on $x$.</p>",
+     "lost": "Dropping the second solution $Be^{-ikx/\\hbar}$, although the exam asks for the most general one. Another slip is to keep interference terms in $j$.",
+     "check": "$j$ must not depend on $x$ and must change sign when you exchange $A$ and $B$ (mirror image).",
+     "fa": [
+      "jin"
+     ]
+    },
+    {
+     "id": "iii",
+     "pts": 7,
+     "q": "Consider now the potential $V(x)=0$ for $x\\lt0$ and $V(x)=V_0$ for $x\\gt0$, where $V_0\\gt0$. Derive the most general (non-normalised) solution of the time-independent Schrödinger equation with energy $E\\gt V_0$, describing an incoming particle from the left. Determine the probability current of this solution and confirm that the continuity equation holds.",
+     "plan": "Write plane waves on each side, remove the wave that comes in from the right, and match $\\psi$ and $\\psi'$ at $x=0$. Then compute the current on both sides and show that the two values agree.",
+     "hints": [
+      "Each region has a constant potential. What are the momenta $k$ and $k'$ on the two sides, and which of the four waves cannot be present if the particle comes from the left?",
+      "$V$ jumps by a finite amount, so $\\psi$ and $\\psi'$ are both continuous at $x=0$. This gives two equations for the reflected amplitude $r$ and the transmitted amplitude $t$.",
+      "The two conditions are $1+r=t$ and $k(1-r)=k't$. For the continuity equation compare $k(1-r^2)$ with $k't^2$."
+     ],
+     "solution": "<p><b>Solutions in the two regions.</b> For $x\\lt0$ the equation is $\\psi''=-(k/\\hbar)^2\\psi$ with $k=\\sqrt{2mE}$. For $x\\gt0$ it is $-\\frac{\\hbar^2}{2m}\\psi''=(E-V_0)\\psi$, so $\\psi''=-(k'/\\hbar)^2\\psi$ with</p><p>$$k'=\\sqrt{2m(E-V_0)} ,$$</p><p>which is real because $E\\gt V_0$. On each side there are two waves. A wave $e^{-ik'x/\\hbar}$ for $x\\gt0$ would come in from the right. The particle comes from the left, so its coefficient is zero. With a common amplitude $A$:</p><p>$$\\psi(x)=\\begin{cases}A\\big(e^{ikx/\\hbar}+r\\,e^{-ikx/\\hbar}\\big)&x\\lt0\\\\ A\\,t\\,e^{ik'x/\\hbar}&x\\gt0\\end{cases}$$</p><p><b>Matching.</b> Integrate the Schrödinger equation over the tiny interval $[-\\epsilon,\\epsilon]$. The term with $V\\psi$ and the term with $E\\psi$ are finite, so their integrals vanish for $\\epsilon\\to0$. Therefore $\\psi'$ has no jump, and $\\psi$ is continuous too. At $x=0$:</p><p>$$\\begin{aligned}\\psi:&\\quad 1+r=t\\\\ \\psi':&\\quad k(1-r)=k't\\end{aligned}$$</p><p>(in the second line a common factor $\\frac i\\hbar A$ was cancelled). Insert $t=1+r$ into the second line: $k-kr=k'+k'r$, so $k-k'=(k+k')r$. Hence</p><p>$$r=\\frac{k-k'}{k+k'},\\qquad t=1+r=\\frac{2k}{k+k'} .$$</p><p>The amplitude $A$ stays free. This is the most general solution without a wave from the right.</p><p><b>Current.</b> The result of (ii) can be used in each region with the momentum of that region:</p><p>$$\\begin{aligned}x\\lt0:&\\quad j=\\frac km|A|^2(1-r^2)\\\\ x\\gt0:&\\quad j=\\frac{k'}m|A|^2t^2\\end{aligned}$$</p><p><b>Continuity equation.</b> In a stationary state $\\Psi=\\psi(x)e^{-iEt/\\hbar}$ the density $|\\psi(x)|^2$ does not depend on $t$, so $\\partial_t\\rho=0$. The continuity equation then demands $\\partial_xj=0$. Inside each region $j$ is a constant. It remains to show that the two constants agree:</p><p>$$\\begin{aligned}1-r^2&=\\frac{(k+k')^2-(k-k')^2}{(k+k')^2}=\\frac{4kk'}{(k+k')^2},\\\\ \\frac{k'}kt^2&=\\frac{k'}k\\,\\frac{4k^2}{(k+k')^2}=\\frac{4kk'}{(k+k')^2}.\\end{aligned}$$</p><p>They are equal, so $j$ is the same for all $x$ and the continuity equation holds.</p><p><b>Numbers for the game</b> ($E=2V_0$, $A=1$): $k'/k=\\sqrt{(E-V_0)/E}=\\sqrt{1/2}$. Then $r=\\frac{1-1/\\sqrt2}{1+1/\\sqrt2}=\\frac{\\sqrt2-1}{\\sqrt2+1}=3-2\\sqrt2\\approx0.172$. The current is $1-r^2=12\\sqrt2-16\\approx0.971$ in units of $k/m$, on both sides.</p>",
+     "why": "<p>The matching conditions are local statements at $x=0$, while the current is a global statement: what goes in must come out. That both agree is no accident. The current is built from $\\psi$ and $\\psi'$, and exactly these two are continuous.</p><p>The reflection probability is $R=r^2$, and the transmission probability is the ratio of currents, $T=\\frac{k'}kt^2$, not $t^2$. The particle is slower on the right, so the same density carries less current. A classical particle with $E\\gt V_0$ would never be reflected. The reflection is a pure wave effect, as for light at a glass surface.</p>",
+     "lost": "Using $T=|t|^2$ without the factor $k'/k$. Then $R+T\\ne1$ and the continuity equation seems to fail. Also: not saying why the wave $e^{-ik'x/\\hbar}$ is missing.",
+     "check": "Limit $V_0\\to0$: $k'=k$, so $r=0$, $t=1$. Limit $E\\to V_0$: $k'=0$, so $r=1$ and the current is zero. Always test $R+T=1$.",
+     "fa": [
+      "kr",
+      "r",
+      "T",
+      "jl"
+     ]
+    },
+    {
+     "id": "iv",
+     "pts": 2,
+     "q": "For $E\\lt V_0$, briefly argue that the probability current vanishes, i.e. $j(x,t)=0$.",
+     "plan": "For $x\\gt0$ the solution is a decaying real exponential times a constant, and a real function carries no current. Because $j$ does not depend on $x$, it vanishes everywhere.",
+     "hints": [
+      "What does the solution for $x\\gt0$ look like if $E-V_0$ is negative? Is $\\psi^*\\psi'$ still complex?",
+      "Use $j=\\frac\\hbar m\\mathrm{Im}(\\psi^*\\psi')$ on the right-hand side, and then use that $j$ is constant in $x$ for a stationary state."
+     ],
+     "solution": "<p>For $x\\gt0$ the equation is now $\\psi''=+(\\kappa/\\hbar)^2\\psi$ with $\\kappa=\\sqrt{2m(V_0-E)}\\gt0$. Its solutions are $e^{-\\kappa x/\\hbar}$ and $e^{+\\kappa x/\\hbar}$. The growing one is not allowed, because the probability density would explode for $x\\to\\infty$. So $\\psi=Ce^{-\\kappa x/\\hbar}$ with one complex constant $C$.</p><p>Then</p><p>$$\\psi^*\\psi'=-\\frac\\kappa\\hbar\\,|C|^2e^{-2\\kappa x/\\hbar}$$</p><p>is a real number. Its imaginary part is zero, so $j=\\frac\\hbar m\\mathrm{Im}(\\psi^*\\psi')=0$ for all $x\\gt0$.</p><p>The state is stationary, so $\\partial_t\\rho=0$, and the continuity equation gives $\\partial_xj=0$: the current has the same value at every $x$. It is zero on the right, hence it is zero on the left as well. By (ii) this means $|A|^2=|B|^2$ for $x\\lt0$: everything is reflected.</p><p><b>Check with the amplitudes.</b> Replace $k'$ by $i\\kappa$ in (iii), because $e^{ik'x/\\hbar}$ becomes $e^{-\\kappa x/\\hbar}$. Then $r=\\frac{k-i\\kappa}{k+i\\kappa}$. Numerator and denominator are complex conjugates of each other, so $|r|=1$.</p>",
+     "why": "<p>The particle enters the forbidden region (the density there is not zero), but nothing flows through it in the steady state. What goes in comes back out. A current needs a phase that changes with $x$, and the decaying exponential has a constant phase. If the barrier had a finite width, the growing exponential would be allowed too, the two exponentials with different complex coefficients would give a current, and this current is tunnelling.</p>",
+     "lost": "Saying that $j=0$ because $\\psi=0$ for $x\\gt0$. The wave function is not zero there. The argument is that it is real up to a constant factor.",
+     "check": "$|r|=1$: numerator and denominator of $r$ have the same modulus.",
+     "fa": []
+    }
+   ],
+   "read": [
+    "qm-tunnel-L1",
+    "qm-wm-L2",
+    "qm-tunnel-L2"
+   ],
+   "script": "§2.2, pp. 16-17 (continuity equation) and §3.3, pp. 31-33 (potential step)",
+   "twins": [
+    "qm-tunnel-b1",
+    "qm-sheet-s2q3",
+    "qm-sheet-s2q4",
+    "qm-sheet-s4q1"
+   ],
+   "note": "The same exam problem also appears in the tunneling room as qm-tunnel-b1. The symbol $k$ is a momentum here because the exam writes $E=k^2/2m$. If you use the wavenumber instead, write $e^{ikx}$ and $j=\\frac{\\hbar k}m(|A|^2-|B|^2)$."
+  },
+  "qm-am-b2": {
+   "topic": "angular-momentum",
+   "intro": "<p>The angular momentum operator is defined by $L_j=-i\\hbar\\,\\varepsilon_{jkl}\\,x_k\\partial_{x_l}$, $j=1,2,3$, where $x_j$ is the position operator. The indices $k$ and $l$ appear twice, so they are summed from 1 to 3. The index $j$ is free: there is one equation for each $j$.</p>",
+   "idea": "Everything follows from $[L_1,L_2]=i\\hbar L_3$. Rewrite $L_1$ and $L_2$ with the ladder operators $L_\\pm$. Then every expectation value in $|l,m\\rangle$ becomes a count: only products that raise and lower equally often survive.",
+   "parts": [
+    {
+     "id": "i",
+     "pts": 2,
+     "q": "Show that the commutator $[L_j,L_k]$ equals $[L_j,L_k]=i\\hbar\\,\\varepsilon_{jkl}L_l$. [Hint: Work out $[L_1,L_2]$, and then argue by symmetry.]",
+     "plan": "Write out $L_1$ and $L_2$, expand the commutator into four pieces, and keep the two pieces where a derivative meets its own coordinate. The other cases follow by renaming the axes.",
+     "hints": [
+      "Which products in $[L_1,L_2]$ contain a coordinate and the derivative with respect to the same coordinate? Only those can fail to commute.",
+      "Use $[\\partial_a,x_b]=\\delta_{ab}$ and pull out the factors that commute with everything.",
+      "$[x_2\\partial_3,x_3\\partial_1]=x_2\\,[\\partial_3,x_3]\\,\\partial_1=x_2\\partial_1$. There is one more non-zero piece."
+     ],
+     "solution": "<p>I write $\\partial_a$ for $\\partial_{x_a}$. From the definition, with $\\varepsilon_{123}=1$, $\\varepsilon_{132}=-1$:</p><p>$$\\begin{aligned}L_1&=-i\\hbar(x_2\\partial_3-x_3\\partial_2),\\\\L_2&=-i\\hbar(x_3\\partial_1-x_1\\partial_3),\\\\L_3&=-i\\hbar(x_1\\partial_2-x_2\\partial_1).\\end{aligned}$$</p><p>The basic rule is $[\\partial_a,x_b]=\\delta_{ab}$: acting on a function $f$, $\\partial_a(x_bf)-x_b\\partial_af=\\delta_{ab}f$. Different coordinates and different derivatives commute. Now expand, with $(-i\\hbar)^2=-\\hbar^2$:</p><p>$$\\begin{aligned}{}[L_1,L_2]=-\\hbar^2\\big(&[x_2\\partial_3,x_3\\partial_1]-[x_2\\partial_3,x_1\\partial_3]\\\\&-[x_3\\partial_2,x_3\\partial_1]+[x_3\\partial_2,x_1\\partial_3]\\big).\\end{aligned}$$</p><p>The four pieces are:</p><ul><li>$[x_2\\partial_3,x_3\\partial_1]=x_2[\\partial_3,x_3]\\partial_1=x_2\\partial_1$, because only $\\partial_3$ and $x_3$ do not commute.</li><li>$[x_2\\partial_3,x_1\\partial_3]=0$, because nothing in it meets its own coordinate.</li><li>$[x_3\\partial_2,x_3\\partial_1]=0$, for the same reason.</li><li>$[x_3\\partial_2,x_1\\partial_3]=x_1[x_3,\\partial_3]\\partial_2=-x_1\\partial_2$.</li></ul><p>Together:</p><p>$$\\begin{aligned}{}[L_1,L_2]&=-\\hbar^2(x_2\\partial_1-x_1\\partial_2)\\\\&=\\hbar^2(x_1\\partial_2-x_2\\partial_1).\\end{aligned}$$</p><p>Compare with $i\\hbar L_3=i\\hbar(-i\\hbar)(x_1\\partial_2-x_2\\partial_1)=\\hbar^2(x_1\\partial_2-x_2\\partial_1)$. Both agree, so $[L_1,L_2]=i\\hbar L_3$.</p><p><b>The other components.</b> In $[L_j,L_k]=i\\hbar\\varepsilon_{jkl}L_l$ the indices $j,k$ are free (nine equations) and $l$ is summed.</p><ul><li>Rename the axes cyclically, $1\\to2\\to3\\to1$. The symbol $\\varepsilon_{jkl}$ does not change, so the definition of $L_j$ keeps its form. The same calculation gives $[L_2,L_3]=i\\hbar L_1$ and $[L_3,L_1]=i\\hbar L_2$.</li><li>If $j$ and $k$ are exchanged, both sides change sign (a commutator and $\\varepsilon_{jkl}$ are antisymmetric).</li><li>If $j=k$, both sides are zero.</li></ul><p>So the formula holds for all $j,k$.</p>",
+     "why": "<p>The commutator of two rotation generators is again a rotation generator: rotating about axis 1, then 2, then back gives a small rotation about axis 3. The algebra $\\mathrm{so}(3)$ is nothing but this statement. The script uses $M_j=L_j/\\hbar$ with $[M_1,M_2]=iM_3$. All results below need only this algebra, so they hold for spin as well.</p>",
+     "lost": "The sign of the fourth piece: $[x_3,\\partial_3]=-1$, not $+1$. Another loss is to do only $[L_1,L_2]$ and not say why the other components follow.",
+     "check": "Units: a commutator of two $L$ has units $\\hbar^2$, and $i\\hbar L_3$ has units $\\hbar^2$ too.",
+     "fa": []
+    },
+    {
+     "id": "ii",
+     "pts": 2,
+     "q": "Define $L_\\pm=L_1\\pm iL_2$. Calculate the commutators $[L_3,L_\\pm]$ and $[L_+,L_-]$, and express the answers in terms of these generators.",
+     "plan": "Commutators are linear, so insert $L_\\pm=L_1\\pm iL_2$ and use the three relations from (i).",
+     "hints": [
+      "Which commutators of $L_1,L_2,L_3$ do you need? Write them all down with the correct sign first.",
+      "$[L_3,L_1]=i\\hbar L_2$ and $[L_3,L_2]=-i\\hbar L_1$ (the second is $[L_2,L_3]=i\\hbar L_1$ read backwards).",
+      "In $[L_1+iL_2,L_1-iL_2]$ the terms $[L_1,L_1]$ and $[L_2,L_2]$ vanish and the two mixed terms add up."
+     ],
+     "solution": "<p>From (i): $[L_3,L_1]=i\\hbar L_2$ and $[L_3,L_2]=-[L_2,L_3]=-i\\hbar L_1$. By linearity</p><p>$$\\begin{aligned}{}[L_3,L_\\pm]&=[L_3,L_1]\\pm i[L_3,L_2]\\\\&=i\\hbar L_2\\pm i(-i\\hbar L_1)\\\\&=i\\hbar L_2\\pm\\hbar L_1 .\\end{aligned}$$</p><p>Pull out $\\pm\\hbar$. Since $\\pm\\hbar\\cdot(\\pm iL_2)=i\\hbar L_2$, this is</p><p>$$[L_3,L_\\pm]=\\pm\\hbar(L_1\\pm iL_2)=\\pm\\hbar L_\\pm .$$</p><p>For the second commutator multiply out. The terms $[L_1,L_1]$ and $[L_2,L_2]$ are zero:</p><p>$$\\begin{aligned}{}[L_+,L_-]&=[L_1+iL_2,\\,L_1-iL_2]\\\\&=-i[L_1,L_2]+i[L_2,L_1]\\\\&=-2i[L_1,L_2]\\\\&=-2i\\cdot i\\hbar L_3=2\\hbar L_3 .\\end{aligned}$$</p><p>So the number asked for in the game is $c=2$.</p>",
+     "why": "<p>$[L_3,L_\\pm]=\\pm\\hbar L_\\pm$ says that $L_\\pm$ shifts the eigenvalue of $L_3$ by $\\pm\\hbar$: $L_3L_\\pm|m\\rangle=(L_\\pm L_3\\pm\\hbar L_\\pm)|m\\rangle=\\hbar(m\\pm1)L_\\pm|m\\rangle$. It is the same mechanism as $[a^\\dagger a,a^\\dagger]=a^\\dagger$ for the oscillator. The second commutator, $2\\hbar L_3$, is what makes the ladder finite. For the oscillator $[a,a^\\dagger]=1$ is a constant and the ladder never ends at the top.</p>",
+     "lost": "Sign errors with $i\\cdot i=-1$ in $[L_3,L_\\pm]$. Writing $[L_+,L_-]=\\hbar L_3$ without the factor 2 is the other usual slip.",
+     "check": "Test with spin $\\frac12$: $L_+=\\hbar\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$, $L_-=L_+^\\dagger$ gives $[L_+,L_-]=\\hbar^2\\,\\mathrm{diag}(1,-1)=2\\hbar L_3$.",
+     "fa": [
+      "comm"
+     ]
+    },
+    {
+     "id": "iii",
+     "pts": 3,
+     "q": "In an irreducible representation of the rotation group the generators act as $L_3|l,m\\rangle=\\hbar m|l,m\\rangle$ and $L_\\pm|l,m\\rangle=\\hbar\\sqrt{l(l+1)-m(m\\pm1)}\\,|l,m\\pm1\\rangle$. Show that the expectation values of $L_1$ and $L_2$ in such a state $|l,m\\rangle$ vanish, $\\langle L_1\\rangle=\\langle L_2\\rangle=0$.",
+     "plan": "Solve $L_\\pm=L_1\\pm iL_2$ for $L_1$ and $L_2$. Each is a combination of $L_+$ and $L_-$, which change $m$, and states with different $m$ are orthogonal.",
+     "hints": [
+      "You know how $L_3$ and $L_\\pm$ act, but not $L_1$ and $L_2$. Can you express the unknown ones by the known ones?",
+      "$L_1=\\frac12(L_++L_-)$ and $L_2=\\frac1{2i}(L_+-L_-)$.",
+      "$\\langle l,m|l,m\\pm1\\rangle=0$."
+     ],
+     "solution": "<p>Add and subtract the two equations $L_+=L_1+iL_2$ and $L_-=L_1-iL_2$:</p><p>$$L_1=\\frac12(L_++L_-),\\qquad L_2=\\frac1{2i}(L_+-L_-).$$</p><p>Now take the expectation value of $L_\\pm$ in $|l,m\\rangle$:</p><p>$$\\begin{aligned}\\langle l,m|L_\\pm|l,m\\rangle&=\\hbar\\sqrt{l(l+1)-m(m\\pm1)}\\\\&\\quad\\times\\langle l,m|l,m\\pm1\\rangle=0 .\\end{aligned}$$</p><p>The scalar product is zero because $|l,m\\rangle$ and $|l,m\\pm1\\rangle$ are eigenvectors of the self-adjoint operator $L_3$ with different eigenvalues, and such vectors are orthogonal. (If $m=\\pm l$, the state $|l,m\\pm1\\rangle$ does not exist, but then the square root is zero as well.)</p><p>Therefore</p><p>$$\\begin{aligned}\\langle L_1\\rangle&=\\tfrac12\\big(\\langle L_+\\rangle+\\langle L_-\\rangle\\big)=0,\\\\ \\langle L_2\\rangle&=\\tfrac1{2i}\\big(\\langle L_+\\rangle-\\langle L_-\\rangle\\big)=0 .\\end{aligned}$$</p>",
+     "why": "<p>The state $|l,m\\rangle$ is unchanged (up to a phase) by rotations about the 3-axis, so no direction in the 1-2 plane is preferred. An average vector $(\\langle L_1\\rangle,\\langle L_2\\rangle)$ that is not zero would point somewhere, and that is impossible.</p><p>The general move is: write the operator in ladder operators and ask by how much each term changes the quantum number. An expectation value needs a net change of zero. The same move gives $\\langle n|x|n\\rangle=0$ for the oscillator.</p>",
+     "lost": "Claiming $\\langle L_1\\rangle=0$ \"by symmetry\" without the line $\\langle l,m|l,m\\pm1\\rangle=0$ and the reason for it.",
+     "check": "$\\langle L_2\\rangle$ must be real. The factor $\\frac1{2i}$ is correct because $L_+-L_-=2iL_2$.",
+     "fa": []
+    },
+    {
+     "id": "iv",
+     "pts": 5,
+     "q": "Determine the uncertainties $\\Delta L_1$ and $\\Delta L_2$ in the state $|l,m\\rangle$, and show that $\\Delta L_1\\,\\Delta L_2=\\frac12\\hbar^2\\big(l(l+1)-m^2\\big)$.",
+     "plan": "The averages vanish, so $(\\Delta L_1)^2=\\langle L_1^2\\rangle$. Square $L_1=\\frac12(L_++L_-)$, keep only $L_+L_-$ and $L_-L_+$, and evaluate these two with the given action.",
+     "hints": [
+      "By (iii) the averages are zero. Which single expectation value do you then need for each uncertainty?",
+      "Square $L_1=\\frac12(L_++L_-)$. There are four products. Two of them change $m$ by $\\pm2$.",
+      "$\\langle L_+L_-\\rangle=\\hbar^2[l(l+1)-m(m-1)]$ and $\\langle L_-L_+\\rangle=\\hbar^2[l(l+1)-m(m+1)]$. Add them."
+     ],
+     "solution": "<p>The uncertainty is defined by $(\\Delta A)^2=\\langle A^2\\rangle-\\langle A\\rangle^2$. By (iii) $\\langle L_1\\rangle=\\langle L_2\\rangle=0$, so $(\\Delta L_1)^2=\\langle L_1^2\\rangle$ and $(\\Delta L_2)^2=\\langle L_2^2\\rangle$.</p><p>Square the expressions from (iii). The order of the operators matters:</p><p>$$\\begin{aligned}L_1^2&=\\tfrac14\\big(L_+^2+L_-^2+L_+L_-+L_-L_+\\big),\\\\L_2^2&=-\\tfrac14\\big(L_+^2+L_-^2-L_+L_--L_-L_+\\big).\\end{aligned}$$</p><p>$L_\\pm^2$ changes $m$ by $\\pm2$, so its expectation value in $|l,m\\rangle$ is zero. Both squares therefore have the same average:</p><p>$$\\langle L_1^2\\rangle=\\langle L_2^2\\rangle=\\tfrac14\\big(\\langle L_+L_-\\rangle+\\langle L_-L_+\\rangle\\big).$$</p><p>Now apply the operators one after the other, the right one first. For $L_+L_-$, first $L_-|l,m\\rangle=\\hbar\\sqrt{l(l+1)-m(m-1)}\\,|l,m-1\\rangle$. Then $L_+$ acts on $|l,m-1\\rangle$, with $m$ replaced by $m-1$ in the formula: the root is $\\sqrt{l(l+1)-(m-1)m}$, the same number. So</p><p>$$\\begin{aligned}\\langle L_+L_-\\rangle&=\\hbar^2\\big[l(l+1)-m(m-1)\\big],\\\\\\langle L_-L_+\\rangle&=\\hbar^2\\big[l(l+1)-m(m+1)\\big].\\end{aligned}$$</p><p>(The second line works in the same way, up first and then down.) In the sum, $-m(m-1)-m(m+1)=-2m^2$:</p><p>$$\\langle L_1^2\\rangle=\\langle L_2^2\\rangle=\\frac{\\hbar^2}2\\big[l(l+1)-m^2\\big].$$</p><p>So $\\Delta L_1=\\Delta L_2=\\hbar\\sqrt{\\tfrac12[l(l+1)-m^2]}$, and the product is</p><p>$$\\Delta L_1\\,\\Delta L_2=\\frac{\\hbar^2}2\\big[l(l+1)-m^2\\big].$$</p><p>For $l=3$, $m=2$ this is $\\frac12(12-4)\\hbar^2=4\\hbar^2$.</p><p><b>Second way (good as a check).</b> $L_1^2+L_2^2=\\vec L^2-L_3^2$ has the average $\\hbar^2[l(l+1)-m^2]$, and by symmetry in the 1-2 plane each of the two squares takes half of it.</p>",
+     "why": "<p>Picture the vector $\\vec L$ of length $\\hbar\\sqrt{l(l+1)}$ on a cone around the 3-axis with height $\\hbar m$. The squared radius of the cone is $\\hbar^2[l(l+1)-m^2]$. The two components in the plane average to zero but share this squared radius equally. Exactly this is the result.</p>",
+     "lost": "Forgetting that $L_+$ acts on $|l,m-1\\rangle$ and using the root with $m$ instead of $m-1$. Another slip is to lose the minus sign in $L_2^2$, since $(\\frac1{2i})^2=-\\frac14$.",
+     "check": "$l=0$: everything is zero. $l=\\frac12$, $m=\\frac12$: $\\frac12(\\frac34-\\frac14)=\\frac14$, which is $\\Delta S_x\\Delta S_y=\\frac\\hbar2\\cdot\\frac\\hbar2$.",
+     "fa": [
+      "prod"
+     ]
+    },
+    {
+     "id": "v",
+     "pts": 3,
+     "q": "State the Heisenberg uncertainty relation for $L_1$ and $L_2$. Compute the lower bound in the uncertainty relation explicitly and show that the result $\\Delta L_1\\Delta L_2=\\frac12\\hbar^2(l(l+1)-m^2)$ is compatible with this.",
+     "plan": "Put $A=L_1$, $B=L_2$ into $\\Delta A\\,\\Delta B\\ge\\frac12|\\langle[A,B]\\rangle|$, use (i), and compare $l(l+1)-m^2$ with $|m|$.",
+     "hints": [
+      "What is the general uncertainty relation for two observables that do not commute?",
+      "The commutator is $i\\hbar L_3$, and its expectation value in $|l,m\\rangle$ is known.",
+      "You have to show $l(l+1)-m^2\\ge|m|$. Write it as $l(l+1)\\ge|m|(|m|+1)$."
+     ],
+     "solution": "<p>For any two observables $A,B$ and any state (script (5.28)):</p><p>$$\\Delta A\\,\\Delta B\\ge\\tfrac12\\big|\\langle[A,B]\\rangle\\big| .$$</p><p>With $A=L_1$, $B=L_2$ and $[L_1,L_2]=i\\hbar L_3$ from (i) this reads $\\Delta L_1\\Delta L_2\\ge\\frac\\hbar2|\\langle L_3\\rangle|$. In the state $|l,m\\rangle$ we have $\\langle L_3\\rangle=\\hbar m$, so the lower bound is</p><p>$$\\Delta L_1\\,\\Delta L_2\\ge\\frac{\\hbar^2}2|m| .$$</p><p>Compatible means that the exact product from (iv) is not smaller than this bound:</p><p>$$\\frac{\\hbar^2}2\\big[l(l+1)-m^2\\big]\\ge\\frac{\\hbar^2}2|m| .$$</p><p>Move $m^2$ to the other side: this is $l(l+1)\\ge m^2+|m|=|m|(|m|+1)$. The function $u(u+1)$ grows with $u\\ge0$, and $|m|\\le l$. So the inequality is true for every allowed $m$.</p><p>Equality holds exactly for $|m|=l$: the states with the largest or the smallest $m$ have the minimal possible uncertainty product.</p><p><b>Numbers.</b> $l=3$, $m=2$: the bound is $\\frac{|m|}2=1$ and the product is $4$ (units $\\hbar^2$). $l=m=2$: the product is $\\frac12(6-4)=1$ and the bound is $\\frac22=1$, so the bound is saturated.</p>",
+     "why": "<p>In contrast to $\\Delta x\\Delta p\\ge\\hbar/2$, the bound depends on the state here, because the commutator is an operator and not a number. For $m=0$ the bound is zero and tells you nothing, although the actual product is $\\frac{\\hbar^2}2l(l+1)$. The state $|l,l\\rangle$ is the quantum state that is closest to a classical arrow along the 3-axis, in the same way as a coherent state is closest to a classical oscillator.</p>",
+     "lost": "Writing the bound without the absolute value, which gives a negative bound for $m\\lt0$. Also: showing the inequality for one example instead of all $|m|\\le l$.",
+     "check": "The case $|m|=l$ must give equality: $l(l+1)-l^2=l$.",
+     "fa": [
+      "bound",
+      "sat"
+     ]
+    }
+   ],
+   "read": [
+    "qm-am-L1",
+    "qm-fu-L3"
+   ],
+   "script": "§7.2, pp. 67-70 and §7.4, pp. 71-73 (algebra and irreducible representations); §5.2-5.3, pp. 55-58 (uncertainty relation)",
+   "twins": [
+    "qm-am-b1",
+    "qm-sheet-s8q1",
+    "qm-fu-b1",
+    "qm-ho-b1"
+   ]
+  },
+  "qm-pf-b3": {
+   "topic": "pt-degenerate",
+   "intro": "<p>Let $H_0$ be a Hamiltonian whose complete set of eigenfunctions is described by $H_0\\psi_n=E_n\\psi_n$, $n=0,1,2,\\dots$. We want to find the eigenfunctions of the perturbed Hamiltonian $H=H_0+\\lambda H'$.</p>",
+   "idea": "Expand energy and state in powers of $\\lambda$ and compare coefficients. If the level is degenerate, the zeroth-order state is not known in advance. Projecting the first-order equation onto the degenerate states turns the problem into the diagonalisation of a small matrix, here $3\\times3$ with entries $\\langle i|H'|j\\rangle$.",
+   "parts": [
+    {
+     "id": "i",
+     "pts": 5,
+     "q": "Let $\\psi$ be an eigenstate of the perturbed system with energy $E$. Make an ansatz for $\\psi$ and $E$ as a power series in $\\lambda$, and derive the equations for the perturbation at any order $\\lambda^s$. [Hint: Derive a general equation that holds for $s\\ge2$, and then treat the cases $s=0$ and $s=1$ separately.]",
+     "plan": "Insert $\\psi=\\sum_s\\lambda^s\\psi^{(s)}$ and $E=\\sum_s\\lambda^sE^{(s)}$ into $(H_0+\\lambda H')\\psi=E\\psi$, multiply out, and collect everything with the same power $\\lambda^s$.",
+     "hints": [
+      "The equation must hold for every small $\\lambda$. What does that say about the coefficient of each power $\\lambda^s$?",
+      "The product of two power series has the coefficient $\\sum_{k=0}^sE^{(k)}\\psi^{(s-k)}$ at order $\\lambda^s$. The term $\\lambda H'\\psi$ shifts the order by one.",
+      "Order $\\lambda^s$: $H_0\\psi^{(s)}+H'\\psi^{(s-1)}=\\sum_{k=0}^sE^{(k)}\\psi^{(s-k)}$. Bring the terms with $k=0$ and $k=1$ to the right places."
+     ],
+     "solution": "<p>The ansatz is</p><p>$$\\begin{aligned}\\psi&=\\psi^{(0)}+\\lambda\\psi^{(1)}+\\lambda^2\\psi^{(2)}+\\dots,\\\\E&=E^{(0)}+\\lambda E^{(1)}+\\lambda^2E^{(2)}+\\dots\\end{aligned}$$</p><p>Here $\\psi^{(s)}$ and $E^{(s)}$ do not depend on $\\lambda$. Insert this into $(H_0+\\lambda H')\\psi=E\\psi$.</p><p><b>Left side.</b> $H_0\\psi=\\sum_s\\lambda^sH_0\\psi^{(s)}$. In $\\lambda H'\\psi=\\sum_s\\lambda^{s+1}H'\\psi^{(s)}$ the power $\\lambda^s$ belongs to $\\psi^{(s-1)}$. So the coefficient of $\\lambda^s$ is $H_0\\psi^{(s)}+H'\\psi^{(s-1)}$ (for $s=0$ the second term is missing).</p><p><b>Right side.</b> In the product $E\\psi$ we get $\\lambda^s$ from every pair $\\lambda^kE^{(k)}$ and $\\lambda^{s-k}\\psi^{(s-k)}$, so the coefficient is $\\sum_{k=0}^sE^{(k)}\\psi^{(s-k)}$.</p><p>Two power series are equal for all small $\\lambda$ only if all coefficients agree. So for $s\\ge1$</p><p>$$H_0\\psi^{(s)}+H'\\psi^{(s-1)}=\\sum_{k=0}^sE^{(k)}\\psi^{(s-k)} .$$</p><p>Bring the term $k=0$ to the left and $H'$ to the right, and write the term $k=1$ separately. For $s\\ge2$:</p><p>$$\\begin{aligned}\\big(H_0-E^{(0)}\\big)\\psi^{(s)}&=\\big(E^{(1)}-H'\\big)\\psi^{(s-1)}\\\\&\\quad+\\sum_{k=2}^sE^{(k)}\\psi^{(s-k)} .\\end{aligned}$$</p><p><b>Case $s=0$.</b> There is no $H'$ term:</p><p>$$\\big(H_0-E^{(0)}\\big)\\psi^{(0)}=0 .$$</p><p>So $\\psi^{(0)}$ is an eigenstate of $H_0$ and $E^{(0)}$ is an unperturbed energy $E_m$.</p><p><b>Case $s=1$.</b> The sum over $k\\ge2$ is empty:</p><p>$$\\big(H_0-E^{(0)}\\big)\\psi^{(1)}=\\big(E^{(1)}-H'\\big)\\psi^{(0)} .$$</p><p>The equations can be solved one after the other, because the right side of order $s$ contains only states $\\psi^{(k)}$ with $k\\lt s$.</p>",
+     "why": "<p>The parameter $\\lambda$ is a bookkeeping device. It sorts the exact equation into a chain of simpler ones. Each equation has the same operator $H_0-E^{(0)}$ on the left, and only the right side changes. This structure appears whenever a solvable problem is changed slightly.</p><p>All results of perturbation theory come from projecting these equations. Project with $\\langle\\psi^{(0)}|$ and the left side vanishes, which gives the energy. Project with the other states and you get the correction of the state.</p>",
+     "lost": "Mixing up the order of the $H'$ term: at order $\\lambda^s$ it multiplies $\\psi^{(s-1)}$, not $\\psi^{(s)}$. Some students also treat $s=1$ with the general formula and keep a sum that is empty.",
+     "check": "Count orders: in every term the upper indices plus the number of factors $H'$ must add up to $s$.",
+     "fa": []
+    },
+    {
+     "id": "ii",
+     "pts": 4,
+     "q": "Assume that the unperturbed energy $E_m$ of the solution whose perturbed energy we want to determine is 3-fold degenerate, and denote the corresponding orthonormal eigenstates of $H_0$ by $|\\ell\\rangle$, $|n\\rangle$ and $|k\\rangle$. Using the relevant relation from (i), derive an eigenvalue equation that determines the values of the perturbed energy $E$ of $H$ to first order in $\\lambda$. (You do not need to solve this eigenvalue equation.)",
+     "plan": "The zeroth-order state is an unknown combination of the three states. Insert it into the first-order equation and project onto each of the three states. The left side drops out, and a $3\\times3$ eigenvalue problem remains.",
+     "hints": [
+      "What is the most general $\\psi^{(0)}$ that solves the order $\\lambda^0$ equation if the level is 3-fold degenerate?",
+      "Write $\\psi^{(0)}=a_\\ell|\\ell\\rangle+a_n|n\\rangle+a_k|k\\rangle$ and multiply the $s=1$ equation from the left by $\\langle\\ell|$, $\\langle n|$ and $\\langle k|$.",
+      "$\\langle i|(H_0-E_m)=0$ for $i=\\ell,n,k$, so the unknown $\\psi^{(1)}$ disappears."
+     ],
+     "solution": "<p><b>Zeroth order.</b> $(H_0-E^{(0)})\\psi^{(0)}=0$ with $E^{(0)}=E_m$ only says that $\\psi^{(0)}$ lies in the 3-dimensional eigenspace:</p><p>$$\\psi^{(0)}=a_\\ell|\\ell\\rangle+a_n|n\\rangle+a_k|k\\rangle .$$</p><p>The coefficients are not known yet. Finding them is part of the problem.</p><p><b>First order.</b> Multiply $(H_0-E_m)\\psi^{(1)}=(E^{(1)}-H')\\psi^{(0)}$ from the left by $\\langle i|$, where $i$ is one of $\\ell,n,k$. On the left side $H_0$ acts on the bra, $\\langle i|H_0=E_m\\langle i|$, so</p><p>$$\\langle i|(H_0-E_m)|\\psi^{(1)}\\rangle=0 .$$</p><p>The right side must therefore vanish too. Insert $\\psi^{(0)}$ and use orthonormality, $\\langle i|j\\rangle=\\delta_{ij}$:</p><p>$$\\begin{aligned}0&=\\langle i|\\big(E^{(1)}-H'\\big)|\\psi^{(0)}\\rangle\\\\&=E^{(1)}a_i-\\sum_{j=\\ell,n,k}\\langle i|H'|j\\rangle\\,a_j .\\end{aligned}$$</p><p>These are three equations, one for each $i$. Write $H'_{ij}=\\langle i|H'|j\\rangle$. Together they are a matrix eigenvalue problem:</p><p>$$\\begin{pmatrix}H'_{\\ell\\ell}&H'_{\\ell n}&H'_{\\ell k}\\\\H'_{n\\ell}&H'_{nn}&H'_{nk}\\\\H'_{k\\ell}&H'_{kn}&H'_{kk}\\end{pmatrix}\\begin{pmatrix}a_\\ell\\\\a_n\\\\a_k\\end{pmatrix}=E^{(1)}\\begin{pmatrix}a_\\ell\\\\a_n\\\\a_k\\end{pmatrix}.$$</p><p>A solution with $(a_\\ell,a_n,a_k)\\ne0$ exists only if</p><p>$$\\det\\big(H'_{ij}-E^{(1)}\\delta_{ij}\\big)=0 .$$</p><p>This is a cubic equation for $E^{(1)}$ with three real solutions, because the matrix is hermitian. The perturbed energies to first order are $E=E_m+\\lambda E^{(1)}$.</p>",
+     "why": "<p>Any combination of the three states has the same unperturbed energy, so $H_0$ alone cannot tell which combination the perturbed state grows out of. The perturbation decides. The right combinations are those that $H'$ does not mix with each other, that is the eigenvectors of the small matrix.</p><p>If you find a symmetry operator that commutes with $H_0$ and $H'$ and has different eigenvalues on the three states, the matrix is already diagonal in that basis, and you can read off the shifts.</p>",
+     "lost": "Starting with $\\psi^{(0)}=|n\\rangle$ and writing $E^{(1)}=\\langle n|H'|n\\rangle$. This is the non-degenerate formula and is wrong here unless the matrix is diagonal.",
+     "check": "If the level is not degenerate, the matrix is $1\\times1$ and you get $E^{(1)}=\\langle n|H'|n\\rangle$ back.",
+     "fa": []
+    },
+    {
+     "id": "iii",
+     "pts": 5,
+     "q": "Consider the three-dimensional harmonic oscillator $H_0=\\hbar\\omega(a^\\dagger a+b^\\dagger b+c^\\dagger c+\\frac32)$, where $(a,a^\\dagger)$, $(b,b^\\dagger)$, $(c,c^\\dagger)$ are the annihilation and creation operators of the three axes $x,y,z$: $x=\\sqrt{\\frac\\hbar{2m\\omega}}(a+a^\\dagger)$, $p_x=-\\sqrt{\\frac{\\hbar m\\omega}2}\\,i(a-a^\\dagger)$, and similarly for $(y,p_y)$ and $(z,p_z)$. We take $H'=\\omega L_z=\\omega(xp_y-yp_x)$. Consider the three-fold degenerate eigenstates of $H_0$ with eigenvalue $E_m=\\frac52\\hbar\\omega$, and determine the eigenvalues of the perturbed problem to first order. [Hint: label the states $|n_a,n_b,n_c\\rangle$; $a|1,n_b,n_c\\rangle=|0,n_b,n_c\\rangle$, $a|0,n_b,n_c\\rangle=0$, $a^\\dagger|0,n_b,n_c\\rangle=|1,n_b,n_c\\rangle$ and similarly for the others.]",
+     "plan": "Find the three states with one quantum. Write $L_z$ with $a,b$, let it act on the three states, read off the $3\\times3$ matrix, and solve $\\det=0$.",
+     "hints": [
+      "Which $(n_a,n_b,n_c)$ give $n_a+n_b+n_c+\\frac32=\\frac52$?",
+      "Insert the ladder operators into $xp_y-yp_x$. The terms $ab$ and $a^\\dagger b^\\dagger$ cancel. What is left moves one quantum from one axis to the other.",
+      "$L_z=i\\hbar(ab^\\dagger-a^\\dagger b)$. Apply it to $|100\\rangle$, $|010\\rangle$, $|001\\rangle$."
+     ],
+     "solution": "<p><b>States.</b> $H_0|n_a,n_b,n_c\\rangle=\\hbar\\omega(n_a+n_b+n_c+\\frac32)|n_a,n_b,n_c\\rangle$. The value $\\frac52\\hbar\\omega$ needs $n_a+n_b+n_c=1$. There are three such states: $|100\\rangle$, $|010\\rangle$, $|001\\rangle$.</p><p><b>$L_z$ with ladder operators.</b> The prefactors of $x$ and $p_y$ multiply to $\\sqrt{\\frac\\hbar{2m\\omega}}\\sqrt{\\frac{\\hbar m\\omega}2}=\\frac\\hbar2$. So</p><p>$$\\begin{aligned}xp_y&=-\\frac{i\\hbar}2(a+a^\\dagger)(b-b^\\dagger)\\\\&=-\\frac{i\\hbar}2\\big(ab-ab^\\dagger+a^\\dagger b-a^\\dagger b^\\dagger\\big),\\\\yp_x&=-\\frac{i\\hbar}2(b+b^\\dagger)(a-a^\\dagger)\\\\&=-\\frac{i\\hbar}2\\big(ab-a^\\dagger b+ab^\\dagger-a^\\dagger b^\\dagger\\big).\\end{aligned}$$</p><p>In the last line I used that $a,a^\\dagger$ commute with $b,b^\\dagger$, so for example $ba^\\dagger=a^\\dagger b$. In the difference $ab$ and $a^\\dagger b^\\dagger$ cancel, and the two other terms double:</p><p>$$\\begin{aligned}L_z&=-\\frac{i\\hbar}2\\big(-2ab^\\dagger+2a^\\dagger b\\big)\\\\&=i\\hbar\\big(ab^\\dagger-a^\\dagger b\\big).\\end{aligned}$$</p><p><b>Action on the three states.</b></p><ul><li>$L_z|100\\rangle$: $ab^\\dagger|100\\rangle=|010\\rangle$ and $a^\\dagger b|100\\rangle=0$ (no quantum in $b$). Result $i\\hbar|010\\rangle$.</li><li>$L_z|010\\rangle$: $ab^\\dagger|010\\rangle=0$ (no quantum in $a$) and $a^\\dagger b|010\\rangle=|100\\rangle$. Result $-i\\hbar|100\\rangle$.</li><li>$L_z|001\\rangle=0$, because both terms destroy a quantum that is not there.</li></ul><p><b>Matrix.</b> In column $j$ stand the components of $H'|j\\rangle=\\omega L_z|j\\rangle$. With the order $|100\\rangle,|010\\rangle,|001\\rangle$:</p><p>$$H'_{ij}=\\hbar\\omega\\begin{pmatrix}0&-i&0\\\\i&0&0\\\\0&0&0\\end{pmatrix}.$$</p><p>It is hermitian, as it must be.</p><p><b>Eigenvalues.</b> Let $E^{(1)}=\\hbar\\omega\\,\\mu$. Then</p><p>$$\\begin{aligned}0&=\\det\\begin{pmatrix}-\\mu&-i&0\\\\i&-\\mu&0\\\\0&0&-\\mu\\end{pmatrix}\\\\&=-\\mu\\big(\\mu^2-(-i)(i)\\big)=-\\mu(\\mu^2-1),\\end{aligned}$$</p><p>because $(-i)(i)=1$. The solutions are $\\mu=1,0,-1$, and the energies are</p><p>$$E=\\tfrac52\\hbar\\omega+\\lambda\\hbar\\omega\\,\\mu,\\qquad\\mu\\in\\{1,0,-1\\}.$$</p><p><b>States (not asked, good to know).</b> For $\\mu=\\pm1$: $\\frac1{\\sqrt2}(|100\\rangle\\pm i|010\\rangle)$. For $\\mu=0$: $|001\\rangle$. For example $L_z(|100\\rangle+i|010\\rangle)=i\\hbar|010\\rangle+i(-i\\hbar)|100\\rangle=\\hbar(|100\\rangle+i|010\\rangle)$.</p>",
+     "why": "<p>$ab^\\dagger$ takes a quantum out of the $x$ oscillator and puts it into the $y$ oscillator. It conserves the total number of quanta, so $L_z$ commutes with $H_0$ and never leaves the level. Therefore the first-order result is exact here: $|100\\rangle\\pm i|010\\rangle$ and $|001\\rangle$ are common eigenstates of $H_0$ and $L_z$.</p><p>The two states $|100\\rangle\\pm i|010\\rangle$ are circular motion in the $x$-$y$ plane, to the left and to the right. The perturbation is like a magnetic field along $z$, which splits the two senses of rotation.</p>",
+     "lost": "A wrong relative sign in $L_z$, which gives $ab^\\dagger+a^\\dagger b$. Then the matrix is $i\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$ and not hermitian. That is the alarm signal. Another slip: taking diagonal elements only, which gives zero shift for all three.",
+     "check": "The sum of the three shifts must equal the trace of the matrix: $1+0-1=0$.",
+     "fa": [
+      "Em",
+      "deg",
+      "plus",
+      "minus"
+     ]
+    },
+    {
+     "id": "iv",
+     "pts": 1,
+     "q": "Comment briefly on why you could have expected this result based on the representation theory of SO(3).",
+     "plan": "The three states transform like a vector, so they form the representation with $l=1$. On it $L_z$ has the eigenvalues $\\hbar m$ with $m=1,0,-1$.",
+     "hints": [
+      "How do $a^\\dagger,b^\\dagger,c^\\dagger$ behave under rotations?",
+      "A 3-dimensional irreducible representation has $2l+1=3$. Which $l$ is that, and which eigenvalues does $L_z$ have on it?"
+     ],
+     "solution": "<p>$H_0$ is invariant under rotations, so each energy level carries a representation of SO(3). The first excited level is spanned by $a^\\dagger|0\\rangle$, $b^\\dagger|0\\rangle$, $c^\\dagger|0\\rangle$. The ground state $|0\\rangle$ is rotationally invariant, and $(a^\\dagger,b^\\dagger,c^\\dagger)$ transforms like the vector $(x,y,z)$.</p><p>The vector representation is irreducible with dimension $3=2l+1$, so $l=1$. In the representation $l=1$ the operator $L_z$ has the eigenvalues $\\hbar m$ with $m=1,0,-1$. The perturbation is $\\omega L_z$, so the level must split into</p><p>$$E=\\tfrac52\\hbar\\omega+\\lambda\\hbar\\omega\\,m,\\qquad m=1,0,-1,$$</p><p>which is the result of (iii).</p>",
+     "why": "<p>This is the quick way through many exam problems: name the representation first, then read off the eigenvalues. In polar coordinates the three states are $r\\,e^{-m\\omega r^2/2\\hbar}$ times $Y_{1,m}$. For the next level, $\\frac72\\hbar\\omega$ with 6 states, the representations are $l=2$ and $l=0$, and $\\omega L_z$ would split it into $m=2,1,0,-1,-2$ and one more $0$.</p>",
+     "lost": "Only saying \"because $L_z$ has eigenvalues $\\hbar m$\" without saying why the level has $l=1$ and not three times $l=0$.",
+     "check": "The dimension must fit: $2\\cdot1+1=3$ states.",
+     "fa": []
+    }
+   ],
+   "read": [
+    "qm-pf-L2",
+    "qm-ho-L4"
+   ],
+   "script": "§11.1, pp. 114-116 (orders in the coupling) and §11.2, pp. 118-122 (degenerate case)",
+   "twins": [
+    "qm-ho-b2",
+    "qm-sheet-s14q2",
+    "qm-sheet-s7q1",
+    "qm-ex-fs24q4"
+   ],
+   "note": "The script writes $\\Psi_s$ and $E_s$ for $\\psi^{(s)}$ and $E^{(s)}$, equation (11.6)."
+  },
+  "qm-ent-b1": {
+   "topic": "epr-entanglement",
+   "intro": "<p>Consider a single particle transforming in the representation $D_j$ of su(2), with the orthonormal basis $|j,m\\rangle$, $S_z|j,m\\rangle=m|j,m\\rangle$. Furthermore $S_\\pm=S_x\\pm iS_y$ acts as $S_\\pm|j,m\\rangle=\\sqrt{j(j+1)-m(m\\pm1)}\\,|j,m\\pm1\\rangle$. (Spin is measured in units of $\\hbar$.)</p>",
+   "idea": "The singlet is the state that every component of the total spin annihilates. Writing this condition out fixes the four coefficients. The measurement questions then only need the squares of coefficients and the collapse after the first result.",
+   "parts": [
+    {
+     "id": "i",
+     "pts": 2,
+     "q": "Using $[S_x,S_y]=iS_z$, $[S_y,S_z]=iS_x$, $[S_z,S_x]=iS_y$, deduce the commutation relations $[S_z,S_\\pm]$ and $[S_+,S_-]$.",
+     "plan": "Insert $S_\\pm=S_x\\pm iS_y$ and use linearity.",
+     "hints": [
+      "What is $[S_z,S_y]$, with the correct sign?",
+      "$[S_z,S_x]=iS_y$ and $[S_z,S_y]=-iS_x$. Expand the commutators linearly."
+     ],
+     "solution": "<p>From the second relation $[S_z,S_y]=-[S_y,S_z]=-iS_x$. Then</p><p>$$\\begin{aligned}{}[S_z,S_\\pm]&=[S_z,S_x]\\pm i[S_z,S_y]\\\\&=iS_y\\pm i(-iS_x)=iS_y\\pm S_x\\\\&=\\pm(S_x\\pm iS_y)=\\pm S_\\pm .\\end{aligned}$$</p><p>For the other one $[S_x,S_x]=[S_y,S_y]=0$, so</p><p>$$\\begin{aligned}{}[S_+,S_-]&=[S_x+iS_y,S_x-iS_y]\\\\&=-i[S_x,S_y]+i[S_y,S_x]\\\\&=-2i\\,(iS_z)=2S_z .\\end{aligned}$$</p>",
+     "why": "<p>$[S_z,S_\\pm]=\\pm S_\\pm$ says that $S_\\pm$ raises or lowers the eigenvalue of $S_z$ by 1. It is the same algebra as for orbital angular momentum.</p>",
+     "lost": "The factor 2 in $[S_+,S_-]$.",
+     "check": "Spin $\\frac12$: $S_+=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$ gives $S_+S_--S_-S_+=\\mathrm{diag}(1,-1)=2S_z$.",
+     "fa": [
+      "cplus"
+     ]
+    },
+    {
+     "id": "ii",
+     "pts": 3,
+     "q": "Using the action of $S_z$ and $S_\\pm$ on $|j,m\\rangle$, but not your result from (i), compute $[S_\\pm,S_z]|j,m\\rangle$ and $[S_+,S_-]|j,m\\rangle$. Show that this agrees with your result from (i).",
+     "plan": "Apply the operators one after the other, the right one first, and keep track of the changed $m$.",
+     "hints": [
+      "After $S_\\pm$ has acted, what is the eigenvalue of $S_z$?",
+      "Write $c_\\pm(m)=\\sqrt{j(j+1)-m(m\\pm1)}$ and use $c_+(m-1)=c_-(m)$."
+     ],
+     "solution": "<p>Write $c_\\pm(m)=\\sqrt{j(j+1)-m(m\\pm1)}$.</p><p><b>First commutator.</b> $S_z$ gives $m$ on $|j,m\\rangle$ and $m\\pm1$ on $|j,m\\pm1\\rangle$:</p><p>$$\\begin{aligned}{}[S_\\pm,S_z]|j,m\\rangle&=S_\\pm m|j,m\\rangle-S_z\\,c_\\pm(m)|j,m\\pm1\\rangle\\\\&=\\big(m-(m\\pm1)\\big)c_\\pm(m)|j,m\\pm1\\rangle\\\\&=\\mp c_\\pm(m)|j,m\\pm1\\rangle=\\mp S_\\pm|j,m\\rangle .\\end{aligned}$$</p><p>From (i): $[S_\\pm,S_z]=-[S_z,S_\\pm]=\\mp S_\\pm$. The results agree.</p><p><b>Second commutator.</b> First lower, then raise. $S_+$ acts on $|j,m-1\\rangle$ with the coefficient $c_+(m-1)=\\sqrt{j(j+1)-(m-1)m}=c_-(m)$. In the other order $c_-(m+1)=c_+(m)$. So</p><p>$$\\begin{aligned}S_+S_-|j,m\\rangle&=\\big[j(j+1)-m(m-1)\\big]|j,m\\rangle,\\\\S_-S_+|j,m\\rangle&=\\big[j(j+1)-m(m+1)\\big]|j,m\\rangle .\\end{aligned}$$</p><p>The difference of the brackets is $-m^2+m+m^2+m=2m$:</p><p>$$[S_+,S_-]|j,m\\rangle=2m|j,m\\rangle=2S_z|j,m\\rangle .$$</p><p>This agrees with $[S_+,S_-]=2S_z$.</p>",
+     "why": "<p>The relations in (i) define the algebra. Here you check that the given square roots really form a representation of it. Agreement on all basis vectors means agreement as operators on $D_j$.</p>",
+     "lost": "Using $c_\\pm(m)$ also for the second operator, although it acts on a state with $m\\mp1$.",
+     "check": "For $m=j$: $S_+$ gives zero and $S_+S_-|j,j\\rangle=2j|j,j\\rangle$.",
+     "fa": []
+    },
+    {
+     "id": "iii",
+     "pts": 4,
+     "q": "For two particles with $j=\\frac12$ write $|{\\uparrow}\\rangle=|\\frac12,\\frac12\\rangle$, $|{\\downarrow}\\rangle=|\\frac12,-\\frac12\\rangle$, and let $\\vec S=\\vec S^{(1)}+\\vec S^{(2)}$ be the total spin. The system is in the singlet state $|\\psi_s\\rangle$, the state that is annihilated by the total spin: $S_a|\\psi_s\\rangle=0$ for $a\\in\\{x,y,z\\}$. Starting from this defining property, derive the explicit state vector of $|\\psi_s\\rangle$ in the basis $\\{|{\\uparrow\\uparrow}\\rangle,|{\\uparrow\\downarrow}\\rangle,|{\\downarrow\\uparrow}\\rangle,|{\\downarrow\\downarrow}\\rangle\\}$.",
+     "plan": "General state with four coefficients. $S_z\\psi_s=0$ removes two of them, $S_+\\psi_s=0$ relates the other two, normalisation does the rest.",
+     "hints": [
+      "What does $S_z=S_z^{(1)}+S_z^{(2)}$ give on each of the four basis states?",
+      "If $S_x$ and $S_y$ annihilate the state, so do $S_+$ and $S_-$. These are easier to apply.",
+      "$S_+|{\\uparrow\\downarrow}\\rangle=|{\\uparrow\\uparrow}\\rangle$ and $S_+|{\\downarrow\\uparrow}\\rangle=|{\\uparrow\\uparrow}\\rangle$."
+     ],
+     "solution": "<p>Start with the most general state</p><p>$$|\\psi_s\\rangle=\\alpha|{\\uparrow\\uparrow}\\rangle+\\beta|{\\uparrow\\downarrow}\\rangle+\\gamma|{\\downarrow\\uparrow}\\rangle+\\delta|{\\downarrow\\downarrow}\\rangle .$$</p><p><b>Condition $S_z|\\psi_s\\rangle=0$.</b> The eigenvalues of $S_z^{(1)}$ and $S_z^{(2)}$ add: $\\frac12+\\frac12=1$ for $|{\\uparrow\\uparrow}\\rangle$, $0$ for the two mixed states, $-1$ for $|{\\downarrow\\downarrow}\\rangle$. So</p><p>$$S_z|\\psi_s\\rangle=\\alpha|{\\uparrow\\uparrow}\\rangle-\\delta|{\\downarrow\\downarrow}\\rangle=0\\;\\Rightarrow\\;\\alpha=\\delta=0 .$$</p><p><b>Condition $S_+|\\psi_s\\rangle=0$.</b> It holds because $S_+=S_x+iS_y$ and both annihilate the state. For $j=\\frac12$ we have $S_+|{\\downarrow}\\rangle=|{\\uparrow}\\rangle$ (the root is $\\sqrt{\\frac34+\\frac14}=1$) and $S_+|{\\uparrow}\\rangle=0$. With $S_+=S_+^{(1)}+S_+^{(2)}$:</p><p>$$S_+\\big(\\beta|{\\uparrow\\downarrow}\\rangle+\\gamma|{\\downarrow\\uparrow}\\rangle\\big)=(\\beta+\\gamma)|{\\uparrow\\uparrow}\\rangle=0 .$$</p><p>Hence $\\gamma=-\\beta$. The normalisation $|\\beta|^2+|\\gamma|^2=1$ gives $|\\beta|=\\frac1{\\sqrt2}$. The overall phase is free, and we choose $\\beta\\gt0$:</p><p>$$|\\psi_s\\rangle=\\frac1{\\sqrt2}\\big(|{\\uparrow\\downarrow}\\rangle-|{\\downarrow\\uparrow}\\rangle\\big).$$</p><p><b>Remaining condition.</b> $S_-|{\\uparrow}\\rangle=|{\\downarrow}\\rangle$ gives $S_-|\\psi_s\\rangle=\\frac1{\\sqrt2}(|{\\downarrow\\downarrow}\\rangle-|{\\downarrow\\downarrow}\\rangle)=0$. So $S_x$, $S_y$ and $S_z$ all annihilate the state.</p>",
+     "why": "<p>The state has total spin 0 and looks the same in every direction. It cannot be written as a product of two one-particle states, so it is entangled. This state is the starting point for the EPR argument and for Bell's inequality.</p>",
+     "lost": "Writing down the singlet from memory. The question asks for a derivation from $S_a|\\psi_s\\rangle=0$. Also do not forget to check $S_-$.",
+     "check": "It must be orthogonal to the triplet state $\\frac1{\\sqrt2}(|{\\uparrow\\downarrow}\\rangle+|{\\downarrow\\uparrow}\\rangle)$: $\\frac12-\\frac12=0$.",
+     "fa": [
+      "coef"
+     ]
+    },
+    {
+     "id": "iv",
+     "pts": 1,
+     "q": "When measuring the $S_z^{(1)}$ spin component on the singlet state, what is the probability of finding $S_z^{(1)}=\\frac12$?",
+     "plan": "Add the squared coefficients of all basis states with the first spin up.",
+     "hints": [
+      "Which basis states in the singlet have the first spin up?",
+      "Only $|{\\uparrow\\downarrow}\\rangle$. Take the squared modulus of its coefficient."
+     ],
+     "solution": "<p>The result $S_z^{(1)}=\\frac12$ belongs to the basis states with the first arrow up, $|{\\uparrow\\uparrow}\\rangle$ and $|{\\uparrow\\downarrow}\\rangle$. Their coefficients in $|\\psi_s\\rangle$ are $0$ and $\\frac1{\\sqrt2}$. The probability is the sum of the squared moduli:</p><p>$$P\\big(S_z^{(1)}=\\tfrac12\\big)=0+\\Big|\\frac1{\\sqrt2}\\Big|^2=\\frac12 .$$</p>",
+     "why": "<p>Although the state of the pair is completely known, the single spin is completely random. This is typical of a maximally entangled state.</p>",
+     "lost": "Forgetting to square the coefficient.",
+     "check": "By symmetry the result down has the same probability, and $\\frac12+\\frac12=1$.",
+     "fa": [
+      "p1"
+     ]
+    },
+    {
+     "id": "v",
+     "pts": 2,
+     "q": "Suppose that we measured $S_z^{(1)}$ on the singlet state and obtained $S_z^{(1)}=\\frac12$. Subsequently we measure $S_z^{(2)}$. What is the probability of finding $S_z^{(2)}=\\frac12$?",
+     "plan": "Project the state on the first result, normalise, and read off the second spin.",
+     "hints": [
+      "What is the state directly after the first measurement?",
+      "Keep only the terms with the first spin up and normalise again."
+     ],
+     "solution": "<p>After the result $S_z^{(1)}=\\frac12$ the state is projected on the part with the first spin up. The projector acts on the first particle only:</p><p>$$\\big(|{\\uparrow}\\rangle\\langle{\\uparrow}|\\otimes\\mathbb 1\\big)|\\psi_s\\rangle=\\frac1{\\sqrt2}|{\\uparrow\\downarrow}\\rangle .$$</p><p>Normalised, the new state is $|{\\uparrow\\downarrow}\\rangle$. In it the second spin is down with certainty. So</p><p>$$P\\big(S_z^{(2)}=\\tfrac12\\big)=0,\\qquad P\\big(S_z^{(2)}=-\\tfrac12\\big)=1 .$$</p>",
+     "why": "<p>The two results are perfectly anticorrelated, as the total $S_z=0$ demands. This holds for every common axis, because the singlet is rotationally invariant. It allows a prediction about particle 2 without touching it, which is the EPR argument. No signal is sent: without knowing the first result, observer 2 still sees up and down with probability $\\frac12$ each.</p>",
+     "lost": "Answering $\\frac12$, which is the probability without the first measurement.",
+     "check": "$S_z^{(1)}+S_z^{(2)}$ must be $0$ before and after.",
+     "fa": [
+      "p2"
+     ]
+    }
+   ],
+   "read": [
+    "qm-ent-L3",
+    "qm-sa-L1",
+    "qm-am-L1"
+   ],
+   "script": "§9.3, pp. 95-97 (two spins one half); §10.1, pp. 108-109 (EPR)",
+   "twins": [
+    "qm-ent-b2",
+    "qm-sa-b2",
+    "qm-sheet-s11q3",
+    "qm-ex-hs23q3"
+   ]
+  },
+  "qm-fu-b3": {
+   "topic": "postulates",
+   "intro": "<p>A particle can sit at only three positions, with position eigenstates $|0\\rangle,|1\\rangle,|2\\rangle$. All operators are $3\\times3$ matrices.</p>",
+   "idea": "The Fourier matrix $S$ turns the position operator into a momentum operator. Its exponential $T$ comes out as a shift of the position, which is what momentum generates. Write all entries as powers of $\\omega$ and use $1+\\omega+\\omega^2=0$.",
+   "parts": [
+    {
+     "id": "a",
+     "pts": 1,
+     "q": "The position eigenstates $|x\\rangle\\in\\{|0\\rangle,|1\\rangle,|2\\rangle\\}$ satisfy $\\hat x|x\\rangle=x|x\\rangle$. Construct a matrix representation of $\\hat x$ in the $|x\\rangle$-basis and show that it is hermitian.",
+     "plan": "In its own eigenbasis an operator is diagonal with the eigenvalues as entries.",
+     "hints": [
+      "What is $\\langle x'|\\hat x|x\\rangle$?",
+      "Use $\\langle x'|x\\rangle=\\delta_{x'x}$."
+     ],
+     "solution": "<p>The matrix elements are $\\langle x'|\\hat x|x\\rangle=x\\,\\langle x'|x\\rangle=x\\,\\delta_{x'x}$, because the basis is orthonormal. So</p><p>$$\\hat x=\\begin{pmatrix}0&0&0\\\\0&1&0\\\\0&0&2\\end{pmatrix}.$$</p><p>Hermitian means $(\\hat x^\\dagger)_{ij}=\\hat x_{ji}^*=\\hat x_{ij}$. The matrix is diagonal, so transposing changes nothing, and its entries are real, so conjugation changes nothing. Hence $\\hat x^\\dagger=\\hat x$.</p>",
+     "why": "<p>The eigenvalues are the possible results of a position measurement. They must be real, and a diagonal matrix with real entries is hermitian.</p>",
+     "lost": "Not giving the reason for hermiticity.",
+     "check": "$\\hat x$ applied to the column $(0,1,0)$ gives 1 times this column.",
+     "fa": []
+    },
+    {
+     "id": "b",
+     "pts": 3,
+     "q": "Show that for an invertible matrix $S$ one has $e^{SAS^{-1}}=Se^AS^{-1}$ for any matrix $A$.",
+     "plan": "Use the power series and cancel the inner factors $S^{-1}S$.",
+     "hints": [
+      "How is the exponential of a matrix defined?",
+      "Compute $(SAS^{-1})^2$ first and see which factors cancel."
+     ],
+     "solution": "<p>The exponential is defined by its series, $e^B=\\sum_{k=0}^\\infty\\frac{B^k}{k!}$. For $B=SAS^{-1}$ the second power is</p><p>$$(SAS^{-1})(SAS^{-1})=SA(S^{-1}S)AS^{-1}=SA^2S^{-1}.$$</p><p>By induction: if $(SAS^{-1})^k=SA^kS^{-1}$, then multiplying by $SAS^{-1}$ gives $SA^k(S^{-1}S)AS^{-1}=SA^{k+1}S^{-1}$. For $k=0$ both sides are $\\mathbb 1$. Insert this, and pull $S$ and $S^{-1}$ out of the sum, since they do not depend on $k$:</p><p>$$\\begin{aligned}e^{SAS^{-1}}&=\\sum_k\\frac{SA^kS^{-1}}{k!}\\\\&=S\\Big(\\sum_k\\frac{A^k}{k!}\\Big)S^{-1}=Se^AS^{-1}.\\end{aligned}$$</p>",
+     "why": "<p>A change of basis can be done before or after taking a function of an operator. So you compute functions in the basis in which the operator is diagonal.</p>",
+     "lost": "Writing $(SAS^{-1})^k=S^kA^kS^{-k}$.",
+     "check": "$A=0$ gives $\\mathbb 1=SS^{-1}$.",
+     "fa": []
+    },
+    {
+     "id": "c",
+     "pts": 7,
+     "q": "Consider $\\hat p=S\\hat xS^{-1}$ with the discrete Fourier transform $S=\\frac1{\\sqrt3}\\begin{pmatrix}1&1&1\\\\1&\\omega&\\omega^*\\\\1&\\omega^*&\\omega\\end{pmatrix}$, $\\omega=e^{2\\pi i/3}$. Show that $S$ is unitary and determine the matrix representation of $T=\\omega^{\\hat p}=e^{2\\pi i\\hat p/3}$ in the basis $|0\\rangle,|1\\rangle,|2\\rangle$. What is the action of $T$ on a position eigenstate? Use this to deduce the physical meaning of $\\hat p$.",
+     "plan": "Write $S_{jk}=\\omega^{jk}/\\sqrt3$. Unitarity and the matrix $T$ both reduce to the sum $1+\\omega^n+\\omega^{2n}$. For $T$ use (b) to exponentiate the diagonal matrix.",
+     "hints": [
+      "Can you write all entries of $S$ with one formula in $\\omega$?",
+      "By (b), $T=S\\,\\omega^{\\hat x}S^{-1}$ with $\\omega^{\\hat x}=\\mathrm{diag}(1,\\omega,\\omega^2)$.",
+      "$1+\\omega^n+\\omega^{2n}$ is $3$ if $n$ is a multiple of 3, otherwise $0$."
+     ],
+     "solution": "<p><b>Notation.</b> Since $\\omega^3=1$, we have $\\omega^*=\\omega^{-1}=\\omega^2$ and $\\omega^4=\\omega$. With $j,k=0,1,2$ all entries are $S_{jk}=\\frac1{\\sqrt3}\\omega^{jk}$.</p><p><b>The sum.</b> For an integer $n$ let $s_n=1+\\omega^n+\\omega^{2n}$. If $n$ is a multiple of 3, $s_n=3$. Otherwise $\\omega^n\\ne1$ and the geometric sum gives $s_n=\\frac{1-\\omega^{3n}}{1-\\omega^n}=0$.</p><p><b>Unitarity.</b></p><p>$$(S^\\dagger S)_{jk}=\\frac13\\sum_{l=0}^2\\omega^{-lj}\\omega^{lk}=\\frac13s_{k-j}=\\delta_{jk}.$$</p><p>So $S^\\dagger S=\\mathbb 1$ and $S^{-1}=S^\\dagger$.</p><p><b>Matrix $T$.</b> $\\omega^{\\hat p}$ is the exponential of $\\frac{2\\pi i}3S\\hat xS^{-1}$. By (b) it equals $S\\omega^{\\hat x}S^\\dagger$ with $\\omega^{\\hat x}=\\mathrm{diag}(1,\\omega,\\omega^2)$:</p><p>$$T_{jk}=\\frac13\\sum_l\\omega^{jl}\\,\\omega^l\\,\\omega^{-lk}=\\frac13s_{j+1-k}.$$</p><p>This is 1 if $k=j+1$ (modulo 3), otherwise 0:</p><p>$$T=\\begin{pmatrix}0&1&0\\\\0&0&1\\\\1&0&0\\end{pmatrix}.$$</p><p><b>Action.</b> The columns are the images of the basis states: $T|1\\rangle=|0\\rangle$, $T|2\\rangle=|1\\rangle$, $T|0\\rangle=|2\\rangle$. So $T|x\\rangle=|x-1\\rangle$ modulo 3, and $T_{01}=1$.</p><p><b>Meaning.</b> $T=e^{2\\pi i\\hat p/3}$ shifts the position by one site. In the continuum $e^{iap/\\hbar}|x\\rangle=|x-a\\rangle$. So $\\hat p$ generates translations: it is the discrete momentum operator.</p>",
+     "why": "<p>Momentum eigenstates are the columns of $S$, which are plane waves $\\omega^{kx}/\\sqrt3$ on three sites. In this basis a shift is just a phase. Position and momentum are connected by a Fourier transform, as in the continuum.</p>",
+     "lost": "Reading the shift from rows instead of columns, which gives the wrong direction. Also skipping the proof that $S^\\dagger S=\\mathbb 1$.",
+     "check": "$T^3=\\mathbb 1$: three shifts on a ring of three sites do nothing.",
+     "fa": [
+      "T01"
+     ]
+    },
+    {
+     "id": "d",
+     "pts": 6,
+     "q": "Calculate the uncertainty of the momentum and position of a particle that is in the state $|0\\rangle$. Is the relation of the \"uncertainty principle\" for positions and momenta satisfied?",
+     "plan": "$|0\\rangle$ is a position eigenstate, so $\\Delta x=0$. For momentum, expand $|0\\rangle$ in momentum eigenstates: all three values have probability $\\frac13$.",
+     "hints": [
+      "What are the eigenvalues of $\\hat p=S\\hat xS^{-1}$?",
+      "The probability of the value $k$ is $|S_{0k}|^2$.",
+      "Use the general relation $\\Delta x\\Delta p\\ge\\frac12|\\langle[\\hat x,\\hat p]\\rangle|$ and remember $\\hat x|0\\rangle=0$."
+     ],
+     "solution": "<p><b>Position.</b> $\\hat x|0\\rangle=0$, so $\\langle\\hat x\\rangle=\\langle\\hat x^2\\rangle=0$ and $\\Delta x=0$.</p><p><b>Momentum.</b> $\\hat p=S\\hat xS^\\dagger$ has the same eigenvalues $0,1,2$ as $\\hat x$. The eigenvectors are the columns of $S$, because $\\hat pS=S\\hat x$. The probability of the value $k$ in the state $|0\\rangle$ is $|S_{0k}|^2=\\frac13$ for each $k$. So</p><p>$$\\begin{aligned}\\langle\\hat p\\rangle&=\\tfrac13(0+1+2)=1,\\\\\\langle\\hat p^2\\rangle&=\\tfrac13(0+1+4)=\\tfrac53,\\\\\\Delta p&=\\sqrt{\\tfrac53-1}=\\sqrt{\\tfrac23}.\\end{aligned}$$</p><p><b>Uncertainty relation.</b> The product is $\\Delta x\\,\\Delta p=0$. The general relation has the right side $\\frac12|\\langle0|[\\hat x,\\hat p]|0\\rangle|$. Since $\\hat x|0\\rangle=0$ and $\\langle0|\\hat x=0$,</p><p>$$\\langle0|\\hat x\\hat p|0\\rangle-\\langle0|\\hat p\\hat x|0\\rangle=0 .$$</p><p>So the relation reads $0\\ge0$ and is satisfied. The familiar form $\\Delta x\\Delta p\\ge\\frac\\hbar2$ is not satisfied, but it does not apply, because it assumes $[\\hat x,\\hat p]=i\\hbar$, and by (e) this is impossible here.</p>",
+     "why": "<p>A state with a sharp position has a uniform momentum distribution, as in the continuum. But here the momentum has only three possible values, so its uncertainty stays finite and the product can be zero.</p>",
+     "lost": "Claiming a violation of quantum mechanics. Always use the general relation with the actual commutator.",
+     "check": "$\\Delta p$ cannot exceed 1, half the distance between the largest and the smallest eigenvalue.",
+     "fa": [
+      "p0",
+      "dp",
+      "dx"
+     ]
+    },
+    {
+     "id": "e",
+     "pts": 3,
+     "q": "Prove that $[\\hat x,\\hat p]=i\\hbar$ cannot hold when $\\hat x$ and $\\hat p$ are operators on a Hilbert space in finite dimensions. [Hint: the trace is finite.]",
+     "plan": "Take the trace of both sides.",
+     "hints": [
+      "What is the trace of a commutator of two matrices?",
+      "$\\mathrm{tr}(AB)=\\mathrm{tr}(BA)$. Compare with $\\mathrm{tr}(i\\hbar\\mathbb 1)$."
+     ],
+     "solution": "<p>Let the dimension be $N$. For $N\\times N$ matrices the trace is a finite sum, and sums can be exchanged:</p><p>$$\\mathrm{tr}(\\hat x\\hat p)=\\sum_{i,j}x_{ij}p_{ji}=\\sum_{i,j}p_{ji}x_{ij}=\\mathrm{tr}(\\hat p\\hat x).$$</p><p>So $\\mathrm{tr}[\\hat x,\\hat p]=0$. The right side of the claimed relation is $i\\hbar\\mathbb 1$, with the trace $i\\hbar N\\ne0$. Both cannot be equal, so $[\\hat x,\\hat p]=i\\hbar$ is impossible in finite dimension.</p>",
+     "why": "<p>In infinite dimension the trace of $\\hat x\\hat p$ does not exist, so the argument fails. That is why wave mechanics needs an infinite-dimensional Hilbert space. The same proof excludes $[a,a^\\dagger]=1$ for finite matrices.</p>",
+     "lost": "Writing $\\mathrm{tr}(i\\hbar)=i\\hbar$ instead of $i\\hbar N$.",
+     "check": "The diagonal element found in (d), $\\langle0|[\\hat x,\\hat p]|0\\rangle=0$, already contradicts $i\\hbar$.",
+     "fa": []
+    }
+   ],
+   "read": [
+    "qm-fu-L1",
+    "qm-fu-L3",
+    "qm-fu-L2"
+   ],
+   "script": "§4.4-4.5, pp. 44-48 (operators, measurements); §5.2-5.3, pp. 55-58 (uncertainty)",
+   "twins": [
+    "qm-fu-b1",
+    "qm-sheet-s5q3",
+    "qm-sheet-s5q2"
+   ]
+  }
+ }
+}

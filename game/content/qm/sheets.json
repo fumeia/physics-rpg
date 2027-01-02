@@ -938,7 +938,7 @@
        },
        {
         "prompt": "(iv) Well.",
-        "reveal": "$M_{\\rm full}=M^{-1}NM$ with $q=\\sqrt{2m(E+V)}/\\hbar$. $N=I$ iff $q\\ell=2\\pi n$: the wave fits into the well, $M_{\\rm full}=I$, perfect transmission (resonance).",
+        "reveal": "$M_{\\rm full}=M^{-1}NM$ with $q=\\sqrt{2m(E+V)}/\\hbar$ and $M$ the step out of the well, so here $\\eta=k/q$. $N=I$ iff $q\\ell=2\\pi n$: the wave fits into the well, $M_{\\rm full}=I$, perfect transmission (resonance). For $q\\ell=(2n+1)\\pi$, $N=-I$: also perfect, only the sign flips.",
         "hints": [
          "The well is step in, propagate, step out. How are the two step matrices related?",
          "Stepping out is the inverse of stepping in: $M_{\\rm full}=M^{-1}NM$. When is $N$ the identity?",
@@ -948,7 +948,7 @@
        },
        {
         "prompt": "(v) Barrier.",
-        "reveal": "$q=i\\kappa$, $\\alpha=k/\\kappa$: $1=A_R(\\cosh\\kappa\\ell+\\frac i2\\frac{1-\\alpha^2}{\\alpha}\\sinh\\kappa\\ell)$, $B_L=A_R\\frac i2\\frac{1+\\alpha^2}\\alpha\\sinh\\kappa\\ell$; squaring gives $|A_R|^2+|B_L|^2=1$ and $T=|A_R|^2=\\left[1+\\frac{V^2}{4E(V-E)}\\sinh^2\\kappa\\ell\\right]^{-1}$. Classically $T=0$.",
+        "reveal": "$q=i\\kappa$, $\\alpha=k/\\kappa$: $1=A_R(\\cosh\\kappa\\ell+\\frac i2\\frac{1-\\alpha^2}{\\alpha}\\sinh\\kappa\\ell)$, $B_L=-A_R\\frac i2\\frac{1+\\alpha^2}\\alpha\\sinh\\kappa\\ell$; squaring gives $|A_R|^2+|B_L|^2=1$ and $T=|A_R|^2=\\left[1+\\frac{V^2}{4E(V-E)}\\sinh^2\\kappa\\ell\\right]^{-1}$. Classically $T=0$.",
         "hints": [
          "Below a barrier the inside wave number becomes imaginary. What do $e^{\\pm iqx}$ turn into?",
          "Set $q=i\\kappa$: cos and sin become cosh and sinh. Use $\\alpha=k/\\kappa$.",
@@ -1195,7 +1195,7 @@
        },
        {
         "prompt": "Product.",
-        "reveal": "$\\Delta x\\Delta p=\\frac\\hbar2\\sqrt{\\frac{n^2\\pi^2}3-2}\\ge\\frac\\hbar2\\times1.13$ for $n=1$, growing with $n$: Heisenberg holds, not saturated.",
+        "reveal": "$\\Delta x\\Delta p=\\frac\\hbar2\\sqrt{\\frac{n^2\\pi^2}3-2}\\ge\\frac\\hbar2\\times1.14$ for $n=1$, growing with $n$: Heisenberg holds, not saturated.",
         "hints": [
          "Multiply $\\Delta x$ from sheet 3 Q3 with $\\Delta p$. Simplify the product.",
          "$\\Delta x\\Delta p=\\frac{n\\pi\\hbar}a\\cdot\\frac a{\\sqrt{12}}\\sqrt{1-\\frac6{n^2\\pi^2}}$; pull out $\\frac\\hbar2$.",
@@ -1384,7 +1384,7 @@
        },
        {
         "prompt": "(iv) Generator.",
-        "reveal": "$\\frac{d}{d\\varphi}a(\\varphi)|_0=-b$, $\\frac{d}{d\\varphi}b(\\varphi)|_0=a$; $J=a^\\dagger b-b^\\dagger a$ does it ($[a^\\dagger b,a]=-b$, $[-b^\\dagger a,b]=a$). $iJ$ is (up to $\\hbar$) the angular momentum $L_z$.",
+        "reveal": "$\\frac{d}{d\\varphi}a(\\varphi)|_0=-b$, $\\frac{d}{d\\varphi}b(\\varphi)|_0=a$; $J=a^\\dagger b-b^\\dagger a$ does it ($[a^\\dagger b,a]=-b$, $[-b^\\dagger a,b]=a$). The angular momentum is $L_z=-i\\hbar J$.",
         "hints": [
          "Expand $a(\\varphi)$, $b(\\varphi)$ to first order in $\\varphi$: which operator multiplies $\\varphi$?",
          "From $R(\\varphi)$: $\\frac{d}{d\\varphi}a(\\varphi)|_0=-b$, $\\frac{d}{d\\varphi}b(\\varphi)|_0=a$. Make an ansatz for $J$ that is bilinear: a combination of $a^\\dagger b$ and $b^\\dagger a$.",
@@ -2321,7 +2321,7 @@
          "Count with sheet 7 Q3: $\\frac{(N+1)(N+2)}2$. Which state cannot be raised further?",
          "$(a_1^\\dagger)^N|0\\rangle$ has weight $(N,0)$; the irrep with that highest weight has exactly that dimension."
         ],
-        "explain": "<p>Level $N$ holds all ways to distribute $N$ quanta in 3 directions, $\\frac{(N+1)(N+2)}{2}$ states (sheet 7 Q3). The $J$'s map this level to itself.\n    The state with all quanta in direction 1 cannot be raised further (there is nowhere \"higher\" to move a quantum): it is the highest weight,\n    $(N,0)$. Its irrep has exactly that dimension, so the whole level is one su(3) irrep: su(3) explains the full degeneracy.</p>"
+        "explain": "<p>Level $N$ holds all ways to distribute $N$ quanta in 3 directions, $\\frac{(N+1)(N+2)}{2}$ states (sheet 7 Q4). The $J$'s map this level to itself.\n    The state with all quanta in direction 1 cannot be raised further (there is nowhere \"higher\" to move a quantum): it is the highest weight,\n    $(N,0)$. Its irrep has exactly that dimension, so the whole level is one su(3) irrep: su(3) explains the full degeneracy.</p>"
        }
       ],
       "keyPoints": [
@@ -2330,7 +2330,7 @@
        "highest weight with integer $\\lambda(h_\\alpha)$",
        "level $N$ = irrep with highest weight $(N,0)$"
       ],
-      "primer": "<h4>The question in plain words</h4><p>The 3D oscillator level $N$ has $\\frac{(N+1)(N+2)}2$ states: 1, 3, 6, 10, ... Rotations alone cannot explain this: an irreducible rotation multiplet $D_l$ has only $2l+1$ states, and one level contains several of them ($l=N,N-2,\\dots$). Whenever states share an energy \"by accident\", look for a bigger symmetry. Here it is su(3).</p><h4>The picture</h4><p>Picture the $N$ energy quanta as $N$ identical balls in three boxes labelled $x,y,z$. The energy only counts the balls, not which box they are in. The operator $a_i^\\dagger a_j$ takes a ball from box $j$ and puts it into box $i$: it changes the state but not the energy. All these \"ball movers\" commute with $H$, and together they form a symmetry algebra bigger than rotations.</p><h4>The pieces you need</h4><ul><li>The 9 operators $J_{ij}=a_i^\\dagger a_j$ obey the same brackets as the $3\\times3$ matrix units $E_{ij}$: u(3). The trace part $\\sum_iJ_{ii}=N$ just counts; the rest is su(3).</li><li>Strategy from §7.4 for so(3): find a vector killed by the raising operator ($M_+\\psi_j=0$, (7.37)), then get everything by lowering; finite dimension forces $j$ to be half-integer (7.43).</li><li>New for su(3): two commuting \"$M_3$\"s ($h_1,h_2$), so weights are pairs $(m,n)$, and three raising operators $e_1,e_2,e_3$. A highest weight vector is killed by all three.</li><li>Each raising operator, its lowering partner and their commutator form a copy of su(2). Inside each copy the §7.4 argument applies: that is why the weights must be integers.</li></ul><h4>Tiny example</h4><p>Level $N=1$: the three states $a_1^\\dagger|0\\rangle,a_2^\\dagger|0\\rangle,a_3^\\dagger|0\\rangle$. The ball movers shuffle them like the components of a vector in $\\mathbb C^3$: the fundamental representation of su(3). Highest weight: $a_1^\\dagger|0\\rangle$, weight $(1,0)$. For level $N$: $(a_1^\\dagger)^N|0\\rangle$, weight $(N,0)$, dimension $\\frac{(N+1)(N+2)}2$.</p><h4>What this sheet question needs</h4><p>(i) $[H,a_i^\\dagger a_j]=0$ and matching brackets with $E_{ij}$. (ii) Compute $[h_i,\\cdot]$ on the $e$’s and $f$’s: the eigenvalues are the roots. (iii) Repeat the §7.4 argument with three raising operators. (iv) Identify the oscillator level $N$ as the representation with highest weight $(N,0)$. Warm-ups: sheet 7 Q3 (counting the states) and sheet 8 Q3 (the same idea with su(2) in 2D).</p><h4>Read in the script</h4><p>§7.4 \"Irreduzible Darstellungen von so(3)\", pp. 71–73, eqs. (7.32)–(7.51): the highest-weight method you generalise here. §6.1.2, pp. 61–63, for $a,a^\\dagger$. su(3) itself is not in the script: this exercise goes beyond the lecture, so it is fine to need this primer.</p>"
+      "primer": "<h4>The question in plain words</h4><p>The 3D oscillator level $N$ has $\\frac{(N+1)(N+2)}2$ states: 1, 3, 6, 10, ... Rotations alone cannot explain this: an irreducible rotation multiplet $D_l$ has only $2l+1$ states, and one level contains several of them ($l=N,N-2,\\dots$). Whenever states share an energy \"by accident\", look for a bigger symmetry. Here it is su(3).</p><h4>The picture</h4><p>Picture the $N$ energy quanta as $N$ identical balls in three boxes labelled $x,y,z$. The energy only counts the balls, not which box they are in. The operator $a_i^\\dagger a_j$ takes a ball from box $j$ and puts it into box $i$: it changes the state but not the energy. All these \"ball movers\" commute with $H$, and together they form a symmetry algebra bigger than rotations.</p><h4>The pieces you need</h4><ul><li>The 9 operators $J_{ij}=a_i^\\dagger a_j$ obey the same brackets as the $3\\times3$ matrix units $E_{ij}$: u(3). The trace part $\\sum_iJ_{ii}=N$ just counts; the rest is su(3).</li><li>Strategy from §7.4 for so(3): find a vector killed by the raising operator ($M_+\\psi_j=0$, (7.37)), then get everything by lowering; finite dimension forces $j$ to be half-integer (7.43).</li><li>New for su(3): two commuting \"$M_3$\"s ($h_1,h_2$), so weights are pairs $(m,n)$, and three raising operators $e_1,e_2,e_3$. A highest weight vector is killed by all three.</li><li>Each raising operator, its lowering partner and their commutator form a copy of su(2). Inside each copy the §7.4 argument applies: that is why the weights must be integers.</li></ul><h4>Tiny example</h4><p>Level $N=1$: the three states $a_1^\\dagger|0\\rangle,a_2^\\dagger|0\\rangle,a_3^\\dagger|0\\rangle$. The ball movers shuffle them like the components of a vector in $\\mathbb C^3$: the fundamental representation of su(3). Highest weight: $a_1^\\dagger|0\\rangle$, weight $(1,0)$. For level $N$: $(a_1^\\dagger)^N|0\\rangle$, weight $(N,0)$, dimension $\\frac{(N+1)(N+2)}2$.</p><h4>What this sheet question needs</h4><p>(i) $[H,a_i^\\dagger a_j]=0$ and matching brackets with $E_{ij}$. (ii) Compute $[h_i,\\cdot]$ on the $e$’s and $f$’s: the eigenvalues are the roots. (iii) Repeat the §7.4 argument with three raising operators. (iv) Identify the oscillator level $N$ as the representation with highest weight $(N,0)$. Warm-ups: sheet 7 Q4 (counting the states) and sheet 8 Q3 (the same idea with su(2) in 2D).</p><h4>Read in the script</h4><p>§7.4 \"Irreduzible Darstellungen von so(3)\", pp. 71–73, eqs. (7.32)–(7.51): the highest-weight method you generalise here. §6.1.2, pp. 61–63, for $a,a^\\dagger$. su(3) itself is not in the script: this exercise goes beyond the lecture, so it is fine to need this primer.</p>"
      }
     }
    ]
@@ -2369,9 +2369,9 @@
         "hints": [
          "In Cartesian coordinates, what does $H$ split into?",
          "Three independent 1D oscillators: $E=\\hbar\\omega(n_x+n_y+n_z+\\frac32)$.",
-         "Count the triples with $n_x+n_y+n_z=N$ (sheet 7 Q3)."
+         "Count the triples with $n_x+n_y+n_z=N$ (sheet 7 Q4)."
         ],
-        "explain": "<p>In Cartesian coordinates the 3D oscillator is three independent 1D oscillators: $E=\\hbar\\omega(n_x+n_y+n_z+\\frac32)$, and the degeneracy is the\n    number of ways to split $N$ into three, $\\frac{(N+1)(N+2)}{2}$ (sheet 7 Q3). This is the answer the spherical calculation must reproduce.</p>"
+        "explain": "<p>In Cartesian coordinates the 3D oscillator is three independent 1D oscillators: $E=\\hbar\\omega(n_x+n_y+n_z+\\frac32)$, and the degeneracy is the\n    number of ways to split $N$ into three, $\\frac{(N+1)(N+2)}{2}$ (sheet 7 Q4). This is the answer the spherical calculation must reproduce.</p>"
        },
        {
         "prompt": "(ii) Asymptotics.",
@@ -2529,7 +2529,7 @@
       "steps": [
        {
         "prompt": "(i) Highest weight.",
-        "reveal": "$S_+\\pm$ and $D_+$ combinations: $S_+|\\psi\\rangle=D_+|\\psi\\rangle=0\\Leftrightarrow L_+|\\psi\\rangle=0$ and $J_+|\\psi\\rangle=0$. $L_+|\\psi\\rangle=0$ means $m=l$ in each $l$ component: $|\\psi\\rangle=\\sum_lc_l|n,l,l\\rangle$.",
+        "reveal": "Adding and subtracting $S_+$ and $D_+$: $S_+|\\psi\\rangle=D_+|\\psi\\rangle=0\\Leftrightarrow L_+|\\psi\\rangle=0$ and $J_+|\\psi\\rangle=0$. $L_+|\\psi\\rangle=0$ means $m=l$ in each $l$ component: $|\\psi\\rangle=\\sum_lc_l|n,l,l\\rangle$.",
         "hints": [
          "$S_+$ and $D_+$ are combinations of $L_+$ and $J_+$. What do you get by adding and subtracting the conditions?",
          "$S_+\\psi=D_+\\psi=0\\iff L_+\\psi=0$ and $J_+\\psi=0$ (for $a\\ne0$).",
@@ -2756,7 +2756,7 @@
        },
        {
         "prompt": "(ii) $x$, $p$.",
-        "reveal": "$[L_j,x_k]=i\\hbar\\varepsilon_{jkl}x_l$, $[L_j,p_k]=i\\hbar\\varepsilon_{jkl}p_l$: exactly the action of $M_j$ (up to the factor $i$ convention): vector operators.",
+        "reveal": "$[L_j,x_k]=i\\hbar\\varepsilon_{jkl}x_l$, $[L_j,p_k]=i\\hbar\\varepsilon_{jkl}p_l$: exactly how the unit vectors $\\hat e_k$ transform under $M_j$: vector operators.",
         "hints": [
          "Compute $[L_j,x_k]$ with $L_j=\\varepsilon_{jab}x_ap_b$. Which basic commutator is used?",
          "$[L_j,x_k]=\\varepsilon_{jab}x_a[p_b,x_k]=-i\\hbar\\varepsilon_{jak}x_a$. Rename indices.",
@@ -3073,7 +3073,7 @@
        },
        {
         "prompt": "(iv) Large $n$.",
-        "reveal": "$E^{(1)}_n/E^{(0)}_n\\sim\\frac{3\\lambda n}{\\hbar\\omega}$ grows: at large amplitudes $x^4$ dominates $x^2$, so it is no longer a small perturbation (and the series is only asymptotic: for $\\lambda<0$ the potential is unbounded).",
+        "reveal": "$E^{(1)}_n/E^{(0)}_n\\sim\\frac{3\\lambda n}{2\\hbar\\omega}$ grows: at large amplitudes $x^4$ dominates $x^2$, so it is no longer a small perturbation (and the series is only asymptotic: for $\\lambda<0$ the potential is unbounded).",
         "hints": [
          "Perturbation theory needs the correction small compared with what?",
          "Compare $E^{(1)}_n\\sim\\frac32\\lambda n^2$ with the level spacing $\\hbar\\omega$ or with $E^{(0)}_n\\sim\\hbar\\omega n$.",

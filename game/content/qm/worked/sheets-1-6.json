@@ -1,0 +1,544 @@
+{
+ "about": "Worked solutions of exercise sheets 1 to 6, step by step, for the cards in sheets.json",
+ "worked": {
+  "qm-sheet-s1q1": {
+   "idea": "Classical light only shakes the electron at the light's own frequency. A photon instead is a particle that hands over momentum, so it loses energy and its wavelength grows. The one trick: eliminate the electron, which nobody measures, by squaring the momentum and the energy equation.",
+   "exam": "Unlikely as an exam problem: none of the available papers asks for it. The relativistic energy $\\sqrt{p^2c^2+m^2c^4}$ used in step 2 is the starting point of FS26 Q4 (i).",
+   "steps": [
+    {
+     "plan": "Write Newton's equation in components, see that the electron does not move along the beam, then integrate twice from rest.",
+     "worked": "<p>Put the electron at the origin and let the light travel along the 3-axis: $\\vec k=k\\hat e_3$. The polarisation vector $\\vec\\varepsilon$ is perpendicular to $\\vec k$, so it has no 3-component. The phase of the wave at the electron is $kx_3-\\omega t$.</p><p><b>Along the beam:</b> $m\\ddot x_3=-eE_0\\varepsilon_3\\cos(\\dots)=0$. With $x_3(0)=\\dot x_3(0)=0$ this gives $x_3(t)=0$ for all times. So the phase is just $-\\omega t$, and $\\cos(-\\omega t)=\\cos\\omega t$.</p><p><b>Across the beam:</b> $$\\ddot{\\vec x}=-\\frac{eE_0}{m}\\,\\vec\\varepsilon\\cos\\omega t.$$ The right side is a known function of time. Integrate from $0$ to $t$ with $\\dot{\\vec x}(0)=0$: $$\\dot{\\vec x}(t)=-\\frac{eE_0}{m\\omega}\\,\\vec\\varepsilon\\sin\\omega t.$$ Integrate again with $\\vec x(0)=0$, using $\\int_0^t\\sin\\omega t'\\,dt'=\\frac1\\omega(1-\\cos\\omega t)$: $$\\vec x(t)=-\\frac{eE_0}{m\\omega^2}\\,\\vec\\varepsilon\\,(1-\\cos\\omega t).$$</p><p><b>Emitted light:</b> the dipole moment is $\\vec d=-e\\vec x$. A dipole radiates a field proportional to $\\ddot{\\vec d}$, and $\\ddot{\\vec d}\\propto\\cos\\omega t$. The emitted light therefore has the frequency $\\omega$ of the incoming light.</p>",
+     "why": "<p>A driven linear system answers with the frequency of the drive. The classical picture contains no mechanism that could change the colour, and this is what the experiment contradicts at short wavelengths.</p>",
+     "lost": "Dropping the initial conditions: integrating $\\cos\\omega t$ twice gives $-\\cos\\omega t/\\omega^2$, and only the constants make $\\vec x(0)=0$.",
+     "check": "Differentiate the result twice: $\\frac{d^2}{dt^2}(1-\\cos\\omega t)=\\omega^2\\cos\\omega t$ returns the equation of motion. At $t=0$ both $\\vec x$ and $\\dot{\\vec x}$ vanish."
+    },
+    {
+     "plan": "Write momentum and energy conservation, get the electron's $p^2$ from each, set the two expressions equal, and turn momenta into wavelengths.",
+     "worked": "<p>Names: $p_1=|\\vec p_1|$ and $p_2=|\\vec p_2|$ are the photon momenta before and after, $\\vec p$ is the electron's momentum afterwards, $p=|\\vec p|$. A photon has energy $cp_i$.</p><p><b>Momentum:</b> $\\vec p=\\vec p_1-\\vec p_2$. Square it, with $\\vec p_1\\cdot\\vec p_2=p_1p_2\\cos\\theta$: $$p^2=p_1^2+p_2^2-2p_1p_2\\cos\\theta.\\qquad(a)$$</p><p><b>Energy,</b> divided by $c$: $$p_1+mc=p_2+\\sqrt{m^2c^2+p^2}.$$ Isolate the root, $p_1-p_2+mc=\\sqrt{m^2c^2+p^2}$, and square: $$\\begin{aligned}(p_1-p_2)^2&+2mc(p_1-p_2)+m^2c^2\\\\&=m^2c^2+p^2.\\end{aligned}$$ Cancel $m^2c^2$ and expand the first square: $$p^2=p_1^2+p_2^2-2p_1p_2+2mc(p_1-p_2).\\qquad(b)$$</p><p><b>Set (a) equal to (b).</b> $p_1^2+p_2^2$ cancels: $$-2p_1p_2\\cos\\theta=-2p_1p_2+2mc(p_1-p_2),$$ $$p_1p_2(1-\\cos\\theta)=mc(p_1-p_2).$$ Divide by $mc\\,p_1p_2$ and use $\\frac{p_1-p_2}{p_1p_2}=\\frac1{p_2}-\\frac1{p_1}$: $$\\frac1{p_2}-\\frac1{p_1}=\\frac{1-\\cos\\theta}{mc}.$$ Multiply by $h$ and insert $\\lambda_i=h/p_i$: $$\\lambda_2=\\lambda_1+\\frac h{mc}(1-\\cos\\theta).$$</p>",
+     "why": "<p>The electron's momentum (size and direction) is unknown and not asked for. Squaring removes its direction, and comparing the two expressions for $p^2$ removes its size. Isolating the root before squaring is what keeps the algebra short.</p>",
+     "lost": "Squaring the energy equation while the root still has $p_2$ next to it, which leaves a root in the cross term.",
+     "check": "$\\theta=0$ (no deflection) gives no shift. For $\\theta\\neq0$, $\\lambda_2\\gt\\lambda_1$: the photon lost energy to the electron, as it must."
+    },
+    {
+     "plan": "Find the largest possible shift, compare it with the wavelength of the light, and translate into a frequency.",
+     "worked": "<p>The factor $1-\\cos\\theta$ lies between $0$ and $2$, so $$0\\le\\lambda_2-\\lambda_1\\le\\frac{2h}{mc}=2\\lambda_C.$$ The Compton wavelength of the electron is $$\\lambda_C=\\frac{h}{mc}=\\frac{6.63\\times10^{-34}}{9.11\\times10^{-31}\\cdot3.00\\times10^8}\\,\\mathrm m=2.42\\times10^{-12}\\,\\mathrm m.$$</p><p>The shift does not depend on $\\lambda_1$, so what matters is the ratio $\\Delta\\lambda/\\lambda_1\\le2\\lambda_C/\\lambda_1$.</p><p><b>Thomson limit:</b> $\\lambda_1\\gg\\lambda_C$. Then $\\Delta\\lambda/\\lambda_1\\to0$ and the colour is unchanged. With $\\lambda_1=hc/E_\\gamma$ this is the same as $E_\\gamma\\ll mc^2=511$ keV.</p><p><b>Examples:</b> green light, $\\lambda_1=5\\times10^{-7}$ m: ratio at most $10^{-5}$. X-rays with $\\lambda_1=7\\times10^{-11}$ m: ratio up to $0.07$, measurable.</p><p><b>In frequencies:</b> the effect becomes strong for $\\nu$ near $c/\\lambda_C=mc^2/h\\approx1.2\\times10^{20}$ Hz. It is observable for hard X-rays and $\\gamma$-rays, not for visible light ($6\\times10^{14}$ Hz).</p>",
+     "why": "<p>A new theory has to contain the old one as a limit. Here the small parameter is photon energy over rest energy, $h\\nu/mc^2$. If it is small the electron hardly recoils and the photon keeps its energy.</p>",
+     "lost": "Saying that the shift itself is small for long wavelengths. The shift is the same for all light; the relative shift is small.",
+     "check": "Units: $h/(mc)$ has $\\mathrm{J\\,s}/(\\mathrm{kg\\,m/s})=\\mathrm m$."
+    }
+   ]
+  },
+  "qm-sheet-s1q2": {
+   "idea": "Everything follows from the two Bohr formulas by division. With $\\alpha=e^2/\\hbar c\\approx1/137$ the two comparisons become $v_1/c=\\alpha$ and $\\lambda/r_1=4\\pi/\\alpha$.",
+   "exam": "Not a problem of its own in the available papers, but the numbers are used: HS25 Q2 (i) derives the Bohr radius of a hydrogenic atom from the Schrödinger equation, and FS26 Q4 starts from $p/mc\\approx0.007$, which is this $\\alpha$.",
+   "steps": [
+    {
+     "plan": "Write $\\lambda=h/(mv_n)$, divide by $r_n$, and recognise the Bohr condition in the denominator.",
+     "worked": "<p>In the $n$-th orbit the momentum is $p=mv_n$, so de Broglie gives $\\lambda=\\frac{h}{mv_n}$. Divide by $r_n$: $$\\frac\\lambda{r_n}=\\frac{h}{mv_nr_n}.$$ The denominator is the angular momentum, which Bohr sets to $n\\hbar$. With $h=2\\pi\\hbar$: $$\\frac\\lambda{r_n}=\\frac{2\\pi\\hbar}{n\\hbar}=\\frac{2\\pi}n.$$</p><p>Multiply by $n\\,r_n$: $n\\lambda=2\\pi r_n$. The right side is the circumference of the orbit, so exactly $n$ wavelengths fit around it.</p>",
+     "why": "<p>A wave on a closed loop must return to itself after one turn, otherwise it interferes destructively with itself. This single-valuedness condition also makes the eigenvalues of $L_z$ integer multiples of $\\hbar$ (HS25 Q1 (ii)).</p>",
+     "lost": "Mixing $h$ and $\\hbar$: the factor $2\\pi$ in the answer comes only from $h=2\\pi\\hbar$.",
+     "check": "$n=1$: one wavelength around the smallest orbit, $\\lambda=2\\pi r_1$."
+    },
+    {
+     "plan": "Solve the Bohr condition for $v_n$, insert $r_n$, and compare the largest value with $c$.",
+     "worked": "<p>From $mv_nr_n=n\\hbar$: $$v_n=\\frac{n\\hbar}{mr_n}.$$ Insert $r_n=\\frac{n^2\\hbar^2}{me^2}$: $$v_n=\\frac{n\\hbar}{m}\\cdot\\frac{me^2}{n^2\\hbar^2}=\\frac{e^2}{n\\hbar}.$$ This is largest for $n=1$.</p><p>Divide by $c$. In Gaussian units the fine-structure constant is $\\alpha=\\frac{e^2}{\\hbar c}\\approx\\frac1{137}$, a pure number. So $$\\frac{v_n}c=\\frac\\alpha n\\le\\frac1{137},\\qquad v_1\\approx2.19\\times10^6\\ \\mathrm{m/s}.$$ The speed is below one percent of $c$ in every orbit.</p>",
+     "why": "<p>Relativistic corrections are of relative size $(v/c)^2\\sim\\alpha^2\\approx5\\times10^{-5}$. That is why they can be treated by perturbation theory (fine structure, FS26 Q4).</p>",
+     "lost": "Putting $e=1.6\\times10^{-19}$ C into the formula. In Gaussian units $e^2$ stands for $e_{SI}^2/(4\\pi\\varepsilon_0)$.",
+     "check": "Larger orbits are slower: $v_n\\propto1/n$, as for planets, where the force also falls off as $1/r^2$."
+    },
+    {
+     "plan": "Get the orbit energy, take the largest jump because it gives the shortest wavelength, and form the ratio to $r_1$.",
+     "worked": "<p><b>Energy of an orbit,</b> kinetic plus potential, with $v_n=\\frac{e^2}{n\\hbar}$ and $r_n=\\frac{n^2\\hbar^2}{me^2}$: $$E_n=\\frac m2v_n^2-\\frac{e^2}{r_n}=\\frac{me^4}{2n^2\\hbar^2}-\\frac{me^4}{n^2\\hbar^2}=-\\frac{\\mathrm{Ry}}{n^2},$$ $$\\mathrm{Ry}=\\frac{me^4}{2\\hbar^2}=13.6\\ \\mathrm{eV}.$$</p><p><b>Photon</b> from $n$ to $m'\\lt n$ (the prime separates it from the mass): $\\frac{hc}{\\lambda}=E_n-E_{m'}=\\mathrm{Ry}\\left(\\frac1{m'^2}-\\frac1{n^2}\\right)$. The bracket is at most $1$, reached for $n=\\infty$, $m'=1$. So every emitted wavelength satisfies $$\\lambda\\ge\\lambda_{\\infty1}=\\frac{hc}{\\mathrm{Ry}}=\\frac{1240\\ \\mathrm{eV\\,nm}}{13.6\\ \\mathrm{eV}}\\approx91\\ \\mathrm{nm}.$$</p><p><b>Ratio</b> to the Bohr radius $a_0=r_1=\\frac{\\hbar^2}{me^2}=0.053$ nm: $$\\frac{\\lambda_{\\infty1}}{a_0}=2\\pi\\hbar c\\,\\frac{2\\hbar^2}{me^4}\\cdot\\frac{me^2}{\\hbar^2}=\\frac{4\\pi\\hbar c}{e^2}=\\frac{4\\pi}\\alpha\\approx1700.$$</p>",
+     "why": "<p>The field of the light is nearly constant across the atom, because its phase changes by only $2\\pi a_0/\\lambda\\sim10^{-3}$. One may then replace the field by its value at the nucleus: the dipole approximation used for transitions.</p>",
+     "lost": "Checking only one line without saying that $\\infty\\to1$ is the shortest one. That remark makes the statement true for all lines.",
+     "check": "The ratio contains only $\\alpha$: no masses or units are left, as it should be for a comparison of two lengths."
+    }
+   ]
+  },
+  "qm-sheet-s1q3": {
+   "idea": "Insert the boosted function into both sides of the equation and compare. The phase is built so that the extra terms produced by the moving argument $x-ut$ cancel.",
+   "exam": "Not asked as such in the available papers. The move (insert a given function, use the product and chain rule, compare term by term) is that of HS25 Q2 (i), FS26 Q3 (iii) and FS22 Q1 (ii). HS23 Q1 (c)(iii) treats $\\hat X-t\\hat P/m$, the generator of these boosts.",
+   "steps": [
+    {
+     "plan": "Name the phase factor, apply the product rule in $t$, and use the chain rule for the argument $x-ut$.",
+     "worked": "<p>Write $\\Psi_u=\\Psi(y,t)\\,F$ with $y=x-ut$ and $F=\\exp\\left[\\frac{im}\\hbar ux-\\frac{im}{2\\hbar}u^2t\\right]$. Here $u$ is a fixed number. $\\partial_y\\Psi$ and $\\partial_t\\Psi$ mean the derivatives of $\\Psi$ with respect to its first and its second argument, evaluated at $(y,t)$. Since $\\partial y/\\partial x=1$, $\\partial_y\\Psi$ is what the card calls $\\partial_x\\Psi$.</p><p>The time $t$ appears in three places:</p><p>1. in $y=x-ut$, with $\\frac{\\partial y}{\\partial t}=-u$: contributes $-u\\,\\partial_y\\Psi\\,F$;</p><p>2. in the second argument: contributes $\\partial_t\\Psi\\,F$;</p><p>3. in the phase, $\\partial_tF=-\\frac{im}{2\\hbar}u^2F$: contributes $-\\frac{im}{2\\hbar}u^2\\Psi F$.</p><p>Multiply the sum by $i\\hbar$, with $i\\hbar\\cdot\\left(-\\frac{im}{2\\hbar}u^2\\right)=\\frac m2u^2$: $$i\\hbar\\partial_t\\Psi_u=\\left[i\\hbar\\partial_t\\Psi-i\\hbar u\\,\\partial_y\\Psi+\\frac m2u^2\\Psi\\right]F.$$ $\\Psi$ solves the free equation at every point, also at $(y,t)$, so $i\\hbar\\partial_t\\Psi=-\\frac{\\hbar^2}{2m}\\partial_y^2\\Psi$: $$\\begin{aligned}i\\hbar\\partial_t\\Psi_u=\\Big[&-\\frac{\\hbar^2}{2m}\\partial_y^2\\Psi-i\\hbar u\\,\\partial_y\\Psi\\\\&+\\frac m2u^2\\Psi\\Big]F.\\end{aligned}$$</p>",
+     "why": "<p>Replacing the time derivative by space derivatives turns the claim into a comparison of space derivatives only. That is the one place where the assumption \"$\\Psi$ is a solution\" enters.</p>",
+     "lost": "Forgetting the inner derivative $-u$ of $x-ut$. Without it the term $-i\\hbar u\\,\\partial_y\\Psi$ is missing and the two sides never match.",
+     "check": "All three terms have the units energy times $\\Psi$: $\\hbar u\\,\\partial_y$ is momentum times velocity."
+    },
+    {
+     "plan": "Apply $\\partial_x$ twice with the product rule, multiply by $-\\hbar^2/2m$, and compare with the time side.",
+     "worked": "<p>Now $x$ appears in $y$ (inner derivative $1$) and in the phase, $\\partial_xF=\\frac{imu}\\hbar F$.</p><p><b>First derivative:</b> $$\\partial_x\\Psi_u=\\left[\\partial_y\\Psi+\\frac{imu}\\hbar\\Psi\\right]F.$$</p><p><b>Second derivative:</b> differentiate the bracket, then add $\\frac{imu}\\hbar$ times the bracket from the derivative of $F$: $$\\partial_x^2\\Psi_u=\\left[\\partial_y^2\\Psi+2\\frac{imu}\\hbar\\partial_y\\Psi-\\frac{m^2u^2}{\\hbar^2}\\Psi\\right]F.$$</p><p><b>Multiply by</b> $-\\frac{\\hbar^2}{2m}$, term by term: $-\\frac{\\hbar^2}{2m}\\cdot\\frac{2imu}\\hbar=-i\\hbar u$ and $-\\frac{\\hbar^2}{2m}\\cdot\\left(-\\frac{m^2u^2}{\\hbar^2}\\right)=\\frac m2u^2$. So $$\\begin{aligned}-\\frac{\\hbar^2}{2m}\\partial_x^2\\Psi_u=\\Big[&-\\frac{\\hbar^2}{2m}\\partial_y^2\\Psi-i\\hbar u\\,\\partial_y\\Psi\\\\&+\\frac m2u^2\\Psi\\Big]F.\\end{aligned}$$ This is the same expression as for $i\\hbar\\partial_t\\Psi_u$. Hence $\\Psi_u$ solves the free Schrödinger equation.</p>",
+     "why": "<p>The phase $e^{imux/\\hbar}$ adds the momentum $mu$ to every plane wave in $\\Psi$, and $e^{-imu^2t/2\\hbar}$ adjusts the energy. $|\\Psi_u(x,t)|^2=|\\Psi(x-ut,t)|^2$ because the phase has modulus one: the boosted observer sees the same packet, moving with the extra velocity $u$.</p>",
+     "lost": "Losing the factor $2$ of the cross term. It comes once from differentiating $\\Psi$ in the first derivative and once from differentiating $F$.",
+     "check": "Test with a plane wave $\\Psi=e^{ipx/\\hbar-ip^2t/2m\\hbar}$: the exponent becomes that of a plane wave with momentum $p+mu$ and energy $\\frac{(p+mu)^2}{2m}$."
+    }
+   ]
+  },
+  "qm-sheet-s2q1": {
+   "idea": "Move every time derivative onto $\\Psi$, replace it with the Schrödinger equation, and integrate by parts. The kinetic energy cancels in the second derivative and only the force survives.",
+   "exam": "HS21 Q1 (Ehrenfest with commutators), FS19 Q2 (i) ($\\frac{d}{dt}\\langle x\\rangle=\\frac1m\\langle p\\rangle$ from the Schrödinger equation), FS22 Q3 (v). The continuity equation inside step 1 is FS22 Q1 (i).",
+   "steps": [
+    {
+     "plan": "Differentiate under the integral, insert the Schrödinger equation, write the result as a total derivative, integrate by parts once.",
+     "worked": "<p>$\\Psi=\\Psi(x,t)$; a prime means $\\partial_x$; all integrals run over $x$ from $-\\infty$ to $\\infty$. In $\\langle x\\rangle=\\int x\\,\\Psi^*\\Psi\\,dx$ the variable $x$ is only an integration variable, so $\\frac d{dt}$ acts on $\\Psi^*\\Psi$ alone.</p><p><b>Schrödinger equation and its conjugate</b> ($V$ real): $$\\partial_t\\Psi=\\frac{i\\hbar}{2m}\\Psi''-\\frac i\\hbar V\\Psi,$$ $$\\partial_t\\Psi^*=-\\frac{i\\hbar}{2m}\\Psi^{*\\prime\\prime}+\\frac i\\hbar V\\Psi^*.$$ In $\\partial_t(\\Psi^*\\Psi)=\\Psi^*\\partial_t\\Psi+\\Psi\\,\\partial_t\\Psi^*$ the two $V$ terms cancel: $$\\partial_t|\\Psi|^2=\\frac{i\\hbar}{2m}(\\Psi^*\\Psi''-\\Psi\\Psi^{*\\prime\\prime}).$$ The bracket is a derivative, because in $\\partial_x(\\Psi^*\\Psi'-\\Psi\\Psi^{*\\prime})$ the products $\\Psi^{*\\prime}\\Psi'$ cancel. Therefore $$\\frac d{dt}\\langle x\\rangle=\\frac{i\\hbar}{2m}\\int x\\,\\partial_x(\\Psi^*\\Psi'-\\Psi\\Psi^{*\\prime})\\,dx.$$</p><p><b>Integrate by parts.</b> The boundary term vanishes since $\\Psi\\to0$ fast enough, and $\\partial_xx=1$: $$\\frac d{dt}\\langle x\\rangle=-\\frac{i\\hbar}{2m}\\int(\\Psi^*\\Psi'-\\Psi\\Psi^{*\\prime})\\,dx.$$ By parts once more, $\\int\\Psi\\Psi^{*\\prime}dx=-\\int\\Psi^*\\Psi'dx$, so the two terms are equal: $$\\frac d{dt}\\langle x\\rangle=-\\frac{i\\hbar}m\\int\\Psi^*\\Psi'dx=\\frac1m\\langle p\\rangle,$$ because $p=-i\\hbar\\partial_x$.</p>",
+     "why": "<p>This is $v=p/m$ for averages. The combination $\\Psi^*\\Psi'-\\Psi\\Psi^{*\\prime}$ is the probability current up to a constant. The short exam version: $\\frac d{dt}\\langle x\\rangle=\\frac i\\hbar\\langle[H,x]\\rangle$ with $[H,x]=-\\frac{i\\hbar}mp$.</p>",
+     "lost": "The sign of $\\partial_t\\Psi^*$. Conjugation turns $i$ into $-i$; with a wrong sign the $V$ terms add instead of cancelling.",
+     "check": "$\\frac{d}{dt}\\langle x\\rangle$ must be real: $\\Psi^*\\Psi'-\\Psi\\Psi^{*\\prime}$ is a number minus its conjugate, so purely imaginary, and the factor $i$ makes it real."
+    },
+    {
+     "plan": "Differentiate $\\langle p\\rangle$ in time, move one $x$-derivative by parts, insert $H$, and treat kinetic and potential part separately.",
+     "worked": "<p>Start from $\\frac{d^2}{dt^2}\\langle x\\rangle=\\frac1m\\frac d{dt}\\langle p\\rangle$ with $\\langle p\\rangle=-i\\hbar\\int\\Psi^*\\Psi'dx$: $$\\frac d{dt}\\langle p\\rangle=-i\\hbar\\int\\left[(\\partial_t\\Psi^*)\\Psi'+\\Psi^*\\partial_x(\\partial_t\\Psi)\\right]dx.$$ Move $\\partial_x$ in the second term by parts: $$\\frac d{dt}\\langle p\\rangle=-i\\hbar\\int\\left[(\\partial_t\\Psi^*)\\Psi'-\\Psi^{*\\prime}\\,\\partial_t\\Psi\\right]dx.$$</p><p><b>Insert</b> $\\partial_t\\Psi=\\frac1{i\\hbar}H\\Psi$ and $\\partial_t\\Psi^*=-\\frac1{i\\hbar}(H\\Psi)^*$. The factors $-i\\hbar$ and $\\mp\\frac1{i\\hbar}$ multiply to $+1$ in both terms: $$\\frac d{dt}\\langle p\\rangle=\\int\\left[(H\\Psi)^*\\Psi'+\\Psi^{*\\prime}(H\\Psi)\\right]dx.$$</p><p><b>Kinetic part,</b> $H\\to-\\frac{\\hbar^2}{2m}\\partial_x^2$: $$-\\frac{\\hbar^2}{2m}\\int\\left[\\Psi^{*\\prime\\prime}\\Psi'+\\Psi^{*\\prime}\\Psi''\\right]dx=-\\frac{\\hbar^2}{2m}\\int\\partial_x(\\Psi^{*\\prime}\\Psi')\\,dx=0.$$</p><p><b>Potential part,</b> $H\\to V$: $$\\int V\\left[\\Psi^*\\Psi'+\\Psi^{*\\prime}\\Psi\\right]dx=\\int V\\,\\partial_x|\\Psi|^2dx=-\\int V'\\,|\\Psi|^2dx.$$ The last step is integration by parts. Together $$\\frac d{dt}\\langle p\\rangle=-\\langle V'\\rangle.$$</p>",
+     "why": "<p>A total derivative integrates to zero: a free particle exerts no force on itself. In operator language $[H,p]=[V,p]=i\\hbar V'$, and the kinetic term commutes with $p$.</p>",
+     "lost": "Differentiating $V$ with respect to time, or forgetting that $\\partial_x$ acts on all of $\\partial_t\\Psi$. The integration by parts avoids this.",
+     "check": "Set $V=$ const: the force is zero and $\\langle p\\rangle$ is conserved."
+    },
+    {
+     "plan": "Combine the two results and ask when the average force equals the force at the average position.",
+     "worked": "<p>Step 1 gives $m\\frac d{dt}\\langle x\\rangle=\\langle p\\rangle$. Differentiate once more and insert step 2: $$m\\frac{d^2}{dt^2}\\langle x\\rangle=\\frac d{dt}\\langle p\\rangle=-\\langle V'(x)\\rangle=-\\int V'(x)|\\Psi(x,t)|^2dx.$$</p><p><b>Is this Newton's law for the point $\\bar x=\\langle x\\rangle$?</b> Expand the force around $\\bar x$: $$\\begin{aligned}V'(x)=V'(\\bar x)&+V''(\\bar x)(x-\\bar x)\\\\&+\\tfrac12V'''(\\bar x)(x-\\bar x)^2+\\dots\\end{aligned}$$ Take the average. $\\langle x-\\bar x\\rangle=0$ and $\\langle(x-\\bar x)^2\\rangle=(\\Delta x)^2$, so $$\\langle V'(x)\\rangle=V'(\\bar x)+\\tfrac12V'''(\\bar x)(\\Delta x)^2+\\dots$$ The two agree exactly if $V'''=0$ everywhere, that is for $V=c_0+c_1x+c_2x^2$: free particle, constant force, harmonic oscillator. Otherwise they agree approximately as long as the packet is narrow.</p>",
+     "why": "<p>The theorem explains how classical mechanics comes out of quantum mechanics: if the force hardly changes over the width of the packet, its centre follows Newton's law. For the oscillator it is exact, which is why coherent states swing like a classical mass.</p>",
+     "lost": "Writing $-V'(\\langle x\\rangle)$ as the result. The average is taken after the derivative.",
+     "check": "Oscillator $V=\\frac12m\\omega^2x^2$: $\\langle V'\\rangle=m\\omega^2\\langle x\\rangle$, so $\\langle x\\rangle$ oscillates with $\\omega$ in every state."
+    }
+   ]
+  },
+  "qm-sheet-s2q2": {
+   "idea": "Compare $\\langle H\\rangle$ with its complex conjugate. Only the order of the two derivatives differs, and integration by parts shows that this order does not matter.",
+   "exam": "HS18 Q2 (i) (show that operators are hermitian), FS19 Q1 (iv) ($R$ hermitian), HS23 Q2 (c) ($\\hat P$ hermitian). The task there is always: move the operator to the other side of the scalar product.",
+   "steps": [
+    {
+     "plan": "Write $\\langle H\\rangle$ as an integral, conjugate every factor, and see which term can differ.",
+     "worked": "<p>With $H=-\\frac{\\hbar^2}{2m}\\partial_x^2+V(x)$ and a prime for $\\partial_x$: $$\\langle H\\rangle=-\\frac{\\hbar^2}{2m}\\int\\Psi^*\\Psi''dx+\\int\\Psi^*V\\Psi\\,dx.$$</p><p>Complex conjugation of a product conjugates each factor: $(\\Psi^*)^*=\\Psi$ and $(\\Psi'')^*=\\Psi^{*\\prime\\prime}$, since $x$ is real. $\\hbar$, $m$ and $V(x)$ are real. So $$\\langle H\\rangle^*=-\\frac{\\hbar^2}{2m}\\int\\Psi\\,\\Psi^{*\\prime\\prime}dx+\\int\\Psi V\\Psi^*dx.$$</p><p>The potential terms are the same integral $\\int V|\\Psi|^2dx$. They drop out of the difference: $$\\langle H\\rangle-\\langle H\\rangle^*=-\\frac{\\hbar^2}{2m}\\int(\\Psi^*\\Psi''-\\Psi^{*\\prime\\prime}\\Psi)\\,dx.$$</p>",
+     "why": "<p>A number is real exactly if it equals its conjugate. Forming the difference isolates the only part that needs an argument.</p>",
+     "lost": "Not saying that $V$ is real. This is a needed assumption: a complex $V$ would give a complex energy and probability would not be conserved.",
+     "check": "The integrand $\\Psi^*\\Psi''-\\Psi^{*\\prime\\prime}\\Psi$ is zero for real $\\Psi$, as expected."
+    },
+    {
+     "plan": "Integrate each term by parts once; both give the same integral.",
+     "worked": "<p>Integration by parts: $\\int f\\,g'dx=[fg]-\\int f'g\\,dx$.</p><p>First term, $f=\\Psi^*$, $g=\\Psi'$: $$\\int\\Psi^*\\Psi''dx=\\left[\\Psi^*\\Psi'\\right]_{-\\infty}^{\\infty}-\\int\\Psi^{*\\prime}\\Psi'dx.$$ Second term, $f=\\Psi$, $g=\\Psi^{*\\prime}$: $$\\int\\Psi\\,\\Psi^{*\\prime\\prime}dx=\\left[\\Psi\\Psi^{*\\prime}\\right]_{-\\infty}^{\\infty}-\\int\\Psi'\\Psi^{*\\prime}dx.$$ The state is normalisable, $\\Psi$ and $\\Psi'$ go to zero at $\\pm\\infty$, so both boundary terms vanish. The remaining integrals are identical: $$\\int(\\Psi^*\\Psi''-\\Psi^{*\\prime\\prime}\\Psi)dx=-\\int|\\Psi'|^2dx+\\int|\\Psi'|^2dx=0.$$ Hence $\\langle H\\rangle=\\langle H\\rangle^*$: the expectation value of the energy is real.</p>",
+     "why": "<p>You have shown $\\langle\\Psi|H\\Psi\\rangle=\\langle H\\Psi|\\Psi\\rangle$, which is hermiticity of $H$. In the same way $p=-i\\hbar\\partial_x$ is hermitian: one integration by parts gives a minus sign and the conjugated $i$ gives another. Real measured values need hermitian operators.</p>",
+     "lost": "Dropping the boundary terms without a word. Name the reason: $\\Psi$ vanishes at infinity (or at the walls of a box).",
+     "check": "By-product: $\\langle T\\rangle=\\frac{\\hbar^2}{2m}\\int|\\Psi'|^2dx$, real and not negative (used in sheet 4 Q3)."
+    }
+   ]
+  },
+  "qm-sheet-s2q3": {
+   "idea": "Each plane wave solves the free equation, and the equation is linear. In the current the interference terms cancel, so the two beams simply subtract.",
+   "exam": "FS22 Q1 (ii) is this question (general solution with $E=k^2/2m$ and its current), and (iii) applies it to a step.",
+   "steps": [
+    {
+     "plan": "Check one plane wave $e^{ikx/\\hbar}e^{-iE_kt/\\hbar}$ for any sign of $k$, then add two of them.",
+     "worked": "<p>Here $k$ is a momentum, since the exponent is $ikx/\\hbar$. Take $\\chi_k=e^{ikx/\\hbar}e^{-iE_kt/\\hbar}$ with $E_k=\\frac{k^2}{2m}$.</p><p><b>Left side:</b> $$i\\hbar\\,\\partial_t\\chi_k=i\\hbar\\left(-\\frac{iE_k}\\hbar\\right)\\chi_k=E_k\\chi_k.$$</p><p><b>Right side:</b> each $\\partial_x$ brings down $\\frac{ik}\\hbar$, two of them give $-\\frac{k^2}{\\hbar^2}$: $$-\\frac{\\hbar^2}{2m}\\partial_x^2\\chi_k=-\\frac{\\hbar^2}{2m}\\left(-\\frac{k^2}{\\hbar^2}\\right)\\chi_k=\\frac{k^2}{2m}\\chi_k.$$ The sides agree because $E_k=\\frac{k^2}{2m}$.</p><p>The calculation did not use the sign of $k$. So $\\chi_{-k}=e^{-ikx/\\hbar}e^{-iE_{-k}t/\\hbar}$ is a solution too, and $E_{-k}=E_k$ because $k$ enters squared. The equation is linear: both sides of it are additive and constants can be pulled out. Therefore $$A\\chi_k+B\\chi_{-k}=\\left(Ae^{ikx/\\hbar}+Be^{-ikx/\\hbar}\\right)e^{-iE_kt/\\hbar}$$ is a solution for all complex constants $A,B$.</p>",
+     "why": "<p>A second-order equation in $x$ has two independent solutions for each energy. $A$ and $B$ are free, so this is the most general free solution with energy $E_k$. Boundary or matching conditions fix $A$ and $B$ later.</p>",
+     "lost": "Using $E=\\frac{\\hbar^2k^2}{2m}$. That belongs to the convention $e^{ikx}$, where $k$ is a wave number.",
+     "check": "Units: $kx/\\hbar$ must be a pure number, so $k$ is a momentum."
+    },
+    {
+     "plan": "Insert $\\Psi$ and $\\Psi'$ into $j$, multiply out the two products, and subtract.",
+     "worked": "<p>The current is $j=\\frac\\hbar{2mi}(\\Psi^*\\Psi'-\\Psi\\Psi^{*\\prime})$. The time factor has modulus one and cancels in $\\Psi^*\\Psi'$, so leave it out. Abbreviate $E=e^{ikx/\\hbar}$, with $E^*=e^{-ikx/\\hbar}$ and $EE^*=1$: $$\\Psi=AE+BE^*,\\qquad\\Psi'=\\frac{ik}\\hbar(AE-BE^*).$$ The conjugates are $\\Psi^*=A^*E^*+B^*E$ and $\\Psi^{*\\prime}=-\\frac{ik}\\hbar(A^*E^*-B^*E)$.</p><p><b>First product:</b> $$\\Psi^*\\Psi'=\\frac{ik}\\hbar\\left[|A|^2-A^*B\\,E^{*2}+AB^*E^2-|B|^2\\right].$$</p><p><b>Second product:</b> $$\\Psi\\Psi^{*\\prime}=-\\frac{ik}\\hbar\\left[|A|^2-AB^*E^2+A^*B\\,E^{*2}-|B|^2\\right].$$</p><p><b>Subtract.</b> The mixed terms cancel and the pure terms double: $$\\Psi^*\\Psi'-\\Psi\\Psi^{*\\prime}=\\frac{2ik}\\hbar\\left(|A|^2-|B|^2\\right).$$ Multiply by $\\frac\\hbar{2mi}$: $$j=\\frac km\\left(|A|^2-|B|^2\\right).$$</p>",
+     "why": "<p>$\\frac km$ is the velocity, $|A|^2$ and $|B|^2$ are the densities of the right-moving and left-moving wave. The mixed terms do appear in the density $|\\Psi|^2$ as a standing-wave pattern, but not in $j$. This is why reflection and transmission probabilities can be read off as ratios of currents.</p>",
+     "lost": "The minus sign in $\\Psi'$ in front of $B$. If it is lost, $j$ comes out with $|A|^2+|B|^2$.",
+     "check": "$|A|=|B|$ is a standing wave and gives $j=0$. $B=0$ gives density times velocity."
+    }
+   ]
+  },
+  "qm-sheet-s2q4": {
+   "idea": "With two different momenta of the same sign the interference term no longer cancels. The current at a point is then a hermitian form in $(A,B)$, and its matrix has a negative eigenvalue.",
+   "exam": "FS22 Q1 (ii) for the current of a superposition. The $2\\times2$ eigenvalue argument is the one from degenerate perturbation theory (HS18 Q4, HS23 Q4 (f)). The backflow question itself has not appeared in the available papers.",
+   "steps": [
+    {
+     "plan": "Use $j=\\frac\\hbar m\\mathrm{Im}(\\Psi^*\\Psi')$, multiply out the four products, and take the imaginary part.",
+     "worked": "<p>$\\Psi\\Psi^{*\\prime}$ is the complex conjugate of $\\Psi^*\\Psi'$, and $z-z^*=2i\\,\\mathrm{Im}\\,z$. So $$j=\\frac\\hbar{2mi}(\\Psi^*\\Psi'-\\Psi\\Psi^{*\\prime})=\\frac\\hbar m\\,\\mathrm{Im}(\\Psi^*\\Psi').$$</p><p>With $\\Psi=Ae^{ik_1x/\\hbar}+Be^{ik_2x/\\hbar}$: $$\\Psi'=\\frac i\\hbar\\left(k_1Ae^{ik_1x/\\hbar}+k_2Be^{ik_2x/\\hbar}\\right).$$ Multiply by $\\Psi^*$ and set $\\delta=(k_1-k_2)x/\\hbar$: $$\\begin{aligned}\\Psi^*\\Psi'=\\frac i\\hbar\\big[&k_1|A|^2+k_2|B|^2\\\\&+k_1AB^*e^{i\\delta}+k_2A^*Be^{-i\\delta}\\big].\\end{aligned}$$</p><p>$\\mathrm{Im}(iw)=\\mathrm{Re}\\,w$, so the real part of the bracket is needed. $A^*Be^{-i\\delta}$ is the conjugate of $AB^*e^{i\\delta}$, and conjugate numbers have the same real part. The two mixed terms therefore add with the weight $k_1+k_2$: $$\\begin{aligned}j(x)=\\frac1m\\big[&k_1|A|^2+k_2|B|^2\\\\&+(k_1+k_2)\\,\\mathrm{Re}(AB^*e^{i\\delta})\\big].\\end{aligned}$$</p>",
+     "why": "<p>Set $k_2=-k_1$ and the mixed term disappears: that is question 3. In general waves with different $|k|$ interfere in the current, and $j$ then depends on $x$. This is allowed because the superposition is not a stationary state.</p>",
+     "lost": "Copying the result of question 3 as $\\frac1m(k_1|A|^2+k_2|B|^2)$. The cross terms cancel only for $k_2=-k_1$.",
+     "check": "$k_1=k_2=k$ must give one plane wave with amplitude $A+B$: the formula gives $\\frac km|A+B|^2$."
+    },
+    {
+     "plan": "Set $x=0$ and write the quadratic expression as row vector times matrix times column vector.",
+     "worked": "<p>At $x=0$ the phase $\\delta$ is zero. Use $\\mathrm{Re}(AB^*)=\\frac12(AB^*+A^*B)$: $$\\begin{aligned}j(0)=\\frac1{2m}\\big[&2k_1A^*A+2k_2B^*B\\\\&+(k_1+k_2)(A^*B+B^*A)\\big].\\end{aligned}$$</p><p>A matrix $M$ with entries $M_{ab}$ gives $$\\begin{aligned}(A^*\\ B^*)M\\binom AB=&\\;M_{11}A^*A+M_{12}A^*B\\\\&+M_{21}B^*A+M_{22}B^*B.\\end{aligned}$$ Compare the four coefficients: $$j(0)=(A^*\\ B^*)\\,M\\binom AB,$$ $$M=\\frac1{2m}\\begin{pmatrix}2k_1&k_1+k_2\\\\k_1+k_2&2k_2\\end{pmatrix}.$$ $M$ is real and symmetric, hence hermitian. It has real eigenvalues $\\lambda_\\pm$ and orthonormal eigenvectors $v_\\pm$. Write $\\binom AB=c_+v_++c_-v_-$, then $$j(0)=\\lambda_+|c_+|^2+\\lambda_-|c_-|^2.$$</p>",
+     "why": "<p>The last line is the point: in the eigenbasis the mixed terms are gone, and the sign question becomes a question about the sign of $\\lambda_-$. The same rewriting is used for every observable, $\\langle A\\rangle=\\sum_n\\lambda_n|c_n|^2$.</p>",
+     "lost": "Putting $k_1+k_2$ twice into $M$ without the factor $\\frac12$ from $\\mathrm{Re}$. Check by multiplying out.",
+     "check": "$A=1$, $B=0$ gives $j(0)=k_1/m$, the current of one wave."
+    },
+    {
+     "plan": "Determine the signs of the eigenvalues from determinant and trace, then give a concrete example.",
+     "worked": "<p>For a $2\\times2$ matrix the determinant is the product and the trace the sum of the eigenvalues. Leave out the positive factor $\\frac1{2m}$: $$\\begin{aligned}\\det&=4k_1k_2-(k_1+k_2)^2\\\\&=-(k_1-k_2)^2\\lt0,\\end{aligned}$$ $$\\mathrm{tr}=2(k_1+k_2)\\gt0.$$ A negative product means opposite signs. So $\\lambda_-\\lt0$, and the choice $\\binom AB=v_-$ gives $j(0)=\\lambda_-\\lt0$. <b>Yes, the current can flow to the left.</b></p><p>Explicitly, $\\lambda_\\pm=\\frac1{2m}\\left[k_1+k_2\\pm\\sqrt{2(k_1^2+k_2^2)}\\right]$.</p><p><b>Example by hand:</b> $A=1$, $B=-b$ with real $b$: $$\\begin{aligned}m\\,j(0)&=k_1+k_2b^2-(k_1+k_2)b\\\\&=(1-b)(k_1-k_2b).\\end{aligned}$$ This is negative exactly when $b$ lies between $1$ and $k_1/k_2$. The values $A=2$, $B=-1$ are the case $b=\\frac12$ times an overall factor $2$: $j(0)=\\frac{2k_1-k_2}m\\lt0$ for $k_2\\gt2k_1$.</p>",
+     "why": "<p>Every component has positive momentum, yet locally the probability can flow backwards: backflow. Averaged over $x$ the interference term vanishes and the mean current $\\frac1m(k_1|A|^2+k_2|B|^2)$ is positive. The current at a point is not \"the velocity\" of a component.</p>",
+     "lost": "Arguing that both waves move right, so $j\\gt0$. This forgets the interference term, which is the content of the question.",
+     "check": "For $k_1=k_2$ the determinant is $0$ and $\\lambda_-=0$: one single momentum cannot flow back."
+    }
+   ]
+  },
+  "qm-sheet-s3q1": {
+   "idea": "A Gaussian is the ground state of the harmonic oscillator. Running the Schrödinger equation backwards gives $V$ and $E$, and one integral, $\\int e^{-\\lambda x^2}dx$, gives everything else.",
+   "exam": "HS25 Q3 (iii) and FS19 Q2 (iii) (ground-state wave function), HS22 A.3 (find $\\alpha$ and $E$ of a given oscillator state), HS25 Q2 (i) and FS26 Q3 (iii) (insert a given function into $H$), HS18 Q2 (iii) ($\\Delta x\\Delta p$).",
+   "steps": [
+    {
+     "plan": "Square the function, use the Gaussian integral, solve for $|A|$.",
+     "worked": "<p>Normalised means $\\int|\\Psi|^2dx=1$. Squaring doubles the exponent: $|\\Psi|^2=|A|^2e^{-\\lambda x^2}$.</p><p><b>The integral</b> $G=\\int_{-\\infty}^\\infty e^{-\\lambda x^2}dx$: square it and use polar coordinates $r^2=x^2+y^2$: $$\\begin{aligned}G^2&=\\int\\!\\!\\int e^{-\\lambda(x^2+y^2)}dx\\,dy\\\\&=2\\pi\\int_0^\\infty e^{-\\lambda r^2}r\\,dr=\\frac{2\\pi}{2\\lambda}=\\frac\\pi\\lambda.\\end{aligned}$$ So $G=\\sqrt{\\pi/\\lambda}$.</p><p><b>Condition:</b> $|A|^2\\sqrt{\\pi/\\lambda}=1$, hence $$|A|^2=\\sqrt{\\frac\\lambda\\pi},\\qquad A=e^{i\\alpha}\\left(\\frac\\lambda\\pi\\right)^{1/4}$$ with an arbitrary real phase $\\alpha$. Choose $\\alpha=0$.</p>",
+     "why": "<p>The phase has no effect on any probability, so normalisation cannot fix it. The Gaussian integral belongs on your A4 sheet, together with $\\int x^2e^{-\\lambda x^2}dx=\\frac1{2\\lambda}\\sqrt{\\pi/\\lambda}$.</p>",
+     "lost": "Using the exponent $\\lambda/2$ of $\\Psi$ instead of $\\lambda$ of $|\\Psi|^2$ in the integral.",
+     "check": "$\\lambda$ has units $1/\\mathrm{length}^2$, so $|A|^2$ has units $1/\\mathrm{length}$, as a density in one dimension must."
+    },
+    {
+     "plan": "Differentiate twice, insert into the stationary equation, divide by $\\Psi$, and separate the $x^2$ part from the constant.",
+     "worked": "<p><b>Sketch:</b> a bell curve, symmetric about $x=0$, with height $(\\lambda/\\pi)^{1/4}$ and width of order $1/\\sqrt\\lambda$. Larger $\\lambda$ makes it narrower and higher.</p><p><b>Derivatives:</b> $$\\Psi'=-\\lambda x\\Psi,$$ $$\\Psi''=-\\lambda\\Psi-\\lambda x\\Psi'=(\\lambda^2x^2-\\lambda)\\Psi.$$</p><p><b>Stationary equation</b> $-\\frac{\\hbar^2}{2m}\\Psi''+V\\Psi=E\\Psi$. Insert $\\Psi''$ and divide by $\\Psi$, which is nowhere zero: $$-\\frac{\\hbar^2}{2m}(\\lambda^2x^2-\\lambda)+V(x)=E,$$ $$V(x)=\\frac{\\hbar^2\\lambda^2}{2m}x^2+\\left(E-\\frac{\\hbar^2\\lambda}{2m}\\right).$$ The condition $V(0)=0$ makes the bracket zero: $$V(x)=\\frac{\\hbar^2\\lambda^2}{2m}x^2,\\qquad E=\\frac{\\hbar^2\\lambda}{2m}.$$</p><p><b>Known potential:</b> compare with $\\frac12m\\omega^2x^2$: $\\hbar^2\\lambda^2=m^2\\omega^2$, so $\\lambda=\\frac{m\\omega}\\hbar$ and $E=\\frac12\\hbar\\omega$. This is the harmonic oscillator in its ground state.</p>",
+     "why": "<p>A wave function without nodes determines its potential up to a constant, $V-E=\\frac{\\hbar^2}{2m}\\frac{\\Psi''}\\Psi$. In exams the same calculation runs as \"show that $\\psi$ is an eigenfunction\": apply $H$, and demand that all $x$-dependent terms cancel.</p>",
+     "lost": "The product rule in $\\Psi''$: without the term $-\\lambda\\Psi$ there is no constant left and the energy is lost.",
+     "check": "A function without nodes is a ground state, and $\\frac12\\hbar\\omega$ is the ground-state energy."
+    },
+    {
+     "plan": "Use symmetry for the means, a derivative with respect to $\\lambda$ for $\\langle x^2\\rangle$, and $\\Psi'=-\\lambda x\\Psi$ for $\\langle p^2\\rangle$.",
+     "worked": "<p><b>Means:</b> $\\langle x\\rangle=\\int x|\\Psi|^2dx=0$, since the integrand is odd. $\\langle p\\rangle=-i\\hbar\\int\\Psi\\Psi'dx=i\\hbar\\lambda\\int x\\Psi^2dx=0$ for the same reason.</p><p><b>$\\langle x^2\\rangle$:</b> differentiate the Gaussian integral with respect to the parameter $\\lambda$: $$\\begin{aligned}\\int x^2e^{-\\lambda x^2}dx&=-\\frac d{d\\lambda}\\int e^{-\\lambda x^2}dx\\\\&=-\\frac d{d\\lambda}\\sqrt\\pi\\,\\lambda^{-1/2}=\\frac1{2\\lambda}\\sqrt{\\frac\\pi\\lambda}.\\end{aligned}$$ Multiply by $|A|^2=\\sqrt{\\lambda/\\pi}$: $\\langle x^2\\rangle=\\frac1{2\\lambda}$.</p><p><b>$\\langle p^2\\rangle$:</b> integrate by parts once (no boundary terms), then insert $\\Psi'=-\\lambda x\\Psi$: $$\\begin{aligned}\\langle p^2\\rangle&=-\\hbar^2\\int\\Psi\\Psi''dx=\\hbar^2\\int(\\Psi')^2dx\\\\&=\\hbar^2\\lambda^2\\langle x^2\\rangle=\\frac{\\hbar^2\\lambda}2.\\end{aligned}$$</p><p><b>Uncertainties:</b> $(\\Delta x)^2=\\langle x^2\\rangle-0$ and $(\\Delta p)^2=\\langle p^2\\rangle-0$: $$\\Delta x=\\frac1{\\sqrt{2\\lambda}},\\qquad\\Delta p=\\hbar\\sqrt{\\frac\\lambda2},$$ $$\\Delta x\\,\\Delta p=\\hbar\\sqrt{\\frac\\lambda{4\\lambda}}=\\frac\\hbar2.$$</p>",
+     "why": "<p>$\\lambda$ drops out of the product: you can trade $\\Delta x$ against $\\Delta p$ but not beat $\\hbar/2$. Gaussians reach the lower bound of Heisenberg's relation. For the excited states the product is $(n+\\frac12)\\hbar$ (HS18 Q2).</p>",
+     "lost": "Computing $\\langle p^2\\rangle$ as $\\langle p\\rangle^2=0$. These are different quantities.",
+     "check": "Energy: $\\frac{\\langle p^2\\rangle}{2m}+\\frac{\\hbar^2\\lambda^2}{2m}\\langle x^2\\rangle=\\frac{\\hbar^2\\lambda}{4m}+\\frac{\\hbar^2\\lambda}{4m}=\\frac{\\hbar^2\\lambda}{2m}=E$."
+    },
+    {
+     "plan": "Collect the dependence on $\\lambda$ of $\\Delta x$, $\\Delta p$ and $E$ and let $\\lambda\\to\\infty$.",
+     "worked": "<p>From the previous parts: $$\\Delta x=\\frac1{\\sqrt{2\\lambda}},\\quad\\Delta p=\\hbar\\sqrt{\\frac\\lambda2},\\quad E=\\frac{\\hbar^2\\lambda}{2m}.$$</p><p>Good control over the position means small $\\Delta x$, so choose $\\lambda$ <b>large</b>. The potential $V=\\frac{\\hbar^2\\lambda^2}{2m}x^2$ is then a steep trap.</p><p>$\\Delta x=0$ would need $\\lambda\\to\\infty$. Express the other two quantities through $\\Delta x$, using $\\lambda=\\frac1{2(\\Delta x)^2}$: $$\\Delta p=\\frac\\hbar{2\\Delta x}\\to\\infty,\\qquad E=\\frac{\\hbar^2}{4m(\\Delta x)^2}\\to\\infty.$$ The momentum spread and the energy both diverge. Every real trap has finite energy, so $\\Delta x$ stays positive.</p>",
+     "why": "<p>Localising costs kinetic energy of order $\\hbar^2/(m(\\Delta x)^2)$. This estimate explains the size of atoms, the zero-point energy, and why an electron cannot sit on the nucleus.</p>",
+     "lost": "Answering only with $\\lambda\\to\\infty$. The question asks for two quantities, $\\Delta p$ and $E$.",
+     "check": "Halving $\\Delta x$ multiplies $E$ by four, as for a box of half the width."
+    }
+   ]
+  },
+  "qm-sheet-s3q2": {
+   "idea": "Measuring the energy means expanding the state in the energy eigenfunctions. The probabilities are $|c_n|^2$, and the fact that they add up to one gives a famous series for free.",
+   "exam": "FS26 Q2 (iii) to (v) is the same problem with $x(a-x)$ instead of the constant, and ends with $\\sum\\frac1{(2l+1)^6}=\\frac{\\pi^6}{960}$. FS19 Q1 (iii) (2D box) and HS25 Q2 (v) use the same measurement rule.",
+   "steps": [
+    {
+     "plan": "Write $c_n$ as the overlap with $\\psi_n$, integrate the sine, square.",
+     "worked": "<p>Any state can be written $\\Psi=\\sum_nc_n\\psi_n$. The $\\psi_n$ are orthonormal, so multiplying by $\\psi_n^*$ and integrating picks out one coefficient, $c_n=\\int_0^a\\psi_n^*\\Psi\\,dx$. The probability of measuring $E_n$ is $p_n=|c_n|^2$.</p><p><b>Overlap:</b> $$c_n=\\int_0^a\\sqrt{\\frac2a}\\sin\\frac{n\\pi x}a\\,\\frac1{\\sqrt a}dx=\\frac{\\sqrt2}a\\int_0^a\\sin\\frac{n\\pi x}a\\,dx.$$ The antiderivative of the sine is $-\\frac a{n\\pi}\\cos\\frac{n\\pi x}a$: $$\\int_0^a\\sin\\frac{n\\pi x}a\\,dx=\\frac a{n\\pi}(1-\\cos n\\pi).$$ With $\\cos n\\pi=(-1)^n$: $$c_n=\\frac{\\sqrt2}{n\\pi}\\left[1-(-1)^n\\right].$$</p><p>The bracket is $0$ for even $n$ and $2$ for odd $n$. So $$p_n=\\begin{cases}\\dfrac8{n^2\\pi^2},&n\\text{ odd},\\\\[2mm]0,&n\\text{ even}.\\end{cases}$$</p>",
+     "why": "<p>The constant function is symmetric about the middle $a/2$. The eigenfunctions with even $n$ are antisymmetric, so their overlap vanishes before any calculation. FS26 Q2 asks for this argument with the reflection operator.</p>",
+     "lost": "Squaring $2\\sqrt2/(n\\pi)$ wrongly: $(2\\sqrt2)^2=8$, not $4$.",
+     "check": "$p_1=\\frac8{\\pi^2}\\approx0.81$, smaller than one and the largest of all."
+    },
+    {
+     "plan": "Use that the probabilities add up to one, then split $\\zeta(2)$ into even and odd terms.",
+     "worked": "<p><b>Odd sum.</b> The state is normalised ($\\int_0^a\\frac1adx=1$) and the $\\psi_n$ are complete, so some energy is found with certainty: $\\sum_np_n=1$. Only odd $n=2m-1$ with $m=1,2,\\dots$ contribute: $$\\sum_{m=1}^\\infty\\frac8{\\pi^2(2m-1)^2}=1,$$ $$\\sum_{m=1}^\\infty\\frac1{(2m-1)^2}=\\frac{\\pi^2}8.$$</p><p><b>All terms.</b> Every $n$ is either even, $n=2m$, or odd, $n=2m-1$: $$\\zeta(2)=\\sum_{n=1}^\\infty\\frac1{n^2}=\\sum_{m=1}^\\infty\\frac1{(2m)^2}+\\sum_{m=1}^\\infty\\frac1{(2m-1)^2}.$$ In the first sum pull out $\\frac14$; what is left is $\\zeta(2)$ again: $$\\zeta(2)=\\frac14\\zeta(2)+\\frac{\\pi^2}8.$$ Solve: $\\frac34\\zeta(2)=\\frac{\\pi^2}8$, so $$\\zeta(2)=\\frac43\\cdot\\frac{\\pi^2}8=\\frac{\\pi^2}6.$$</p>",
+     "why": "<p>$\\sum|c_n|^2=\\langle\\Psi|\\Psi\\rangle$ is completeness of the eigenfunctions (Parseval). Each choice of a state in the box gives another sum rule. If an exam says \"use the previous result to show $\\sum\\dots$\", this is the step it wants.</p>",
+     "lost": "Summing $\\frac8{n^2\\pi^2}$ over all $n$ instead of only odd $n$.",
+     "check": "First terms: $1+\\frac19+\\frac1{25}+\\frac1{49}\\approx1.17$, below $\\frac{\\pi^2}8\\approx1.234$ and approaching it."
+    }
+   ]
+  },
+  "qm-sheet-s3q3": {
+   "idea": "Write $\\sin^2$ as a constant plus a cosine. The constant gives the classical uniform distribution, the cosine gives a quantum correction that dies out like $1/n^2$.",
+   "exam": "The integral $\\int_0^ax^2\\sin^2\\frac{n\\pi x}a\\,dx$ is the matrix element needed in HS18 Q4 (iii) (perturbation $x^2$ in a 2D box). Box eigenfunctions: FS26 Q2, FS19 Q1.",
+   "steps": [
+    {
+     "plan": "Use the double-angle formula, integrate the constant part directly and the cosine part by parts.",
+     "worked": "<p>With $\\sin^2u=\\frac12(1-\\cos2u)$: $$|\\psi_n|^2=\\frac2a\\sin^2\\frac{n\\pi x}a=\\frac1a\\left(1-\\cos qx\\right),\\quad q=\\frac{2\\pi n}a.$$ The abbreviation $q$ has the useful property $qa=2\\pi n$, so $\\sin qa=0$ and $\\cos qa=1$.</p><p><b>Mean:</b> $$\\langle x\\rangle=\\frac1a\\int_0^ax\\,dx-\\frac1a\\int_0^ax\\cos qx\\,dx.$$ The first integral gives $\\frac1a\\cdot\\frac{a^2}2=\\frac a2$. The second, by parts: $$\\begin{aligned}\\int_0^ax\\cos qx\\,dx&=\\left[\\frac{x\\sin qx}q\\right]_0^a-\\frac1q\\int_0^a\\sin qx\\,dx\\\\&=0+\\frac1{q^2}\\left[\\cos qx\\right]_0^a=0.\\end{aligned}$$ So $\\langle x\\rangle=\\frac a2$ for every $n$.</p>",
+     "why": "<p>The density $|\\psi_n|^2$ is symmetric about the middle of the box, so the mean has to be the middle. You may use this argument instead of the integral if you state the symmetry.</p>",
+     "lost": "Forgetting to turn $\\sin^2$ into $1-\\cos$ first, which makes every later integral longer.",
+     "check": "$\\int_0^a|\\psi_n|^2dx=\\frac1a(a-0)=1$: the rewritten density is still normalised."
+    },
+    {
+     "plan": "Compute $\\langle x^2\\rangle$ with two integrations by parts, then subtract $\\langle x\\rangle^2$.",
+     "worked": "<p>With the same $q=\\frac{2\\pi n}a$: $$\\langle x^2\\rangle=\\frac1a\\int_0^ax^2dx-\\frac1a\\int_0^ax^2\\cos qx\\,dx=\\frac{a^2}3-\\frac1aJ.$$</p><p><b>First integration by parts:</b> $$J=\\left[\\frac{x^2\\sin qx}q\\right]_0^a-\\frac2q\\int_0^ax\\sin qx\\,dx.$$ The boundary term is zero because $\\sin qa=0$.</p><p><b>Second:</b> $$\\begin{aligned}\\int_0^ax\\sin qx\\,dx&=\\left[-\\frac{x\\cos qx}q\\right]_0^a+\\frac1q\\int_0^a\\cos qx\\,dx\\\\&=-\\frac aq+0.\\end{aligned}$$ So $J=\\frac{2a}{q^2}=2a\\cdot\\frac{a^2}{4\\pi^2n^2}=\\frac{a^3}{2\\pi^2n^2}$ and $$\\langle x^2\\rangle=\\frac{a^2}3-\\frac{a^2}{2\\pi^2n^2}.$$</p><p><b>Variance:</b> $$\\begin{aligned}(\\Delta x)^2&=\\langle x^2\\rangle-\\frac{a^2}4=\\frac{a^2}{12}-\\frac{a^2}{2\\pi^2n^2}\\\\&=\\frac{a^2}{12}\\left(1-\\frac6{n^2\\pi^2}\\right).\\end{aligned}$$</p>",
+     "why": "<p>$\\langle(x-\\langle x\\rangle)^2\\rangle=\\langle x^2\\rangle-2\\langle x\\rangle\\langle x\\rangle+\\langle x\\rangle^2=\\langle x^2\\rangle-\\langle x\\rangle^2$, which is why one integral is enough.</p>",
+     "lost": "The sign of the boundary term $-\\frac{a\\cos qa}q$, and $\\cos qa=+1$ (not $(-1)^n$, because $qa=2\\pi n$).",
+     "check": "$n=1$: $1-\\frac6{\\pi^2}\\approx0.39$, positive and smaller than the uniform value. The ground state is concentrated in the middle."
+    },
+    {
+     "plan": "Describe the classical probability density, compute its mean and variance, and compare with $n\\to\\infty$.",
+     "worked": "<p>Classically the particle moves with constant speed $v$ and reverses at the walls. The time it spends in an interval $dx$ per crossing is $dx/v$, the same everywhere. So the probability density is constant, $\\rho(x)=\\frac1a$ on $[0,a]$.</p><p><b>Classical moments:</b> $$\\langle x\\rangle=\\frac1a\\int_0^ax\\,dx=\\frac a2,\\qquad\\langle x^2\\rangle=\\frac1a\\int_0^ax^2dx=\\frac{a^2}3,$$ $$(\\Delta x)^2=\\frac{a^2}3-\\frac{a^2}4=\\frac{a^2}{12}.$$</p><p><b>Quantum for large $n$:</b> $\\langle x\\rangle=\\frac a2$ already agrees for every $n$. In the variance the correction $\\frac6{n^2\\pi^2}\\to0$, so $(\\Delta x)^2\\to\\frac{a^2}{12}$. Both moments reach the classical values.</p>",
+     "why": "<p>$|\\psi_n|^2=\\frac1a(1-\\cos\\frac{2\\pi nx}a)$ itself does not converge pointwise: it oscillates faster and faster. Any measurement with finite resolution averages over the oscillations and sees $\\frac1a$. That is the content of the correspondence principle.</p>",
+     "lost": "Claiming that $|\\psi_n|^2$ becomes constant. Only averages over small intervals do.",
+     "check": "Already for $n=10$ the correction is $\\frac6{100\\pi^2}\\approx0.6\\%$."
+    }
+   ]
+  },
+  "qm-sheet-s3q4": {
+   "idea": "In a sudden change the state stays and the Hamiltonian changes. Expand the old state in the new eigenfunctions; the new level $n=2$ has exactly the old energy.",
+   "exam": "HS25 Q2 (v) is the same idea (nuclear charge changed suddenly, probability of the new ground state), FS16 C.4 (oscillator switched off). The $\\sin\\cdot\\sin$ integral is the one of HS21 Q4 (v).",
+   "steps": [
+    {
+     "plan": "Write $c_n$ as the overlap over $[0,a]$, turn the product of sines into cosines, treat $n=2$ on its own.",
+     "worked": "<p>Right after the jump the wave function is still the old ground state: $\\Psi=\\sqrt{\\frac2a}\\sin\\frac{\\pi x}a$ on $[0,a]$ and $0$ on $[a,2a]$. The new eigenfunctions are those of a box of length $2a$: $\\psi_n=\\frac1{\\sqrt a}\\sin\\frac{n\\pi x}{2a}$.</p><p><b>Overlap</b> (the integrand is zero beyond $a$): $$c_n=\\frac{\\sqrt2}a\\int_0^a\\sin\\frac{\\pi x}a\\sin\\frac{n\\pi x}{2a}dx.$$ Use $\\sin\\alpha\\sin\\beta=\\frac12[\\cos(\\alpha-\\beta)-\\cos(\\alpha+\\beta)]$ and set $s_\\pm=1\\pm\\frac n2$: $$c_n=\\frac1{\\sqrt2\\,a}\\int_0^a\\left[\\cos\\frac{s_-\\pi x}a-\\cos\\frac{s_+\\pi x}a\\right]dx.$$</p><p><b>Case $n=2$:</b> $s_-=0$, the first cosine is $1$ and gives $a$. $s_+=2$ gives $\\frac a{2\\pi}\\sin2\\pi=0$. So $c_2=\\frac1{\\sqrt2}$.</p><p><b>Case $n\\neq2$:</b> $\\int_0^a\\cos\\frac{s\\pi x}adx=\\frac a{s\\pi}\\sin s\\pi$, hence $$c_n=\\frac1{\\sqrt2\\,\\pi}\\left[\\frac{\\sin\\pi s_-}{s_-}-\\frac{\\sin\\pi s_+}{s_+}\\right].$$</p><p><b>Even $n\\gt2$:</b> $s_\\pm$ are integers, both sines vanish, $c_n=0$.</p><p><b>Odd $n$:</b> $\\sin\\pi s_-=\\sin\\frac{n\\pi}2$ and $\\sin\\pi s_+=-\\sin\\frac{n\\pi}2$. With $\\frac1{s_-}+\\frac1{s_+}=\\frac2{1-n^2/4}=\\frac8{4-n^2}$: $$c_n=\\frac{4\\sqrt2}{\\pi(4-n^2)}\\sin\\frac{n\\pi}2.$$</p>",
+     "why": "<p>\"Sudden\" means fast compared with $\\hbar/\\Delta E$. The Schrödinger equation is first order in time, so $\\Psi$ is continuous in $t$ even if $H$ jumps.</p>",
+     "lost": "Integrating up to $2a$ with the sine continued. The old state is zero beyond $a$.",
+     "check": "$c_1=\\frac{4\\sqrt2}{3\\pi}\\approx0.60$, $c_3=\\frac{4\\sqrt2}{5\\pi}\\approx0.36$; squares $0.36$ and $0.13$."
+    },
+    {
+     "plan": "Attach the phase $e^{-iE_nt/\\hbar}$ to each term and look for the new level that equals the old energy.",
+     "worked": "<p>The $\\psi_n$ are eigenfunctions of the new Hamiltonian with $E_n=\\frac{n^2\\pi^2\\hbar^2}{2m(2a)^2}=\\frac{n^2\\pi^2\\hbar^2}{8ma^2}$. Each one only gains a phase: $$\\begin{aligned}\\Psi(x,t)=&\\frac1{\\sqrt2}\\psi_2(x)e^{-iE_2t/\\hbar}\\\\&+\\sum_{n\\ \\mathrm{odd}}c_n\\psi_n(x)e^{-iE_nt/\\hbar}.\\end{aligned}$$</p><p><b>Old energy:</b> $E_{old}=\\frac{\\pi^2\\hbar^2}{2ma^2}$. Solve $E_n=E_{old}$: $\\frac{n^2}8=\\frac12$, so $n=2$.</p><p><b>Probability</b> of finding the energy unchanged: $$P_2=|c_2|^2=\\frac12.$$</p><p>For odd $n$, $\\sin^2\\frac{n\\pi}2=1$ and $$P_n=\\frac{32}{\\pi^2(4-n^2)^2}.$$ The probabilities $P_n$ do not depend on time, because the phases have modulus one.</p>",
+     "why": "<p>$\\psi_2$ of the big box restricted to $[0,a]$ is the old ground state up to the factor $\\frac1{\\sqrt2}$. The particle has probability one to be in the left half, while $\\psi_2$ has only half of its weight there. That is where $\\frac12$ comes from.</p>",
+     "lost": "Keeping the old energies in the phases. After the jump only the new $E_n$ enter.",
+     "check": "The odd probabilities must add up to $\\frac12$: $0.360+0.130+0.007+\\dots\\approx0.5$."
+    },
+    {
+     "plan": "Argue classically with the force on the particle, then compute the mean energy in quantum mechanics.",
+     "worked": "<p><b>Classically:</b> between collisions the particle moves freely. If the wall jumps away at an instant when the particle does not touch it, no force acts and the kinetic energy stays the same. Only the time between collisions becomes longer.</p><p><b>Quantum, average:</b> inside the box $H=-\\frac{\\hbar^2}{2m}\\partial_x^2$ before and after. The state is the same function, so $$\\langle H\\rangle=\\frac{\\hbar^2}{2m}\\int_0^a|\\Psi'|^2dx=\\frac{\\hbar^2}{2m}\\cdot\\frac{\\pi^2}{a^2}=E_{old}.$$ The mean energy is unchanged, in agreement with the classical idea.</p><p>Cross-check with the probabilities, using $E_n=\\frac{n^2}4E_{old}$: $$\\frac{\\langle H\\rangle}{E_{old}}=\\frac12+\\sum_{n\\ \\mathrm{odd}}\\frac{32}{\\pi^2(4-n^2)^2}\\cdot\\frac{n^2}4=\\frac12+\\frac12=1.$$ (The sum was checked numerically.)</p><p><b>Quantum, single measurement:</b> it gives $E_{old}$ only with probability $\\frac12$. Lower ($n=1$) and higher ($n\\ge3$) values also occur.</p>",
+     "why": "<p>The old state is no eigenstate of the new $H$, so its energy is uncertain. Classical mechanics describes the average, not the individual result.</p>",
+     "lost": "Concluding that energy must be conserved because the mean is. $H$ depends on time here, so there is no conservation law to rely on.",
+     "check": "$E_1=\\frac14E_{old}$ is below and $E_3=\\frac94E_{old}$ above the old energy, so an average of $E_{old}$ is possible."
+    }
+   ]
+  },
+  "qm-sheet-s4q1": {
+   "idea": "A delta potential leaves $\\psi$ continuous and makes $\\psi'$ jump by an amount proportional to $\\psi(0)$. Two conditions, two unknowns $R$ and $T$.",
+   "exam": "HS23 Q2 (d),(e) derives the same jump and uses it in a box; the HS16 exam Q4 combines a delta well with a step; HS14 B.6 and FS16 B.3 scatter off a delta. Matching at a step: FS22 Q1 (iii).",
+   "steps": [
+    {
+     "plan": "Integrate the equation over a tiny interval around $0$ and let the interval shrink.",
+     "worked": "<p>Here $V$ is the strength of the delta (energy times length). Integrate $-\\frac{\\hbar^2}{2m}\\psi''+V\\delta(x)\\psi=E\\psi$ from $-\\epsilon$ to $\\epsilon$, term by term:</p><p>1. $\\int_{-\\epsilon}^\\epsilon\\psi''dx=\\psi'(\\epsilon)-\\psi'(-\\epsilon)$ (fundamental theorem);</p><p>2. $\\int_{-\\epsilon}^\\epsilon V\\delta(x)\\psi(x)dx=V\\psi(0)$ (definition of $\\delta$);</p><p>3. $\\left|E\\int_{-\\epsilon}^\\epsilon\\psi\\,dx\\right|\\le2\\epsilon\\,|E|\\max|\\psi|\\to0$, since $\\psi$ is bounded.</p><p>In the limit $\\epsilon\\to0$: $$-\\frac{\\hbar^2}{2m}\\left[\\psi'(0^+)-\\psi'(0^-)\\right]+V\\psi(0)=0,$$ $$\\frac{\\hbar^2}{2m}\\left[\\psi'(0^+)-\\psi'(0^-)\\right]=V\\psi(0).$$ $0^\\pm$ means the limit from the right and from the left.</p><p><b>$\\psi$ itself is continuous:</b> $\\psi'$ has only a finite jump, so $\\psi(\\epsilon)-\\psi(-\\epsilon)=\\int_{-\\epsilon}^\\epsilon\\psi'dx\\to0$.</p>",
+     "why": "<p>The rule: the more singular the potential, the less smooth $\\psi$. Finite step: $\\psi$ and $\\psi'$ continuous. Delta: $\\psi$ continuous, $\\psi'$ jumps. Infinite wall: $\\psi=0$.</p>",
+     "lost": "The sign. The kinetic term has a minus, so the jump comes out positive for a repulsive delta ($V\\gt0$) and $\\psi(0)\\gt0$.",
+     "check": "$V=0$: no jump, $\\psi'$ is continuous. For $V\\gt0$, $\\psi$ has a kink pointing towards the axis, as expected for repulsion."
+    },
+    {
+     "plan": "Evaluate $\\psi$ and $\\psi'$ on both sides at $0$, insert into the two conditions, eliminate $T$.",
+     "worked": "<p><b>Values at zero:</b> from the left $\\psi(0)=1+R$, from the right $\\psi(0)=T$. Derivatives: $\\psi'(0^-)=\\frac{ik}\\hbar(1-R)$, $\\psi'(0^+)=\\frac{ik}\\hbar T$.</p><p><b>Condition 1:</b> $1+R=T$.</p><p><b>Condition 2:</b> $$\\frac{\\hbar^2}{2m}\\cdot\\frac{ik}\\hbar\\left(T-1+R\\right)=VT.$$ Insert $T=1+R$, so $T-1+R=2R$: $$\\frac{i\\hbar k}mR=V(1+R).$$ Collect $R$: $$R\\left(\\frac{i\\hbar k}m-V\\right)=V,\\qquad R=\\frac{mV}{i\\hbar k-mV}.$$ Multiply numerator and denominator by $-i$: $$R=\\frac{-imV}{\\hbar k+imV}.$$ Then $$T=1+R=\\frac{\\hbar k+imV-imV}{\\hbar k+imV}=\\frac{\\hbar k}{\\hbar k+imV}.$$</p>",
+     "why": "<p>$R$ and $T$ are complex amplitudes, not probabilities. The incoming wave has amplitude $1$ because only ratios matter, and there is no wave $e^{-ikx/\\hbar}$ on the right because nothing comes from there.</p>",
+     "lost": "The sign of the reflected wave's derivative: $\\partial_xe^{-ikx/\\hbar}=-\\frac{ik}\\hbar e^{-ikx/\\hbar}$.",
+     "check": "$V\\to0$: $R=0$, $T=1$. $V\\to\\infty$: $R\\to-1$, $T\\to0$, a hard wall with $\\psi(0)=0$."
+    },
+    {
+     "plan": "Take squared moduli; both share one denominator.",
+     "worked": "<p>For real $u,w$: $|u+iw|^2=u^2+w^2$. So $|\\hbar k+imV|^2=\\hbar^2k^2+m^2V^2$ and $$|R|^2=\\frac{m^2V^2}{\\hbar^2k^2+m^2V^2},\\qquad|T|^2=\\frac{\\hbar^2k^2}{\\hbar^2k^2+m^2V^2}.$$ Add: $$|R|^2+|T|^2=\\frac{m^2V^2+\\hbar^2k^2}{\\hbar^2k^2+m^2V^2}=1.$$</p><p>With $E=\\frac{k^2}{2m}$, that is $k^2=2mE$: $$|T|^2=\\frac1{1+\\frac{mV^2}{2\\hbar^2E}}.$$ For large $E$ almost everything is transmitted, for $E\\to0$ everything is reflected. Only $V^2$ appears, so a delta well reflects as much as a delta wall.</p>",
+     "why": "<p>The condition is conservation of probability current: left $j=\\frac km(1-|R|^2)$, right $j=\\frac km|T|^2$. The factor $\\frac km$ is equal on both sides, so $|T|^2$ is the transmission probability. Behind a step the two momenta differ and a factor (momentum right)/(momentum left) is needed.</p>",
+     "lost": "Writing $(imV)^2=-m^2V^2$ in $|R|^2$. Use the modulus, not the square.",
+     "check": "$mV/(\\hbar k)$ is a pure number: $V$ has units energy times length."
+    }
+   ]
+  },
+  "qm-sheet-s4q2": {
+   "idea": "Match the even ground state and expand for small $ka$. The well turns into a delta function of strength $-2V_0a$, which has exactly one bound state.",
+   "exam": "FS24 Q2 (finite well, even and odd solutions, graphical argument), HS16 exam Q4 (a) (bound state of a delta well), HS16 exam Q5 (a) (a 1D well always binds).",
+   "steps": [
+    {
+     "plan": "Choose the even solution, write it inside and outside, match $\\psi$ and $\\psi'$ at $x=a$.",
+     "worked": "<p>A bound state has $-V_0\\lt E\\lt0$. Define two positive numbers: $$k=\\frac{\\sqrt{2m(E+V_0)}}\\hbar,\\qquad\\kappa=\\frac{\\sqrt{-2mE}}\\hbar.$$ Inside ($|x|\\lt a$) the equation is $\\psi''=-k^2\\psi$, with solutions $\\cos kx$, $\\sin kx$. Outside it is $\\psi''=\\kappa^2\\psi$, with $e^{\\pm\\kappa x}$; normalisability keeps only the decaying one.</p><p>$V(-x)=V(x)$, so the solutions are even or odd. An odd one has a node at $0$ and lies higher, so the ground state is even: $$\\psi=\\begin{cases}b\\cos kx,&|x|\\le a\\\\e^{-\\kappa|x|},&|x|\\ge a.\\end{cases}$$ The overall normalisation is left out; $b$ is the relative size.</p><p>The potential jump is finite, so $\\psi$ and $\\psi'$ are continuous at $x=a$: $$b\\cos ka=e^{-\\kappa a},$$ $$-bk\\sin ka=-\\kappa e^{-\\kappa a}.$$ At $x=-a$ the same two equations follow by symmetry.</p>",
+     "why": "<p>Using parity halves the work: two conditions instead of four. This is the first line in every problem with a symmetric potential.</p>",
+     "lost": "Swapping the roles: $k$ contains $E+V_0$ (kinetic energy inside), $\\kappa$ contains $-E$ (binding energy).",
+     "check": "$k^2+\\kappa^2=\\frac{2mV_0}{\\hbar^2}$: $E$ drops out of the sum."
+    },
+    {
+     "plan": "Divide the equations, show that $ka\\to0$, expand the tangent, and use $k^2a=\\frac{2mV_0a}{\\hbar^2}-\\kappa^2a$.",
+     "worked": "<p>Divide the second matching equation by the first: $$\\kappa=k\\tan ka.$$ <b>Size of $ka$:</b> since $E\\lt0$, $k^2\\lt\\frac{2mV_0}{\\hbar^2}$. Let $g=V_0a$ be the fixed number. Then $$(ka)^2\\lt\\frac{2mV_0a^2}{\\hbar^2}=\\frac{2mg}{\\hbar^2}\\,a\\to0.$$ So $\\tan ka\\approx ka$ and $$\\kappa\\approx k^2a.$$</p><p><b>Insert</b> $k^2=\\frac{2mV_0}{\\hbar^2}-\\kappa^2$: $$\\kappa=\\frac{2mg}{\\hbar^2}-\\kappa^2a.$$ For $a\\to0$ the last term vanishes, because $\\kappa\\approx k^2a$ stays below $\\frac{2mg}{\\hbar^2}$. Therefore $$\\kappa\\to\\frac{2mV_0a}{\\hbar^2},$$ $$E_0=-\\frac{\\hbar^2\\kappa^2}{2m}\\to-\\frac{2m(V_0a)^2}{\\hbar^2}.$$ This is finite, non-zero and negative.</p>",
+     "why": "<p>The well gets deeper, but the particle spends less and less probability in it: most of $\\psi$ lies outside, in a tail of length $1/\\kappa$. Depth and width compensate exactly when $V_0a$ is fixed.</p>",
+     "lost": "Setting $\\tan ka\\approx1$ or dropping $E$ without a reason. The bound $k^2\\lt2mV_0/\\hbar^2$ is the reason.",
+     "check": "Numerically ($\\hbar=m=1$, $g=0.8$): exact energies $-1.097,\\,-1.259,\\,-1.278$ for $V_0=10,100,1000$ approach $-2g^2=-1.28$."
+    },
+    {
+     "plan": "Identify the limit as a delta function by its area and apply the jump condition of question 1.",
+     "worked": "<p>The area under the potential stays fixed: $$\\int V(x)\\,dx=-V_0\\cdot2a=-2V_0a.$$ A function of zero width and fixed area is a delta function: $V(x)\\to-2V_0a\\,\\delta(x)$.</p><p>Away from $0$ the decaying solution is $\\psi=Ne^{-\\kappa|x|}$. Its slopes at zero are $\\psi'(0^+)=-\\kappa N$ and $\\psi'(0^-)=+\\kappa N$. The jump condition of question 1 with strength $-2V_0a$: $$\\frac{\\hbar^2}{2m}(-\\kappa N-\\kappa N)=-2V_0a\\,N.$$ $N$ cancels: $$\\kappa=\\frac{2mV_0a}{\\hbar^2},$$ the same as before, and so is $E_0=-\\frac{\\hbar^2\\kappa^2}{2m}$.</p><p>There is exactly one solution for $\\kappa$, hence exactly one bound state. An odd state would have $\\psi(0)=0$, would not feel the delta, and could not have a kink, so it does not exist.</p>",
+     "why": "<p>A general delta well $-\\alpha\\delta(x)$ has $\\kappa=\\frac{m\\alpha}{\\hbar^2}$ and $E=-\\frac{m\\alpha^2}{2\\hbar^2}$. Worth having on the A4 sheet. Here $\\alpha=2V_0a$.</p>",
+     "lost": "Taking the strength as $V_0a$. The width of the well is $2a$.",
+     "check": "$\\kappa\\gt0$ needs an attractive delta. A repulsive one gives $\\kappa\\lt0$, which is not normalisable."
+    }
+   ]
+  },
+  "qm-sheet-s4q3": {
+   "idea": "(i) A stationary state has a constant current, so what comes in must go out. (ii) The kinetic energy is an integral over $|\\psi'|^2$ and hence positive.",
+   "exam": "FS22 Q1 (iii),(iv): current left and right of a step, and $j=0$ for $E\\lt V_0$. Part (ii) is the general reason behind zero-point energies (box, oscillator).",
+   "steps": [
+    {
+     "plan": "Use the continuity equation for a stationary state, then evaluate $j$ far left and far right.",
+     "worked": "<p>A stationary state evolves as $\\psi(x,t)=\\chi(x)e^{-iEt/\\hbar}$, so $|\\psi|^2=|\\chi(x)|^2$ does not depend on time. The continuity equation $\\partial_t|\\psi|^2+\\partial_xj=0$ becomes $$\\partial_xj=0.$$ The current has the same value at every $x$, also inside the region where $V\\neq0$ and where we do not know $\\chi$.</p><p><b>Far left,</b> $\\chi=e^{ikx}+Ae^{-ikx}$. Here $k$ is a wave number, so the velocity is $\\frac{\\hbar k}m$. By the calculation of sheet 2 Q3 (amplitudes $1$ and $A$): $$j=\\frac{\\hbar k}m(1-|A|^2).$$</p><p><b>Far right,</b> $\\chi=Be^{ikx}$: $$j=\\frac{\\hbar k}m|B|^2.$$</p><p>The two values are equal. Divide by $\\frac{\\hbar k}m$: $$1-|A|^2=|B|^2,\\qquad|A|^2+|B|^2=1.$$</p><p><b>Meaning:</b> $|A|^2$ is the reflected and $|B|^2$ the transmitted part of the incoming current. Each particle is either reflected or transmitted; none is lost.</p>",
+     "why": "<p>You get a statement for every potential without solving the equation. It works because $V$ is real and because $V\\to0$ on both sides, so that $k$ is the same left and right.</p>",
+     "lost": "Using this form when the potential has different values at $\\pm\\infty$. Then $1-|A|^2=\\frac{k_R}{k_L}|B|^2$.",
+     "check": "Delta potential of question 1: $|R|^2+|T|^2=1$ was found by explicit calculation."
+    },
+    {
+     "plan": "Integrate $\\langle T\\rangle$ by parts once, exclude zero, then bound $\\langle V\\rangle$ from below.",
+     "worked": "<p>With $T=\\frac{p^2}{2m}=-\\frac{\\hbar^2}{2m}\\partial_x^2$ and a normalised $\\psi$: $$\\langle T\\rangle=-\\frac{\\hbar^2}{2m}\\int\\psi^*\\psi''dx.$$ Integrate by parts; the boundary term $[\\psi^*\\psi']$ vanishes because $\\psi\\to0$: $$\\langle T\\rangle=\\frac{\\hbar^2}{2m}\\int\\psi^{*\\prime}\\psi'dx=\\frac{\\hbar^2}{2m}\\int|\\psi'|^2dx\\ge0.$$</p><p><b>Can it be zero?</b> Only if $\\psi'=0$ everywhere, so $\\psi$ constant. A constant on the whole line cannot be normalised. Hence $\\langle T\\rangle\\gt0$.</p><p><b>Potential energy:</b> $V(x)\\ge V_{min}$ for all $x$, so $$\\langle V\\rangle=\\int V|\\psi|^2dx\\ge V_{min}\\int|\\psi|^2dx=V_{min}.$$</p><p><b>Together,</b> for the lowest state with energy $E_0$: $$E_0=\\langle H\\rangle=\\langle T\\rangle+\\langle V\\rangle\\gt V_{min}.$$ The ground state lies strictly above the bottom of the well.</p>",
+     "why": "<p>Classically the lowest energy is a particle at rest at the minimum. In quantum mechanics that would need sharp position and sharp momentum at once. The gap $E_0-V_{min}$ is the zero-point energy.</p>",
+     "lost": "Forgetting to exclude equality. Without it you only get $E_0\\ge V_{min}$.",
+     "check": "Oscillator: $E_0=\\frac12\\hbar\\omega\\gt0=V_{min}$. Box: $E_1\\gt0$."
+    }
+   ]
+  },
+  "qm-sheet-s4q4": {
+   "idea": "With $\\chi=r\\psi$ the 3D problem becomes the 1D well with the extra condition $\\chi(0)=0$. Only the odd 1D solutions survive, and those need a minimum depth.",
+   "exam": "HS18 Q1 is this calculation (half-line, $\\psi(0)=0$, critical $V_0$). Also HS21 Q2 (iii),(iv) ($\\chi=rR$ in a spherical box), FS24 Q2 (graphical solution), HS16 exam Q5 ($d=3$ well).",
+   "steps": [
+    {
+     "plan": "Insert $\\psi=\\chi/r$ into the Laplacian, multiply by $r$, and find the condition at $r=0$.",
+     "worked": "<p>For a function of $r$ only, the sheet gives $\\Delta\\psi=\\frac1r\\frac{d^2}{dr^2}(r\\psi)$. (Expanded: $\\frac1r(r\\psi)''=\\frac1r(2\\psi'+r\\psi'')=\\psi''+\\frac2r\\psi'$.) With $\\chi=r\\psi$: $$\\Delta\\psi=\\frac{\\chi''}r.$$ The Schrödinger equation $-\\frac{\\hbar^2}{2m}\\Delta\\psi+V(r)\\psi=E\\psi$ becomes $$-\\frac{\\hbar^2}{2m}\\frac{\\chi''}r+V(r)\\frac\\chi r=E\\frac\\chi r.$$ Multiply by $r$: $$-\\frac{\\hbar^2}{2m}\\chi''+V(r)\\chi=E\\chi,\\qquad r\\gt0.$$ This is the one-dimensional equation.</p><p><b>Condition at the origin:</b> $\\psi=\\frac\\chi r$. If $\\chi(0)=c\\neq0$, then $\\psi\\approx\\frac cr$ near zero, and $\\Delta\\frac1r=-4\\pi\\delta^{(3)}(\\vec x)$ would produce a delta function that nothing in the equation can cancel. So $\\chi(0)=0$.</p><p>The 1D well has even solutions ($\\cos kx$) and odd ones ($\\sin kx$). Only the odd ones vanish at $0$.</p>",
+     "why": "<p>The substitution $\\chi=r\\psi$ removes the first derivative $\\frac2r\\psi'$. It works for every central potential with $l=0$; for $l\\gt0$ a term $\\frac{\\hbar^2l(l+1)}{2mr^2}$ is added to $V$.</p>",
+     "lost": "Forgetting $\\chi(0)=0$. Then the even solutions seem allowed and you find a bound state for every depth.",
+     "check": "Normalisation: $\\int|\\psi|^2d^3x=4\\pi\\int_0^\\infty|\\chi|^2dr$, a 1D normalisation up to $4\\pi$."
+    },
+    {
+     "plan": "Solve inside and outside, match $\\chi$ and $\\chi'$ at $r=a$, divide, and use dimensionless variables.",
+     "worked": "<p>Bound states have $-V\\lt E\\lt0$. Define $$k=\\frac{\\sqrt{2m(E+V)}}\\hbar,\\qquad\\kappa=\\frac{\\sqrt{-2mE}}\\hbar.$$ <b>Inside,</b> $\\chi''=-k^2\\chi$ with $\\chi(0)=0$: $\\chi=B\\sin kr$.</p><p><b>Outside,</b> $\\chi''=\\kappa^2\\chi$, decaying: $\\chi=De^{-\\kappa r}$.</p><p><b>Matching at $r=a$:</b> $$B\\sin ka=De^{-\\kappa a},$$ $$Bk\\cos ka=-\\kappa De^{-\\kappa a}.$$ Divide the second by the first: $$k\\cot ka=-\\kappa.$$ Multiply by $a$ and set $\\xi=ka$, $\\eta=\\kappa a$ (both positive pure numbers): $$\\eta=-\\xi\\cot\\xi.\\qquad(1)$$ From the definitions, $E$ drops out of the sum of squares: $$\\xi^2+\\eta^2=a^2(k^2+\\kappa^2)=\\frac{2ma^2V}{\\hbar^2}.\\qquad(2)$$</p><p><b>Wave functions:</b> with $D=Be^{\\kappa a}\\sin ka$, $$\\psi(r)=\\begin{cases}B\\,\\dfrac{\\sin kr}r,&r\\lt a\\\\[2mm]B\\sin(ka)\\,\\dfrac{e^{-\\kappa(r-a)}}r,&r\\gt a.\\end{cases}$$</p>",
+     "why": "<p>Dividing removes both unknown amplitudes at once; what matters is $\\chi'/\\chi$. Equation (1) contains the boundary conditions, equation (2) the depth. Each crossing point of the two curves is a bound state.</p>",
+     "lost": "The minus sign in front of $\\kappa$ from the derivative of $e^{-\\kappa r}$. Without it you get $\\eta=+\\xi\\cot\\xi$.",
+     "check": "$V\\to\\infty$: $\\eta\\to\\infty$ needs $\\cot\\xi\\to-\\infty$, so $\\xi\\to\\pi$ and $ka=\\pi$, the ground state of a hard sphere."
+    },
+    {
+     "plan": "Discuss where curve (1) is positive and how large the circle (2) has to be to reach it.",
+     "worked": "<p>We need a point with $\\xi\\gt0$ and $\\eta\\gt0$ on both curves.</p><p><b>Curve (1):</b> for $0\\lt\\xi\\le\\frac\\pi2$ the cotangent is $\\ge0$, so $\\eta=-\\xi\\cot\\xi\\le0$: not allowed. At $\\xi=\\frac\\pi2$ the curve crosses zero, and for $\\frac\\pi2\\lt\\xi\\lt\\pi$ it rises from $0$ to $+\\infty$.</p><p><b>Curve (2)</b> is a quarter circle around the origin with radius $\\rho=\\frac{a\\sqrt{2mV}}\\hbar$.</p><p>If $\\rho\\le\\frac\\pi2$, all points of the circle have $\\xi\\le\\frac\\pi2$: no crossing with $\\eta\\gt0$. If $\\rho\\gt\\frac\\pi2$, then at $\\xi=\\frac\\pi2$ the circle lies above the curve (which is at $0$). The circle comes down to the axis or stays finite while the curve goes to $+\\infty$, so they cross once in $(\\frac\\pi2,\\pi)$. A bound state exists exactly if $$\\frac{2ma^2V}{\\hbar^2}\\gt\\frac{\\pi^2}4\\iff V\\gt\\frac{\\pi^2\\hbar^2}{8ma^2}.$$</p><p>So the answer is <b>no</b>: a shallow or narrow three-dimensional well has no bound state.</p>",
+     "why": "<p>To bind, $\\chi$ has to start at $0$, rise, and already bend down at $r=a$ so that it joins a decaying exponential. That needs at least a quarter wavelength in the well, $ka\\gt\\frac\\pi2$. The even 1D state starts flat and bends down at once, so it always binds.</p>",
+     "lost": "Comparing with the 1D well and answering yes. The condition $\\chi(0)=0$ makes the difference.",
+     "check": "Limit: at threshold $\\eta=0$, so $E=0$ and $k=\\frac{\\sqrt{2mV}}\\hbar$ with $ka=\\frac\\pi2$."
+    }
+   ]
+  },
+  "qm-sheet-s5q1": {
+   "idea": "In a region of constant potential the state is two numbers. Steps and flat stretches act on them as $2\\times2$ matrices, so any piecewise constant potential is solved by multiplying matrices.",
+   "exam": "The step matching is FS22 Q1 (iii). Transfer and scattering matrices: HS14 B.3, FS16 B.1 and B.2. Full matrix chains are less likely in Gaberdiel's exams than a single step or well.",
+   "steps": [
+    {
+     "plan": "Write continuity of $\\psi$ and $\\psi'$ at $x=0$, then add and subtract the two equations.",
+     "worked": "<p>Left: $\\psi_L=A_Le^{ikx}+B_Le^{-ikx}$. Right: $\\psi_R=A_Re^{iqx}+B_Re^{-iqx}$. $A$ belongs to the right-moving and $B$ to the left-moving wave.</p><p><b>At $x=0$</b> all exponentials are $1$: $$A_L+B_L=A_R+B_R.$$ The derivatives bring down $\\pm ik$ and $\\pm iq$; divide by $i$: $$k(A_L-B_L)=q(A_R-B_R).$$ Divide by $k$ and set $\\eta=\\frac qk$: $$A_L-B_L=\\eta(A_R-B_R).$$</p><p><b>Add</b> the first and the last equation and halve: $$A_L=\\tfrac12(1+\\eta)A_R+\\tfrac12(1-\\eta)B_R.$$ <b>Subtract</b> and halve: $$B_L=\\tfrac12(1-\\eta)A_R+\\tfrac12(1+\\eta)B_R.$$ In matrix form: $$M(\\eta)=\\frac12\\begin{pmatrix}1+\\eta&1-\\eta\\\\1-\\eta&1+\\eta\\end{pmatrix},\\quad\\eta=\\frac qk.$$ The argument $\\eta$ is always (wave number on the right)/(wave number on the left).</p>",
+     "why": "<p>The matrix maps right to left because in a scattering problem the right side is the known one: there is only an outgoing wave.</p>",
+     "lost": "Taking $\\eta$ upside down. Remember: right over left.",
+     "check": "$\\eta=1$ (no step) gives $M=I$. Also $M(\\eta)M(1/\\eta)=I$: the step back undoes the step."
+    },
+    {
+     "plan": "Rewrite $e^{ik(x-x_2)}$ with reference point $x_1$ to get $N$, then chain the matrices from right to left.",
+     "worked": "<p><b>Propagation.</b> The same function is written with two reference points. With $\\ell=x_2-x_1$: $x-x_2=(x-x_1)-\\ell$, so $$A_2e^{ik(x-x_2)}=\\left(A_2e^{-ik\\ell}\\right)e^{ik(x-x_1)},$$ $$B_2e^{-ik(x-x_2)}=\\left(B_2e^{ik\\ell}\\right)e^{-ik(x-x_1)}.$$ Compare with $A_1e^{ik(x-x_1)}+B_1e^{-ik(x-x_1)}$. This holds for all $x$ in the region, so the coefficients agree: $A_1=e^{-ik\\ell}A_2$, $B_1=e^{ik\\ell}B_2$, $$N=\\begin{pmatrix}e^{-ik\\ell}&0\\\\0&e^{ik\\ell}\\end{pmatrix}.$$</p><p><b>Chain.</b> Number the regions from right to left: $0$ is the far right, $n+1$ the far left, and region $j$ has wave number $k_j=\\frac{\\sqrt{2m(E-V_j)}}\\hbar$ and width $\\ell_j$. Let $M_{j+1,j}=M(\\eta)$ with $\\eta=\\frac{k_j}{k_{j+1}}$ be the step between regions $j+1$ and $j$, and $N_j$ the propagation through region $j$.</p><p>Start with $\\binom{A_R}{B_R}$. $M_{1,0}$ takes it across the first step, to the right edge of region 1. $N_1$ takes it to the left edge of region 1. $M_{2,1}$ crosses the next step, and so on: $$\\binom{A_L}{B_L}=M_{n+1,n}N_nM_{n,n-1}\\cdots M_{2,1}N_1M_{1,0}\\binom{A_R}{B_R}.$$ The matrix closest to the vector acts first.</p>",
+     "why": "<p>Each matrix needs only local information. The coefficients are always relative to the nearest edge, which is why the step matrix derived at $x=0$ can be used at every step.</p>",
+     "lost": "The signs in $N$: going from $x_2$ back to $x_1$ gives $e^{-ik\\ell}$ for the right-moving wave.",
+     "check": "$\\ell=0$ gives $N=I$, and two propagations multiply to one over $\\ell+\\ell'$."
+    },
+    {
+     "plan": "Identify the two step matrices as inverses of each other, multiply out, and look at $\\sin q\\ell=0$.",
+     "worked": "<p>Outside $k=\\frac{\\sqrt{2mE}}\\hbar$, inside $q=\\frac{\\sqrt{2m(E+V)}}\\hbar$.</p><p><b>Right edge:</b> left of it is the well ($q$), right of it the outside ($k$). Right over left: $\\eta=\\frac kq$. In this part $\\eta$ means $\\frac kq$, not $\\frac qk$ as in (i). Call the matrix $M=M(k/q)$.</p><p><b>Left edge:</b> the ratio is $\\frac qk=\\frac1\\eta$, and $M(1/\\eta)=M^{-1}$. So $$M_{full}=M^{-1}NM,\\quad N=\\begin{pmatrix}e^{-iq\\ell}&0\\\\0&e^{iq\\ell}\\end{pmatrix}.$$</p><p><b>Multiply out.</b> For the entry 11: $$\\begin{aligned}&\\tfrac14\\left[(1+\\tfrac1\\eta)(1+\\eta)e^{-iq\\ell}+(1-\\tfrac1\\eta)(1-\\eta)e^{iq\\ell}\\right]\\\\&=\\tfrac14\\left[(2+\\eta+\\tfrac1\\eta)e^{-iq\\ell}+(2-\\eta-\\tfrac1\\eta)e^{iq\\ell}\\right]\\\\&=\\cos q\\ell-\\tfrac i2\\,\\tfrac{1+\\eta^2}\\eta\\sin q\\ell.\\end{aligned}$$ For the entry 21: $$\\begin{aligned}&\\tfrac14\\left[(1-\\tfrac1\\eta)(1+\\eta)e^{-iq\\ell}+(1+\\tfrac1\\eta)(1-\\eta)e^{iq\\ell}\\right]\\\\&=\\tfrac14\\left(\\tfrac1\\eta-\\eta\\right)(e^{iq\\ell}-e^{-iq\\ell})\\\\&=\\tfrac i2\\,\\tfrac{1-\\eta^2}\\eta\\sin q\\ell.\\end{aligned}$$ The entries 22 and 12 are the complex conjugates of 11 and 21 (for real $q$).</p><p><b>$N=I$</b> needs $e^{iq\\ell}=1$, so $$q\\ell=2\\pi n,\\quad n=1,2,\\dots$$ Then $M_{full}=M^{-1}M=I$: $A_L=A_R$ and $B_L=B_R$. With $B_R=0$ there is no reflected wave. The well width is $n$ full wavelengths, and transmission is perfect: a resonance.</p><p>For $q\\ell=\\pi,3\\pi,\\dots$ one has $N=-I$ and $M_{full}=-I$. Transmission is perfect there too, since $|A_R|=|A_L|$.</p>",
+     "why": "<p>The waves reflected at the left and at the right edge cancel each other, as in an anti-reflection coating. In the script (3.5.2) the condition is $\\sin q\\ell=0$: an integer number of half wavelengths.</p>",
+     "lost": "Using the same matrix for both edges, $MNM$. Entering and leaving the well are inverse to each other.",
+     "check": "$\\det M_{full}=|M_{11}|^2-|M_{21}|^2=1$, which is current conservation."
+    },
+    {
+     "plan": "Put $q=i\\kappa$ into $M_{full}$, read off $A_R$ and $B_L$ from the first column, square, and simplify with $\\cosh^2=1+\\sinh^2$.",
+     "worked": "<p>Inside the barrier $q=i\\kappa$ with $\\kappa=\\frac{\\sqrt{2m(V-E)}}\\hbar\\gt0$. Set $\\alpha=\\frac k\\kappa$. Then $\\eta=\\frac kq=-i\\alpha$, and $$\\cos i\\kappa\\ell=\\cosh\\kappa\\ell,\\quad\\sin i\\kappa\\ell=i\\sinh\\kappa\\ell.$$ Also $\\eta^2=-\\alpha^2$ and $\\frac1\\eta=\\frac i\\alpha$.</p><p>With $A_L=1$, $B_R=0$ the matrix equation reads $1=M_{11}A_R$ and $B_L=M_{21}A_R$: $$1=A_R\\left(\\cosh\\kappa\\ell+\\tfrac i2\\tfrac{1-\\alpha^2}\\alpha\\sinh\\kappa\\ell\\right),$$ $$B_L=-\\tfrac i2\\tfrac{1+\\alpha^2}\\alpha\\sinh\\kappa\\ell\\;A_R.$$ (The sheet solution and the short answer above have $+\\frac i2$ in $B_L$. The minus sign is correct; only $|B_L|^2$ matters below.)</p><p><b>Square the first line</b> with $s=\\sinh\\kappa\\ell$ and $\\cosh^2=1+s^2$: $$\\begin{aligned}1&=|A_R|^2\\left[1+s^2+\\tfrac{(1-\\alpha^2)^2}{4\\alpha^2}s^2\\right]\\\\&=|A_R|^2\\left[1+\\tfrac{(1+\\alpha^2)^2}{4\\alpha^2}s^2\\right],\\end{aligned}$$ because $4\\alpha^2+(1-\\alpha^2)^2=(1+\\alpha^2)^2$. The second term is exactly $|B_L|^2$, so $$1=|A_R|^2+|B_L|^2.$$</p><p><b>Insert the energies:</b> $\\alpha^2=\\frac E{V-E}$ and $1+\\alpha^2=\\frac V{V-E}$ give $\\frac{(1+\\alpha^2)^2}{\\alpha^2}=\\frac{V^2}{E(V-E)}$: $$T=|A_R|^2=\\frac1{1+\\frac{V^2}{4E(V-E)}\\sinh^2\\kappa\\ell}.$$</p><p>$|A_R|^2$ is the transmission and $|B_L|^2$ the reflection probability. Classically a particle with $E\\lt V$ always turns back: $T=0$, $R=1$.</p>",
+     "why": "<p>For $\\kappa\\ell\\gg1$, $\\sinh^2\\kappa\\ell\\approx\\frac14e^{2\\kappa\\ell}$ and $T\\approx\\frac{16E(V-E)}{V^2}e^{-2\\kappa\\ell}$. The exponential dependence on the width is what a tunnelling microscope uses.</p>",
+     "lost": "Squaring $\\cosh+\\frac i2(\\dots)\\sinh$ with a mixed term. Real and imaginary part are squared separately.",
+     "check": "$\\ell\\to0$: $T\\to1$. Very high barrier: $\\alpha\\to0$ and $B_L\\to-1$, the hard wall with $\\psi=0$ at its edge. This fixes the sign of $B_L$."
+    }
+   ]
+  },
+  "qm-sheet-s5q2": {
+   "idea": "Vectors that differ by a complex factor describe the same state. Divide by the first coefficient and one complex number $z$ labels the state; together with the point $z=\\infty$ these numbers form a sphere.",
+   "exam": "HS23 Q3 (a) asks for all physically distinguishable states of the form $\\alpha|\\cdot\\rangle+\\beta|\\cdot\\rangle$: normalise, remove the common phase, keep the relative phase. FS24 Q3 (d) needs the direction on the sphere that belongs to a spin state.",
+   "steps": [
+    {
+     "plan": "Write the measurement probability for vectors that are not normalised and replace $|\\Psi\\rangle$ by $\\mu|\\Psi\\rangle$.",
+     "worked": "<p>Let $|\\Phi\\rangle$ be the eigenvector of an observable for a non-degenerate eigenvalue $\\lambda$. For normalised vectors the probability of finding $\\lambda$ is $|\\langle\\Phi|\\Psi\\rangle|^2$. For vectors of any length, first divide each by its norm $\\sqrt{\\langle\\Phi|\\Phi\\rangle}$ and $\\sqrt{\\langle\\Psi|\\Psi\\rangle}$: $$P=\\frac{|\\langle\\Phi|\\Psi\\rangle|^2}{\\langle\\Phi|\\Phi\\rangle\\langle\\Psi|\\Psi\\rangle}.$$</p><p>Now take $|\\Psi'\\rangle=\\mu|\\Psi\\rangle$ with $\\mu\\neq0$. In the numerator $\\langle\\Phi|\\Psi'\\rangle=\\mu\\langle\\Phi|\\Psi\\rangle$, so $|\\mu|^2$ comes out. In the denominator $\\langle\\Psi'|\\Psi'\\rangle=\\mu^*\\mu\\langle\\Psi|\\Psi\\rangle=|\\mu|^2\\langle\\Psi|\\Psi\\rangle$. The factor cancels: $$P'=\\frac{|\\mu|^2|\\langle\\Phi|\\Psi\\rangle|^2}{\\langle\\Phi|\\Phi\\rangle\\,|\\mu|^2\\langle\\Psi|\\Psi\\rangle}=P.$$ This holds for every observable. There is <b>no observable difference</b>. A physical state is the whole set $\\{\\mu|\\Psi\\rangle:\\mu\\neq0\\}$, called a ray.</p>",
+     "why": "<p>Normalising fixes $|\\mu|$, and the remaining freedom is an overall phase. A relative phase inside a superposition is different: $|1\\rangle+|2\\rangle$ and $|1\\rangle-|2\\rangle$ are not multiples of each other and can be distinguished.</p>",
+     "lost": "Concluding that phases never matter. Only the common factor of the whole vector is unobservable.",
+     "check": "$|\\Phi\\rangle=|\\Psi\\rangle$ gives $P=1$ for any length of the vector."
+    },
+    {
+     "plan": "Divide by the first coefficient, show uniqueness by comparing coefficients, and treat the missing case as the limit $|z|\\to\\infty$.",
+     "worked": "<p>A general non-zero vector is $a|1\\rangle+b|2\\rangle$ with $a,b\\in\\mathbb C$.</p><p><b>Case $a\\neq0$:</b> multiply by $\\mu=\\frac1a$. By part (i) the state is the same: $$a|1\\rangle+b|2\\rangle\\ \\sim\\ |1\\rangle+z|2\\rangle,\\quad z=\\frac ba.$$</p><p><b>Case $a=0$:</b> the vector is $b|2\\rangle$ and has no $|1\\rangle$ part, so it cannot be brought to this form. All such vectors are multiples of $|2\\rangle$: exactly <b>one</b> state is missing.</p><p><b>Different $z$, different states:</b> suppose $|1\\rangle+z'|2\\rangle=\\mu(|1\\rangle+z|2\\rangle)$. Compare the coefficients of $|1\\rangle$: $\\mu=1$. Then those of $|2\\rangle$: $z'=z$. So different $z$ give different rays.</p><p><b>Limit:</b> multiply by $\\frac1z$, which does not change the state: $$|1\\rangle+z|2\\rangle\\ \\sim\\ \\frac1z|1\\rangle+|2\\rangle\\ \\longrightarrow\\ |2\\rangle.$$ In probabilities: $$P(2)=\\frac{|z|^2}{1+|z|^2}\\to1\\quad\\text{for }|z|\\to\\infty.$$ The state at $|z|=\\infty$ is the missing state $|2\\rangle$, whatever the phase of $z$.</p>",
+     "why": "<p>Two complex numbers $(a,b)$ are four real ones. Norm and overall phase remove two, so a two-level system has two real parameters, and $z$ contains exactly these.</p>",
+     "lost": "Saying that infinitely many states are missing, because $b$ is arbitrary. All $b|2\\rangle$ are the same state.",
+     "check": "$z=0$ is $|1\\rangle$, $|z|=1$ are the equal superpositions with $P(1)=P(2)=\\frac12$."
+    },
+    {
+     "plan": "Add the point at infinity to the plane and map it to a sphere by stereographic projection.",
+     "worked": "<p>By part (ii) the states are in one-to-one correspondence with the set $\\mathbb C\\cup\\{\\infty\\}$: every $z$ is one state and $\\infty$ is $|2\\rangle$. Going to infinity in any direction of the plane leads to the same point. Picture pulling the far edge of the plane together into one point: the result is a closed surface, a <b>sphere</b> $S^2$.</p><p><b>Explicit map.</b> Write the normalised state with two angles: $$|\\psi\\rangle=\\cos\\tfrac\\theta2\\,|1\\rangle+e^{i\\varphi}\\sin\\tfrac\\theta2\\,|2\\rangle,$$ $$z=e^{i\\varphi}\\tan\\tfrac\\theta2.$$ $0\\le\\theta\\le\\pi$ and $0\\le\\varphi\\lt2\\pi$ are the polar angles of a point $\\vec n$ on the unit sphere. With $x+iy=e^{i\\varphi}\\sin\\theta$ and $\\cos\\theta=\\frac{1-\\tan^2(\\theta/2)}{1+\\tan^2(\\theta/2)}$: $$\\vec n=\\frac1{1+|z|^2}\\begin{pmatrix}2\\,\\mathrm{Re}\\,z\\\\2\\,\\mathrm{Im}\\,z\\\\1-|z|^2\\end{pmatrix}.$$ $z=0$ is the north pole ($|1\\rangle$), $z=\\infty$ the south pole ($|2\\rangle$), $|z|=1$ the equator.</p>",
+     "why": "<p>This is the Bloch sphere. For a spin $\\frac12$ with $|1\\rangle=|\\uparrow\\rangle$, $|2\\rangle=|\\downarrow\\rangle$ the vector is $\\vec n=\\langle\\vec\\sigma\\rangle$: every spin state points up along some direction in space.</p>",
+     "lost": "Using $\\theta$ instead of $\\frac\\theta2$ in the state. Orthogonal states are opposite points on the sphere, $180^\\circ$ apart.",
+     "check": "$|\\vec n|^2=\\frac{4|z|^2+(1-|z|^2)^2}{(1+|z|^2)^2}=1$."
+    }
+   ]
+  },
+  "qm-sheet-s5q3": {
+   "idea": "Move operators past each other one at a time and keep what the commutator leaves behind. Summed over the exponential series, these leftovers turn $e^{iap/\\hbar}$ into a translation by $a$.",
+   "exam": "HS18 Q2 (i) is part (i). HS22 A.2 (find $f$ with $[\\hat x,f]=i\\hbar f$) and HS23 Q4 (d) (state $e^{r\\hat P/i\\hbar}|0\\rangle$, a shifted ground state) use parts (ii),(iii). FS16 A.6: the translation operator. HS22 B.1 (b): $e^{SAS^{-1}}=Se^AS^{-1}$.",
+   "steps": [
+    {
+     "plan": "Use the definition of the adjoint twice and pull the number $i$ into the left slot; then apply the result to both terms of the commutator.",
+     "worked": "<p><b>Definition:</b> $B^\\dagger$ is the operator with $\\langle f|Bg\\rangle=\\langle B^\\dagger f|g\\rangle$ for all $f,g$. The scalar product is linear on the right and antilinear on the left: $\\langle cf|g\\rangle=c^*\\langle f|g\\rangle$.</p><p>Move one factor at a time: $$\\begin{aligned}\\langle f|iABg\\rangle&=i\\langle f|A(Bg)\\rangle\\\\&=i\\langle A^\\dagger f|Bg\\rangle\\\\&=i\\langle B^\\dagger A^\\dagger f|g\\rangle\\\\&=\\langle-iB^\\dagger A^\\dagger f|g\\rangle.\\end{aligned}$$ In the last line $i$ becomes $-i$ because $(-i)^*=i$. This is true for all $f,g$, so $$(iAB)^\\dagger=-iB^\\dagger A^\\dagger.$$</p><p><b>Commutator</b> with $A^\\dagger=A$, $B^\\dagger=B$. Apply the rule to $iAB$ and to $iBA$: $$\\begin{aligned}(i[A,B])^\\dagger&=(iAB)^\\dagger-(iBA)^\\dagger\\\\&=-iBA+iAB=i[A,B].\\end{aligned}$$ So $i[A,B]$ is self-adjoint.</p>",
+     "why": "<p>The commutator itself is anti-hermitian: $[A,B]^\\dagger=-[A,B]$. Its expectation value is imaginary, and the factor $i$ makes it real. That is why $i[A,B]$ appears in the uncertainty relation $\\Delta A\\Delta B\\ge\\frac12|\\langle i[A,B]\\rangle|$.</p>",
+     "lost": "Forgetting to reverse the order, $(AB)^\\dagger=B^\\dagger A^\\dagger$.",
+     "check": "$A=x$, $B=p$: $i[x,p]=i\\cdot i\\hbar=-\\hbar$, a real number, hence self-adjoint."
+    },
+    {
+     "plan": "Prove $p^nx=xp^n-ni\\hbar p^{n-1}$ by induction, insert it into the series, and recognise the exponential again in the extra terms.",
+     "worked": "<p><b>Lemma:</b> $p^nx=xp^n-ni\\hbar\\,p^{n-1}$ for $n\\ge1$.</p><p>$n=1$: $[x,p]=xp-px=i\\hbar$ gives $px=xp-i\\hbar$.</p><p>Step from $n$ to $n+1$: multiply the lemma by $p$ from the left and use $px=xp-i\\hbar$ once: $$\\begin{aligned}p^{n+1}x&=(px)p^n-ni\\hbar\\,p^n\\\\&=(xp-i\\hbar)p^n-ni\\hbar\\,p^n\\\\&=xp^{n+1}-(n+1)i\\hbar\\,p^n.\\end{aligned}$$</p><p><b>Series:</b> $e^{iap/\\hbar}=\\sum_{n=0}^\\infty\\frac1{n!}\\left(\\frac{ia}\\hbar\\right)^np^n$. Multiply by $x$ from the right and use the lemma: $$\\begin{aligned}e^{iap/\\hbar}x=&\\;x\\sum_{n=0}^\\infty\\frac1{n!}\\left(\\frac{ia}\\hbar\\right)^np^n\\\\&-i\\hbar\\sum_{n=1}^\\infty\\frac n{n!}\\left(\\frac{ia}\\hbar\\right)^np^{n-1}.\\end{aligned}$$ The first line is $x\\,e^{iap/\\hbar}$. In the second use $\\frac n{n!}=\\frac1{(n-1)!}$, pull out one factor $\\frac{ia}\\hbar$, with $-i\\hbar\\cdot\\frac{ia}\\hbar=a$, and rename $n-1=j$: $$a\\sum_{j=0}^\\infty\\frac1{j!}\\left(\\frac{iap}\\hbar\\right)^j=a\\,e^{iap/\\hbar}.$$ Together $e^{iap/\\hbar}x=(x+a)e^{iap/\\hbar}$.</p><p><b>Last step:</b> $iap/\\hbar$ and $-iap/\\hbar$ commute, so their exponentials multiply to $e^0=I$. Multiply by $e^{-iap/\\hbar}$ from the right: $$e^{iap/\\hbar}\\,x\\,e^{-iap/\\hbar}=x+a.$$</p>",
+     "why": "<p>On wave functions $\\left(e^{iap/\\hbar}\\psi\\right)(x)=e^{a\\partial_x}\\psi(x)=\\psi(x+a)$: this is Taylor's formula. Momentum generates translations as $L_z$ generates rotations.</p>",
+     "lost": "The sign of the leftover: $px=xp-i\\hbar$, with minus.",
+     "check": "Only the term linear in $a$: $x+\\frac{ia}\\hbar[p,x]=x+\\frac{ia}\\hbar(-i\\hbar)=x+a$."
+    },
+    {
+     "plan": "Insert $U^{-1}U=I$ between the factors of $x^n$, sum the power series, then choose $f=e^{ibx/\\hbar}$.",
+     "worked": "<p>Write $U=e^{iap/\\hbar}$, $U^{-1}=e^{-iap/\\hbar}$, so $UxU^{-1}=x+a$.</p><p><b>Powers:</b> insert $U^{-1}U=I$ between neighbouring factors: $$\\begin{aligned}Ux^nU^{-1}&=(UxU^{-1})(UxU^{-1})\\cdots(UxU^{-1})\\\\&=(x+a)^n.\\end{aligned}$$</p><p><b>Power series:</b> $f(x)=\\sum_nf_nx^n$ with numbers $f_n$. Numbers commute with $U$: $$Uf(x)U^{-1}=\\sum_nf_n\\,Ux^nU^{-1}=\\sum_nf_n(x+a)^n=f(x+a).$$</p><p><b>Weyl relation:</b> choose $f(x)=e^{ibx/\\hbar}$ with a number $b$: $$e^{iap/\\hbar}e^{ibx/\\hbar}e^{-iap/\\hbar}=e^{ib(x+a)/\\hbar}=e^{iba/\\hbar}e^{ibx/\\hbar}.$$ The exponential may be split because $a$ is a number and commutes with $x$. Multiply by $e^{iap/\\hbar}$ from the right: $$e^{iap/\\hbar}e^{ibx/\\hbar}=e^{iba/\\hbar}\\,e^{ibx/\\hbar}e^{iap/\\hbar}.$$</p>",
+     "why": "<p>Exchanging a translation in $x$ with a translation in momentum costs the phase $e^{iab/\\hbar}$. The two sides of Weyl's form contain only bounded (unitary) operators, so it avoids questions about where $x$ and $p$ are defined.</p>",
+     "lost": "Writing $e^{iap/\\hbar}e^{ibx/\\hbar}=e^{i(ap+bx)/\\hbar}$. This rule holds only for commuting exponents.",
+     "check": "Expand Weyl's relation to first order in $a$ and in $b$: $-\\frac{ab}{\\hbar^2}px=-\\frac{ab}{\\hbar^2}xp+\\frac{iab}\\hbar$, which is $[x,p]=i\\hbar$."
+    }
+   ]
+  },
+  "qm-sheet-s6q1": {
+   "idea": "In momentum space the delta potential becomes a constant, so the Schrödinger equation is solved by a division. The energy comes from demanding that the constant $C$ agrees with its own definition.",
+   "exam": "The position-space part is the jump condition of HS23 Q2 (d) and the bound state of the HS16 exam Q4 (a). Momentum representation as a whole problem has not appeared, but it is in the script (4.7).",
+   "steps": [
+    {
+     "plan": "Take the decaying exponential on each side, match $\\psi$, apply the jump condition with strength $-\\alpha$.",
+     "worked": "<p>For $x\\neq0$ there is no potential: $\\psi''=-\\frac{2mE}{\\hbar^2}\\psi=\\kappa^2\\psi$ with $$\\kappa=\\frac{\\sqrt{-2mE}}\\hbar\\gt0\\quad(E\\lt0).$$ The solutions are $e^{\\kappa x}$ and $e^{-\\kappa x}$. For $x\\gt0$ only $Ae^{-\\kappa x}$ is normalisable, for $x\\lt0$ only $A'e^{\\kappa x}$. Continuity at $0$ gives $A'=A$, so $\\psi=Ae^{-\\kappa|x|}$.</p><p><b>Jump condition</b> (sheet 4 Q1 with $V\\to-\\alpha$): $$\\frac{\\hbar^2}{2m}\\left[\\psi'(0^+)-\\psi'(0^-)\\right]=-\\alpha\\psi(0).$$ With $\\psi'(0^+)=-\\kappa A$ and $\\psi'(0^-)=\\kappa A$: $$\\frac{\\hbar^2}{2m}(-2\\kappa A)=-\\alpha A,\\qquad\\kappa=\\frac{m\\alpha}{\\hbar^2}.$$ One value of $\\kappa$, hence one bound state: $$E=-\\frac{\\hbar^2\\kappa^2}{2m}=-\\frac{m\\alpha^2}{2\\hbar^2}.$$ Normalisation: $|A|^2\\int e^{-2\\kappa|x|}dx=\\frac{|A|^2}\\kappa=1$, so $A=\\sqrt\\kappa$.</p>",
+     "why": "<p>Away from the delta the particle is in a forbidden region, and the kink at $0$ joins the two tails. A stronger delta means a sharper kink and a shorter tail.</p>",
+     "lost": "Two minus signs (from the slope and from $-\\alpha$) have to cancel, since $\\kappa$ must be positive.",
+     "check": "Units: $\\alpha$ is energy times length, so $\\frac{m\\alpha}{\\hbar^2}$ is $1/\\mathrm{length}$."
+    },
+    {
+     "plan": "Fourier transform each term of the equation, use the delta function from the $x$-integral, then insert the constant $\\tilde V$.",
+     "worked": "<p>Multiply $-\\frac{\\hbar^2}{2m}\\psi''+V\\psi=E\\psi$ by $\\frac1{\\sqrt{2\\pi\\hbar}}e^{-ipx/\\hbar}$ and integrate over $x$. The right side becomes $E\\tilde\\psi(p)$.</p><p><b>Kinetic term:</b> integrate by parts twice. Each time the derivative moves onto $e^{-ipx/\\hbar}$ with a minus sign and gives $-\\left(-\\frac{ip}\\hbar\\right)=\\frac{ip}\\hbar$. Two times: $\\left(\\frac{ip}\\hbar\\right)^2=-\\frac{p^2}{\\hbar^2}$. So the term becomes $\\frac{p^2}{2m}\\tilde\\psi(p)$.</p><p><b>Potential term:</b> insert $V(x)=\\frac1{\\sqrt{2\\pi\\hbar}}\\int\\tilde V(q)e^{iqx/\\hbar}dq$ and the same for $\\psi$ with variable $p'$. The $x$-integral is $$\\int e^{i(q+p'-p)x/\\hbar}dx=2\\pi\\hbar\\,\\delta(q+p'-p).$$ It sets $q=p-p'$. Prefactor: $\\frac{2\\pi\\hbar}{(2\\pi\\hbar)^{3/2}}=\\frac1{\\sqrt{2\\pi\\hbar}}$. Result: $$\\frac{p^2}{2m}\\tilde\\psi+\\frac1{\\sqrt{2\\pi\\hbar}}\\int\\tilde V(p-p')\\tilde\\psi(p')dp'=E\\tilde\\psi.$$ $|\\tilde\\psi(p)|^2$ is the probability density for a momentum measurement.</p><p><b>Delta potential:</b> $$\\tilde V(p)=\\frac1{\\sqrt{2\\pi\\hbar}}\\int(-\\alpha)\\delta(x)e^{-ipx/\\hbar}dx=-\\frac\\alpha{\\sqrt{2\\pi\\hbar}},$$ independent of $p$. It comes out of the integral, leaving $C=\\int\\tilde\\psi(p')dp'$: $$\\frac{p^2}{2m}\\tilde\\psi-\\frac{\\alpha C}{2\\pi\\hbar}=E\\tilde\\psi,$$ $$\\tilde\\psi(p)=\\frac{\\alpha C}{2\\pi\\hbar}\\,\\frac1{\\frac{p^2}{2m}-E}.$$</p><p><b>Meaning of $C$:</b> put $x=0$ in $\\psi(x)=\\frac1{\\sqrt{2\\pi\\hbar}}\\int\\tilde\\psi(p)e^{ipx/\\hbar}dp$: $\\psi(0)=\\frac C{\\sqrt{2\\pi\\hbar}}$, so $C=\\sqrt{2\\pi\\hbar}\\,\\psi(0)$.</p>",
+     "why": "<p>In $x$-space $V$ is a multiplication and $p$ a derivative; in $p$-space the roles are exchanged. A potential at one point couples all momenta equally, which is why only the single number $C$ remains of the integral.</p>",
+     "lost": "Powers of $\\sqrt{2\\pi\\hbar}$: one from $\\tilde V$ and one from the convolution give $2\\pi\\hbar$ in the denominator.",
+     "check": "$-E\\gt0$, so the denominator never vanishes and $\\tilde\\psi$ is a smooth bump around $p=0$."
+    },
+    {
+     "plan": "Integrate the solution over $p$, cancel $C$, solve for $E$; then transform $e^{-\\kappa|x|}$ and compare.",
+     "worked": "<p><b>(iv)</b> Integrate $\\tilde\\psi$ over all $p$. The left side is $C$: $$C=\\frac{\\alpha C}{2\\pi\\hbar}\\int_{-\\infty}^\\infty\\frac{2m\\,dp}{p^2+2m|E|}.$$ With $b=\\sqrt{2m|E|}$: $\\int\\frac{dp}{p^2+b^2}=\\frac1b\\left[\\arctan\\frac pb\\right]_{-\\infty}^\\infty=\\frac\\pi b$. So $$C=\\frac{\\alpha C}{2\\pi\\hbar}\\cdot\\frac{2m\\pi}{\\sqrt{-2mE}}=\\frac{m\\alpha}{\\hbar\\sqrt{-2mE}}\\,C.$$ $C\\neq0$, otherwise $\\tilde\\psi=0$. Divide by $C$: $$\\hbar\\sqrt{-2mE}=m\\alpha,\\qquad E=-\\frac{m\\alpha^2}{2\\hbar^2},$$ the same as in (i).</p><p><b>(v)</b> Transform $\\psi=Ae^{-\\kappa|x|}$, splitting at $0$: $$\\begin{aligned}\\tilde\\psi&=\\frac A{\\sqrt{2\\pi\\hbar}}\\left[\\int_{-\\infty}^0e^{(\\kappa-ip/\\hbar)x}dx+\\int_0^\\infty e^{-(\\kappa+ip/\\hbar)x}dx\\right]\\\\&=\\frac A{\\sqrt{2\\pi\\hbar}}\\left[\\frac1{\\kappa-\\frac{ip}\\hbar}+\\frac1{\\kappa+\\frac{ip}\\hbar}\\right]\\\\&=\\frac A{\\sqrt{2\\pi\\hbar}}\\,\\frac{2\\kappa}{\\kappa^2+p^2/\\hbar^2}.\\end{aligned}$$</p><p><b>Compare</b> with (iii): insert $C=\\sqrt{2\\pi\\hbar}A$ and $-E=\\frac{\\hbar^2\\kappa^2}{2m}$: $$\\frac{\\alpha C}{2\\pi\\hbar}\\,\\frac{2m/\\hbar^2}{p^2/\\hbar^2+\\kappa^2}=\\frac A{\\sqrt{2\\pi\\hbar}}\\,\\frac{2m\\alpha/\\hbar^2}{\\kappa^2+p^2/\\hbar^2}.$$ With $\\kappa=\\frac{m\\alpha}{\\hbar^2}$ the numerator is $2\\kappa$: the two functions are identical.</p>",
+     "why": "<p>An unknown number on both sides of an equation gives a condition, here the quantisation of $E$. Position and momentum space are two bases of the same Hilbert space, so the spectrum must agree.</p>",
+     "lost": "Forgetting the $2m$ when rewriting $\\frac1{p^2/2m+|E|}=\\frac{2m}{p^2+2m|E|}$.",
+     "check": "Widths: $\\Delta x\\sim\\frac1\\kappa$ and momentum width $\\hbar\\kappa$, product of order $\\hbar$."
+    },
+    {
+     "plan": "Look at the denominator for $E\\gt0$ and at the sign of the consistency condition for a barrier.",
+     "worked": "<p><b>Scattering state, $E\\gt0$.</b> The denominator $\\frac{p^2}{2m}-E$ vanishes at the real momenta $p_0=\\pm\\sqrt{2mE}$. Near such a point $$\\frac{p^2}{2m}-E\\approx\\frac{p_0}m(p-p_0),$$ so $\\tilde\\psi\\propto\\frac1{p-p_0}$. Then $\\int\\tilde\\psi\\,dp$ diverges there (logarithmically), and $C$, which should be $\\sqrt{2\\pi\\hbar}\\,\\psi(0)$, is not defined. $\\int|\\tilde\\psi|^2dp$ diverges as well: the state is not normalisable. The argument of (iv) does not apply, which fits the fact that scattering states exist for every $E\\gt0$ and there is nothing to quantise.</p><p><b>Barrier, $E\\lt0$, $V=+\\alpha'\\delta(x)$.</b> Everything in (iii) and (iv) stays valid with $\\alpha=-\\alpha'$. The condition becomes $$\\hbar\\sqrt{-2mE}=-m\\alpha'.$$ The left side is positive, the right side negative for $\\alpha'\\gt0$. There is no solution, so a repulsive delta has no bound state.</p>",
+     "why": "<p>The barrier result also follows from sheet 4 Q3: $\\langle T\\rangle\\gt0$ and $\\langle V\\rangle=\\alpha'|\\psi(0)|^2\\ge0$ give $E\\gt0$ for every normalisable state.</p>",
+     "lost": "Squaring the condition first: $-2mE\\hbar^2=m^2\\alpha'^2$ seems to have a solution. Squaring hides the wrong sign.",
+     "check": "In position space the barrier would need $\\kappa=-\\frac{m\\alpha'}{\\hbar^2}\\lt0$, a wave function that grows at infinity."
+    }
+   ]
+  },
+  "qm-sheet-s6q2": {
+   "idea": "The box eigenstate is real, so $\\langle p\\rangle=0$, and it has one definite kinetic energy, so $\\langle p^2\\rangle=2mE_n$. Multiply with $\\Delta x$ from sheet 3.",
+   "exam": "Checking Heisenberg's relation for a given state is a standard part: FS26 Q1 (v), HS25 Q2 (iv), FS22 Q2 (iv),(v), HS18 Q2 (iii).",
+   "steps": [
+    {
+     "plan": "Compute $\\langle p\\rangle$ and $\\langle p^2\\rangle$ with $p=-i\\hbar\\partial_x$ and the eigenfunction $\\sqrt{2/a}\\sin\\frac{n\\pi x}a$.",
+     "worked": "<p>With $\\psi_n=\\sqrt{\\frac2a}\\sin\\frac{n\\pi x}a$: $\\psi_n'=\\sqrt{\\frac2a}\\,\\frac{n\\pi}a\\cos\\frac{n\\pi x}a$.</p><p><b>Mean:</b> use $\\sin u\\cos u=\\frac12\\sin2u$: $$\\begin{aligned}\\langle p\\rangle&=-i\\hbar\\int_0^a\\psi_n\\psi_n'dx\\\\&=-i\\hbar\\,\\frac{n\\pi}{a^2}\\int_0^a\\sin\\frac{2n\\pi x}a\\,dx=0,\\end{aligned}$$ because the sine is integrated over $n$ full periods.</p><p><b>Mean square:</b> two derivatives reproduce the function, $\\psi_n''=-\\left(\\frac{n\\pi}a\\right)^2\\psi_n$: $$\\langle p^2\\rangle=-\\hbar^2\\int_0^a\\psi_n\\psi_n''dx=\\left(\\frac{n\\pi\\hbar}a\\right)^2\\int_0^a\\psi_n^2dx=\\left(\\frac{n\\pi\\hbar}a\\right)^2.$$</p><p><b>Uncertainty:</b> $$\\Delta p=\\sqrt{\\langle p^2\\rangle-\\langle p\\rangle^2}=\\frac{n\\pi\\hbar}a.$$</p>",
+     "why": "<p>Shortcuts: for a real $\\psi$, $\\langle p\\rangle=-\\frac{i\\hbar}2[\\psi^2]_0^a=0$. And $V=0$ inside gives $\\langle p^2\\rangle=2mE_n$. The sine is a wave with momentum $+\\frac{n\\pi\\hbar}a$ plus one with $-\\frac{n\\pi\\hbar}a$, which explains both results.</p>",
+     "lost": "Concluding from $\\langle p^2\\rangle=p_n^2$ that the momentum is sharp. Both signs occur, so $\\Delta p\\neq0$.",
+     "check": "$\\frac{\\langle p^2\\rangle}{2m}=\\frac{n^2\\pi^2\\hbar^2}{2ma^2}=E_n$."
+    },
+    {
+     "plan": "Multiply the two uncertainties, pull everything under one root, and bound it for $n=1$.",
+     "worked": "<p>From sheet 3 Q3: $\\Delta x=\\frac a{\\sqrt{12}}\\sqrt{1-\\frac6{n^2\\pi^2}}$. Multiply by $\\Delta p=\\frac{n\\pi\\hbar}a$; $a$ cancels: $$\\Delta x\\,\\Delta p=\\hbar\\,\\frac{n\\pi}{\\sqrt{12}}\\sqrt{1-\\frac6{n^2\\pi^2}}.$$ Bring $n\\pi$ under the root and write $\\frac1{\\sqrt{12}}=\\frac12\\cdot\\frac1{\\sqrt3}$: $$\\Delta x\\,\\Delta p=\\frac\\hbar2\\sqrt{\\frac{n^2\\pi^2}3-2}.$$</p><p><b>Bound:</b> the root grows with $n$, so $n=1$ is the smallest case. Without a calculator: $\\pi^2\\gt9$, hence $$\\frac{\\pi^2}3-2\\gt3-2=1.$$ The root is larger than $1$ for every $n$, so $$\\Delta x\\,\\Delta p\\gt\\frac\\hbar2.$$ The value for $n=1$ is $\\sqrt{1.290}\\approx1.136$, that is $\\Delta x\\Delta p\\approx0.568\\,\\hbar$.</p>",
+     "why": "<p>Equality holds only for Gaussians. The box ground state is close to one, which is why the product is only 14 percent above the minimum. For large $n$ it grows like $\\frac{n\\pi}{2\\sqrt3}\\hbar$.</p>",
+     "lost": "Comparing with $\\hbar$ instead of $\\frac\\hbar2$: then $n=1$ would seem to violate the relation.",
+     "check": "The result must not contain $a$: $\\hbar$ is the only quantity with the units of $\\Delta x\\Delta p$."
+    }
+   ]
+  },
+  "qm-sheet-s6q3": {
+   "idea": "Write the mean energy with variances, drop the squares of the means, and minimise the sum under the constraint $\\Delta x\\Delta p\\ge\\hbar/2$. The bound is the exact ground-state energy.",
+   "exam": "HS18 Q2 (iii) (what is special about $n=0$) and HS25 Q2 (iv) use the same uncertainties. HS14 D.5 finds the oscillator ground state with a variational ansatz, which is the same minimisation.",
+   "steps": [
+    {
+     "plan": "Take the expectation value of $H$ and replace each mean square by variance plus squared mean.",
+     "worked": "<p>$H=\\frac{p^2}{2m}+\\frac k2x^2$, where $k$ is the spring constant. Expectation values are linear: $$\\langle E\\rangle=\\frac{\\langle p^2\\rangle}{2m}+\\frac k2\\langle x^2\\rangle.$$ The definition $(\\Delta x)^2=\\langle x^2\\rangle-\\langle x\\rangle^2$ solved for the mean square: $$\\langle x^2\\rangle=(\\Delta x)^2+\\langle x\\rangle^2,\\quad\\langle p^2\\rangle=(\\Delta p)^2+\\langle p\\rangle^2.$$ Insert: $$\\langle E\\rangle=\\frac{(\\Delta p)^2+\\langle p\\rangle^2}{2m}+\\frac k2\\left[(\\Delta x)^2+\\langle x\\rangle^2\\right].$$</p><p>$\\langle x\\rangle$ and $\\langle p\\rangle$ are real, so their squares are $\\ge0$. Leaving them out can only lower the value: $$\\langle E\\rangle\\ge\\frac{(\\Delta p)^2}{2m}+\\frac k2(\\Delta x)^2.$$ Equality holds if $\\langle x\\rangle=\\langle p\\rangle=0$.</p>",
+     "why": "<p>The full expression splits into the classical energy of the mean motion, $\\frac{\\langle p\\rangle^2}{2m}+\\frac k2\\langle x\\rangle^2$, and the energy of the fluctuations. Only the fluctuations are limited by quantum mechanics.</p>",
+     "lost": "Replacing $\\langle p^2\\rangle$ by $\\langle p\\rangle^2$. That would allow zero energy.",
+     "check": "Each term is an energy: $k(\\Delta x)^2$ with $k$ in N/m."
+    },
+    {
+     "plan": "Complete the square so that the product $\\Delta x\\Delta p$ appears, then insert Heisenberg's relation.",
+     "worked": "<p>Use $u^2+w^2=(u-w)^2+2uw$ with $u=\\frac{\\Delta p}{\\sqrt{2m}}$ and $w=\\sqrt{\\frac k2}\\,\\Delta x$: $$\\begin{aligned}\\frac{(\\Delta p)^2}{2m}+\\frac k2(\\Delta x)^2=&\\left(\\frac{\\Delta p}{\\sqrt{2m}}-\\sqrt{\\frac k2}\\Delta x\\right)^2\\\\&+2\\,\\frac{\\Delta p}{\\sqrt{2m}}\\sqrt{\\frac k2}\\,\\Delta x.\\end{aligned}$$ The square is $\\ge0$. In the last term $2\\cdot\\frac1{\\sqrt{2m}}\\cdot\\sqrt{\\frac k2}=\\sqrt{\\frac km}$: $$\\langle E\\rangle\\ge\\sqrt{\\frac km}\\,\\Delta x\\,\\Delta p\\ge\\frac\\hbar2\\sqrt{\\frac km}.$$ The second step is $\\Delta x\\Delta p\\ge\\frac\\hbar2$. With $\\omega=\\sqrt{k/m}$ the bound is $\\frac12\\hbar\\omega$.</p><p><b>Alternative by minimising:</b> Heisenberg gives $(\\Delta x)^2\\ge\\frac{\\hbar^2}{4\\mu}$ with $\\mu=(\\Delta p)^2$, so $\\langle E\\rangle\\ge f(\\mu)=\\frac\\mu{2m}+\\frac{k\\hbar^2}{8\\mu}$. From $f'(\\mu)=\\frac1{2m}-\\frac{k\\hbar^2}{8\\mu^2}=0$ follows $\\mu=\\frac\\hbar2\\sqrt{mk}$, and $$f=\\frac\\hbar4\\sqrt{\\frac km}+\\frac\\hbar4\\sqrt{\\frac km}=\\frac\\hbar2\\sqrt{\\frac km}.$$</p>",
+     "why": "<p>Equality needs three things: zero means, equal kinetic and potential part ($\\Delta p=m\\omega\\Delta x$), and $\\Delta x\\Delta p=\\frac\\hbar2$. The Gaussian ground state fulfils all three, so the bound is the true ground-state energy. For other potentials the same estimate gives the right order of magnitude.</p>",
+     "lost": "Inserting the smallest $\\Delta x$ and the smallest $\\Delta p$ separately (both zero). They are linked by the product.",
+     "check": "Units: $\\hbar\\sqrt{k/m}=\\hbar\\omega$ is an energy. At the minimum the two contributions are equal, $\\frac14\\hbar\\omega$ each."
+    }
+   ]
+  }
+ }
+}

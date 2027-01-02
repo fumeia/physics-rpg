@@ -602,6 +602,8 @@ function sheetHtml(enc) {
 }
 // a step "(b) ..." shows subquestion (b) of the sheet under it, so the step's short prompt never loses the context
 function sheetPart(enc, prompt) { const t = sheetTextFor(enc.id), m = String(prompt || '').match(/^\s*(?:<b>)?\(([a-h]|[ivx]+)\)/); return t && m ? t.parts?.[m[1]] || '' : ''; }
+// the gap-free working of one sheet step (content/qm/worked, docs/EXAM_FORMAT.md)
+const workedHtml = (w) => `<details class="psol" open><summary>Full solution</summary><p class="pl"><b>The plan:</b> ${w.plan}</p><div class="ps">${w.worked}</div><div class="pw"><div class="pwt">${ic('bulb')} Why it works</div>${w.why}</div><p class="pl"><b>Where points go missing:</b> ${w.lost}</p><p class="pl"><b>Check in the exam:</b> ${w.check}</p></details>`;
 const sheetMin = (enc) => Math.max(12, Math.min(35, 8 * enc.steps.length)); // exam pace for a sheet question
 function mountDerive(enc, el, env) {
   env.previewBanner(enc);
@@ -623,7 +625,7 @@ function mountDerive(enc, el, env) {
     // a step without its own hints gets one nudge from the key points when it has no explanation either
     const hs = s.hints?.length ? s.hints : !s.explain && enc.keyPoints?.length ? [`The key idea of this step: ${enc.keyPoints[Math.min(n, enc.keyPoints.length - 1)]}`] : [];
     const sp = sheetPart(enc, s.prompt);
-    d.innerHTML = M(`<div><b>${n + 1}.</b> ${s.prompt}</div>${sp ? `<div class="sheetpart">${sp}</div>` : ''}<div class="hintbox" data-hb></div><div class="row">${hs.length ? `<button class="chip btn hintbtn" data-hint>Hint 1 of ${hs.length} (\u2212${STEP_HINT_COST} XP)</button>` : ''}<button class="go" data-rv>Reveal reference step</button></div><div class="after" style="display:none">${s.reveal}${s.explain ? `<details class="dexp"><summary>${ic('bulb')} Explain this step: why it is done this way</summary><div>${s.explain}</div></details>` : ''}</div>`);
+    d.innerHTML = M(`<div><b>${n + 1}.</b> ${s.prompt}</div>${sp ? `<div class="sheetpart">${sp}</div>` : ''}<div class="hintbox" data-hb></div><div class="row">${hs.length ? `<button class="chip btn hintbtn" data-hint>Hint 1 of ${hs.length} (\u2212${STEP_HINT_COST} XP)</button>` : ''}<button class="go" data-rv>Reveal reference step</button></div><div class="after" style="display:none">${s.reveal}${enc.worked?.steps[n] ? workedHtml(enc.worked.steps[n]) : ''}${s.explain ? `<details class="dexp"><summary>${ic('bulb')} Explain this step: why it is done this way</summary><div>${s.explain}</div></details>` : ''}</div>`);
     host.appendChild(d);
     // graded hints (nudge, method, key step): one at a time, each costs a little XP, none after the reference step is open
     const hb = d.querySelector('[data-hint]'); let shown = 0;
@@ -645,7 +647,7 @@ function mountDerive(enc, el, env) {
   const walk = el.querySelector('#dwalk');
   if (walk) walk.onclick = () => { const nx = [...host.querySelectorAll('[data-rv]')].find((b) => b.style.display !== 'none'); if (!nx) { walk.remove(); return; } nx.click(); nx.closest('.step')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); if (![...host.querySelectorAll('[data-rv]')].some((b) => b.style.display !== 'none')) walk.remove(); };
   function keys() {
-    el.querySelector('#dkeys').innerHTML = M(`<h3>Key points of a full-marks solution</h3><p class="src">Tick each one you really had on paper.</p>
+    el.querySelector('#dkeys').innerHTML = M(`${enc.worked ? `<p class="pb-big"><b>In a nutshell.</b> ${enc.worked.idea}</p><p class="pl"><b>In the exam:</b> ${enc.worked.exam}</p>` : ''}<h3>Key points of a full-marks solution</h3><p class="src">Tick each one you really had on paper.</p>
       <ul class="key" style="list-style:none;padding:0">${enc.keyPoints.map((k) => `<li><label><input type="checkbox" class="kp"> ${k}</label></li>`).join('')}</ul>
       <button class="go" id="dgrade">Finish</button>`);
     el.querySelector('#dgrade').onclick = () => {

@@ -38,8 +38,8 @@ $$\begin{pmatrix}A_L\\B_L\end{pmatrix}=M\begin{pmatrix}A_R\\B_R\end{pmatrix},\qq
 (ii) **Propagation** over length $\ell=x_2-x_1$ at constant $k$ (coordinates relative to the edges): $N=\begin{pmatrix}e^{-ik\ell}&0\\0&e^{ik\ell}\end{pmatrix}$.
 (iii) Piecewise constant potential with steps $M_{i,j}$ (with $\eta=k_i/k_j$... i.e. $M_{i,j}=\frac12\begin{pmatrix}1+k_i/k_j&1-k_i/k_j\\1-k_i/k_j&1+k_i/k_j\end{pmatrix}$) and propagation $N_j$ (with $e^{\mp i\ell_jk_j}$):
 $$\begin{pmatrix}A_L\\B_L\end{pmatrix}=M_{n+1,n}N_nM_{n,n-1}\cdots N_2M_{2,1}N_1M_{1,0}\begin{pmatrix}A_R\\B_R\end{pmatrix}.$$
-(iv) **Square well** $V=-V$ for $|x|<\ell/2$: $M_\text{full}=M^{-1}NM$ with $k=\sqrt{2mE}/\hbar$, $q=\sqrt{2m(E+V)}/\hbar$, $\eta=k/q$ ($M$ = step from the right). Entries (solution S.13):
-$M_\text{full}=\begin{pmatrix}\cos q\ell-\frac i2\frac{1+\eta^2}{\eta}\sin q\ell&\frac i2\frac{1-\eta^2}{\eta}\sin q\ell\\-\frac i2\frac{1-\eta^2}{\eta}\sin q\ell&\cos q\ell+\frac i2\frac{1+\eta^2}{\eta}\sin q\ell\end{pmatrix}$.
+(iv) **Square well** $V=-V$ for $|x|<\ell/2$: $M_\text{full}=M^{-1}NM$ with $k=\sqrt{2mE}/\hbar$, $q=\sqrt{2m(E+V)}/\hbar$, $\eta=k/q$ ($M$ = step from the right). Entries (off-diagonal signs corrected, they are swapped in solution S.13):
+$M_\text{full}=\begin{pmatrix}\cos q\ell-\frac i2\frac{1+\eta^2}{\eta}\sin q\ell&-\frac i2\frac{1-\eta^2}{\eta}\sin q\ell\\\frac i2\frac{1-\eta^2}{\eta}\sin q\ell&\cos q\ell+\frac i2\frac{1+\eta^2}{\eta}\sin q\ell\end{pmatrix}$.
 $N=I$ iff $q\ell=2\pi n$ ⇒ $M_\text{full}=I$: perfect transmission, a resonance in which the wave "fits" into the well. (Perfect transmission, $T=1$, already happens for $q\ell=n\pi$ (script eq. 3.64, $\sin q\ell=0$): then $N=(-1)^nI$, so $M_\text{full}=(-1)^nI$ and $|t|=1$. The sheet's "$N=I$" case $q\ell=2\pi n$ is the even-$n$ subset.)
 (v) **Barrier** $V>E>0$, $q=i\kappa$, $\kappa=\sqrt{2m(V-E)}/\hbar$, $\alpha=k/\kappa=\sqrt{E/(V-E)}$, boundary $A_L=1$, $B_R=0$:
 $|B_L|^2+|A_R|^2=1$ (probability conservation), and
